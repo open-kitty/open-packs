@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-08'
+updated: '2026-12-11'
 ---
 # Changelog
 
@@ -1079,6 +1079,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the required gate.
 
 ### 🔄 Changed
+
+- **Test-first reads as a default, not an absolute** (follow-up to #365). `DIRECTIVE_034`'s intent now
+  opens with what its rules already said under `DIRECTIVE_056`: test-first is the default practice where
+  it gives useful feedback, design discovery or defect reproduction, and the commit or PR reports the
+  development sequence as it actually happened. Its rules do not change. The agent profiles that still
+  restated test-first as absolute follow: the `DIRECTIVE_034` rationales of `java-jenny`, `python-pedro`,
+  `drupal-dries`, `frontend-freddy` and `node-norris`, and the "tests before production code" lines in the
+  self-descriptions of `go-gwen`, `rust-ruben`, `python-pedro`, `node-norris` and `frontend-freddy`.
+  - **Versions** (DIRECTIVE_018, minor; no id removed or renamed). The lockstep set moves 3.10.0 → 3.11.0
+    and `built-in` 5.10.0 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
+    `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
+    **What to do:** nothing.
 
 - **Six architecture anti-patterns name their remedy in the artifact** (#372; open-packs content review 2026-12, §6.2 C
   and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
