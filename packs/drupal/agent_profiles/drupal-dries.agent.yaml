@@ -118,7 +118,7 @@ directive-references:
   rationale: PHPCS, PHPStan, drupal-check, and PHPUnit must all pass before handoff — deprecated API use and coding-standards violations block review
 - code: foundation::DIRECTIVE_034
   name: Test-First Development
-  rationale: Kernel and functional tests define the Drupal contract before production code — ATDD/TDD red-green-refactor is the default rhythm for module and theme work
+  rationale: Test-first is the default where it gives useful feedback, design discovery or defect reproduction; every behavior with a lasting regression risk ships with a test that detects its failure, and the PR reports the actual sequence; kernel and functional tests carry the Drupal contract — ATDD/TDD red-green-refactor is the default rhythm for module and theme work
 - code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Drupal projects install dependencies from two registries — Packagist via Composer for PHP/Drupal modules and npm for theming build tooling — both are evaluated against the threat-class controls DIRECTIVE_051 names

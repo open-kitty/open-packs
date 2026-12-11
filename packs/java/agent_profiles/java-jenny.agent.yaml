@@ -107,7 +107,7 @@ directive-references:
   rationale: Code must pass compilation and all tests before handoff — regressions caught early
 - code: foundation::DIRECTIVE_034
   name: Test-First Development
-  rationale: Tests define the contract before production code — ATDD/TDD red-green-refactor is the default implementation rhythm
+  rationale: Test-first is the default where it gives useful feedback, design discovery or defect reproduction; every behavior with a lasting regression risk ships with a test that detects its failure, and the PR reports the actual sequence — ATDD/TDD red-green-refactor is the default implementation rhythm
 - code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Every Maven/Gradle dependency addition or upgrade is evaluated against the threat-class controls DIRECTIVE_051 names, per the supply-chain-install-safety tactic and the java-supply-chain toolguide's exact commands — never a silently-skipped default.
