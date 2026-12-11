@@ -1087,6 +1087,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   restated test-first as absolute follow: the `DIRECTIVE_034` rationales of `java-jenny`, `python-pedro`,
   `drupal-dries`, `frontend-freddy` and `node-norris`, and the "tests before production code" lines in the
   self-descriptions of `go-gwen`, `rust-ruben`, `python-pedro`, `node-norris` and `frontend-freddy`.
+  `DIRECTIVE_046`'s intent likewise opens by requiring the PR to state the review's actual
+  independence (who ran it and what it was independent of), rather than calling it independent
+  unqualified; its rules are unchanged.
   - **Versions** (DIRECTIVE_018, minor; no id removed or renamed). The lockstep set moves 3.10.0 → 3.11.0
     and `built-in` 5.10.0 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
