@@ -1161,7 +1161,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
   enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
   criteria or enforcement changed.
-- **1 qa anti-pattern quotes its remedy from the procedure that names it** (open-packs content
+- **One qa anti-pattern quotes its remedy from the procedure that names it** (#382; open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
   now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
