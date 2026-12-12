@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5cd46962022530d58750c881080784261a91cbcc7d11f16f89e300d8a1c6361b
+manifest_hash: 85a17e062dce3ceef1e8deacc7c264bdcf3a77b4e341c42191c5183860a33460
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -200,7 +200,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_034
   path: directives/034-test-first-development.directive.yaml
-  content_hash: 1147b375b23cb7ce654a6d4b2f48367902ea0bae750aeb53df545ef30f88eb7b
+  content_hash: cb2adad8ff6af24ea80726c9069a0f4831957c8546aca97d42011c2eab83fa74
 - kind: directive
   id: DIRECTIVE_035
   path: directives/035-bulk-edit-occurrence-classification.directive.yaml
@@ -216,7 +216,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_039
   path: directives/039-lynn-cole-engineering-culture.directive.yaml
-  content_hash: 682025b83958fe38eab775412b064955f8e8f17de8ec717a9fe480308f6a51d2
+  content_hash: cc0c4745a8490e157ee4495711c339de34f29a1685a9ee2cd5c4e127efd9022b
 - kind: directive
   id: DIRECTIVE_040
   path: directives/040-recurring-bug-structural-intervention.directive.yaml
@@ -240,7 +240,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_046
   path: directives/046-readable-consistent-prs.directive.yaml
-  content_hash: 80ebede556bde71b7866082ced02f258c88a896ab25aab0ddb42559cb53a243c
+  content_hash: e3166fbf6fb0aefd0f6e0279ced0b284587df76e48a72d9e82bb1943162b0a79
 - kind: directive
   id: DIRECTIVE_048
   path: directives/048-version-governance.directive.yaml
@@ -272,7 +272,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_055
   path: directives/055-build-identity-contract.directive.yaml
-  content_hash: b04f8c8b4635f2a8aa5285c6ea03ecc9be5af42bef153df76625d43cb18c0344
+  content_hash: 6e8a744e1757a73c9d9fe0ed5daf0ca263aa8d7c68ecfd2f39494fc502f707ce
 - kind: directive
   id: DIRECTIVE_056
   path: directives/056-purpose-before-proxy.directive.yaml
@@ -380,11 +380,11 @@ constituents:
 - kind: template
   id: software-dev/task-prompt-template.md
   path: missions/software-dev/templates/task-prompt-template.md
-  content_hash: 9e97b2a576c3e9ae82417c42c47f008e4e69a3321be8090231fa7213e966b664
+  content_hash: bbf71c54f2f54ea0d751c5d4d78fffe46bd3fa9afaef75b0ef7f543e1d9ee8da
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md
-  content_hash: c0bf1031a8fdf07b51d34d8d3bef22d4a00984ca2490ce3500a409010d2bc8a8
+  content_hash: 6f97a6aba8f3c20d79a7152c0b8def0fa85669849b30d2e9190a8d934ce2247f
 - kind: paradigm
   id: tests-as-scaffold-not-friction
   path: paradigms/tests-as-scaffold-not-friction.paradigm.yaml
