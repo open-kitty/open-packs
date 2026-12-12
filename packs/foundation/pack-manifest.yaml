@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 2d100d72ce396f1a404219635a085a5c35e13dd698cb28ed2c5ce54b9157f96b
+manifest_hash: adb4aaf83dd5ecfd16354d91c61389cd56bfe0ab2957bf26e6eb4307c90076c2
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -188,11 +188,11 @@ constituents:
 - kind: directive
   id: DIRECTIVE_031
   path: directives/031-context-aware-design.directive.yaml
-  content_hash: 29a5811f6b7c5dfa99aef150855417ad209ac7bc8b706a641fd67295e4ce60f3
+  content_hash: d715d3f7da5d33a4ffa980f327dff339b40fbe42e239a1a265355361acfc4ff9
 - kind: directive
   id: DIRECTIVE_032
   path: directives/032-conceptual-alignment.directive.yaml
-  content_hash: 8346c8f6ca52a61d20b019b7fc5b33c8781b8e01be03bc7928e8cc6424180adb
+  content_hash: 771b72d09709842cb5925432359766237aa98aae80d838fa4658ab23a5589763
 - kind: directive
   id: DIRECTIVE_033
   path: directives/033-targeted-staging-policy.directive.yaml
@@ -604,7 +604,7 @@ constituents:
 - kind: tactic
   id: reverse-speccing
   path: tactics/analysis/reverse-speccing.tactic.yaml
-  content_hash: fe28d06ecfeaf0d310f00b880f9439828455e05697a35ece8e320d9f12dbc00e
+  content_hash: 822404ba0dfb58ae6c5a88423cae571ad9f16cb5d1af207522ac54c6ad340fd7
 - kind: tactic
   id: safe-to-fail-experiment
   path: tactics/analysis/safe-to-fail-experiment.tactic.yaml
@@ -636,7 +636,7 @@ constituents:
 - kind: tactic
   id: language-driven-design
   path: tactics/architecture/language-driven-design.tactic.yaml
-  content_hash: 7258c25a782776e30c2694935689df16d52762db34f3032c945f5ee62ae07c6f
+  content_hash: d7a3db8219f9d8ec5e67046fe96916c1d9a2cf3af869ffe0a9cbd827b3cfc399
 - kind: tactic
   id: problem-decomposition
   path: tactics/architecture/problem-decomposition.tactic.yaml
@@ -668,7 +668,7 @@ constituents:
 - kind: tactic
   id: code-review-incremental
   path: tactics/code-review-incremental.tactic.yaml
-  content_hash: 02daf4e12c2cb67643e716a6fcef1917d7016dd6faebb00728c5566336ab4537
+  content_hash: 46d8a223d8bfbc48f48bcb1a7afeb3d0ae8d3840c439cf6b61d113d73ca8fc5e
 - kind: tactic
   id: adr-drafting-workflow
   path: tactics/communication/adr-drafting-workflow.tactic.yaml
@@ -716,7 +716,7 @@ constituents:
 - kind: tactic
   id: input-validation-fail-fast
   path: tactics/input-validation-fail-fast.tactic.yaml
-  content_hash: 9967327a660b6858cd114d87d945b89ddc4cd4078c2ec1dfc1217c39d3ff4a2b
+  content_hash: 1d343c605326adddeb0d7c48de8f1eef783e7d300c4cd6598a1d509d01238ddf
 - kind: tactic
   id: lane-recovery
   path: tactics/lane-recovery.tactic.yaml
@@ -776,7 +776,7 @@ constituents:
 - kind: tactic
   id: acceptance-test-first
   path: tactics/testing/acceptance-test-first.tactic.yaml
-  content_hash: 8074252e14f6368e98f4ad5e9cce6ab8815d94debe571b7ef0fc57787103601a
+  content_hash: 764bf906ff3521657c8f990914658919c3ef26484e7ca4aa8497a329cb4d94cb
 - kind: tactic
   id: black-box-integration-testing
   path: tactics/testing/black-box-integration-testing.tactic.yaml
@@ -796,11 +796,11 @@ constituents:
 - kind: tactic
   id: tdd-red-green-refactor
   path: tactics/testing/tdd-red-green-refactor.tactic.yaml
-  content_hash: 784e9ffa1b8878d501e6f3176e34ce6c6b71023c3c9479ad30ec20a6d123b282
+  content_hash: d7918eea1b4b39a5e6ff9e60a89cbd1a71d15fbfffdedbb79720df605494e32e
 - kind: tactic
   id: test-boundaries-by-responsibility
   path: tactics/testing/test-boundaries-by-responsibility.tactic.yaml
-  content_hash: 95205600d3bbd6692f47671e2b3ce113d1a81e4020095bb39fedf9fc34b8c2e1
+  content_hash: f2a2a72b86a5f6dab5bedc1e2715a1ecfe9af3b07efec6c2bc1197acbed9d6e2
 - kind: tactic
   id: test-readability-clarity-check
   path: tactics/testing/test-readability-clarity-check.tactic.yaml
@@ -812,7 +812,7 @@ constituents:
 - kind: tactic
   id: testing-select-appropriate-level
   path: tactics/testing/testing-select-appropriate-level.tactic.yaml
-  content_hash: d13fa9320be1a5825324d9edcac9d828723ccbd0131fccf3e312d652de90192f
+  content_hash: 65cdb5d2e390642328c09bee16c0f1e1b19b4ba030d1241bdb6b7476ee7c64bd
 - kind: tactic
   id: work-package-completion-validation
   path: tactics/work-package-completion-validation.tactic.yaml

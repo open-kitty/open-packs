@@ -1080,6 +1080,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Artefacts imported from the upstream quickstart name their source again** (#374; open-packs content review
+  2026-12, §6.2 and §6.3 item 5). The record of where this doctrine came from stayed in core's import ledgers
+  (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/quickstart-agent-augmented-development/`), so this
+  repository had none. Twelve artefacts now carry one provenance line naming the upstream file in
+  `sddevelopment-be/quickstart_agent-augmented-development` (at `141d273`), the ledger, and the adaptation intent
+  the ledger records, in quotation marks:
+  - in `intent`: DIRECTIVE_031 and DIRECTIVE_032;
+  - in `notes`: nine tactics and procedure `test-first-bug-fixing`.
+
+  The `python-pedro` profile, the `python-conventions` styleguide and the `python-review-checks` toolguide have no
+  non-normative field to carry such a line, so they are left as they are. No rule changed.
+  Versions (DIRECTIVE_018, patch: wording only): the lockstep set moves 3.12.1 → 3.12.2 and `built-in`
+  5.12.1 → 5.12.2 with its exact pins.
 - **Test-first reads as a default, not an absolute** (#367; follow-up to #365). `DIRECTIVE_034`'s intent now
   opens with what its rules already said (applying `DIRECTIVE_056`): test-first is the default practice where
   it gives useful feedback, design discovery or defect reproduction, and the commit or PR reports the
