@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/go`
 - **Pack level:** `org`
 - **Declared version:** `1.3.0`
-- **Content checksum (sha256):** `7cdc8078293605344a3a0ded55a27c1a7e3f63600c15ec7670a816538e79c514`
+- **Content checksum (sha256):** `b3a426b1a54ab754529b628dfaeed038be87488841099eb0cf2422a016708e11`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

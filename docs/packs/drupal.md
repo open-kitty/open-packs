@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/drupal`
 - **Pack level:** `org`
 - **Declared version:** `2.4.0`
-- **Content checksum (sha256):** `5b4bbffcd6976855805e3342c700cf41f82c4022960ddc8b2bb146f41620694c`
+- **Content checksum (sha256):** `4ae73cc8ff03da2e965467551ee904ca33eaefbcd0db7d2032c964f714a7f056`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

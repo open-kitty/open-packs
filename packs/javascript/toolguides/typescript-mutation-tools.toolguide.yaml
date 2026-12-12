@@ -8,9 +8,9 @@ summary: |
 commands:
 - npx
 - stryker
+last_updated: '2026-04-20'
 applicability:
 - facet: foundation::language
   any_of:
   - typescript
   - javascript
-last_updated: '2026-04-20'

@@ -24,6 +24,9 @@ steps:
     Document both what was learned and whether the hypothesis held. Share the findings with the team regardless of outcome. Negative results — approaches that didn't work — are valuable; archive them so future teams don't repeat the same dead ends.
   examples:
   - 'Experiment result: the framework reduces boilerplate by 35%, but type inference errors make it slower to debug. Recommendation: pilot on a non-critical service before committing to migration.'
+failure_modes:
+- Running experiments on production data or critical paths.
+- Not archiving negative results, so future teams repeat the experiment blindly.
 applicability:
 - facet: activity
   any_of:
@@ -60,13 +63,11 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Deterrents
   contraindications:
   - id: ci-domain
-    text: 'Some domains (safety-critical, regulatory) cannot absorb repeated failures: adapt the pattern with simulations
-      or sandboxes instead of the real system'
+    text: 'Some domains (safety-critical, regulatory) cannot absorb repeated failures: adapt the pattern with simulations or sandboxes instead of the real system'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Criticism; spec-kitty@623057f97 _reference/penguin-pragmatic-patterns/candidates/safe-to-fail-experiment.import.yaml
   benefits:
-  - text: Reframes failure as signal instead of shame; surfaces assumptions earlier, collects evidence faster and
-      normalises sharing
+  - text: Reframes failure as signal instead of shame; surfaces assumptions earlier, collects evidence faster and normalises sharing
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Rationale
   disadvantages:
@@ -120,6 +121,3 @@ considerations:
   - text: Balance experimentation with proven, tried-and-tested approaches
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Mitigation
-failure_modes:
-- Running experiments on production data or critical paths.
-- Not archiving negative results, so future teams repeat the experiment blindly.

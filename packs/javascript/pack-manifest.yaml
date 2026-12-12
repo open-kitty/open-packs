@@ -1,18 +1,18 @@
 schema_version: '1.0'
-manifest_hash: 56f9ee96a631afa425610bbbe9a8327035e93f80ebeb3c653c068fac929b4d5b
+manifest_hash: 4868ba7d45ab6cf57199ea79f890fbfa68e9099e08ca2a312ace7d41df422a40
 constituents:
 - kind: agent_profile
   id: designer-dagmar
   path: agent_profiles/designer-dagmar.agent.yaml
-  content_hash: 1e429c92d300b2456446264b01fd3541b5cf751bf664588bdafae4c0905bae4a
+  content_hash: 49fc00271054a1dd03c983d75099e85c316439aa46319ef760f2c413c9497e19
 - kind: agent_profile
   id: frontend-freddy
   path: agent_profiles/frontend-freddy.agent.yaml
-  content_hash: 729facdacff8fc46f809b560de921f6239ea28a4a67ded03b31eb04d5cb48614
+  content_hash: b5e542aa44c6ead059eee8b431f1f69a7d0362f1ba8c630d11f629248ac3df69
 - kind: agent_profile
   id: node-norris
   path: agent_profiles/node-norris.agent.yaml
-  content_hash: 1ad8b885d2d7a8b732ac03188613041f54388c655da52f16fb05bf53111733ad
+  content_hash: 079af783193c58b03736dabd3ba30f97f2264b9d6a79f299bc1170a281fcb5c3
 - kind: anti_pattern
   id: any-leakage
   path: anti_patterns/any-leakage.anti-pattern.yaml
@@ -72,15 +72,15 @@ constituents:
 - kind: styleguide
   id: css-conventions
   path: styleguides/css-conventions.styleguide.yaml
-  content_hash: b8b45355bb2261532b5f1ee6637fad65890be2f44ef3440186cd18c37b18a91d
+  content_hash: 5fd1bfaa9bea5ab384c274406f8bcea5df56ef995ccbc5e4379576c01c04dc93
 - kind: styleguide
   id: html-conventions
   path: styleguides/html-conventions.styleguide.yaml
-  content_hash: 481af8d8b244514548cb5bb191da8f0a2d4d78bc259dfeff73dccb9c23f1da18
+  content_hash: 7cf51cb193dded0f880a312b053450485721dae5e19efe3c07b0ee02ee1e7b34
 - kind: styleguide
   id: typescript-conventions
   path: styleguides/typescript-conventions.styleguide.yaml
-  content_hash: 977ae6765ba7ca9d5d096960f0ac400ca3cbbbc97fb9fa32556263add517715f
+  content_hash: 9c6e4ccdceffe1de2fac18ed26490843e018398f2bbb449f0d0b49278723ed8e
 - kind: tactic
   id: atomic-design-review-checklist
   path: tactics/architecture/atomic-design-review-checklist.tactic.yaml
@@ -100,8 +100,8 @@ constituents:
 - kind: toolguide
   id: javascript-supply-chain
   path: toolguides/javascript-supply-chain.toolguide.yaml
-  content_hash: 93849cf475d6d635fcd7cf478a1cfe63de6e6faa4151b5d20776ec8f1f2f7ba8
+  content_hash: 6479ada86c36b7d41c2b5bbf1fd8fb14ae0d7811794a95379fd92e86c5a9308d
 - kind: toolguide
   id: typescript-mutation-tools
   path: toolguides/typescript-mutation-tools.toolguide.yaml
-  content_hash: 489b83509aa52831f8ef652bb87e1ff4f77e6afd7884033db8e267b15c6b9998
+  content_hash: 5867e7dd38bfe992bc00bda8c43fa3942c6c15cdf1cf3f6c807024afc71f6597

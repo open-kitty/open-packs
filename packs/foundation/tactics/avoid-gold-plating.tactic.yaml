@@ -38,8 +38,7 @@ applicability:
   - review
 considerations:
   enabling_forces:
-  - text: 'Clear immediate requirements: the problem is well-defined and unlikely to change drastically in the short
-      term'
+  - text: 'Clear immediate requirements: the problem is well-defined and unlikely to change drastically in the short term'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Enablers
   - text: Cost-sensitive work, where development time is expensive and efficiency is critical
@@ -68,16 +67,14 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
   contraindications:
   - id: ci-regulated
-    text: 'Teams in safety-critical or highly regulated domains may need more upfront investment: adapt the heuristic
-      to match compliance or risk thresholds'
+    text: 'Teams in safety-critical or highly regulated domains may need more upfront investment: adapt the heuristic to match compliance or risk thresholds'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism
   benefits:
   - text: The level of refinement matches the problem scope and expected lifespan
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Rationale
-  - text: Avoids complexity that makes code harder to understand and maintain, and optimisation of problems that
-      never materialise
+  - text: Avoids complexity that makes code harder to understand and maintain, and optimisation of problems that never materialise
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Rationale
   disadvantages:
@@ -85,8 +82,7 @@ considerations:
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Consequences
   - id: dis-debt
-    text: Consistent under-design accumulates technical debt and leaves the codebase fragile when new requirements
-      emerge
+    text: Consistent under-design accumulates technical debt and leaves the codebase fragile when new requirements emerge
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Consequences
   - id: dis-morale
@@ -106,17 +102,13 @@ considerations:
     - rf-long-term
     - rf-future
   rationale:
-  - text: 'Present simplicity against future flexibility: reversibility decides it, deferring what is easily reversed
-      and investing early in what calcifies (public API, database schema, wire format)'
+  - text: 'Present simplicity against future flexibility: reversibility decides it, deferring what is easily reversed and investing early in what calcifies (public API, database schema, wire format)'
     basis: current
     ref: reversibility step
-  - text: 'Analysis depth should match the stakes: trade-offs are enumerated to the degree the decision warrants;
-      over-elaborating the analysis is itself gold plating'
+  - text: 'Analysis depth should match the stakes: trade-offs are enumerated to the degree the decision warrants; over-elaborating the analysis is itself gold plating'
     basis: source-stated
-    ref: spec-kitty@623057f97 src/doctrine/directives/_proposed/007-trade-off-assessment-protocol.directive.yaml
-      (never shipped)
+    ref: spec-kitty@623057f97 src/doctrine/directives/_proposed/007-trade-off-assessment-protocol.directive.yaml (never shipped)
   qualifications:
-  - text: Avoiding gold plating is not a licence to ignore architecture; the goal is sequencing improvements, not
-      abandoning quality
+  - text: Avoiding gold plating is not a licence to ignore architecture; the goal is sequencing improvements, not abandoning quality
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism

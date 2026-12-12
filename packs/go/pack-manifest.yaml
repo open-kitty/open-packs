@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 0b9acbeffda7c3fee9801573add867fc89a5984f02ca578644dd3e307b0defc2
+manifest_hash: 417d5f56e1240ab274cd545500499c9db9712b4b9049e7e7623bf9fb45227ad1
 constituents:
 - kind: agent_profile
   id: go-gwen
   path: agent_profiles/go-gwen.agent.yaml
-  content_hash: 0e3bed8799016c3878d8c1b65d6c68c7c4cd48c022d3d6501b7a740ccf2be25e
+  content_hash: 408c11343031b30e5b4edebbb62602aa4c7377c87147153114e2e80ad4d464c4
 - kind: anti_pattern
   id: backward-goto-and-fall-through-flow
   path: anti_patterns/backward-goto-and-fall-through-flow.anti-pattern.yaml
@@ -40,11 +40,11 @@ constituents:
 - kind: styleguide
   id: go-conventions
   path: styleguides/go-conventions.styleguide.yaml
-  content_hash: 035a5a4dda6e74c05ba0146688efbd72c5c691bff4cef711691ef1c223578ba5
+  content_hash: ddfb9529e6a430eb8b816a3c205608ce6373af24a71d5cc81c7842f4d5ad21ee
 - kind: toolguide
   id: go-review-checks
   path: toolguides/go-review-checks.toolguide.yaml
-  content_hash: db43ffb3dc10565650ffee77f8758fcf034a8e7564ee14f0725de72e55e835e2
+  content_hash: 105a0564da66f6c9b4fbd052b258ec43db414666b65a06fcaf49f16fdf0e4859
 presets:
 - id: go
   path: presets/go.yaml

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 387b62924e29d5f4995a16728e2225a1e5195eefc00bb610a3498f99452cb896
+manifest_hash: 7c87d339166787d71c1b585860acb592d1b34c03ea202f21ae58fd0703b364ab
 constituents:
 - kind: agent_profile
   id: planner-priti
@@ -8,7 +8,7 @@ constituents:
 - kind: agent_profile
   id: researcher-robbie
   path: agent_profiles/researcher-robbie.agent.yaml
-  content_hash: fada820a1ff5f95363f988242fd1ac893437a146f417d3e182ab36442425c827
+  content_hash: 362ad199ad55da48b9647fe974ad4e1563d21d32abb348881ee081e849b811d2
 - kind: agent_profile
   id: retrospective-facilitator
   path: agent_profiles/retrospective-facilitator.agent.yaml

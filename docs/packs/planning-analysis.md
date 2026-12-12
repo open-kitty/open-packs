@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/planning-analysis`
 - **Pack level:** `built-in`
 - **Declared version:** `3.12.3`
-- **Content checksum (sha256):** `dbdf790d3689e0bc725262191654e5917952430ec3bd022757fcc9a4240d654e`
+- **Content checksum (sha256):** `bd9852afbc6e806a84ff98dc2cdbb6c3b0fd67903474b7ac439c462e6cc0ac56`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

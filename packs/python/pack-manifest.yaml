@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: da3e54f91dd9031dbe9f4293c0172b6dc7452717985d5dfa8e9cfa66b7c09f9c
+manifest_hash: 365bfae5a100fd53014ccd7eaeb0d322ed3a078cff2e8c13e731c23a3540acba
 constituents:
 - kind: agent_profile
   id: python-pedro
   path: agent_profiles/python-pedro.agent.yaml
-  content_hash: 793e4dce81dd03bc4a3a828580bebcfe79efe93d1c40bc35f203beffc3a16684
+  content_hash: 82aefb49a1a56c11e453cec5404b3d350f3513f7840e88b64ca87d9f57ae2c9a
 - kind: anti_pattern
   id: cleanup-in-test-body
   path: anti_patterns/cleanup-in-test-body.anti-pattern.yaml
@@ -24,16 +24,16 @@ constituents:
 - kind: styleguide
   id: python-conventions
   path: styleguides/python-conventions.styleguide.yaml
-  content_hash: 8b3db61033823fc87f07dd1b7f26f6a90c97770e17b3eed8867ca7d24ceb5375
+  content_hash: 120194fd087fddfe82427c581edae44425361def3bc3bc7272f24ccfa9ca4620
 - kind: toolguide
   id: python-mutation-tools
   path: toolguides/python-mutation-tools.toolguide.yaml
-  content_hash: 0c105ca2e9999d18955389469ae72d988798bf31106e3b520c2152d87361c5e3
+  content_hash: 28d820896e5f2b8d87ff6e85d50676e71dc003de52ba8bf556b19019ce36cb46
 - kind: toolguide
   id: python-review-checks
   path: toolguides/python-review-checks.toolguide.yaml
-  content_hash: 7093877c579d66e12a15502473a83779887cfd83669fdff16489b38ec37c912f
+  content_hash: e66a33b75cb29ef80a6f0a5557f66283f12f52f2ca3692742ba04524df2c1711
 - kind: toolguide
   id: python-supply-chain
   path: toolguides/python-supply-chain.toolguide.yaml
-  content_hash: b08452c1b7428135447179cebc28b560b061307dc13699a42e1cfbebe9e75808
+  content_hash: a1aad7ccdf874fd81c2dc429c5f5eafe99e175ebdee5dd2edda1427bfda9b768

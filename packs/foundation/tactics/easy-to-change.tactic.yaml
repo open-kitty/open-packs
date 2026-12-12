@@ -64,8 +64,7 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
   contraindications:
   - id: ci-legacy
-    text: 'Some legacy systems cannot be made nimble overnight: use strangler or facade patterns to carve out change-friendly
-      fronts incrementally while the core stabilises'
+    text: 'Some legacy systems cannot be made nimble overnight: use strangler or facade patterns to carve out change-friendly fronts incrementally while the core stabilises'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
   benefits:

@@ -1,5 +1,7 @@
 """Every language-specialist profile in any pack requires the conventions styleguide of its languages.
 
+A profile's languages are the values of its `foundation::language` applicability condition.
+
 Cascades and effective reads walk outgoing edges (spec-kitty-charter ADR-0064), so the edge must run
 from the profile to the styleguide. Operator ruling on spec-kitty-charter#405, tracked by #131.
 """
@@ -37,6 +39,16 @@ def _bare(urn: str) -> str:
     return urn.split("::", 1)[-1]
 
 
+def _languages(profile: dict) -> list[str]:
+    """The languages a profile's applicability names on the language facet (charter I-1, A1)."""
+    return [
+        value
+        for condition in profile.get("applicability") or []
+        if _bare(condition.get("facet", "")) == "language"
+        for value in condition.get("any_of") or []
+    ]
+
+
 def _requires_edges() -> set[tuple[str, str]]:
     edges: set[tuple[str, str]] = set()
     for graph in [*PACKS.glob("*/*.graph.yaml"), *PACKS.glob("*/drg/fragment.yaml")]:
@@ -53,7 +65,7 @@ class LanguageProfileStyleguideTest(unittest.TestCase):
         checked = 0
         for path in sorted(PACKS.glob("*/agent_profiles/*.agent.yaml")):
             profile = yaml.safe_load(path.read_text(encoding="utf-8"))
-            for language in profile.get("applies_to_languages") or []:
+            for language in _languages(profile):
                 if language in EXEMPT:
                     continue
                 self.assertIn(language, CONVENTIONS, f"{path.name}: no conventions styleguide mapped for {language!r}")

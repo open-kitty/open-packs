@@ -1,5 +1,3 @@
-# Foundation facets (charter I-1, D5): the dimensions of the environment that applicability conditions name.
-# `medium` is cardinality many, so an undertaking can establish several media and a request can refine them.
 schema_version: '1.0'
 facets:
 - id: activity
@@ -38,8 +36,7 @@ facets:
     title: Machine-readable output or configuration
 - id: language
   title: Programming or markup language
-  description: A language the work is written in. A language-specific artefact pertains only where one of its languages
-    is in play; a language-neutral one names no language.
+  description: A language the work is written in. A language-specific artefact pertains only where one of its languages is in play; a language-neutral one names no language.
   use: applicability
   cardinality: many
   values:

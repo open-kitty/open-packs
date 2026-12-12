@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d8fd7763c55c38657c868b16a17a6f4dfd6757841c956bd5baddcb9f983fcfb7
+manifest_hash: f41f340b826f2b1a543fb439aaf9268a67d8eb69d4999c87f9daf6af941f1c6b
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -8,7 +8,7 @@ constituents:
 - kind: agent_profile
   id: curator-carla
   path: agent_profiles/curator-carla.agent.yaml
-  content_hash: 892e047bb1ab5ed23d3bffe47277e171d49f3155203326c37e9393a481ca9931
+  content_hash: 7847420032f17cbac76a50c5d901647a32247f30340e26f1f76f16a553ee5207
 - kind: agent_profile
   id: diagram-daisy
   path: agent_profiles/diagram-daisy.agent.yaml
@@ -216,7 +216,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_047
   path: directives/047-audience-oriented-writing.directive.yaml
-  content_hash: aaca6430e0f76c81e35bc0d59f7403df3ed0a315d8e2852da67927762a1763c5
+  content_hash: 0e9a023fac3f49bd2068cd2ab23855f36c85a7c48b3d4e0e51de8eb472ca6b28
 - kind: directive
   id: ACTION_ITEM_ATTRIBUTION
   path: directives/action-item-attribution.directive.yaml

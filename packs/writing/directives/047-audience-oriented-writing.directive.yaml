@@ -85,8 +85,7 @@ considerations:
     addresses:
     - dis-stale
   qualifications:
-  - text: Use personas to drive decisions, but retain flexibility for readers who do not fit neatly into any single
-      profile
+  - text: Use personas to drive decisions, but retain flexibility for readers who do not fit neatly into any single profile
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Criticism
   - text: Under a homogeneous audience, naming the audience still holds; segmenting into personas may not add value
