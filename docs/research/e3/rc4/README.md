@@ -190,3 +190,10 @@ The census below was taken at open-packs `main` after #390. Sixteen profiles car
   - 5 generalists lose their lists into prose or drop them.
 - The `specialization-context.languages` and `.frameworks` keys are removed.
 - **Estimate:** about half a day on top of whatever the language lift is already counted at. A framework facet, if wanted, adds about a quarter of a day more.
+
+**E1 rulings (2026-12-12, within FR-5, so nothing goes to the Architect).** All three proposals are adopted.
+1. The five generalists carry no language applicability. Their lists move to prose.
+2. markdown and yaml go on `foundation::medium` (markdown → human-facing-text, yaml → machine-output), and only where a profile genuinely pertains to that medium. Otherwise they become prose.
+3. There is no framework facet in I-1. The framework lists move to profile prose, and twig survives only as a language on drupal-dries.
+
+The +0.5 day is in E1's plan.
