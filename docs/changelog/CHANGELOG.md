@@ -1080,9 +1080,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **The `zombies-tdd` tactic credits its source** (open-packs content review 2026-12, §6.3 item 5). Core's import ledger
+- **The `zombies-tdd` tactic credits its source** (#387; open-packs content review 2026-12, §6.3 item 5). Core's import ledger
   (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/example-zombies/candidates/zombies-tdd.import.yaml`)
-  records the tactic as adopted from James Grenning's "ZOMBIES TDD". The tactic did not say so. Its `notes` now
+  records the tactic as adopted from James Grenning's article "TDD Guided by ZOMBIES" (the ledger titles it "ZOMBIES
+  TDD"). The tactic did not say so. Its `notes` now
   names the article, its URL, the ledger and the adaptation intent the ledger records. No rule changed.
 - **`mock-owned-logic-to-pin-a-call-contract` names its remedy** (#376; open-packs content review 2026-12, §6.2 C). The
   remedy was only in the `rejects` edge `reason` from procedure `unfake-an-over-mocked-test`
