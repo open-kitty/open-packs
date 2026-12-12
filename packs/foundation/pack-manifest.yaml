@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 47cc547875fcf889cd96e17271a429e5613d0f8fe8340fc126354bb8db14540b
+manifest_hash: dbddcc0ea4f19bd0c5d45c9abce089eca68971b91cdcb144f522c6c4c4e3eeeb
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -200,7 +200,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_034
   path: directives/034-test-first-development.directive.yaml
-  content_hash: cb2adad8ff6af24ea80726c9069a0f4831957c8546aca97d42011c2eab83fa74
+  content_hash: d38645de57fb11e71ca15e4a9fc97ae16d4e0f6fb989d37ead458399c33c460c
 - kind: directive
   id: DIRECTIVE_035
   path: directives/035-bulk-edit-occurrence-classification.directive.yaml
