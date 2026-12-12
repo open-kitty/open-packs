@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/cave-kitty`
 - **Pack level:** `org`
-- **Declared version:** `2.5.0`
-- **Content checksum (sha256):** `2c7b228786ca0eee1fecbf13afcb650087d7b1f05a77d6ad5e2c49ade315a87c`
+- **Declared version:** `2.5.1`
+- **Content checksum (sha256):** `965f86745f050978c39dcea2b8585bf8db3703be5a2893a9af2e66c5cbd86883`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

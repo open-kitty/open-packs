@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-08'
+updated: '2026-12-11'
 ---
 # Changelog
 
@@ -1086,6 +1086,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
   procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
   are listed in the pull request and left as they are. No severity, edge or obligation changed.
+- **Test-first reads as a default, not an absolute** (#367; follow-up to #365). `DIRECTIVE_034`'s intent now
+  opens with what its rules already said (applying `DIRECTIVE_056`): test-first is the default practice where
+  it gives useful feedback, design discovery or defect reproduction, and the commit or PR reports the
+  development sequence as it actually happened. Its rules do not change. The agent profiles that still
+  restated test-first as absolute follow: the `DIRECTIVE_034` rationales of `java-jenny`, `python-pedro`,
+  `drupal-dries`, `frontend-freddy` and `node-norris`; the "tests before production code" lines in the
+  self-descriptions of `go-gwen`, `rust-ruben`, `python-pedro`, `node-norris` and `frontend-freddy`; the
+  ATDD/TDD lines of `java-jenny` and `drupal-dries`; the purpose lines of `go-gwen` and `rust-ruben`; and the
+  "with tests first" use cases of `python-pedro`, `java-jenny`, `node-norris` and `frontend-freddy`.
+  `DIRECTIVE_046`'s intent likewise opens by requiring the PR to state each review's actual
+  independence (who ran it and what it was independent of); its rules are unchanged.
+  - **Versions** (DIRECTIVE_018, minor; no id removed or renamed). The lockstep set moves 3.10.4 → 3.11.0
+    and `built-in` 5.10.4 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
+    `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
+    **What to do:** nothing.
+
+- **Six architecture anti-patterns name their remedy in the artifact** (#372; open-packs content review 2026-12, §6.2 C
+  and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
+  edge `reason` from `paradigm:c4-incremental-detail-modeling`, and three in the steps of procedure
+  `event-storming-discovery`. A reader of the files alone never saw them. Each `description` now ends with the
+  remedy as its source states it, quoted rather than reworded:
+  - `big-upfront-design`, `code-is-the-documentation` and `single-diagram-architecture` (from the edge reasons);
+  - `scope-creep`, `no-domain-expert-validation` and `premature-structure` (from the procedure).
+
+  No severity, edge or obligation changed.
+- **DIRECTIVE_039 and DIRECTIVE_055 say what they suit, apart from what they oblige** (#371; open-packs content review
+  2026-12, §2.1 and §3.1). Each `intent` gains a suitability paragraph:
+  - 039 is a persona and value bundle for teams whose agents over-produce code;
+  - 055 is a product-family contract for teams with collectors and peer compatibility checks.
+
+  Each paragraph also says which teams the directive does not suit.
+
+  Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
+  enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
+  criteria or enforcement changed.
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no
@@ -1527,6 +1562,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The review guidelines send a rejected work package to `in_progress`, as the review prompt and lifecycle do**
+  (#370; open-packs content review 2026-12, §2.2). `foundation/missions/software-dev/steps/review.guidelines.md` said
+  to move a rejected WP back to `planned`, the lifecycle's `reset` event. `review.prompt.md` and the
+  `work-package` lifecycle (`changes_requested`) return it to `in_progress`. The guidelines now say the same and
+  explain the difference. cave-kitty's `cave-dev` review prompt carried the same `→ planned` slip and is fixed too.
+- **The tasks step plans the test work DIRECTIVE_034 owes, instead of calling tests optional** (#369; open-packs
+  content review 2026-12, §2.2). `tasks.prompt.md`, `tasks-outline.prompt.md`, `tasks-template.md` and
+  `task-prompt-template.md` in `foundation/missions/software-dev` told the planner to leave tests out unless the
+  spec or user demanded them. The implement and review steps apply DIRECTIVE_034, so plans dropped work that
+  review then required. These files now point to DIRECTIVE_034 and plan each requirement's test or run evidence from
+  its spec Delivery label. DIRECTIVE_034 itself is unchanged. Tests beyond what it owes still come only from the spec or user.
 - **A red restamp no longer tells you to wipe your working tree** (#361, follow-up to #357). When
   `scripts/ci/charter_pin.py apply` restamped the packs into a red tree, it advised
   `git checkout -- . && git clean -fd packs tests/fixtures/valid`, which also threw away every unrelated

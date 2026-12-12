@@ -110,7 +110,7 @@ Prompts do not rediscover mission context. Commands do.
    - Scale your effort to the mission: simple UI tweaks deserve lighter coverage, multi-system releases require deeper decomposition.
 
 4. **Derive fine-grained subtasks** (IDs `T001`, `T002`, ...):
-   - Parse plan/spec to enumerate concrete implementation steps, tests (only if explicitly requested), migrations, and operational work.
+   - Parse plan/spec to enumerate concrete implementation steps, the test or run-evidence subtask each spec requirement's Delivery label calls for (DIRECTIVE_034), plus any further tests the spec or user asks for, migrations, and operational work.
    - Capture prerequisites, dependencies, and parallelizability markers (`[P]` means safe to parallelize per file/concern).
    - Maintain the subtask list internally; it feeds the work-package roll-up and the prompts.
 
@@ -339,7 +339,9 @@ verdict. This is informational only - it does not gate `/spec-kitty.tasks`.
 
 ## Task Generation Rules
 
-**Tests remain optional**. Only include testing tasks/steps if the mission spec or user explicitly demands them.
+**Plan the test work DIRECTIVE_034 already owes.** DIRECTIVE_034 decides when a change owes a test: behaviour with a lasting regression risk ships with a test shown to detect its failure, and configuration or glue work without that risk takes run or gate evidence instead. When unsure, treat the change as risky. Configuration that sets security or permission policy is not glue: it gets a test or a policy check, never run evidence. Full rules: `spec-kitty charter context --include directive:DIRECTIVE_034`.
+
+Take each requirement's Delivery label from spec.md: a `[build]` or `[ratchet]` row gets a test subtask in the WP that builds the behaviour, an `[evidenced-by-run]` row gets a subtask that records the named run or gate, and a `[folded]` row points to the row that covers it. If a label looks wrong, flag it in the plan and do not change it. Each WP is reviewed on its own, so it carries its own test or evidence. Add test work beyond that only when the mission spec or the user asks for it. Why: implement and review enforce DIRECTIVE_034, so a plan without this work gets its WPs rejected.
 
 1. **Subtask derivation**:
    - Assign IDs `Txxx` sequentially in execution order.

@@ -72,7 +72,7 @@ Scale your effort to the mission: simple UI tweaks deserve lighter coverage, mul
 ### 3. Derive Fine-Grained Subtasks
 
 Create complete list of subtasks with IDs `T001`, `T002`, etc.:
-- Parse plan/spec to enumerate concrete implementation steps, tests (only if explicitly requested), migrations, and operational work.
+- Parse plan/spec to enumerate concrete implementation steps, the test or run-evidence subtask each spec requirement's Delivery label calls for (DIRECTIVE_034), plus any further tests the spec or user asks for, migrations, and operational work.
 - Capture prerequisites, dependencies, and parallelizability markers (`[P]` means safe to parallelize per file/concern).
 - Assign IDs sequentially in execution order.
 - **Ideal granularity**: One clear action (e.g., "Create user model", "Add login endpoint")
