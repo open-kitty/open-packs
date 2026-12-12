@@ -1096,6 +1096,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
     **What to do:** nothing.
 
+- **Agents no longer stop for a confirmation exchange that DIRECTIVE_032 never needed** (#391). Before, Conceptual
+  Alignment told an agent to confirm every key term with the requester and gave no case where it could go ahead.
+  Now three `explicit_allowances` say when it may: a key term with its established glossary meaning, or a complete
+  and unambiguous task, needs no confirmation exchange (the agent still states its reading of the most
+  domain-specific term); details left to the agent's judgement and minor stylistic terms are decided and the
+  reading recorded; and when the requester waives the question or cannot answer in time, the agent states its assumption and its
+  consequence, proceeds, and asks for confirmation at the first opportunity. An ambiguity that changes scope, data
+  or an external contract still waits or is referred. The first two allowances follow the upstream quickstart
+  doctrine, where 038 "Ensure Conceptual Alignment" sits beside 023 "Clarification Before Execution": 023 grades
+  MUST and MAY ask, and lists "Should NOT Request Clarification When:" with "Minor stylistic preferences are
+  unspecified (follow project conventions)", "Implementation details are left to agent's judgment" and "Prompt is
+  complete and unambiguous". The third adapts 023's "Proposed Assumptions (if you must proceed)" and its waived-
+  clarification steps; it goes further than 023, which tells an agent whose requester does not respond to wait and
+  escalate, so it is limited to ambiguities that are not consequential. Integrity rules 1 and 3 and the second
+  validation criterion now defer to the allowances; the `required` default is unchanged.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.11.0 → 3.11.1
+    and `built-in` 5.11.0 → 5.11.1 with its exact pins. **What to do:** nothing.
+
 - **Six architecture anti-patterns name their remedy in the artifact** (#372; open-packs content review 2026-12, §6.2 C
   and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
   edge `reason` from `paradigm:c4-incremental-detail-modeling`, and three in the steps of procedure
