@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: no-domain-expert-validation
 title: No domain expert validation
-description: Completing the entire discovery without human validation, producing a model that reflects technical assumptions rather than business reality. Procedure event-storming-discovery says to present the discovered events to a domain expert or stakeholder; this step requires human judgement — the agent cannot determine business completeness alone. If no domain expert is available, mark the event list as unvalidated and note specific uncertainties.
+description: 'Completing the entire discovery without human validation, producing a model that reflects technical assumptions rather than business reality. Procedure event-storming-discovery, step "Validate event completeness with domain expert", gives the remedy: "Present the discovered events to a domain expert or stakeholder. Confirm that the event timeline covers the core business flows, resolve synonyms (different names for the same event), and identify missing events. This step requires human judgement — the agent cannot determine business completeness alone." Its on_failure adds: "If no domain expert is available, mark the event list as unvalidated and note specific uncertainties."'
 severity: severe
 bad_example: The event storm's model is signed off by the engineers who drew it; no domain expert walks the timeline before it becomes the design.
