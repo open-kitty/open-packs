@@ -32,3 +32,5 @@ failure_modes:
 - 'Pinning a call contract on owned logic: a double of a collaborator inside the boundary, asserted on its calls; it can manufacture states the real path never reaches (DIRECTIVE_054).'
 - 'Structural bias: defining boundaries by layer (always mock service layer) instead of by responsibility.'
 - 'Over-assertion: verifying internal implementation details instead of functional outcomes.'
+notes: |
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/tactics/test-boundaries-by-responsibility.tactic.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/tactic-test-boundaries-by-responsibility.import.yaml, which records the adaptation intent at import as "Converted from markdown to spec-kitty tactic YAML schema. Preserved the 6-step execution model (identify, map, classify, scope statement, create, verify). Added failure_modes and cross-references to existing spec-kitty tactics."

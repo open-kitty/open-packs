@@ -3,6 +3,7 @@ schema_version: '1.0'
 title: Context-Aware Design
 intent: |
   Every design decision must be made with explicit awareness of the bounded context it belongs to. Code, terminology, and abstractions must align with the context's ubiquitous language. Crossing a context boundary requires an explicit translation layer; implicit coupling across boundaries is prohibited.
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/directives/037_context_aware_design.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/directive-037-context-aware-design.import.yaml, which records the adaptation intent at import as "Translate QAAD 037 into a directive that requires agents to identify the bounded context of any design decision, validate linguistic consistency, and explicitly translate at context boundaries (ACL pattern)."
 enforcement: required
 scope: |
   Applies when creating or modifying modules, packages, services, interfaces, data models, or naming conventions. Applies during code review whenever cross-context interactions are introduced or changed.
