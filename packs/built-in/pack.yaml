@@ -1,19 +1,19 @@
 schema_version: '1.0'
 pack_id: 01ARWG13C000000000000000FG
-pack_version: 5.10.2
+pack_version: 5.10.3
 name: built-in
 pack_level: built-in
 fallback_profile: generic-agent
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75HSYS69RYRFPB4WCC5AC9D
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75PCTD0V3AFZA9EAXDJ894D
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75PCTDT75M19ZMXHRES4CSJ
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
-  range: ==3.10.2
+  range: ==3.10.3

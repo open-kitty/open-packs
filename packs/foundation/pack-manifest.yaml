@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: de878bc41c3ad8c8141567090bf7dc62830936edfa7cf71b790dd9431e2673f5
+manifest_hash: 5d4e934aff78cbe1821b0ea44ffa38631d9cb9706a834bfd73ee1bcbba82b392
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -216,7 +216,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_039
   path: directives/039-lynn-cole-engineering-culture.directive.yaml
-  content_hash: 682025b83958fe38eab775412b064955f8e8f17de8ec717a9fe480308f6a51d2
+  content_hash: cc0c4745a8490e157ee4495711c339de34f29a1685a9ee2cd5c4e127efd9022b
 - kind: directive
   id: DIRECTIVE_040
   path: directives/040-recurring-bug-structural-intervention.directive.yaml
@@ -272,7 +272,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_055
   path: directives/055-build-identity-contract.directive.yaml
-  content_hash: b04f8c8b4635f2a8aa5285c6ea03ecc9be5af42bef153df76625d43cb18c0344
+  content_hash: 6e8a744e1757a73c9d9fe0ed5daf0ca263aa8d7c68ecfd2f39494fc502f707ce
 - kind: directive
   id: DIRECTIVE_056
   path: directives/056-purpose-before-proxy.directive.yaml

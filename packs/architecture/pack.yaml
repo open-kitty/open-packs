@@ -1,13 +1,13 @@
 schema_version: '1.0'
 pack_id: 01M75PCTDT75M19ZMXHRES4CSJ
-pack_version: 3.10.2
+pack_version: 3.10.3
 name: architecture
 pack_level: built-in
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75PCTD0V3AFZA9EAXDJ894D
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75HSYS69RYRFPB4WCC5AC9D
-  range: ==3.10.2
+  range: ==3.10.3

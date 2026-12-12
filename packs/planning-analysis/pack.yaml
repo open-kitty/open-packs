@@ -1,11 +1,11 @@
 schema_version: '1.0'
 pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
-pack_version: 3.10.2
+pack_version: 3.10.3
 name: planning-analysis
 pack_level: built-in
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75PCTDT75M19ZMXHRES4CSJ
-  range: ==3.10.2
+  range: ==3.10.3
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: ==3.10.2
+  range: ==3.10.3
