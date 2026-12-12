@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9c4d4656f26a8dc976b92b510d0228bab785cd9a5b6141801d1955746e46facd
+manifest_hash: 5cee3421c2d066c22e49cf06fea7a5f53cc837cf18f07004456518f94cb1c493
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -192,7 +192,7 @@ constituents:
 - kind: styleguide
   id: quadruple-a-test-format
   path: styleguides/quadruple-a-test-format.styleguide.yaml
-  content_hash: 10cff912493b31e69437a372500f4b6efd97d059261fa242990f2e28d938f75d
+  content_hash: da3afad905b1a9e96eeecebab3a4d35581dc703a8bc1fe948be2c083dcf613d7
 - kind: styleguide
   id: test-desiderata-and-boundaries
   path: styleguides/test-desiderata-and-boundaries.styleguide.yaml

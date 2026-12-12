@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
 - **Declared version:** `3.12.2`
-- **Content checksum (sha256):** `92d3349437621349ce13ee9bbd4672d36699dc6e9449329ea2800a7ee4057671`
+- **Content checksum (sha256):** `6274b889f79aaf06e6784d2e6c6f2fa35771fe2e9775d9b31c97ddf1ff123874`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
