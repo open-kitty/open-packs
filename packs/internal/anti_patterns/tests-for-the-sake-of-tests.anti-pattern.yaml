@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: tests-for-the-sake-of-tests
 title: Tests for the sake of tests
-description: A landing test that duplicates an existing assertion, pins code shape, or is inert once the fix lands adds cost and no protection.
+description: 'A landing test that duplicates an existing assertion, pins code shape, or is inert once the fix lands adds cost and no protection. Procedure landing-contributor-prs, step "Hold every landing fix to the test economy", gives the remedy: "Add a test only when it guards real behavior or a standing invariant through the existing entry point, with realistic data, and would fail on a real regression (DIRECTIVE_041, and the keep, retire or split rubric of development-assist-test-cleanup)."'
 severity: smell
 bad_example: The landing adds a test asserting that `fix_parser` exists as a function.

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: unresolved-issue-verdicts-at-close
 title: Unresolved issue verdicts at close
-description: Leaving in-mission or empty verdicts in the issue matrix at hand-off. Every referenced issue must reach a terminal verdict before done.
+description: 'Leaving in-mission or empty verdicts in the issue matrix at hand-off. Every referenced issue must reach a terminal verdict before done. Procedure mission-wrap-up-sequence, step "Resolve every tracked-issue verdict to terminal", gives the remedy: "For each issue referenced in the spec, set a terminal issue-matrix verdict (fixed, verified-already-fixed, or deferred-with-followup)."'
 severity: severe
 bad_example: 'The mission is handed off with #812 still marked in-mission in the issue matrix.'

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: work-stranded-under-a-closed-epic
 title: Work stranded under a closed epic
-description: Open tickets parented under a closed or split epic look tracked but are invisible to planning.
+description: 'Open tickets parented under a closed or split epic look tracked but are invisible to planning. Procedure tracker-organisation-workflow, step "Drain closed epics, collapse passthrough tiers, relabel meta-trackers", gives the remedy: "Re-home every open child stranded under a closed or superseded parent — a ticket under a closed epic looks tracked but is invisible."'
 severity: severe
 bad_example: Five open tickets stay parented under the closed "Search v1" epic.

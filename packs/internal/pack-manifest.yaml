@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 056bb0b94ab801b338c215c6ca1e5e79bde11709f9a715e8b649249b3552527e
+manifest_hash: 4f499622a7605a5416f0c39b440829f675417e4fdcb610b8abe907b3f9da44c7
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -12,7 +12,7 @@ constituents:
 - kind: anti_pattern
   id: arming-auto-merge-before-the-fix-is-complete
   path: anti_patterns/arming-auto-merge-before-the-fix-is-complete.anti-pattern.yaml
-  content_hash: 5e9125a0abc71bc4326f8fcda4a65bcf55fcfe76d467988271cd65677b0f8d76
+  content_hash: c3961c8bfd470c921b1169b09bb25176e183ae721ddb3e52987f7caa6a5ed7f7
 - kind: anti_pattern
   id: catch-all-root
   path: anti_patterns/catch-all-root.anti-pattern.yaml
@@ -20,7 +20,7 @@ constituents:
 - kind: anti_pattern
   id: claiming-unread-progress
   path: anti_patterns/claiming-unread-progress.anti-pattern.yaml
-  content_hash: ce804a0c61b9d970c7f532e7389f8569b1148059c6e7e4c6d1529dd7851f10e6
+  content_hash: 12e316e238b23f3454f93b32f22d8eaf292858864b57f7c0b0fd1f4108bf7315
 - kind: anti_pattern
   id: command-named-steps
   path: anti_patterns/command-named-steps.anti-pattern.yaml
@@ -36,11 +36,11 @@ constituents:
 - kind: anti_pattern
   id: deciding-silently
   path: anti_patterns/deciding-silently.anti-pattern.yaml
-  content_hash: a2a5818db9553528fc891cb860f0238deadd2f40bd11520cdfb7817dde8ea9e3
+  content_hash: b475eea57a8670633718c8d4e581dc9a91e412fbfea76d2430b209438447b66a
 - kind: anti_pattern
   id: decision-drip
   path: anti_patterns/decision-drip.anti-pattern.yaml
-  content_hash: 27ecca8b1cbf4b4207184acf4ef79906e331c79b1a1fd1ee2c0bcc15afc62417
+  content_hash: 2b5a2c8e330910a8e37cfa4b8345246b0a2f4991438b1dd05f9c4ab16cb19192
 - kind: anti_pattern
   id: defect-framing
   path: anti_patterns/defect-framing.anti-pattern.yaml
@@ -52,7 +52,7 @@ constituents:
 - kind: anti_pattern
   id: dispatching-from-a-title
   path: anti_patterns/dispatching-from-a-title.anti-pattern.yaml
-  content_hash: 8a4df8cc2311db86fee772655a857c018ab491e0b5768ceb2933ce55e0fb2744
+  content_hash: fa812150ef014a2052c34108f7f4cc1a49e752e8e35205b2d23e26fc49bfe8a1
 - kind: anti_pattern
   id: environment-improvisation
   path: anti_patterns/environment-improvisation.anti-pattern.yaml
@@ -104,11 +104,11 @@ constituents:
 - kind: anti_pattern
   id: keyword-only-triage
   path: anti_patterns/keyword-only-triage.anti-pattern.yaml
-  content_hash: 0ead93780b10163635f48ea353b49b3a542aefdfdfba775b3a254f84589221d2
+  content_hash: 17da88c1703ddbde380603a0310b3cb34fc6addb8440a08b2908fa823f28844d
 - kind: anti_pattern
   id: landing-a-draft-pr-without-asking
   path: anti_patterns/landing-a-draft-pr-without-asking.anti-pattern.yaml
-  content_hash: e6ce574ecf0773dde65032c927f8f6dbcb700d3c048371dc5aacede724d51076
+  content_hash: e7262360c672efc5347bb0c61bc468ba82b7141c255bd5249f3455018b23134d
 - kind: anti_pattern
   id: merge-commits-instead-of-a-linear-history
   path: anti_patterns/merge-commits-instead-of-a-linear-history.anti-pattern.yaml
@@ -128,7 +128,7 @@ constituents:
 - kind: anti_pattern
   id: per-wp-green-treated-as-the-final-gate
   path: anti_patterns/per-wp-green-treated-as-the-final-gate.anti-pattern.yaml
-  content_hash: bf05e947568ea94003d7f89dd29fe74b39b4ff1431fe4c5de2d431f270602598
+  content_hash: 76254a3a03cc7dbf21957fdfbd59c14d9d89162a062404e002774b6fcb59f7e6
 - kind: anti_pattern
   id: placeholder-prompts
   path: anti_patterns/placeholder-prompts.anti-pattern.yaml
@@ -140,7 +140,7 @@ constituents:
 - kind: anti_pattern
   id: reading-the-corpus-in-commit-order
   path: anti_patterns/reading-the-corpus-in-commit-order.anti-pattern.yaml
-  content_hash: 27c76ec41e46411b5f038438acc2ab1de62d923747a52beb446c393b16e4ae4c
+  content_hash: bdf3fc97b7b8ffb212875809ad1e13e509fc08d54977696dc24fc6222b0dc39e
 - kind: anti_pattern
   id: recapturing-a-ci-owned-file-during-a-landing
   path: anti_patterns/recapturing-a-ci-owned-file-during-a-landing.anti-pattern.yaml
@@ -152,7 +152,7 @@ constituents:
 - kind: anti_pattern
   id: retroactive-fill-in
   path: anti_patterns/retroactive-fill-in.anti-pattern.yaml
-  content_hash: f2fdffc7834e2c0b9594e7fed527e07ca922a5d4c6fe1d99e7c4ee47fe0e3824
+  content_hash: 65777c9d2765be0ddfed4b2acb37a69d5a0747ce6c247fac6e566f0055d6f2d8
 - kind: anti_pattern
   id: rewriting-history-to-make-every-commit-green
   path: anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml
@@ -168,11 +168,11 @@ constituents:
 - kind: anti_pattern
   id: scope-creep-into-activation
   path: anti_patterns/scope-creep-into-activation.anti-pattern.yaml
-  content_hash: 897160635b314a743229c4ea36005ed04af32c934906a4ba842d167aeb410a96
+  content_hash: 6422872ed4c4b61c13c2f93248e027fefad28b1f1a3d22afe5af94267b94b95c
 - kind: anti_pattern
   id: setting-priority-p0-silently
   path: anti_patterns/setting-priority-p0-silently.anti-pattern.yaml
-  content_hash: f1a72ced4c9348018726f79f33aca7d106a09105ebaf1f28361a87fec14d1c37
+  content_hash: 3f3033d719f635b7128390e4fb1e3bf91de72dd27aa78de5136ef15b33491f5c
 - kind: anti_pattern
   id: skipping-the-assess-step
   path: anti_patterns/skipping-the-assess-step.anti-pattern.yaml
@@ -180,7 +180,7 @@ constituents:
 - kind: anti_pattern
   id: specifying-before-grounding
   path: anti_patterns/specifying-before-grounding.anti-pattern.yaml
-  content_hash: 6e40740d3208105abbe9c84e1ff2089cdfcf1caa296a40d81c67caca9f79820e
+  content_hash: 45ba5817d6bdd328223a4bd0c041d4869f8b1f0e137b6c197b87286a016903b2
 - kind: anti_pattern
   id: specifying-before-the-claim
   path: anti_patterns/specifying-before-the-claim.anti-pattern.yaml
@@ -196,7 +196,7 @@ constituents:
 - kind: anti_pattern
   id: tests-for-the-sake-of-tests
   path: anti_patterns/tests-for-the-sake-of-tests.anti-pattern.yaml
-  content_hash: 3f9c8fbdaf4aa9dc5e8bb310baa9ef43b9099d423428e6c59978a256926d820f
+  content_hash: 189d401daded7c42d18abdeb7341d02172913c18222d045a779906bc1f8e5a73
 - kind: anti_pattern
   id: touching-workflow-state-leases
   path: anti_patterns/touching-workflow-state-leases.anti-pattern.yaml
@@ -208,11 +208,11 @@ constituents:
 - kind: anti_pattern
   id: treating-a-static-flag-as-a-verdict
   path: anti_patterns/treating-a-static-flag-as-a-verdict.anti-pattern.yaml
-  content_hash: b6403f912ab0264a2c05e0847080b4e0d991878d8ae55f49233f7403a2a0a2cb
+  content_hash: c0288fd025a2180f34ae23a879efc81a191b64b690cfde74d24ae62b332a8cf7
 - kind: anti_pattern
   id: unbounded-or-colliding-dispatch
   path: anti_patterns/unbounded-or-colliding-dispatch.anti-pattern.yaml
-  content_hash: eaaa35f85eb6ad5423c6fcb8478a1a098549940bcb34e6510601a6f6cd83ba1a
+  content_hash: bfd820fcf27c460c0bec46f7bb21fe411f517ef142d521809223c8bb6a849591
 - kind: anti_pattern
   id: uniform-standards-across-all-packages
   path: anti_patterns/uniform-standards-across-all-packages.anti-pattern.yaml
@@ -220,11 +220,11 @@ constituents:
 - kind: anti_pattern
   id: unresolved-issue-verdicts-at-close
   path: anti_patterns/unresolved-issue-verdicts-at-close.anti-pattern.yaml
-  content_hash: e6ff265187657a75d2f46c3abe244483357a769b16f1a2bb91ddf8fd66cc27eb
+  content_hash: 9b36e670a8c6db5b14922ac5546e421bade02c6342e89cf17bc46b5e772bdc7c
 - kind: anti_pattern
   id: work-stranded-under-a-closed-epic
   path: anti_patterns/work-stranded-under-a-closed-epic.anti-pattern.yaml
-  content_hash: 9500132886da18630213cab7c9539b89b1071cd1916f3c7cfed4557cf1dfc375
+  content_hash: 96081da638c05acc259df5006c79cf73104a2d843a7b9793456ba05b9bdf189f
 - kind: anti_pattern
   id: writing-to-an-issue-that-closed-mid-pass
   path: anti_patterns/writing-to-an-issue-that-closed-mid-pass.anti-pattern.yaml
