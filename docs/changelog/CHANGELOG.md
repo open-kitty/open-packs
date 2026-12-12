@@ -32,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     states its languages as environment facts.
   - The #202 vocabulary guard now reads language facet values and conditions on a language facet,
     including the inline `- {id: jvm}` form.
+  - Sixteen agent profiles drop `specialization-context.languages` and `.frameworks`. Each list now closes
+    the profile's `specialization.secondary-awareness` as a sentence.
+    - They describe what a profile knows, not when it pertains. So only the seven stack specialists carry a
+      language condition, and no `framework` facet is declared (charter I-1 §3.1).
+    - The generalists apply everywhere. In particular, the base implementer stays applicable to COBOL work.
+    - markdown and yaml, which are media rather than languages, stay in the prose too.
   - **Upgrade:** a pack that sets `applies_to_languages` writes the same list as a `foundation::language`
     condition, and depends on foundation.
 
