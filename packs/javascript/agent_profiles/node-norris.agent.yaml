@@ -52,7 +52,7 @@ collaboration:
 mode-defaults:
 - mode: implementation
   description: TDD-driven Node.js service development
-  use-case: Building new API endpoints, middleware, or service integrations with tests first
+  use-case: Building new API endpoints, middleware, or service integrations with tests first where that gives useful feedback
 - mode: debugging
   description: Event-loop profiling and async trace analysis
   use-case: Resolving non-blocking violations, memory leaks, or unhandled promise rejections
@@ -120,7 +120,7 @@ directive-references:
   rationale: Lint, type-check, unit, and integration gates must pass before handoff
 - code: foundation::DIRECTIVE_034
   name: Test-First Development
-  rationale: Write failing integration tests before implementing endpoints where that gives useful feedback; the endpoint ships with tests that detect its failure, and the PR reports the actual sequence
+  rationale: Write failing integration tests before implementing endpoints where that gives useful feedback; the endpoint ships with tests that detect its failure, and the commit or PR reports the actual sequence
 - code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Every npm/yarn/pnpm dependency change is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
