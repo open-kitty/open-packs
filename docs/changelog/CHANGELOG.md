@@ -1080,7 +1080,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **Seven refactoring anti-patterns name the tactic that remedies them** (open-packs content review 2026-12, §6.2 C
+- **Seven refactoring anti-patterns name the tactic that remedies them** (#375; open-packs content review 2026-12, §6.2 C
   and §6.3 item 1). The remedy was recorded only in each anti-pattern's `rejects` edge `reason` in
   `packs/refactoring/drg/fragment.yaml`. That reason's first clause, for example "Move Method rejects the Feature
   Envy smell", is now appended verbatim to each `description`, with the tactic id. The seven are
