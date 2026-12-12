@@ -35,7 +35,7 @@ git branch --show-current
   | Reference | `docs/api/` | `template:documentation/divio/reference-template.md` |
   | Explanation | `docs/architecture/` | `template:documentation/divio/explanation-template.md` |
 
-  Load a template with `spec-kitty charter context --include template:documentation/divio/<name>`. Do not create `tutorials/`, `how-to/`, `reference/` or `explanation/` directories: the common-docs standard does not sanction them, and the structural lint fails them.
+  Load a template from your Charter (with Spec Kitty: `spec-kitty charter context --include template:documentation/divio/<name>`). Do not create `tutorials/`, `how-to/`, `reference/` or `explanation/` directories: the common-docs standard does not sanction them, and the structural lint fails them.
 - Generator output for reference content: Sphinx `autodoc`/`napoleon` for Python, JSDoc for JavaScript/TypeScript, rustdoc for Rust — whichever the `design` step selected.
 
 ## Goal

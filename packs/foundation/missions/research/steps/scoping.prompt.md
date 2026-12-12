@@ -19,7 +19,7 @@ You **MUST** consider the user input before proceeding (if not empty). It is the
 
 ## Bootstrap
 
-Before drafting anything, load the action-scoped charter context so the directives and tactics below are pulled with their current text, not this file's paraphrase:
+Before drafting anything, load the action-scoped guidance from your Charter so the directives and tactics below are pulled with their current text, not this file's paraphrase. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action scoping --json

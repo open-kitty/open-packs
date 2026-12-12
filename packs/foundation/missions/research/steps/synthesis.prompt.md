@@ -19,6 +19,8 @@ Use `$ARGUMENTS` to focus which findings to prioritize, but every claim must sti
 
 ## Bootstrap
 
+Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+
 ```bash
 spec-kitty charter context --action synthesis --json
 ```

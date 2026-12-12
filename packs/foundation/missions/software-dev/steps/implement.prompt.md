@@ -87,7 +87,7 @@ profile is loaded for the WP's `role`):
   example canonical-terminology or architectural-intent directories the
   project configures).
 
-**Fetch commands** (the prompt may substitute these for bodies that exceed the
+**Fetch commands** (shown in Spec Kitty's form; another Charter consumer has its own. The prompt may substitute these for bodies that exceed the
 token budget; whenever a fetch command appears, the accompanying
 "When you <verb>, run this and apply" line specifies the trigger):
 
@@ -119,7 +119,7 @@ Then execute the returned `check_prerequisites` command and capture
 The output of `spec-kitty agent action implement ...` is the authoritative work
 package prompt and execution context. The `bootstrap` substep already loaded
 charter context for the implement action; do **not** load it again for the
-same action. Targeted `spec-kitty charter context --include ...` fetches stay
+same action. Targeted fetches of single artifacts from your Charter (with Spec Kitty, `spec-kitty charter context --include ...`) stay
 allowed. Do not rummage through unrelated files looking for a "newer" prompt
 unless the command output tells you to. The **Governance Payload Contract**
 section above documents what the prompt is guaranteed to carry.
@@ -263,7 +263,7 @@ Before performing bulk renames or term replacements:
 2. **Classify** each occurrence by the category it falls in, using the
    categories and actions in `occurrence_map.yaml`. When the mission has no
    map yet, write one with the `occurrence-classification-workflow` tactic
-   (load it with `spec-kitty charter context --include tactic:occurrence-classification-workflow`)
+   (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:occurrence-classification-workflow`)
    or the `spk-practice-bulk-edit` skill. Put per-file overrides in the map's
    `exceptions` list, each with a `path`, an `action` and a `reason`.
 

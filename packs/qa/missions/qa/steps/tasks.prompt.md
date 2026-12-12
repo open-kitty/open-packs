@@ -17,7 +17,7 @@ This step asks for the `test-designer` role. The pack's `qa` preset activates `q
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action tasks --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action tasks --mission-type qa --json`).
 2. Read `plan.md`. Fill the suite manifest in `tasks.md`: one row per suite, with its target
    ids, priority and risk.
 3. Reduce the case set with the `qa-pairwise-test-reduction` and

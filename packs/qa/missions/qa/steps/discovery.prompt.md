@@ -19,7 +19,7 @@ the operator activates one.
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action discovery --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action discovery --mission-type qa --json`).
 2. Read what the feature promises: its description, user-facing docs, open issues and recent
    changes. Note who uses it and what breaks for them if it fails.
 3. Draft a risk list: each risk with a rough likelihood and impact.

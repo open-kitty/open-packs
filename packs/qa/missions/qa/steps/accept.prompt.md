@@ -17,7 +17,7 @@ This step asks for the `qa-reporter` role. The pack's `qa` preset activates `qa-
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action accept --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action accept --mission-type qa --json`).
 2. Check that every evidence file under `evidence/` and `qa-traceability.yaml` is committed. Any
    uncommitted evidence file blocks acceptance.
 3. Re-run the carrier lint so `qa-coverage.json` reflects the committed carrier:

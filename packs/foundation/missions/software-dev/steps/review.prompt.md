@@ -80,7 +80,7 @@ via the paired fetch command and apply.
 - Any additional paths declared in the charter's `authority_paths:` block are
   emitted alongside these defaults.
 
-**Fetch commands** (the prompt may substitute these for bodies that exceed the
+**Fetch commands** (shown in Spec Kitty's form; another Charter consumer has its own. The prompt may substitute these for bodies that exceed the
 token budget; whenever a fetch command appears, the accompanying
 "When you <verb>, run this and apply" line specifies the trigger):
 
@@ -104,7 +104,7 @@ Then execute the returned `check_prerequisites` command and capture
 The output of `spec-kitty agent action review ...` is the authoritative work
 package prompt and review context. The `bootstrap` substep already loaded
 charter context for the review action; do **not** load it again for the same
-action. Targeted `spec-kitty charter context --include ...` fetches stay
+action. Targeted fetches of single artifacts from your Charter (with Spec Kitty, `spec-kitty charter context --include ...`) stay
 allowed. Do not go hunting for alternate prompt files unless the command
 output tells you to. The **Governance Payload Contract** section above
 documents what the prompt is guaranteed to carry.
@@ -148,7 +148,7 @@ For each subtask:
 If the diff adds, upgrades, or removes a dependency (any ecosystem), verify the implementer's evidence trail against `DIRECTIVE_051` and the `supply-chain-install-safety` tactic - this mirrors the `supply-chain-security-review` substep of the `review` step:
 
 - A result for every control DIRECTIVE_051 names is documented, not assumed or waved through.
-- Any adversarial-squad or reviewer challenge to a supply-chain finding has an explicit disposition, per the `adversarial-squad-deployment` procedure's findings-disposition contract (load it with `spec-kitty charter context --include procedure:adversarial-squad-deployment`), traceable to an evidence location. Do not approve a WP that silently drops a contested finding.
+- Any adversarial-squad or reviewer challenge to a supply-chain finding has an explicit disposition, per the `adversarial-squad-deployment` procedure's findings-disposition contract (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include procedure:adversarial-squad-deployment`), traceable to an evidence location. Do not approve a WP that silently drops a contested finding.
 - Missing or unexamined evidence for a dependency change is a review gap to call out, not something to wave through.
 
 ### 4. Check Quality
@@ -207,7 +207,7 @@ item blocks approval.
    or CLI path that can fire on a transient race is a fragility risk.
 9. **Mock boundary**: no test double in this WP's tests sits on code the system
    under test owns; every double is on an allow-listed seam of DIRECTIVE_054
-   (load with `spec-kitty charter context --include directive:DIRECTIVE_054`).
+   (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include directive:DIRECTIVE_054`).
    A call-count or call-argument assertion on an owned collaborator is a FAIL
    (a spy on an allow-listed seam may assert what crossed that seam, DIRECTIVE_054).
 10. **Change detector**: no new test in this WP only restates configuration or
@@ -223,7 +223,7 @@ item blocks approval.
 
 ### 4b. Criterion Non-Vacuity Check
 
-Load `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`
+Load tactic `acceptance-criteria-non-vacuity` from your Charter (with Spec Kitty: `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`)
 and apply its three rules plus the evidence check below. State PASS / FAIL / N/A
 for each:
 
