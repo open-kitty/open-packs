@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: code-is-the-documentation
 title: Code Is the Documentation
-description: Relying solely on source code as documentation forces every stakeholder -- including non-technical sponsors -- to read code to understand system boundaries. C4 provides visual abstractions that make architecture accessible without requiring code literacy.
+description: 'Relying solely on source code as documentation forces every stakeholder -- including non-technical sponsors -- to read code to understand system boundaries. The `rejects` edge from paradigm c4-incremental-detail-modeling gives the remedy: "C4 provides visual abstractions that make architecture accessible without requiring code literacy."'
 severity: severe
 bad_example: Asked how the payment service talks to the bank, the sponsor is pointed at the `gateway/` package in the repository.
