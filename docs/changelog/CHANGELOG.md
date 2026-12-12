@@ -1080,6 +1080,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Four agent profiles and one tactic name the missing-command remedy they mirror, instead of "Rule 3"** (#373;
+  open-packs content review 2026-12, §2.4). `implementer-ivan`, `python-pedro`, `architect-alphonso`,
+  `doctrine-daphne` and the `canonical-source-unification` tactic pointed to "Rule 3's missing-command remedy". That
+  rule was numbered in DIRECTIVE_044's former inline procedures, which have since moved to procedure
+  `canonical-source-discipline` (step "Treat a missing command as a gap"), so the reference no longer resolved. Each
+  one now names DIRECTIVE_044 and that step. No rule changed.
 - **12 foundation anti-patterns quote their remedy from the procedure that names them** (#381; open-packs
   content review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
