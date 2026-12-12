@@ -1,10 +1,9 @@
 # LABELLED COPY for Charter's example book-project pack; not authoritative (the Open-Packs artefact is).
 # E3 rc.4 staged artefact (7th) — NOT pack content. Add-only: only `applicability` added to the released
 # foundation/directives/041-tests-as-scaffold-not-friction.directive.yaml (open-packs main 7aeb335).
-# Why: E4 observed (charter claude/e4-values-creeds @2e5b233, Probes) that DIRECTIVE_041 is project-wide and
-# `requires` DIRECTIVE_034, carrying 034 into documentation actions. 041's own scope is "all test code", which
-# is written and reviewed in implementation/review activities; the condition encodes that scope (D1: inapplicable
-# while drafting, not exempt). Derived condition: needs author confirmation (batched).
+# On its own merits: 041's scope is "all test code", which is written and reviewed in implementation/review
+# activities (D1: inapplicable while drafting, not exempt). It does NOT stop 034 being reached and listed (E1 FR-10;
+# marker (d)). Derived condition: needs author confirmation (batched).
 id: DIRECTIVE_041
 schema_version: '1.0'
 title: Tests as Scaffold, Not Friction

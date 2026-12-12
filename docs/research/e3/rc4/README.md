@@ -23,7 +23,7 @@ to change with the schema.
 | `easy-to-change.tactic.yaml` | foundation tactic | `applicability` (design, design-review, review); considerations: 5 enabling, 4 resisting, 2 benefits, 2 disadvantages, 1 mitigation, 1 qualification, 1 alternative. |
 | `050-credential-handling-discipline.directive.yaml` | foundation directive | `explicit_allowances: {none_declared: {note}}` (D10). **No `applicability`**: a content decision, because the obligation scopes itself. Force is unchanged (`required`). |
 | `034-test-first-development.directive.yaml` | foundation directive | `applicability` (implementation, review) only. It encodes the existing scope prose, so it is a D1 example: inapplicable while drafting or analysing, which is not an exemption. When the activity is unstated it reads "binding if applicable". Agreed with E1 as the sixth artefact. |
-| `041-tests-as-scaffold-not-friction.directive.yaml` | foundation directive | `applicability` (implementation, review) only. E4 observed that DIRECTIVE_041 is project-wide and `requires` DIRECTIVE_034, carrying 034 into documentation actions; conditioning 034 alone would list it there as inapplicable rather than stop the reach. 041's own scope is "all test code", which is written and reviewed in those activities. |
+| `041-tests-as-scaffold-not-friction.directive.yaml` | foundation directive | `applicability` (implementation, review) only. Accepted on its own merits: 041's scope is "all test code", which pertains to implementation and review. It does not stop DIRECTIVE_034 being reached in documentation actions. Under the I-1 spec (E1 requirements FR-10) the walk runs over the in-force set and each item is judged on its own conditions. In drafting, 041 and 034 are both listed as inapplicable, and 034 carries marker (d), "reached only through inapplicable roots". That listing is the intended answer under D3 and D4. |
 | `047-audience-oriented-writing.directive.yaml` | writing directive | `applicability` (medium is human-facing text, activity is drafting or revision); considerations: 4 enabling, 3 resisting, 2 benefits, 4 disadvantages, 3 mitigations, 2 qualifications (1 derived). Force is unchanged (`advisory`). The R-E3-4 rewording is **not** included. |
 
 **What "add-only" means here.** Every existing field keeps its released value. New keys are added,
@@ -113,3 +113,30 @@ The authoring rule for PPP "Criticism & Clarifications" now has four branches:
 | a precondition | `enabling_forces` |
 | advice to avoid or adapt in a named circumstance | `contraindications` |
 | a description of something done wrongly | `failure_modes` |
+
+## Language convergence inside I-1 (Architect reversed A1; spec @b1adb45 §1.3, §2)
+
+Staging option B is gone, and the language mechanism converges inside I-1.
+
+- **Facet.** Add `language` (cardinality many, use applicability) to `foundation/facets.yaml`, with
+  no `reserved_by`. The values are the census plus cobol: css, go, html, java, javascript, kotlin,
+  php, python, rust, twig, typescript and cobol. The census was taken at open-packs `7aeb335` over
+  every `applies_to_languages`.
+- **Lift.** 27 artefacts and 6 drg fragments move from `applies_to_languages: [...]` to
+  `applicability: [{facet: language, any_of: [...]}]`. Inside foundation the facet name is bare,
+  and elsewhere it is `foundation::language`. The packs affected are javascript 8, python 6, drupal
+  5, java 5, go 4, rust 4 and internal 1. The lift also covers the vocabulary-guard rule rewrite and
+  routine major bumps for the stack packs under DIRECTIVE_018.
+- **Overriders (L22).** No pack uses an `overrides` relation, so there is no conditional
+  specialisation to report. The nearest case is `specializes_from`: seven language-conditioned agent
+  profiles specialise `foundation::agent_profile:implementer-ivan`:
+  - go-gwen;
+  - java-jenny;
+  - python-pedro;
+  - rust-ruben;
+  - frontend-freddy;
+  - node-norris;
+  - drupal-dries.
+
+  Whether `specializes_from` with a language condition should behave like L22 is the C-2
+  profile-specialisation question (ADR-0078 D4), so it is flagged and not decided here.

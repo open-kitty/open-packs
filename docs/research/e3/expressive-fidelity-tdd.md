@@ -127,8 +127,13 @@ open-packs `8cdc2ea`), DIRECTIVE_034 is served in `documentation/generate` and
   `test-minimisation` and `work-package-completion-validation`.
 
 E3 response: the I-1 staged set now also conditions DIRECTIVE_041 on activity implementation or
-review, which encodes its own scope ("all test code"). That stops the reach instead of only
-marking DIRECTIVE_034 inapplicable when it arrives.
+review, on its own merits (its scope is "all test code").
+
+*Correction from E1 and E4:* this does **not** stop the reach. The walk runs over the in-force set and
+each item is judged on its own conditions, so in drafting both directives are listed as
+inapplicable, and DIRECTIVE_034 carries marker (d). That is the intended answer under D3 and D4.
+Whether 041 should be project-wide at all is a separate content question. It would be expressed by
+adoption scope, not by I-1.
 
 **Precedence of DIRECTIVE_056.** E4's answer to the open question in §4: "prevails" is precedence
 on conflict, which is the adopter's governance, so it stays prose. Salience is solved with
