@@ -171,7 +171,7 @@ The census below was taken at open-packs `main` after #390. Sixteen profiles car
    - yaml maps to `machine-output`.
 
    The other way is to add `markdown` and `yaml` as language values. This is flagged for E1 and the Architect.
-2. **The generalist lists are illustrative, not conditions.** Five profiles carry lists of five or six languages: implementer-ivan, reviewer-renata, debugger-debbie, architect-alphonso and paula-patterns. Each list names where the profile commonly works. Lifting a list to `applicability: any_of` would make these base profiles *inapplicable* to kotlin, php or cobol work. That contradicts the A2 outcome E1 confirmed: for COBOL work, the base implementer is the profile selected. The proposal is that these five profiles carry **no** language applicability, meaning they apply everywhere. The lists either move into the profile's prose or are dropped. Only the nine stack-specialist profiles keep a language condition.
+2. **The generalist lists are illustrative, not conditions.** Five profiles carry lists of five or six languages: implementer-ivan, reviewer-renata, debugger-debbie, architect-alphonso and paula-patterns. Each list names where the profile commonly works. Lifting a list to `applicability: any_of` would make these base profiles *inapplicable* to kotlin, php or cobol work. That contradicts the A2 outcome E1 confirmed: for COBOL work, the base implementer is the profile selected. The proposal is that these five profiles carry **no** language applicability, meaning they apply everywhere. The lists either move into the profile's prose or are dropped. Only the eight stack-specialist profiles keep a language condition.
 3. **A `framework` facet is not warranted now.** The lists hold 48 distinct values, and no artefact other than a profile conditions on a framework (`applies_to_frameworks` has no uses). Only about ten values are application frameworks: django, fastapi, spring, react, vue, svelte, express, fastify, nestjs and drupal. The rest are other kinds of tool:
    - libraries: pydantic, serde, tokio, hibernate, prisma and others;
    - test tools: pytest, junit5, vitest, jest, playwright, phpunit, proptest, supertest and archunit;
@@ -185,7 +185,7 @@ The census below was taken at open-packs `main` after #390. Sixteen profiles car
 
 **Effect on the lift.**
 - 16 profile edits:
-  - 9 specialists gain `applicability: [{facet: foundation::language, any_of: [...]}]`;
+  - 8 specialists gain `applicability: [{facet: foundation::language, any_of: [...]}]`;
   - 3 markdown/yaml profiles gain a medium condition, or none;
   - 5 generalists lose their lists into prose or drop them.
 - The `specialization-context.languages` and `.frameworks` keys are removed.
