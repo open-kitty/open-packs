@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
-- **Declared version:** `3.10.3`
-- **Content checksum (sha256):** `cd005b91f750559d8dc86144efd92717e51e9fcbe278b990f4740400472a29a4`
+- **Declared version:** `3.10.4`
+- **Content checksum (sha256):** `c8c660183f2936439cbdd9994a80ec009a68c1a7a542a2d1e293f19c80ceb154`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -34,7 +34,7 @@ documentation styleguides, the diagram and docs structural-lint toolguides, the
 glossary-stewardship tactics and templates, the docs structural lint and the writing-audience
 assets.
 
-**Depends on:** [`foundation`](foundation.md) `==3.10.3`
+**Depends on:** [`foundation`](foundation.md) `==3.10.4`
 
 ## Artifact inventory
 

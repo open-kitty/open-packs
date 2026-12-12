@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/testing`
 - **Pack level:** `built-in`
-- **Declared version:** `3.10.3`
-- **Content checksum (sha256):** `cb7b97dfdae222d47ff508142c23f581369e547fbd6595c8bd2d3a34763eb58c`
+- **Declared version:** `3.10.4`
+- **Content checksum (sha256):** `4d01324c8a9a56f770b3f8f29a48444bbd77425eff477dd2849f592081fb622d`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Test design and test-first practice beyond the foundation basics: BDD and specification by example, test minimisation and reconstruction, mutation testing, Gherkin, and the debugging profile.
 
-**Depends on:** [`foundation`](foundation.md) `==3.10.3`
+**Depends on:** [`foundation`](foundation.md) `==3.10.4`
 
 ## Artifact inventory
 
