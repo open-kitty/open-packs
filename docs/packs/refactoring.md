@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/refactoring`
 - **Pack level:** `built-in`
-- **Declared version:** `3.10.3`
-- **Content checksum (sha256):** `a8bef4032d9419546c96ebf4cfd0a8eebbbdef8428ecc61a30b9e4ed0dea386a`
+- **Declared version:** `3.10.4`
+- **Content checksum (sha256):** `8aeaef60e856c5f93359cc07023e82afac1c8d8992b9b30dc16157a1ad071d5f`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The refactoring catalogue (Fowler-style moves, strangler fig, state and strategy patterns), semantic compression, the code-smell anti-patterns and the Randy Reducer profile.
 
-**Depends on:** [`foundation`](foundation.md) `==3.10.3`, [`testing`](testing.md) `==3.10.3`
+**Depends on:** [`foundation`](foundation.md) `==3.10.4`, [`testing`](testing.md) `==3.10.4`
 
 ## Artifact inventory
 
