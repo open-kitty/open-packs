@@ -90,8 +90,10 @@ specialization-context:
   - low
   - medium
   - high
-applies_to_languages:
-- rust
+applicability:
+- facet: foundation::language
+  any_of:
+  - rust
 toolguide-references:
 - id: rust-review-checks
   rationale: The exact, cheapest-first commands of the self-review protocol, and what each one catches, come from this toolguide.

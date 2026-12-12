@@ -102,9 +102,11 @@ specialization-context:
   - low
   - medium
   - high
-applies_to_languages:
-- javascript
-- typescript
+applicability:
+- facet: foundation::language
+  any_of:
+  - javascript
+  - typescript
 directive-references:
 - code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement

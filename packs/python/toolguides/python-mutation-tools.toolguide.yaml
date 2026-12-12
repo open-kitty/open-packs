@@ -9,6 +9,8 @@ commands:
 - mutmut
 - uv
 - pytest
-applies_to_languages:
-- python
+applicability:
+- facet: foundation::language
+  any_of:
+  - python
 last_updated: '2026-07-22'

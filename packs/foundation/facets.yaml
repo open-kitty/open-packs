@@ -36,3 +36,34 @@ facets:
     title: Source code
   - id: machine-output
     title: Machine-readable output or configuration
+- id: language
+  title: Programming or markup language
+  description: A language the work is written in. A language-specific artefact pertains only where one of its languages
+    is in play; a language-neutral one names no language.
+  use: applicability
+  cardinality: many
+  values:
+  - id: cobol
+    title: COBOL
+  - id: css
+    title: CSS
+  - id: go
+    title: Go
+  - id: html
+    title: HTML
+  - id: java
+    title: Java
+  - id: javascript
+    title: JavaScript
+  - id: kotlin
+    title: Kotlin
+  - id: php
+    title: PHP
+  - id: python
+    title: Python
+  - id: rust
+    title: Rust
+  - id: twig
+    title: Twig
+  - id: typescript
+    title: TypeScript

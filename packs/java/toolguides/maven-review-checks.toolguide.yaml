@@ -14,5 +14,7 @@ commands:
 - mvn jacoco:report
 - mvn dependency-check:check
 - mvn org.pitest:pitest-maven:mutationCoverage
-applies_to_languages:
-- java
+applicability:
+- facet: foundation::language
+  any_of:
+  - java

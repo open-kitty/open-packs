@@ -87,5 +87,7 @@ tooling:
   test_runner: pytest with pytest-cov
   import_order: ruff (isort rules)
 quality_test: Can a new contributor read one test and understand what behavior it validates, what preconditions it requires, and what a failure means — without reading the production code?
-applies_to_languages:
-- python
+applicability:
+- facet: foundation::language
+  any_of:
+  - python

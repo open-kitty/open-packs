@@ -14,5 +14,7 @@ commands:
 - govulncheck ./...
 - go mod verify
 - go mod tidy -diff
-applies_to_languages:
-- go
+applicability:
+- facet: foundation::language
+  any_of:
+  - go

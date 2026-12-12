@@ -17,5 +17,7 @@ commands:
 - bandit
 - vulture
 - mutmut
-applies_to_languages:
-- python
+applicability:
+- facet: foundation::language
+  any_of:
+  - python

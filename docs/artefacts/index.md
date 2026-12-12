@@ -2,7 +2,7 @@
 title: Charter artefacts
 description: "The structure of every charter artefact kind a Charter Pack can carry: directory, file naming and key fields."
 doc_status: draft
-updated: '2026-11-28'
+updated: '2026-12-12'
 related:
 - contracts
 - guides/author-a-charter-pack
@@ -63,7 +63,7 @@ Key fields: `id`, `name`, `purpose`, `steps`, `failure_modes`.
 
 ## Styleguide
 
-Key fields: `id`, `title`, `scope`, `applies_to_languages`, `principles` (a list of
+Key fields: `id`, `title`, `scope`, `applicability` (for example a `foundation::language` condition), `principles` (a list of
 `{name, description}` items; names are unique within the list ignoring case and
 surrounding whitespace, ADR-0067), `patterns`, `tooling`, `quality_test`. A styleguide names the
 anti-patterns it rejects with `rejects` edges, never in the file (see [Anti-pattern](#anti-pattern)).

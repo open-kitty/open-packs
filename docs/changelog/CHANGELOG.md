@@ -21,6 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 💥 Breaking
 
+- **Language is a facet: `applies_to_languages` becomes an applicability condition** (charter I-1, A1).
+  - The foundation pack's `facets.yaml` declares `language` (cardinality many): cobol, css, go, html,
+    java, javascript, kotlin, php, python, rust, twig and typescript.
+  - 27 artefacts in the drupal, go, internal, java, javascript, python and rust packs move from
+    `applies_to_languages: [...]` to `applicability: [{facet: foundation::language, any_of: [...]}]`.
+    The 27 are 7 agent profiles, 9 styleguides and 11 toolguides.
+  - The charter drops `applies_to_languages` with no alias.
+  - A language now only says when an artefact pertains, and adoption no longer filters by it. A project
+    states its languages as environment facts.
+  - The #202 vocabulary guard now reads language facet values and conditions on a language facet,
+    including the inline `- {id: jvm}` form.
+  - **Upgrade:** a pack that sets `applies_to_languages` writes the same list as a `foundation::language`
+    condition, and depends on foundation.
+
 - **The gate runs the charter's pack-doctor, and the packs follow charter `main` at `acb4b140`** (#345,
   #349, #343; charter ADR-0083). `charter.lock.yaml` moves from the `service-v0.1.0-rc.3` release to
   `acb4b140b0a69172556ad168fe66f54be82297d5`, charter `main`, pinned on demand by operator ruling
@@ -382,7 +396,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Patterns sources.
   - **Allowances.** `DIRECTIVE_050` declares `explicit_allowances: {none_declared}`: the author declared no
     allowance, which does not say that no exception can be authorised.
-  - The language facet, and the move of `applies_to_languages` onto it, follow in a later change.
 
 - **Purpose before proxy** (#365). The foundation pack adds `DIRECTIVE_056` (Purpose Before Proxy,
   `required`): engineering practices serve outcomes, and observable adherence is not a substitute for

@@ -156,15 +156,15 @@ edges:
 - source: agent_profile:frontend-freddy
   target: styleguide:css-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (css); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (css); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
 - source: agent_profile:frontend-freddy
   target: styleguide:html-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (html); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (html); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
 - source: agent_profile:frontend-freddy
   target: styleguide:typescript-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (typescript); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (typescript); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
 - source: agent_profile:node-norris
   target: foundation::agent_profile:implementer-ivan
   relation: specializes_from
@@ -227,7 +227,7 @@ edges:
 - source: agent_profile:node-norris
   target: styleguide:typescript-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (typescript); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (typescript); operator ruling on spec-kitty-charter#405, styleguide authored per spec-kitty-open-packs#131.
 - source: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   target: toolguide:typescript-mutation-tools
   relation: suggests

@@ -97,7 +97,7 @@ edges:
 - source: agent_profile:java-jenny
   target: styleguide:java-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (java); operator ruling on spec-kitty-charter#405.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (java); operator ruling on spec-kitty-charter#405.
 - source: styleguide:java-conventions
   target: foundation::directive:DIRECTIVE_030
   relation: suggests

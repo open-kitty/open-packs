@@ -14,7 +14,9 @@ commands:
 - yarn install --frozen-lockfile
 - yarn install --immutable
 - node --version
-applies_to_languages:
-- javascript
-- typescript
+applicability:
+- facet: foundation::language
+  any_of:
+  - javascript
+  - typescript
 last_updated: '2026-09-28'

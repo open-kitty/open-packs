@@ -39,7 +39,7 @@ edges:
 - source: agent_profile:go-gwen
   target: styleguide:go-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (go); spec-kitty-open-packs#131, operator ruling on spec-kitty-charter#405.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (go); spec-kitty-open-packs#131, operator ruling on spec-kitty-charter#405.
 - source: agent_profile:go-gwen
   target: toolguide:go-review-checks
   relation: suggests

@@ -109,7 +109,7 @@ edges:
 - source: agent_profile:python-pedro
   target: styleguide:python-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (python); operator ruling on spec-kitty-charter#405.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (python); operator ruling on spec-kitty-charter#405.
 - source: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   target: toolguide:python-mutation-tools
   relation: suggests

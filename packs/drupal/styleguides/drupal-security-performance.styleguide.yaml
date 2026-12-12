@@ -106,6 +106,8 @@ tooling:
   dependency_audit: composer audit
   cache_rebuild: drush cr
 quality_test: 'Can a reviewer point at any #markup, |raw, or entity query in this diff and confirm -- without guessing -- that its escaping, access check, and cache metadata are each a deliberate choice?'
-applies_to_languages:
-- php
-- twig
+applicability:
+- facet: foundation::language
+  any_of:
+  - php
+  - twig

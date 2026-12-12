@@ -2,7 +2,7 @@
 title: Author a Charter Pack
 description: Lay out a Spec Kitty 4.x Charter Pack, write schema-valid artifacts, namespace IDs, add a DRG fragment, and optionally ship presets, a governing preset and a policy.yaml.
 doc_status: wip
-updated: '2026-11-28'
+updated: '2026-12-12'
 related:
 - guides/validate-a-pack
 - guides/publish-a-pack
@@ -125,16 +125,28 @@ individually in lint advisories and review feedback.
 
 ### Language names
 
-`applies_to_languages`, on any artifact that carries it, is matched against a project's
-`languages` as plain strings. The charter has no language-family alias, so the names must be
-the ones projects declare:
+Language is an ordinary facet, `foundation::language`, declared in `packs/foundation/facets.yaml`
+(charter I-1, A1). An artifact that is specific to some languages says so with an applicability
+condition:
 
-- Use the language's own lowercase name, one entry per language: `java`, `kotlin`, `python`,
-  `typescript`.
-- Never use a runtime or platform family, such as `jvm`. A `jvm` tag hides the
-  artifact from a project that declares `languages: [java]`. List every language the artifact
-  really covers instead, for example `[java, kotlin]` for Maven and Gradle mechanics.
-- Use `[]` for language-neutral content.
+```yaml
+applicability:
+- facet: foundation::language   # bare `language` inside the foundation pack
+  any_of:
+  - java
+  - kotlin
+```
+
+A condition says only when the artifact pertains. Adoption never reads it, and a project
+states its languages as environment facts (`language: [java]`), not as an activation filter.
+
+- Use a value the facet declares: the language's own lowercase name, one per language. To add
+  a language, add the value to `facets.yaml` (or extend the facet from your own pack).
+- Never use a runtime or platform family, such as `jvm`. Facet values are compared as plain
+  ids, so a `jvm` value never matches a project that states `language: java`. List every
+  language the artifact really covers instead, for example `[java, kotlin]` for Maven and
+  Gradle mechanics.
+- Language-neutral content carries no language condition.
 
 `scripts/ci/check_vocabulary.py` refuses runtime-family names.
 

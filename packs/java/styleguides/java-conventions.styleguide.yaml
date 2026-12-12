@@ -162,5 +162,7 @@ tooling:
   mutation_testing: PIT (pitest)
   dependency_audit: OWASP Dependency-Check
 quality_test: Can a new contributor read one test method and understand what behavior it validates, what preconditions it requires, and what a failure means — without reading the production code?
-applies_to_languages:
-- java
+applicability:
+- facet: foundation::language
+  any_of:
+  - java

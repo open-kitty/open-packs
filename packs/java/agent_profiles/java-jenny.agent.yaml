@@ -90,8 +90,10 @@ specialization-context:
   - low
   - medium
   - high
-applies_to_languages:
-- java
+applicability:
+- facet: foundation::language
+  any_of:
+  - java
 directive-references:
 - code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement

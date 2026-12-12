@@ -87,8 +87,10 @@ specialization-context:
   - low
   - medium
   - high
-applies_to_languages:
-- python
+applicability:
+- facet: foundation::language
+  any_of:
+  - python
 directive-references:
 - code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement
