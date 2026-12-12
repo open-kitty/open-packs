@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 6c79cbcc552266564e574b8e508706d7f0d2d1e97509b6dfe1c3f31a486d1e9d
+manifest_hash: edb649d572835f566acacdca06cd4cd15a46e29f6721fb4c4301b6da48711050
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -192,7 +192,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_032
   path: directives/032-conceptual-alignment.directive.yaml
-  content_hash: c64000d679f1eab0fe7887f51a4cc444eb9f375e88fd673c0dc4b9b3e5aa49c9
+  content_hash: 8346c8f6ca52a61d20b019b7fc5b33c8781b8e01be03bc7928e8cc6424180adb
 - kind: directive
   id: DIRECTIVE_033
   path: directives/033-targeted-staging-policy.directive.yaml
