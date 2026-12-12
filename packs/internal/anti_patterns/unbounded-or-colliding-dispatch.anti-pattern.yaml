@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: unbounded-or-colliding-dispatch
 title: Unbounded or colliding dispatch
-description: Exceeding three open unmerged PRs per repository, putting runners on the same file family, or starting a wave before its environment probe and shared prerequisites have settled.
+description: 'Exceeding three open unmerged PRs per repository, putting runners on the same file family, or starting a wave before its environment probe and shared prerequisites have settled. Procedure cloud-session-dispatch, step "Check fleet capacity, collisions and blockers" (on_failure), gives the remedy: "If the repository is at its WIP limit, another runner owns the surface, the setup probe fails, or a pin cannot read the required shape, report the collision or blocker to the operator instead of spawning."'
 severity: severe
 bad_example: A fourth runner is started while three PRs on the repository are still unmerged, on the same file family as one of them.

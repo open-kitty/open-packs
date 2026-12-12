@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: arming-auto-merge-before-the-fix-is-complete
 title: Arming auto-merge before the fix is complete
-description: Auto-merge fires on the first green, so commits pushed afterwards miss the merge.
+description: 'Auto-merge fires on the first green, so commits pushed afterwards miss the merge. Procedure landing-contributor-prs, step "Hand off, and arm auto-merge only if the operator chose it", gives the remedy: "With a yes, and only once the PR is merge-ready and has its complete fix pushed, run `gh pr merge <N> --auto` with the merge method the repository uses, which queues the merge until the repository''s required checks pass and refuses on any red."'
 severity: breaking
 bad_example: Auto-merge is armed while the second half of the fix is still being written, and the first green merges half a fix.

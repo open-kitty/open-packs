@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: keyword-only-triage
 title: Keyword-only triage
-description: Assigning parents by title or keyword match without reading the body and missing cross-epic overlaps.
+description: 'Assigning parents by title or keyword match without reading the body and missing cross-epic overlaps. Procedure tracker-organisation-workflow, step "Sweep each epic by keyword and scope-read; flag overlaps", gives the remedy: "For tickets not yet handled, read the body — do not keyword-match blindly."'
 severity: severe
 bad_example: Ticket "Search crashes on empty query" is parented under the Search epic by its title, though its body shows it is the CLI parser's bug.

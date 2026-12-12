@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: specifying-before-grounding
 title: Specifying before grounding
-description: Writing a spec or plan before the read-only grounding run. It commits the run to assumptions the code does not hold.
+description: 'Writing a spec or plan before the read-only grounding run. It commits the run to assumptions the code does not hold. Procedure semi-auto-delivery, step "Research, grounding and discovery squads first, before specifying", gives the remedy: "Run a read-only code-grounding pass and commit it as the mission''s research note before any spec or plan exists."'
 severity: severe
 bad_example: The spec assumes the config loader caches, which the grounding run would have shown it does not.

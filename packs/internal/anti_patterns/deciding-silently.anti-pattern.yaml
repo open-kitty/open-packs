@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: deciding-silently
 title: Deciding silently
-description: Resolving an escalation-class decision — a regression-vs-stale-test verdict, a contract or boundary change, a test-expectation edit, a scope widening — without surfacing it to the operator. The operator cannot steer what was never signalled, and the fake-green half is the half that misleads the next agent.
+description: 'Resolving an escalation-class decision — a regression-vs-stale-test verdict, a contract or boundary change, a test-expectation edit, a scope widening — without surfacing it to the operator. The operator cannot steer what was never signalled, and the fake-green half is the half that misleads the next agent. Procedure semi-auto-delivery, step "Work autonomously, but pause-and-escalate on the operator''s decisions", gives the remedy: "Per OPERATOR_SIGNAL_CONTRACT, a path that decides must also signal: raise the pause on an operator-visible surface (this session for a local run; the runner''s own session for a cloud run), with a plain sentence of what was decided and what you need."'
 severity: severe
 bad_example: The runner edits a failing test's expected value to match the new output and reports green, without telling the operator.
