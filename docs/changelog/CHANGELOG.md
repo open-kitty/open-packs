@@ -364,6 +364,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **Applicable environments: facets, conditions, considerations and allowances on real artefacts**
+  (charter I-1, rulings D5–D10).
+  - **Facets.** The foundation pack declares its first facets in `facets.yaml`:
+    - `activity`, cardinality one: analysis, design, design-review, implementation, review, exploration,
+      drafting or revision;
+    - `medium`, cardinality many: human-facing-text, source-code or machine-output.
+  - **Conditions.** Seven artefacts state when they pertain:
+    - the tactics `avoid-gold-plating`, `easy-to-change` and `safe-to-fail-experiment`;
+    - `DIRECTIVE_034` and `DIRECTIVE_041`, which pertain to implementation and review;
+    - writing's `DIRECTIVE_047`, which pertains to drafting and revision of human-facing text.
+
+    A condition says only that the guidance pertains. An inapplicable directive is not exempt, and adoption is unchanged.
+  - **Considerations.** Four artefacts carry them: the three tactics and `DIRECTIVE_047`. They hold the
+    author's enabling and resisting forces, benefits, disadvantages, mitigations, rationale, qualifications,
+    alternatives and contraindications, recovered from the upstream quickstart and Pragmatic Penguin
+    Patterns sources.
+  - **Allowances.** `DIRECTIVE_050` declares `explicit_allowances: {none_declared}`: the author declared no
+    allowance, which does not say that no exception can be authorised.
+  - The language facet, and the move of `applies_to_languages` onto it, follow in a later change.
+
 - **Purpose before proxy** (#365). The foundation pack adds `DIRECTIVE_056` (Purpose Before Proxy,
   `required`): engineering practices serve outcomes, and observable adherence is not a substitute for
   them. Verify behaviour and contracts rather than indicators, use test-first where it helps, report

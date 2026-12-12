@@ -25,3 +25,71 @@ steps:
   examples:
   - Extract payment-provider integration behind a port/adapter interface to isolate future provider changes.
   - Add an architecture test that fails if the domain layer imports infrastructure packages.
+applicability:
+- facet: activity
+  any_of:
+  - design
+  - design-review
+  - review
+considerations:
+  enabling_forces:
+  - text: A culture that budgets for refactoring and treats it as feature work
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Enablers
+  - text: Modular deployment or service boundaries that can be iterated independently
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Enablers
+  - text: Strong automated test suites that protect critical behaviour
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Enablers
+  - text: Product partners who articulate variability and evolution of business rules
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Enablers
+  - text: 'Operational excellence: observability and deployment discipline'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
+  resisting_forces:
+  - id: rf-legacy
+    text: Legacy monoliths with deep coupling between UI, logic and persistence
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  - text: Teams measured purely on feature output rather than sustainable pace
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  - text: High regulatory friction that slows schema or API changes
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  - text: Tooling that makes dependency management painful
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  contraindications:
+  - id: ci-legacy
+    text: 'Some legacy systems cannot be made nimble overnight: use strangler or facade patterns to carve out change-friendly
+      fronts incrementally while the core stabilises'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
+  benefits:
+  - text: Maintenance becomes more predictable as change sets shrink
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Consequences
+  - text: Time to first value drops because teams extend existing seams
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Consequences
+  disadvantages:
+  - text: Investment in clean contracts can slow teams that only need throwaway prototypes
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Consequences
+  - id: dis-drift
+    text: Inconsistent discipline across teams may reintroduce coupling
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Consequences
+  mitigations:
+  - text: Architecture tests or fitness functions that detect forbidden dependencies; regular architecture syncs
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Mitigation
+    addresses:
+    - dis-drift
+  qualifications:
+  - text: Validate that potential variability is real before introducing abstractions
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism

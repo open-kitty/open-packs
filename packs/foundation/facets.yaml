@@ -1,0 +1,38 @@
+# Foundation facets (charter I-1, D5): the dimensions of the environment that applicability conditions name.
+# `medium` is cardinality many, so an undertaking can establish several media and a request can refine them.
+schema_version: '1.0'
+facets:
+- id: activity
+  title: Kind of activity
+  description: The kind of work being done at the moment guidance is asked for.
+  use: applicability
+  cardinality: one
+  values:
+  - id: analysis
+    title: Analysing an existing system or text
+  - id: design
+    title: Designing a change
+  - id: design-review
+    title: Reviewing a design
+  - id: implementation
+    title: Implementing a change
+  - id: review
+    title: Reviewing a change
+  - id: exploration
+    title: Exploring options or learning
+  - id: drafting
+    title: Drafting human-facing text
+  - id: revision
+    title: Revising human-facing text
+- id: medium
+  title: Medium of the work product
+  description: What the work produces or changes.
+  use: applicability
+  cardinality: many
+  values:
+  - id: human-facing-text
+    title: Text written for human readers
+  - id: source-code
+    title: Source code
+  - id: machine-output
+    title: Machine-readable output or configuration
