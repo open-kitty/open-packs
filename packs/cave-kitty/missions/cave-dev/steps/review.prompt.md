@@ -7,7 +7,7 @@ verify each dependency is `approved` or `done` and present in the review base; a
 risk before line-level detail; confirm the implementation meets the WP's acceptance criteria and
 that test coverage is adequate; confirm no deliverable was written to the repository root
 checkout; approve (→ `approved`, with a note) or reject (structured feedback to the temp path the
-prompt names, → `planned`). cave-dev overrides one thing only: the agent's OUTPUT prose — the
+prompt names, → `in_progress` via `--review-feedback-file`). cave-dev overrides one thing only: the agent's OUTPUT prose — the
 review notes — which it compresses to the caveman voice. The review rubric is unchanged.
 
 ## Requested role

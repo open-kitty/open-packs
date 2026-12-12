@@ -2,7 +2,7 @@ id: DIRECTIVE_034
 schema_version: '1.0'
 title: Test-First Development
 intent: |
-  Test-first where it provides useful feedback, design discovery or defect reproduction (DIRECTIVE_056). Behavior a future edit could break unnoticed ships with a test that detects that break, whatever order it was written in. Where a real run or an existing gate already proves configuration or glue work, that evidence stands in for the test. Tactics are selected based on scope and risk.
+  Test-first is the default practice where it provides useful feedback, design discovery or defect reproduction (DIRECTIVE_056), and the commit or PR reports the development sequence as it actually happened. Behavior a future edit could break unnoticed ships with a test that detects that break, whatever order it was written in. Where a real run or an existing gate already proves configuration or glue work, that evidence stands in for the test. Tactics are selected based on scope and risk.
 enforcement: required
 scope: |
   Applies to all implementation work that produces executable behavior — new features, bug fixes, and refactoring that changes observable output — and to configuration and glue work without a lasting regression risk (CI workflow shape, wiring, settings files), which takes the evidence rule below instead of a test.
