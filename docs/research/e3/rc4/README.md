@@ -140,3 +140,53 @@ Staging option B is gone, and the language mechanism converges inside I-1.
 
   Whether `specializes_from` with a language condition should behave like L22 is the C-2
   profile-specialisation question (ADR-0078 D4), so it is flagged and not decided here.
+
+### Agent profiles: `specialization-context.languages` and `.frameworks` (spec §3.1)
+
+The census below was taken at open-packs `main` after #390. Sixteen profiles carry one or both lists.
+
+| Profile | Languages | Frameworks |
+|---|---|---|
+| architecture/architect-alphonso | python, typescript, java, go | django, spring, react, fastapi |
+| architecture/paula-patterns | python, typescript, javascript, go, java | — |
+| drupal/drupal-dries | php, twig, yaml | drupal, symfony-components, composer, drush, phpunit, twig |
+| foundation/implementer-ivan | python, typescript, javascript, java, go, rust | django, fastapi, react, vue, spring |
+| foundation/reviewer-renata | python, typescript, javascript, java, go, rust | django, fastapi, react, vue, spring |
+| go/go-gwen | go | net/http, database/sql, log/slog, errgroup, testing, shopspring/decimal |
+| java/java-jenny | java | junit5, assertj, spring, hibernate, maven, archunit |
+| javascript/designer-dagmar | css, html | tailwind, material-ui, storybook |
+| javascript/frontend-freddy | javascript, typescript, html, css | react, vue, svelte, tailwind, vite, vitest, playwright, storybook |
+| javascript/node-norris | javascript, typescript | express, fastify, nestjs, vitest, jest, supertest, prisma, typeorm |
+| pack-authoring/doctrine-daphne | markdown, yaml | — |
+| planning-analysis/researcher-robbie | markdown | — |
+| python/python-pedro | python | pytest, pydantic, typer, rich, fastapi, ruamel-yaml |
+| rust/rust-ruben | rust | cargo, thiserror, anyhow, serde, tokio, proptest, rust_decimal |
+| testing/debugger-debbie | python, typescript, javascript, go, rust, java | — |
+| writing/curator-carla | markdown, yaml | — |
+
+**Findings.**
+
+1. **Two values fall outside the `language` facet.** `markdown` appears in three profiles and `yaml` in three, and the language census in §1.3 has neither. Both describe the medium of the work, not a programming language. The proposal is to express them on `foundation::medium` and not to widen `language`:
+   - markdown maps to `human-facing-text`;
+   - yaml maps to `machine-output`.
+
+   The other way is to add `markdown` and `yaml` as language values. This is flagged for E1 and the Architect.
+2. **The generalist lists are illustrative, not conditions.** Five profiles carry lists of five or six languages: implementer-ivan, reviewer-renata, debugger-debbie, architect-alphonso and paula-patterns. Each list names where the profile commonly works. Lifting a list to `applicability: any_of` would make these base profiles *inapplicable* to kotlin, php or cobol work. That contradicts the A2 outcome E1 confirmed: for COBOL work, the base implementer is the profile selected. The proposal is that these five profiles carry **no** language applicability, meaning they apply everywhere. The lists either move into the profile's prose or are dropped. Only the nine stack-specialist profiles keep a language condition.
+3. **A `framework` facet is not warranted now.** The lists hold 48 distinct values, and no artefact other than a profile conditions on a framework (`applies_to_frameworks` has no uses). Only about ten values are application frameworks: django, fastapi, spring, react, vue, svelte, express, fastify, nestjs and drupal. The rest are other kinds of tool:
+   - libraries: pydantic, serde, tokio, hibernate, prisma and others;
+   - test tools: pytest, junit5, vitest, jest, playwright, phpunit, proptest, supertest and archunit;
+   - build tools: maven, cargo, composer, vite and drush;
+   - standard-library packages: net/http, database/sql, log/slog, testing and errgroup;
+   - UI kits: tailwind, material-ui and storybook.
+
+   A facet made from these lists would mostly not be a framework vocabulary. The lists record what each profile knows, not a condition for its use. The proposal is no `framework` facet in I-1, with the framework lists kept as profile prose.
+   - **If the Architect wants a framework facet anyway:** it would be cardinality many, with the ten values above and no runtime families (#202). Only a specialist profile whose framework is a genuine condition would use it; today that is drupal-dries with `drupal`.
+4. **Twig appears twice.** drupal-dries lists twig both as a language and as a framework. Under the lift only the `language` value remains.
+
+**Effect on the lift.**
+- 16 profile edits:
+  - 9 specialists gain `applicability: [{facet: foundation::language, any_of: [...]}]`;
+  - 3 markdown/yaml profiles gain a medium condition, or none;
+  - 5 generalists lose their lists into prose or drop them.
+- The `specialization-context.languages` and `.frameworks` keys are removed.
+- **Estimate:** about half a day on top of the language lift, so I-1 moves from about 2.5 to about 3 days. A framework facet, if wanted, adds about a quarter of a day more.
