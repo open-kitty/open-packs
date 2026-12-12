@@ -1167,6 +1167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
   procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
   are listed in the pull request and left as they are. No severity, edge or obligation changed.
+  `quality-assurance` moves 5.3.0 → 5.3.1 (patch: wording only).
 - **Test-first guidance now says when a test is the wrong evidence, and reaches the places it is needed**
   (#389). Before, an agent could read DIRECTIVE_034 as asking for a new test on every refactor or documentation edit,
   which produces change-detector tests. DIRECTIVE_034's scope excluded behavior-preserving refactors and documentation only by naming "refactoring that changes
