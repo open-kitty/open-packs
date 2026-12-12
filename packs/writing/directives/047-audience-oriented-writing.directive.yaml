@@ -7,7 +7,7 @@ enforcement: advisory
 scope: |
   Applies to any agent-authored artifact meant for human consumption: reports, summaries, documentation pages, release notes, stakeholder updates, executive summaries, and presentation content briefs. Does not apply to machine-readable artifacts (code, config, structured data) with no direct human reader.
 integrity_rules:
-- An artifact with no identifiable target audience is incomplete, not merely stylistically weak.
+- Naming the target audience matters more than any later polish, because a text written for no identifiable reader is the most common way a text misses the reader it needed. Naming the audience stays worthwhile even when splitting it into several personas would not be.
 - Audience calibration must not be used to justify omitting facts the audience needs, only to justify how those facts are framed and ordered.
 validation_criteria:
 - The artifact names its target persona.
