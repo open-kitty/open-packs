@@ -31,3 +31,5 @@ steps:
   description: Keep each test and implementation step minimal to prevent speculative complexity.
   examples:
   - Prefer direct conditionals over abstractions until multiple tests demand refactoring.
+notes: |
+  Provenance: adopted into Spec Kitty core from "ZOMBIES TDD" by James Grenning, https://blog.wingman-sw.com/tdd-guided-by-zombies. The import ledger, spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/example-zombies/candidates/zombies-tdd.import.yaml, records the adaptation intent at import as "Adopt ZOMBIES as a tactic set for implementation agents."
