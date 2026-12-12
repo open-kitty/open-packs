@@ -1080,10 +1080,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **DIRECTIVE_039 and DIRECTIVE_055 say what they suit, apart from what they oblige** (open-packs content review
+- **DIRECTIVE_039 and DIRECTIVE_055 say what they suit, apart from what they oblige** (#371; open-packs content review
   2026-12, §2.1 and §3.1). Each `intent` gains a suitability paragraph:
   - 039 is a persona and value bundle for teams whose agents over-produce code;
   - 055 is a product-family contract for teams with collectors and peer compatibility checks.
+
+  Each paragraph also says which teams the directive does not suit.
 
   Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
   enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
