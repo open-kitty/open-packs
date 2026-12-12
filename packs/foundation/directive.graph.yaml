@@ -268,6 +268,26 @@ edges:
   relation: requires
   when: writing an integration test
   reason: Derives cases from the spec, drives only the published interface with expected outputs fixed in advance, and asserts on what comes back.
+- source: directive:DIRECTIVE_034
+  target: directive:DIRECTIVE_056
+  relation: requires
+  when: deciding whether a test is the right evidence for a change
+  reason: Test-first narrows purpose before proxy to testing; carrying DIRECTIVE_056 wherever DIRECTIVE_034 goes keeps its counterweight in view, since it forbids tests that only assert incidental structure or raise an indicator.
+- source: directive:DISCIPLINED_REFACTORING
+  target: tactic:acceptance-criteria-non-vacuity
+  relation: suggests
+  when: tempted to add a test for a behaviour-preserving move
+  reason: A refactor's evidence is the green suite; a new test that asserts the move happened (a method is gone, a class was renamed) is a change detector, which the non-vacuity check names and rejects.
+- source: directive:DISCIPLINED_REFACTORING
+  target: directive:DIRECTIVE_056
+  relation: requires
+  when: deciding what a test may assert during a refactor
+  reason: Purpose before proxy rules out asserting private structure or interaction sequences that are not an intentional guarantee, which is what a refactor deliberately changes.
+- source: directive:DIRECTIVE_037
+  target: tactic:acceptance-criteria-non-vacuity
+  relation: suggests
+  when: verifying that documentation and its examples agree with the system
+  reason: An acceptance check on documentation must be able to fail when the documentation and the system disagree; a check that reads the page and finds its own text cannot fail.
 - source: directive:DIRECTIVE_037
   target: procedure:living-documentation-sync
   relation: requires

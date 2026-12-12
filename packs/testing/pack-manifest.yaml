@@ -1,10 +1,14 @@
 schema_version: '1.0'
-manifest_hash: 05c964734838a281664ff4db949471df198a74b49c54b8b57dae234d0f77f4b5
+manifest_hash: 94969b0806e441e3c0576fe794fd24cb5af2f0ac47f776678073bebb1d33b40f
 constituents:
 - kind: agent_profile
   id: debugger-debbie
   path: agent_profiles/debugger-debbie.agent.yaml
   content_hash: dcbbe7e3ac252461713c766e1e587dc93856b64b7ff4220d5cd4d8fe5a6954c6
+- kind: anti_pattern
+  id: asserting-a-refactors-structural-change
+  path: anti_patterns/asserting-a-refactors-structural-change.anti-pattern.yaml
+  content_hash: e16246794d3dbc600139333323ff0ad67f952074961598514858792de573becf
 - kind: anti_pattern
   id: delete-a-mega-file-wholesale
   path: anti_patterns/delete-a-mega-file-wholesale.anti-pattern.yaml
@@ -89,6 +93,10 @@ constituents:
   id: rubber-stamp-scenarios
   path: anti_patterns/rubber-stamp-scenarios.anti-pattern.yaml
   content_hash: 07b81da7317a7e40fecc76b260de935d9122fa744e90a8f860d3f49d51ee95c6
+- kind: anti_pattern
+  id: self-confirming-documentation-test
+  path: anti_patterns/self-confirming-documentation-test.anti-pattern.yaml
+  content_hash: f27084e57a1200734ab7451fc71e7eb4370d8e9751166e9b27e785d56f8c78fc
 - kind: anti_pattern
   id: self-constructed-oracle-an-injection-proof-that-never-injects
   path: anti_patterns/self-constructed-oracle-an-injection-proof-that-never-injects.anti-pattern.yaml

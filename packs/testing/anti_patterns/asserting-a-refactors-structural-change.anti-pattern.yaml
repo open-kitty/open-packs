@@ -1,0 +1,14 @@
+schema_version: '1.0'
+id: asserting-a-refactors-structural-change
+title: Asserting a refactor's structural change
+description: 'A behaviour-preserving refactor is accompanied by a new test that asserts the restructuring itself happened: a private method no longer exists, a helper moved to another module, a class was renamed. The test restates the change it was written beside, so it cannot catch a regression; it only fails when someone restructures the code again, which is false friction. A refactor''s evidence is the existing behaviour suite staying green before and after each step. Where a test pinned the old structure, move its assertion to behaviour (DISCIPLINED_REFACTORING) instead of adding a structural one, and add characterization tests before the first move only where behaviour coverage is missing.'
+severity: severe
+bad_example: |
+  def test_parse_helper_was_removed():
+      # written alongside the extract-method refactor
+      assert not hasattr(OrderParser, "_parse_legacy_line")
+good_example: |
+  # no new test: the existing behaviour tests stay green across the refactor
+  def test_parses_a_legacy_order_line():
+      order = OrderParser().parse("A12;2;9.99")
+      assert order.quantity == 2
