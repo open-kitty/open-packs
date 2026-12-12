@@ -1080,6 +1080,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **`mock-owned-logic-to-pin-a-call-contract` names its remedy** (open-packs content review 2026-12, §6.2 C). The
+  remedy was only in the `rejects` edge `reason` from procedure `unfake-an-over-mocked-test`
+  (`packs/foundation/procedure.graph.yaml`). It is now appended to the anti-pattern's `description` in the edge's
+  words, with "The procedure" replaced by the procedure's id. No severity, edge or obligation changed.
 - **Artefacts imported from the upstream quickstart name their source again** (#374; open-packs content review
   2026-12, §6.2 and §6.3 item 5). The record of where this doctrine came from stayed in core's import ledgers
   (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/quickstart-agent-augmented-development/`), so this
