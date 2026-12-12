@@ -1080,6 +1080,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
+  changes without their own version bumps; this entry carries the versions for all of them.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,
+    `testing`, `refactoring`, `architecture`, `planning-analysis`) moves 3.12.2 → 3.12.3 and `built-in`
+    5.12.2 → 5.12.3 with its exact pins; `python` 2.5.0 → 2.5.1 and `pack-authoring` 1.5.0 → 1.5.1 (#373).
+    **What to do:** nothing.
 - **Four agent profiles and one tactic name the missing-command remedy they mirror, instead of "Rule 3"** (#373;
   open-packs content review 2026-12, §2.4). `implementer-ivan`, `python-pedro`, `architect-alphonso`,
   `doctrine-daphne` and the `canonical-source-unification` tactic pointed to "Rule 3's missing-command remedy". That
