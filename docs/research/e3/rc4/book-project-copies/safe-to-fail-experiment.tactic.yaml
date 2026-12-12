@@ -2,6 +2,7 @@
 # Source: spec-kitty-open-packs, staged E3 artefact docs/research/e3/rc4/safe-to-fail-experiment.tactic.yaml (released original at main 4f61fe7).
 # Not authoritative: the Open-Packs artefact is. Facet references are bare; qualify them with the example facet pack's id.
 # Content quoted from penguin-pragmatic-patterns@fbffe04 and the released artefact; see `ref` on each item.
+# Contraindications (spec @f8fbf78 §1.4): author advice to avoid or adapt in named circumstances; never an adopter prohibition.
 id: safe-to-fail-experiment
 schema_version: '1.0'
 name: Safe-to-Fail Experiment
@@ -79,8 +80,10 @@ considerations:
   - text: The environment prioritises optics over results, punishing failure
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Deterrents
-  - id: rf-domain
-    text: Safety-critical and regulatory domains cannot absorb repeated failures
+  contraindications:
+  - id: ci-domain
+    text: 'Some domains (safety-critical, regulatory) cannot absorb repeated failures: adapt the pattern with simulations
+      or sandboxes instead of the real system'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Criticism; spec-kitty@623057f97 _reference/penguin-pragmatic-patterns/candidates/safe-to-fail-experiment.import.yaml
   benefits:
@@ -110,11 +113,6 @@ considerations:
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Consequences
   mitigations:
-  - text: Run the experiment in a simulation or sandbox instead of the real system
-    basis: source-stated
-    ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Criticism
-    addresses:
-    - rf-domain
   - text: Set clear expectations that the goal is learning
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/safe_to_fail.md#Mitigation

@@ -2,6 +2,7 @@
 # Source: spec-kitty-open-packs, staged E3 artefact docs/research/e3/rc4/easy-to-change.tactic.yaml (released original at main 4f61fe7).
 # Not authoritative: the Open-Packs artefact is. Facet references are bare; qualify them with the example facet pack's id.
 # Content quoted from penguin-pragmatic-patterns@fbffe04 and the released artefact; see `ref` on each item.
+# Contraindications (spec @f8fbf78 §1.4): author advice to avoid or adapt in named circumstances; never an adopter prohibition.
 id: easy-to-change
 schema_version: '1.0'
 name: Easy-to-Change Design Review
@@ -84,6 +85,12 @@ considerations:
   - text: Tooling that makes dependency management painful
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  contraindications:
+  - id: ci-legacy
+    text: 'Some legacy systems cannot be made nimble overnight: use strangler or facade patterns to carve out change-friendly
+      fronts incrementally while the core stabilises'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
   benefits:
   - text: Maintenance becomes more predictable as change sets shrink
     basis: source-stated
@@ -107,10 +114,5 @@ considerations:
     - dis-drift
   qualifications:
   - text: Validate that potential variability is real before introducing abstractions
-    basis: source-stated
-    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
-  alternatives:
-  - text: For legacy systems that cannot be made nimble overnight, carve out change-friendly fronts incrementally
-      with strangler or facade patterns
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism

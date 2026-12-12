@@ -4,6 +4,7 @@
 # `applicability` conditions are basis: derived and need author confirmation.
 # Spec: charter claude/e1-applicable-environments@24ec4c3 i1-specification.md. Conditions are E3 derivations awaiting
 # author confirmation (no basis field on conditions in the spec; recorded here and in the PR body instead).
+# Contraindications (spec @f8fbf78 §1.4): author advice to avoid or adapt in named circumstances; never an adopter prohibition.
 id: easy-to-change
 schema_version: '1.0'
 name: Easy-to-Change Design Review
@@ -86,6 +87,12 @@ considerations:
   - text: Tooling that makes dependency management painful
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Deterrents
+  contraindications:
+  - id: ci-legacy
+    text: 'Some legacy systems cannot be made nimble overnight: use strangler or facade patterns to carve out change-friendly
+      fronts incrementally while the core stabilises'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
   benefits:
   - text: Maintenance becomes more predictable as change sets shrink
     basis: source-stated
@@ -109,10 +116,5 @@ considerations:
     - dis-drift
   qualifications:
   - text: Validate that potential variability is real before introducing abstractions
-    basis: source-stated
-    ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
-  alternatives:
-  - text: For legacy systems that cannot be made nimble overnight, carve out change-friendly fronts incrementally
-      with strangler or facade patterns
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism

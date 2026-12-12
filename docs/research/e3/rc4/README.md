@@ -89,3 +89,26 @@ Source: charter `claude/e1-applicable-environments@24ec4c3`, `i1-specification.m
 
 Validation waits for the rc.4 pack-doctor. The PR follows this repository's rules: CI, ready on
 green, and the operator merges.
+
+## Contraindications (spec @f8fbf78 §1.4, added 2026-12-12)
+
+A contraindication is the author's advice to avoid or adapt the practice in a named circumstance.
+It differs from a resisting force, which only reduces suitability, and it is never a prohibition
+on the adopter. Three items move to `contraindications`:
+
+| Artefact | Item | Source |
+| --- | --- | --- |
+| avoid-gold-plating | "Teams in safety-critical or highly regulated domains may need more upfront investment: adapt the heuristic …" | PPP, Criticism & Clarifications |
+| safe-to-fail-experiment | "Some domains (safety-critical, regulatory) cannot absorb repeated failures: adapt the pattern with simulations or sandboxes …" | PPP, Criticism & Clarifications, and the core import ledger |
+| easy-to-change | "Some legacy systems cannot be made nimble overnight: use strangler or facade patterns …" (previously an alternative) | PPP, Criticism & Clarifications |
+
+PPP's Deterrents lists stay `resisting_forces`.
+
+The authoring rule for PPP "Criticism & Clarifications" now has four branches:
+
+| The item is … | It goes to |
+| --- | --- |
+| a correction of meaning | `qualifications` |
+| a precondition | `enabling_forces` |
+| advice to avoid or adapt in a named circumstance | `contraindications` |
+| a description of something done wrongly | `failure_modes` |

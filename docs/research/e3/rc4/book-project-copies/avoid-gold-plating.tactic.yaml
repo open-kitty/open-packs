@@ -2,6 +2,7 @@
 # Source: spec-kitty-open-packs, staged E3 artefact docs/research/e3/rc4/avoid-gold-plating.tactic.yaml (released original at main 4f61fe7).
 # Not authoritative: the Open-Packs artefact is. Facet references are bare; qualify them with the example facet pack's id.
 # Content quoted from penguin-pragmatic-patterns@fbffe04 and the released artefact; see `ref` on each item.
+# Contraindications (spec @f8fbf78 §1.4): author advice to avoid or adapt in named circumstances; never an adopter prohibition.
 id: avoid-gold-plating
 schema_version: '1.0'
 name: Avoid Gold Plating
@@ -103,8 +104,10 @@ considerations:
   - text: Unclear requirements, vaguely described or likely to change significantly in the short term
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
-  - id: rf-regulated
-    text: Safety-critical or highly regulated domains may need more upfront investment
+  contraindications:
+  - id: ci-regulated
+    text: 'Teams in safety-critical or highly regulated domains may need more upfront investment: adapt the heuristic
+      to match compliance or risk thresholds'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism
   benefits:
@@ -134,13 +137,12 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation
     addresses:
     - dis-debt
-  - text: Guidelines on when to anticipate future needs; adapt the heuristic to compliance or risk thresholds
+  - text: Guidelines on when to anticipate future needs
     basis: source-stated
     ref: 'penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation; #Criticism'
     addresses:
     - rf-long-term
     - rf-future
-    - rf-regulated
   rationale:
   - text: 'Present simplicity against future flexibility: reversibility decides it, deferring what is easily reversed
       and investing early in what calcifies (public API, database schema, wire format)'

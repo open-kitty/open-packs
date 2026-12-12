@@ -5,6 +5,7 @@
 # Gate step unchanged pending referral R-E3-1; no importance item that would contradict it.
 # Spec: charter claude/e1-applicable-environments@24ec4c3 i1-specification.md. Conditions are E3 derivations awaiting
 # author confirmation (no basis field on conditions in the spec; recorded here and in the PR body instead).
+# Contraindications (spec @f8fbf78 §1.4): author advice to avoid or adapt in named circumstances; never an adopter prohibition.
 id: avoid-gold-plating
 schema_version: '1.0'
 name: Avoid Gold Plating
@@ -106,8 +107,10 @@ considerations:
   - text: Unclear requirements, vaguely described or likely to change significantly in the short term
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
-  - id: rf-regulated
-    text: Safety-critical or highly regulated domains may need more upfront investment
+  contraindications:
+  - id: ci-regulated
+    text: 'Teams in safety-critical or highly regulated domains may need more upfront investment: adapt the heuristic
+      to match compliance or risk thresholds'
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism
   benefits:
@@ -137,13 +140,12 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation
     addresses:
     - dis-debt
-  - text: Guidelines on when to anticipate future needs; adapt the heuristic to compliance or risk thresholds
+  - text: Guidelines on when to anticipate future needs
     basis: source-stated
     ref: 'penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation; #Criticism'
     addresses:
     - rf-long-term
     - rf-future
-    - rf-regulated
   rationale:
   - text: 'Present simplicity against future flexibility: reversibility decides it, deferring what is easily reversed
       and investing early in what calcifies (public API, database schema, wire format)'
