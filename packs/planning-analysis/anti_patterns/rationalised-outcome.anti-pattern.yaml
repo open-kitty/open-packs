@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: rationalised-outcome
 title: Rationalised Outcome
-description: Deciding what the spike "proved" after the fact because no exit criteria were written in advance, turning an investigation into confirmation of a pre-held belief.
+description: 'Deciding what the spike "proved" after the fact because no exit criteria were written in advance, turning an investigation into confirmation of a pre-held belief. Procedure spike-timebox-policy, step "Define the exit criteria", gives the remedy: "Before starting, write down what observation will count as confirming the hypothesis, what will count as refuting it, and what will count as inconclusive. Exit criteria are set in advance so the outcome cannot be rationalised after the fact."'
 severity: severe
 bad_example: The caching spike's report says it "proved caching is the bottleneck", a claim chosen after the results came in.
