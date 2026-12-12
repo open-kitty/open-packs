@@ -197,3 +197,10 @@ The census below was taken at open-packs `main` after #390. Sixteen profiles car
 3. There is no framework facet in I-1. The framework lists move to profile prose, and twig survives only as a language on drupal-dries.
 
 The +0.5 day is in E1's plan.
+
+**Applied on open-packs `claude/e3-i1-representative-content` @eb28404, accepted by E1.** There are three further content calls:
+- (a) doctrine-daphne, researcher-robbie and curator-carla carry no medium condition, only prose;
+- (b) drupal-dries's `yaml` goes to prose, because a conjunction would make PHP-only Drupal work inapplicable;
+- (c) designer-dagmar takes no language condition. This corrects the census above: a designer is not confined to CSS and HTML.
+
+So 7 profiles carry a language condition and 9 carry prose only.
