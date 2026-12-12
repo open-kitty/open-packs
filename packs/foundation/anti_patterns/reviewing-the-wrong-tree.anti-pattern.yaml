@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: reviewing-the-wrong-tree
 title: Reviewing the wrong tree
-description: Dispatching a read-only delegate that cannot run `git` without putting the review target's diff in its prompt, so it reads whatever checkout is on disk (often `main`) and reports on code the change does not contain.
+description: 'Dispatching a read-only delegate that cannot run `git` without putting the review target''s diff in its prompt, so it reads whatever checkout is on disk (often `main`) and reports on code the change does not contain. Procedure adversarial-squad-deployment, step "Dispatch in parallel, profile-LOADED", gives the remedy: "When a delegate cannot run `git` (or an equivalent MCP tool), the orchestrator also puts the target''s diff in the prompt: the diff of the PR head or branch under review, not the working tree, which may be another checkout such as `main`."'
 severity: breaking
 bad_example: A read-only delegate gets only the PR's title and number in its prompt, reads the `main` checkout on disk, and approves code the PR never touched.
