@@ -53,7 +53,7 @@ collaboration:
 mode-defaults:
 - mode: implementation
   description: TDD-driven browser component development
-  use-case: Building new UI components, pages, and layouts with tests first
+  use-case: Building new UI components, pages, and layouts with tests first where that gives useful feedback
 - mode: accessibility-audit
   description: WCAG compliance review and remediation
   use-case: Validating a component or page meets WCAG 2.1 AA requirements; identifying and fixing violations
@@ -124,7 +124,7 @@ directive-references:
   rationale: Lint, type-check, unit, and e2e gates must pass before handoff
 - code: foundation::DIRECTIVE_034
   name: Test-First Development
-  rationale: Write accessibility and component tests before implementing the component where that gives useful feedback; the component ships with tests that detect its failure, and the PR reports the actual sequence
+  rationale: Write accessibility and component tests before implementing the component where that gives useful feedback; the component ships with tests that detect its failure, and the commit or PR reports the actual sequence
 - code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Every npm/yarn/pnpm dependency change (component libraries, build tooling) is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
