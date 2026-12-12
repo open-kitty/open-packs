@@ -1080,7 +1080,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **Six architecture anti-patterns name their remedy in the artifact** (open-packs content review 2026-12, §6.2 C
+- **Six architecture anti-patterns name their remedy in the artifact** (#372; open-packs content review 2026-12, §6.2 C
   and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
   edge `reason` from `paradigm:c4-incremental-detail-modeling`, and three in the steps of procedure
   `event-storming-discovery`. A reader of the files alone never saw them. Each `description` now ends with the
