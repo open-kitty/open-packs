@@ -1147,6 +1147,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
   enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
   criteria or enforcement changed.
+- **Test-first guidance now says when a test is the wrong evidence, and reaches the places it is needed**
+  (#389). Before, an agent could read DIRECTIVE_034 as asking for a new test on every refactor or documentation edit,
+  which produces change-detector tests. DIRECTIVE_034's scope excluded behavior-preserving refactors and documentation only by naming "refactoring that changes
+  observable output"; the upstream quickstart TDD directive implied it (TDD covers "all executable code", and "Tests
+  must remain green throughout refactoring"). The scope now says it outright: a refactor's evidence is
+  the green suite, a documentation change's is its own checks and review, and a test asserting a structure was
+  removed or a document contains its own text is a change detector. When unsure whether a change preserves behavior, 034's second integrity rule still applies.
+  - New relations: DIRECTIVE_034 and DISCIPLINED_REFACTORING `require` DIRECTIVE_056, so the
+    counterweight travels with them; DISCIPLINED_REFACTORING, DIRECTIVE_037 and DIRECTIVE_042 `suggest` the
+    non-vacuity tactic.
+  - New `testing` anti-patterns: `asserting-a-refactors-structural-change` and `self-confirming-documentation-test`,
+    rejected by `testing-principles`.
+  - No enforcement level, allowance or validation criterion changed.
+  - **Versions** (DIRECTIVE_018, minor; two ids added, none removed or renamed). The lockstep set moves 3.11.2 → 3.12.0 and
+    `built-in` 5.11.2 → 5.12.0 with its exact pins. **What to do:** nothing.
+
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no

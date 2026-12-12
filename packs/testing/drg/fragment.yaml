@@ -1,4 +1,12 @@
 nodes:
+- id: asserting-a-refactors-structural-change
+  kind: anti_patterns
+  title: Asserting a refactor's structural change
+  body_path: anti_patterns/asserting-a-refactors-structural-change.anti-pattern.yaml
+- id: self-confirming-documentation-test
+  kind: anti_patterns
+  title: Self-confirming documentation test
+  body_path: anti_patterns/self-confirming-documentation-test.anti-pattern.yaml
 - id: debugger-debbie
   kind: agent_profiles
   title: Debugger Debbie
@@ -688,6 +696,14 @@ edges:
   target: anti_pattern:exception-only-assertion
   relation: rejects
   reason: the styleguide mutation-aware-test-design names this anti-pattern
+- source: styleguide:testing-principles
+  target: anti_pattern:asserting-a-refactors-structural-change
+  relation: rejects
+  reason: A test that only restates a behaviour-preserving restructuring cannot catch a regression and fails on the next correct restructuring; the testing principles keep tests on behaviour.
+- source: styleguide:testing-principles
+  target: anti_pattern:self-confirming-documentation-test
+  relation: rejects
+  reason: A test that finds a document's own text in the document cannot fail while the page exists; the testing principles require a test that can fail when what it guards is wrong.
 - source: styleguide:testing-principles
   target: anti_pattern:fabricated-unrealistic-test-data
   relation: rejects
