@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: edb649d572835f566acacdca06cd4cd15a46e29f6721fb4c4301b6da48711050
+manifest_hash: 47cc547875fcf889cd96e17271a429e5613d0f8fe8340fc126354bb8db14540b
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -564,7 +564,7 @@ constituents:
 - kind: styleguide
   id: boring-code-review
   path: styleguides/boring-code-review.styleguide.yaml
-  content_hash: 76092363b227c0cc9efcbd91b1b8bfb0c8097867fe8ecbd81d89eea8c6a05bad
+  content_hash: 98c4a952935b20f85a9ef3fee5a677cd88d3af755bfc23ca7922157e8f1b2e29
 - kind: tactic
   id: adversarial-qa-handoff
   path: tactics/adversarial-qa-handoff.tactic.yaml
@@ -648,7 +648,7 @@ constituents:
 - kind: tactic
   id: avoid-gold-plating
   path: tactics/avoid-gold-plating.tactic.yaml
-  content_hash: 502065fd99a6d5aeee2badfe18ecff387316e98bc39d0a3e6d1344482aeb9521
+  content_hash: 92134c4f9a330874552df1ed323fab9be97c7d59a410786dcb8a2bb2246012fe
 - kind: tactic
   id: build-identity-stamp-verify-guard
   path: tactics/build-identity-stamp-verify-guard.tactic.yaml
@@ -692,7 +692,7 @@ constituents:
 - kind: tactic
   id: easy-to-change
   path: tactics/easy-to-change.tactic.yaml
-  content_hash: 0854130fe3b4e8e342d04f2d4053f32e44167ac92f38fbc760bb94ff14152018
+  content_hash: be62427cd5e9e3a002912dcbc0337e407bc1e06484c4cc2768bcae81186a13b8
 - kind: tactic
   id: eisenhower-prioritisation
   path: tactics/eisenhower-prioritisation.tactic.yaml
