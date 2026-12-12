@@ -27,7 +27,7 @@ On demand, outside the step sequence: at mission terminus, or when the operator 
 
 - The mission's own artifacts: `spec.md`, `gap-analysis.md`, `plan.md`, `audit-report.md`, `release.md` and the generated docs.
 - The mission's event log, `kitty-specs/<mission>/status.events.jsonl`: transitions, rejections, blocked steps and decisions.
-- The governance context the mission actually loaded (`spec-kitty charter context --action retrospect --json`).
+- The governance context the mission actually loaded (from your Charter; with Spec Kitty: `spec-kitty charter context --action retrospect --json`).
 
 ## What to Do
 

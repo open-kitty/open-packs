@@ -103,7 +103,7 @@ Before asking planning questions or generating artifacts, you must make the bran
 
 ## Charter Context Bootstrap (required)
 
-Before planning interrogation, load charter context for this action:
+Before planning interrogation, load the guidance for this action from your Charter. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action plan --json
@@ -256,7 +256,7 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
 
 - **Security checks**: Reference `DIRECTIVE_051` and the `supply-chain-install-safety` tactic. Planning output (Technical Context and/or `research.md`) must surface a result for every control the directive names for any dependency decision - this mirrors the `supply-chain-security-check` substep of the `plan` step. Use the matching ecosystem toolguide for the exact commands.
 - **Evidence**: an unexamined default is a gap in the plan, not a pass. Silence is not compliance.
-- **Adversarial evidence (mandatory for plan/research)**: When a security-impacting dependency decision is made, run (or explicitly document deferral of) an adversarial-squad challenge pass before claiming plan readiness, per the `adversarial-squad-deployment` procedure. Record each contested finding's disposition in `research.md` per that procedure's findings-disposition contract (load it with `spec-kitty charter context --include procedure:adversarial-squad-deployment`). No contested finding may be silently dropped.
+- **Adversarial evidence (mandatory for plan/research)**: When a security-impacting dependency decision is made, run (or explicitly document deferral of) an adversarial-squad challenge pass before claiming plan readiness, per the `adversarial-squad-deployment` procedure. Record each contested finding's disposition in `research.md` per that procedure's findings-disposition contract (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include procedure:adversarial-squad-deployment`). No contested finding may be silently dropped.
 
 ## Outline
 

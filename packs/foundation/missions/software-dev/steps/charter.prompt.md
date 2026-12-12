@@ -271,7 +271,7 @@ Do not preload all action contexts here.
 The next real workflow action will load its own context automatically.
 
 If you need to inspect one action manually for debugging, query a single action
-without consuming first-load state:
+without consuming first-load state. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action specify --json --no-mark-loaded

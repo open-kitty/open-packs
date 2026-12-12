@@ -1095,6 +1095,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     and `built-in` 5.10.4 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
     **What to do:** nothing.
+
+- **Mission step prompts ask the Charter for guidance instead of naming one consumer's command** (#392;
+  see charter #719). 29 step prompts and guidelines and one template in the
+  `foundation`, `qa`, `writing` and `cave-kitty` missions told the agent to run `spec-kitty charter context`. They
+  now say what to load ("Load the step's governance for this action from your Charter", "fetch it from your Charter")
+  and keep the Spec Kitty command as the example ("with Spec Kitty: `…`"), so an organisation consuming Charter
+  without Spec Kitty reads how to load guidance in terms it can follow; workflow commands only Spec Kitty provides
+  (such as `--mission <handle>` or `retrospect create`) are unchanged. The fetch-command lists of the implement and review prompts say
+  they are shown in Spec Kitty's form. The `internal` pack (Spec Kitty's own) and pack READMEs keep the command;
+  the mission types' `command:` fields (plan, research, software-dev, qa, documentation) are workflow definitions and
+  are left unchanged. No guidance, obligation or step changed.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.12.0 → 3.12.1
+    and `built-in` 5.12.0 → 5.12.1 with its exact pins. **What to do:** nothing.
+
 - **Small changes no longer have to pass a 5-of-7 permission gate before adding structure** (#390).
   avoid-gold-plating's evidence checklist is a prompt for judgement again, scoped to architectural changes. The seven questions come from the
   quickstart doctrine's Locality of Change directive, which read "Use this checklist before proposing architectural

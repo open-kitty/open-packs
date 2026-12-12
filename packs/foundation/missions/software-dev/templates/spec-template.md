@@ -97,8 +97,8 @@
      `[evidenced-by-run]`).
   6) The label set and the three non-vacuity rules (same-fixture positive control,
      half-by-half proof for compound fixes, production-path non-vacuity) are defined
-     once, in tactic `acceptance-criteria-non-vacuity` -- fetch it with
-     `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`.
+     once, in tactic `acceptance-criteria-non-vacuity` -- fetch it from your Charter (with Spec Kitty:
+     `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`).
      Do not redefine the labels here; this comment only points to that tactic.
   7) A label never goes inside or before the ID cell, and never inline on an FR
      bullet/heading -- it is a trailing column (or success-criterion suffix) only.

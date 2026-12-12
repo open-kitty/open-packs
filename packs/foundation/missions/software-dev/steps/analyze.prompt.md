@@ -137,7 +137,7 @@ Classify the result in this order; the first case that matches wins.
 
 ### 2b. Review Every WP Prompt
 
-Apply tactic `wp-prompt-readiness-review` (fetch: `spec-kitty charter context --include tactic:wp-prompt-readiness-review`) to every `tasks/WP*.md`. Read-only: never edit a WP prompt. In one line each, it checks:
+Apply tactic `wp-prompt-readiness-review` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:wp-prompt-readiness-review`) to every `tasks/WP*.md`. Read-only: never edit a WP prompt. In one line each, it checks:
 
 - pairing both ways between `tasks.md` and the WP prompt files;
 - each prompt against the WP prompt template **as resolved for this Mission**, naming gaps as the template names them (never from a list kept here);
@@ -198,7 +198,7 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 
 #### G. Requirement Quality and Scenario Audit
 
-Apply tactic `requirement-quality-ears` (fetch: `spec-kitty charter context --include tactic:requirement-quality-ears`). Pass B reports vague adjectives and placeholders; a `Q` finding covers only the properties B did not report, and cites the B id when both apply to one requirement. In one line each:
+Apply tactic `requirement-quality-ears` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:requirement-quality-ears`). Pass B reports vague adjectives and placeholders; a `Q` finding covers only the properties B did not report, and cites the B id when both apply to one requirement. In one line each:
 
 - each requirement is testable, solution-free, unambiguous, consistent and complete (category `requirement-quality`);
 - behavioural requirements read against the EARS patterns as a lens, not a template, and state a response an actor or a test can observe (category `requirement-quality`);
@@ -208,7 +208,7 @@ Apply tactic `requirement-quality-ears` (fetch: `spec-kitty charter context --in
 
 #### H. Intent & Planning-Artifact Consistency
 
-Apply tactic `planning-corpus-consistency` (fetch: `spec-kitty charter context --include tactic:planning-corpus-consistency`) to the planning artifacts and creation intent loaded in step 2. Category `planning-artifact`. In one line each:
+Apply tactic `planning-corpus-consistency` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:planning-corpus-consistency`) to the planning artifacts and creation intent loaded in step 2. Category `planning-artifact`. In one line each:
 
 - each research, plan or recorded (`decisions/`) decision, and each deferred-decision marker, is implemented by a task or WP, explicitly deferred, or flagged; one implemented the other way is a contradiction;
 - data-model entities, invariants and state transitions, contract operations and quickstart scenarios agree with the spec and are built or covered by a task or WP;
@@ -220,7 +220,7 @@ Evidence for an `X` finding sits in a planning artifact, a `plan.md` or recorded
 
 #### J. Product Coherence
 
-Apply tactic `product-coherence-review` (fetch: `spec-kitty charter context --include tactic:product-coherence-review`). Category `product-coherence`. Every finding starts with `Inferred:` and is MEDIUM or LOW; it never blocks the verdict. Review against the creation intent:
+Apply tactic `product-coherence-review` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:product-coherence-review`). Category `product-coherence`. Every finding starts with `Inferred:` and is MEDIUM or LOW; it never blocks the verdict. Review against the creation intent:
 
 - intent drift; the MVP slice named in tasks.md (an MVP Scope note or any heading containing MVP; none: "MVP unclear") - never define MVP here;
 - whether the first WPs deliver a vertical slice or only scaffolding (setup or foundation WPs the MVP slice directly needs are not scaffolding; flag only layers beyond what the first story consumes); overbuild beyond the stated need (work mapped to nothing is pass E's `C` finding and mapped-but-ungrounded work is an `X` finding: cite it);
