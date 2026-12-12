@@ -15,7 +15,7 @@ steps:
     Verify that dependencies point from volatile modules toward stable ones, not the reverse. Unstable code depending on stable abstractions is healthy; stable core code depending on volatile plugins is fragile.
 - title: Assess abstraction debt
   description: |
-    Ask: "Is this abstraction solving a problem that exists now, or one that might never happen?" Flag abstractions that increase indirection without reducing a real, observed change cost. Over-engineering in the name of flexibility is as harmful as hardcoding. Apply avoid-gold-plating's evidence-gate checklist (5+ of 7 checks, including 3+ real instances of failure) as the single owned threshold for accepting the abstraction; do not restate a second, competing bar here.
+    Ask: "Is this abstraction solving a problem that exists now, or one that might never happen?" Flag abstractions that increase indirection without reducing a real, observed change cost. Over-engineering in the name of flexibility is as harmful as hardcoding. For an architectural abstraction, reflect with avoid-gold-plating's evidence checklist rather than restating a second checklist here.
 - title: Verify safety net coverage
   description: |
     Confirm that characterising tests exist around the seams most likely to be touched by future changes. Without fast-feedback tests, even modular code silently breaks when extended.

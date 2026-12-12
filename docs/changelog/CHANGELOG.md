@@ -1095,6 +1095,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     and `built-in` 5.10.4 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
     **What to do:** nothing.
+- **Small changes no longer have to pass a 5-of-7 permission gate before adding structure** (#390).
+  avoid-gold-plating's evidence checklist is a prompt for judgement again, scoped to architectural changes. The seven questions come from the
+  quickstart doctrine's Locality of Change directive, which read "Use this checklist before proposing architectural
+  changes … If 5+ boxes cannot be checked, pause and reassess the problem framing". On the way to this pack the
+  checklist had become a permission gate ("Proceed with the added complexity only if 5+ of these 7 apply", "Apply
+  this gate to small additions too") that easy-to-change and boring-code-review cited as "the single owned threshold".
+  The tactic step now takes back the upstream register, scope and rationale ("Don't add complexity to solve problems
+  that don't exist"); recording follows DIRECTIVE_003 for material decisions. easy-to-change, boring-code-review
+  and the deepening-opportunity-assessment relation point to it as a reflection, and they stop calling it the
+  "evidence-gate checklist", a name too close to the foundation glossary's *Evidence gate* (the commands that turn a
+  Mission's status into a durable verdict). Question (6) asks whether the pattern is left to emerge, so that every
+  question reads with "yes" as the good answer, as the upstream "Emergence Respected" label intends.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.11.1 → 3.11.2
+    and `built-in` 5.11.1 → 5.11.2 with its exact pins. **What to do:** nothing.
 
 - **Agents no longer stop for a confirmation exchange that DIRECTIVE_032 never needed** (#391). Before, Conceptual
   Alignment told an agent to confirm every key term with the requester and gave no case where it could go ahead.
