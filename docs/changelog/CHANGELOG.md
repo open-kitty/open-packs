@@ -1080,7 +1080,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **Test-first reads as a default, not an absolute** (follow-up to #365). `DIRECTIVE_034`'s intent now
+- **Test-first reads as a default, not an absolute** (#367; follow-up to #365). `DIRECTIVE_034`'s intent now
   opens with what its rules already said under `DIRECTIVE_056`: test-first is the default practice where
   it gives useful feedback, design discovery or defect reproduction, and the commit or PR reports the
   development sequence as it actually happened. Its rules do not change. The agent profiles that still
@@ -1090,8 +1090,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `DIRECTIVE_046`'s intent likewise opens by requiring the PR to state the review's actual
   independence (who ran it and what it was independent of), rather than calling it independent
   unqualified; its rules are unchanged.
-  - **Versions** (DIRECTIVE_018, minor; no id removed or renamed). The lockstep set moves 3.10.0 → 3.11.0
-    and `built-in` 5.10.0 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
+  - **Versions** (DIRECTIVE_018, minor; no id removed or renamed). The lockstep set moves 3.10.2 → 3.11.0
+    and `built-in` 5.10.2 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
     **What to do:** nothing.
 
