@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9d31225525f33a7b5aa6442ddd69ae00c2109af437094ba39b5b1bc3aa3eaac3
+manifest_hash: 1e60690ce17cfd914f6ad8efc37bf96e1ba016527b83ea1020260d79c5aaea0d
 constituents:
 - kind: agent_profile
   id: architect-alphonso
@@ -20,11 +20,11 @@ constituents:
 - kind: anti_pattern
   id: big-upfront-design
   path: anti_patterns/big-upfront-design.anti-pattern.yaml
-  content_hash: bbdd7953b855dd435619140b19d51e118a2f2118a3732506b8b132ac03c92cc6
+  content_hash: 4ab7b347a527227c37e84b73e71825bed04980742dc17431c6f3b33420f91d11
 - kind: anti_pattern
   id: code-is-the-documentation
   path: anti_patterns/code-is-the-documentation.anti-pattern.yaml
-  content_hash: b6601ba6c7b087d279841417ec91567c5901ed73f32b14d5befdc5f6b4774ab5
+  content_hash: 445af600dd039dc95f9c47f5988eb3247527bc0457238441c64e0b28fbfced39
 - kind: anti_pattern
   id: database-driven-design
   path: anti_patterns/database-driven-design.anti-pattern.yaml
@@ -36,19 +36,19 @@ constituents:
 - kind: anti_pattern
   id: no-domain-expert-validation
   path: anti_patterns/no-domain-expert-validation.anti-pattern.yaml
-  content_hash: 8eb5977a09122662468bca8f03bfbbeb7bb96f173bac9df6876585e280708ba6
+  content_hash: c0d6d6637468d00a2dda3f9c7d92782fb9af58c4e07b70a8a221bd6b21c04f58
 - kind: anti_pattern
   id: premature-structure
   path: anti_patterns/premature-structure.anti-pattern.yaml
-  content_hash: 930a17a75fe4ce8fd20cf7caf6fe915d3474b576064bb2ddcfa2fad1912fd3e0
+  content_hash: 36252dbdfac66441c72c3c4d450188ce6f0e9895d727d81e55e9841061a0bc0d
 - kind: anti_pattern
   id: scope-creep
   path: anti_patterns/scope-creep.anti-pattern.yaml
-  content_hash: 5b90cd96306212e27f5524a367a49216c81dc3dbfaf73059be432871b0e1dd4c
+  content_hash: 17f73b469f45e615dba6081b87587666196a27cec34afbfdc734209ec7f42eb9
 - kind: anti_pattern
   id: single-diagram-architecture
   path: anti_patterns/single-diagram-architecture.anti-pattern.yaml
-  content_hash: d85d20043a64750e75ca1f577c6add307fe2627d1cf37b8322bfd512c067fbd9
+  content_hash: 5be6ace98405af397df002e7a6576dda5fae903f6c89c5ebc4a805a1ae7756db
 - kind: anti_pattern
   id: solution-mode
   path: anti_patterns/solution-mode.anti-pattern.yaml

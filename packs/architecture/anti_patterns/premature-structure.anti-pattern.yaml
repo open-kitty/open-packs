@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: premature-structure
 title: Premature structure
-description: Jumping to aggregate design before completing event discovery, missing events that reveal important domain behaviour.
+description: 'Jumping to aggregate design before completing event discovery, missing events that reveal important domain behaviour. Procedure event-storming-discovery, step "Validate event completeness with domain expert" (on_failure), gives the remedy: "Do not proceed to aggregate design with an unvalidated event set."'
 severity: severe
 bad_example: After twenty sticky notes the group starts drawing Order and Customer aggregates, and the refund and chargeback events are never found.

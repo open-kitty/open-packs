@@ -7,7 +7,7 @@ description: "Work package task list template for mission implementation"
 **Inputs**: Design documents from `/kitty-specs/[###-mission-name]/`
 **Prerequisites**: plan.md (required), spec.md (user stories), research.md, data-model.md, contracts/, quickstart.md
 
-**Tests**: Only include explicit testing work when stakeholders request it.
+**Tests**: Include the test work DIRECTIVE_034 owes. Behaviour with a lasting regression risk gets a test shown to detect its failure, and configuration or glue work without that risk gets run or gate evidence (security or permission configuration is never glue). Plan it in the work package that builds the behaviour. Add further testing work only when stakeholders request it.
 
 **Organization**: Fine-grained subtasks (`Txxx`) roll up into work packages (`WPxx`). Each work package must be independently deliverable and testable.
 
@@ -115,7 +115,7 @@ T017 Add story-specific logging and metrics
 
 ### Implementation Notes
 
-- Enumerate the workflow (tests first if required, then models -> services -> endpoints).
+- Enumerate the workflow (tests first where they give useful feedback, design discovery or defect reproduction (DIRECTIVE_034), then models -> services -> endpoints).
 
 ### Parallel Opportunities
 

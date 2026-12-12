@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 92ff98e05f948012c4e3a3c7daaaa98412f6ee89c6a7a0b28edf2ab8e50fe308
+manifest_hash: 0b9acbeffda7c3fee9801573add867fc89a5984f02ca578644dd3e307b0defc2
 constituents:
 - kind: agent_profile
   id: go-gwen
   path: agent_profiles/go-gwen.agent.yaml
-  content_hash: 1c733dd75756fc5786fbfe1a432e14cbe094a87de9418a3ab68535ba74bbce09
+  content_hash: 0e3bed8799016c3878d8c1b65d6c68c7c4cd48c022d3d6501b7a740ccf2be25e
 - kind: anti_pattern
   id: backward-goto-and-fall-through-flow
   path: anti_patterns/backward-goto-and-fall-through-flow.anti-pattern.yaml

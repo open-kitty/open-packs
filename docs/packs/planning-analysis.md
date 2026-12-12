@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/planning-analysis`
 - **Pack level:** `built-in`
-- **Declared version:** `3.10.0`
-- **Content checksum (sha256):** `11e0df107aee03a6462dbca9eb32a34900c743e43c118f28adf2c6959b2e5778`
+- **Declared version:** `3.11.0`
+- **Content checksum (sha256):** `6cd3f6b66c83411796a276c1c806d2d812779721349c17ff9e63a2fc84da729f`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Planning, research and brownfield analysis: the planner and researcher profiles, the retrospective facilitator, situational assessment, legacy triage, spikes and the planning templates.
 
-**Depends on:** [`architecture`](architecture.md) `==3.10.0`, [`foundation`](foundation.md) `==3.10.0`
+**Depends on:** [`architecture`](architecture.md) `==3.11.0`, [`foundation`](foundation.md) `==3.11.0`
 
 ## Artifact inventory
 
