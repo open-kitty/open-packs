@@ -115,3 +115,35 @@ All of these are within E3's remit. None changes force.
 **Open for E4.** Whether the "prevails" relationship of DIRECTIVE_056 should be a relation at all,
 for example a meta relation over a family of practices, rather than prose. This is a relationship
 grammar question (K4 §10 item 1), not E3's to decide.
+
+## 5. Additions from E4 (charter `claude/e4-values-creeds@2e5b233`)
+
+**How DIRECTIVE_034 reaches documentation work.** In a local charter build (`914d0e6`, with
+open-packs `8cdc2ea`), DIRECTIVE_034 is served in `documentation/generate` and
+`documentation/design` with `appliesThrough: project`:
+- the path is DIRECTIVE_041, which is project-wide (no action or mission-type scope) and
+  `requires` DIRECTIVE_034;
+- three project-wide tactics also `suggest` DIRECTIVE_034: `bdd-scenario-formulation`,
+  `test-minimisation` and `work-package-completion-validation`.
+
+E3 response: the I-1 staged set now also conditions DIRECTIVE_041 on activity implementation or
+review, which encodes its own scope ("all test code"). That stops the reach instead of only
+marking DIRECTIVE_034 inapplicable when it arrives.
+
+**Precedence of DIRECTIVE_056.** E4's answer to the open question in §4: "prevails" is precedence
+on conflict, which is the adopter's governance, so it stays prose. Salience is solved with
+existing relations instead. PR #389 accordingly uses DIRECTIVE_034 `refines` DIRECTIVE_056 and
+DISCIPLINED_REFACTORING `requires` DIRECTIVE_056. `suggests` does not raise salience in the action
+context; E4 refers that mismatch as P-2.
+
+**Existing capital that is inconsistently expressed.** The paradigm `tests-as-scaffold-not-friction`
+links to DIRECTIVE_041 and DIRECTIVE_054 only in its prose summary. A comparable paradigm,
+`trunk-based`, uses `requires` relations. The philosophy is present, but the paradigm does not
+carry its directives along.
+
+**Procedure title, outcome intent.** DIRECTIVE_034 is titled "Test-First Development", a
+procedure, while its intent is mostly about an outcome: "Behavior a future edit could break
+unnoticed ships with a test that detects that break, whatever order it was written in". A single
+`enforcement: required` covers both, so an adopter cannot hold the outcome binding and leave the
+procedure as advice. This is an input to D-C (outcome obligations against procedure obligations).
+It is not a content change E3 makes.

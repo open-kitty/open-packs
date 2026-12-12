@@ -14,7 +14,7 @@ branch, as a PR, once the Charter schema exists and open-packs' `charter.lock.ya
 it. Field names follow E1's candidate shape (design §4) and rulings D7 and D10, and are expected
 to change with the schema.
 
-## The six artefacts (five plus DIRECTIVE_034)
+## The seven artefacts (five plus DIRECTIVE_034 and DIRECTIVE_041)
 
 | File | Released artefact | Added |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ to change with the schema.
 | `easy-to-change.tactic.yaml` | foundation tactic | `applicability` (design, design-review, review); considerations: 5 enabling, 4 resisting, 2 benefits, 2 disadvantages, 1 mitigation, 1 qualification, 1 alternative. |
 | `050-credential-handling-discipline.directive.yaml` | foundation directive | `explicit_allowances: {none_declared: {note}}` (D10). **No `applicability`**: a content decision, because the obligation scopes itself. Force is unchanged (`required`). |
 | `034-test-first-development.directive.yaml` | foundation directive | `applicability` (implementation, review) only. It encodes the existing scope prose, so it is a D1 example: inapplicable while drafting or analysing, which is not an exemption. When the activity is unstated it reads "binding if applicable". Agreed with E1 as the sixth artefact. |
+| `041-tests-as-scaffold-not-friction.directive.yaml` | foundation directive | `applicability` (implementation, review) only. E4 observed that DIRECTIVE_041 is project-wide and `requires` DIRECTIVE_034, carrying 034 into documentation actions; conditioning 034 alone would list it there as inapplicable rather than stop the reach. 041's own scope is "all test code", which is written and reviewed in those activities. |
 | `047-audience-oriented-writing.directive.yaml` | writing directive | `applicability` (medium is human-facing text, activity is drafting or revision); considerations: 4 enabling, 3 resisting, 2 benefits, 4 disadvantages, 3 mitigations, 2 qualifications (1 derived). Force is unchanged (`advisory`). The R-E3-4 rewording is **not** included. |
 
 **What "add-only" means here.** Every existing field keeps its released value. New keys are added,
