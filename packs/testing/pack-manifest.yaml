@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 94969b0806e441e3c0576fe794fd24cb5af2f0ac47f776678073bebb1d33b40f
+manifest_hash: 55226f352701f21166b4542cb2b261ddaec51cb117146ad4653672f0adeba9e1
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -180,7 +180,7 @@ constituents:
 - kind: procedure
   id: test-first-bug-fixing
   path: procedures/test-first-bug-fixing.procedure.yaml
-  content_hash: 60b5e59ea02300f820f9c2a271915fbb03c4737249db5f1b1b1c5066c40efed2
+  content_hash: 703aeb69fa7db848a65a7ba78635d8eb8b08dfb27c778e16950b82fad692336f
 - kind: styleguide
   id: given-when-then-authoring
   path: styleguides/given-when-then-authoring.styleguide.yaml
@@ -204,7 +204,7 @@ constituents:
 - kind: tactic
   id: atdd-adversarial-acceptance
   path: tactics/testing/atdd-adversarial-acceptance.tactic.yaml
-  content_hash: aaf3f71ed6397f2488550a9173f58c99c8de71512588bcf87261f5586e147446
+  content_hash: 7fdec8393f41bf48befc4f15b5ec49addbad29897d93c23e2a3c7f15d94e081d
 - kind: tactic
   id: bdd-scenario-formulation
   path: tactics/testing/bdd-scenario-formulation.tactic.yaml
