@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 1e60690ce17cfd914f6ad8efc37bf96e1ba016527b83ea1020260d79c5aaea0d
+manifest_hash: 9d3bc0bfe22fb30f497e06479e7dc940963182af86247a971895a66fcc19b59d
 constituents:
 - kind: agent_profile
   id: architect-alphonso
   path: agent_profiles/architect-alphonso.agent.yaml
-  content_hash: 1a387683e9acad82a9b27d0f57ad8b371072951c70423f21b46ade8eff868dae
+  content_hash: 85d1b9a3b2206c1d70c604a9a5c0801fa2dc0ed7ff1d6b565b28569f22a1ac5a
 - kind: agent_profile
   id: paula-patterns
   path: agent_profiles/paula-patterns.agent.yaml
