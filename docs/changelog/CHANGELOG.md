@@ -1183,6 +1183,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
   enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
   criteria or enforcement changed.
+- **Quadruple-A states its relation to the published practice and restores clean-up; DIRECTIVE_047 states
+  importance instead of force** (Operation Enlightened Kitty E3; findings R-E3-2 and R-E3-4, settled within remit).
+  - `testing` styleguide `quadruple-a-test-format`: a principle names the published Quadruple-A (Pragmatic
+    Penguin Patterns: Arrange, Act, Assert, After) and how this styleguide differs (the assumption check is a
+    phase), and a pattern restores cleaning up what the test dirtied, which the published After phase carried.
+    The four phases this styleguide names are unchanged.
+  - `writing` directive DIRECTIVE_047: the integrity rule "incomplete, not merely stylistically weak" claimed
+    more force than the directive's `advisory` default (ADR 2026-11-18-1: prose never restates force); it now
+    states why naming the audience matters. The enforcement default is unchanged.
 - **18 internal anti-patterns quote their remedy from the procedure that names them** (#385; open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`

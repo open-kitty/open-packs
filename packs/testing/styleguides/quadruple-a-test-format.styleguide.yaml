@@ -5,6 +5,8 @@ scope: testing
 principles:
 - name: A test has four phases
   description: 'A test has four phases: Arrange, Assumption checks, Act, Assert. Naming them turns a test into the canonical skeleton for pinning ONE behaviour. The skeleton and a review checklist live in the quad-a-test-structure asset.'
+- name: The fourth A differs from the published practice
+  description: The published Quadruple-A practice (Pragmatic Penguin Patterns) is Arrange, Act, Assert, After. This styleguide makes the assumption check a phase and keeps After as the clean-up pattern below.
 - name: Arrange phase
   description: 'Arrange: set up the system in the desired state to commence the test — construct the objects, load the fixtures, and put collaborators into the precondition the behaviour under test requires.'
 - name: Assumption checks
@@ -59,4 +61,22 @@ patterns:
 - name: Assumption checks
   description: |
     Assumption checks: verify the system is in the pre-condition state before acting, so a wrong fixture fails loudly here instead of masquerading as a failure of the behaviour under test. The assumption check MAY PRECEDE Arrange when the system's default state already IS the precondition — you assert the starting state first, then (if needed) arrange further — so the phase is about position in intent, not a rigid line order.
+- name: Clean Up What the Test Dirtied
+  description: |
+    After the assertion, undo what the test changed outside itself: remove temporary files, reset clocks, release resources and restore shared fixtures, so other tests run in a predictable state. Prefer a fixture or framework teardown that always runs, even when the assertion fails. A test that leaks state can pass alone and fail in a suite, or make a later test pass for the wrong reason.
+  bad_example: |
+    def test_writes_report(tmp_path, monkeypatch):
+        monkeypatch.setenv("REPORT_DIR", "/tmp/shared-reports")
+        report.write(Report(id=1))
+        assert Path("/tmp/shared-reports/1.json").exists()
+        # leaves /tmp/shared-reports/1.json behind for every later test
+  good_example: |
+    def test_writes_report(tmp_path, monkeypatch):
+        # Arrange — an isolated directory the framework removes afterwards
+        monkeypatch.setenv("REPORT_DIR", str(tmp_path))
+        # Act
+        report.write(Report(id=1))
+        # Assert
+        assert (tmp_path / "1.json").exists()
+        # After — tmp_path and the environment variable are cleaned up by pytest, even on failure
 quality_test: Can a reader name the precondition (Arrange + Assumption check), the single trigger (Act), and the expected effect (Assert) of this test at a glance, and would a wrong fixture fail at the assumption check rather than masquerade as a behaviour failure?
