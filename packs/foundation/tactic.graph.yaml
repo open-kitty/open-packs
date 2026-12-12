@@ -223,7 +223,7 @@ edges:
 - source: tactic:avoid-gold-plating
   target: directive:RECONCILE_CHANGE_SCOPE_TENSIONS
   relation: suggests
-  when: Once this tactic's evidence gate accepts an added complexity, the SIZE of the resulting change is a separate scope decision reconciled through this directive.
+  when: Once reflection with this tactic's evidence checklist supports an added complexity, the SIZE of the resulting change is a separate scope decision reconciled through this directive.
 - source: tactic:avoid-gold-plating
   target: tactic:easy-to-change
   relation: suggests
@@ -259,7 +259,7 @@ edges:
 - source: tactic:deepening-opportunity-assessment
   target: tactic:avoid-gold-plating
   relation: suggests
-  when: Use its evidence-gate checklist to require evidence that the added structure solves an observed, real problem.
+  when: Use its evidence checklist to reflect on whether the added structure solves an observed, real problem.
 - source: tactic:deepening-opportunity-assessment
   target: tactic:easy-to-change
   relation: suggests
