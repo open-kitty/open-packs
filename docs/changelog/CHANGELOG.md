@@ -1080,6 +1080,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **12 foundation anti-patterns quote their remedy from the procedure that names them** (#381; open-packs
+  content review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
 - **8 planning-analysis anti-patterns quote their remedy from the procedure that names them** (#380; open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
