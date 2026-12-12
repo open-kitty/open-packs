@@ -189,4 +189,4 @@ The census below was taken at open-packs `main` after #390. Sixteen profiles car
   - 3 markdown/yaml profiles gain a medium condition, or none;
   - 5 generalists lose their lists into prose or drop them.
 - The `specialization-context.languages` and `.frameworks` keys are removed.
-- **Estimate:** about half a day on top of the language lift, so I-1 moves from about 2.5 to about 3 days. A framework facet, if wanted, adds about a quarter of a day more.
+- **Estimate:** about half a day on top of whatever the language lift is already counted at. A framework facet, if wanted, adds about a quarter of a day more.
