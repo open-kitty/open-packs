@@ -1080,7 +1080,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **`mock-owned-logic-to-pin-a-call-contract` names its remedy** (open-packs content review 2026-12, §6.2 C). The
+- **`mock-owned-logic-to-pin-a-call-contract` names its remedy** (#376; open-packs content review 2026-12, §6.2 C). The
   remedy was only in the `rejects` edge `reason` from procedure `unfake-an-over-mocked-test`
   (`packs/foundation/procedure.graph.yaml`). It is now appended to the anti-pattern's `description` in the edge's
   words, with "The procedure" replaced by the procedure's id. No severity, edge or obligation changed.
