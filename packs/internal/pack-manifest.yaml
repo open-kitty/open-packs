@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4f499622a7605a5416f0c39b440829f675417e4fdcb610b8abe907b3f9da44c7
+manifest_hash: 5bf487bf576023f70474b9afa17945e1d61aaea29341f24bc97dbe9cf4484054
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -12,7 +12,7 @@ constituents:
 - kind: anti_pattern
   id: arming-auto-merge-before-the-fix-is-complete
   path: anti_patterns/arming-auto-merge-before-the-fix-is-complete.anti-pattern.yaml
-  content_hash: c3961c8bfd470c921b1169b09bb25176e183ae721ddb3e52987f7caa6a5ed7f7
+  content_hash: 47dea23998acbd80af960a68a7e3a969bef51561946b6340021ae4adc06ed838
 - kind: anti_pattern
   id: catch-all-root
   path: anti_patterns/catch-all-root.anti-pattern.yaml
@@ -104,7 +104,7 @@ constituents:
 - kind: anti_pattern
   id: keyword-only-triage
   path: anti_patterns/keyword-only-triage.anti-pattern.yaml
-  content_hash: 17da88c1703ddbde380603a0310b3cb34fc6addb8440a08b2908fa823f28844d
+  content_hash: a371de7a1a4c39758f1c10369ab4b15cf3d2378b4c0271c65855e3694a6e4e84
 - kind: anti_pattern
   id: landing-a-draft-pr-without-asking
   path: anti_patterns/landing-a-draft-pr-without-asking.anti-pattern.yaml
@@ -196,7 +196,7 @@ constituents:
 - kind: anti_pattern
   id: tests-for-the-sake-of-tests
   path: anti_patterns/tests-for-the-sake-of-tests.anti-pattern.yaml
-  content_hash: 189d401daded7c42d18abdeb7341d02172913c18222d045a779906bc1f8e5a73
+  content_hash: 9357295519d430640b976773b3bf8f676a7813fab8be625c798305d52a06959a
 - kind: anti_pattern
   id: touching-workflow-state-leases
   path: anti_patterns/touching-workflow-state-leases.anti-pattern.yaml
