@@ -1149,6 +1149,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The TDD and ATDD tactics state the medium they pertain to** (Open Book C, from E8's practical-use run).
+  - `tdd-red-green-refactor` pertains to source code. Its red-green cycle drives production code; quickstart
+    017 scopes it to executable code; and configuration and glue take `DIRECTIVE_034`'s evidence rule instead.
+  - `acceptance-test-first` pertains to source code and machine output, as `DIRECTIVE_034` does. Its own step
+    covers configuration and glue work through `[evidenced-by-run]`.
+
+  Both are a boundary of the practice, not a typical application (the #394 principle): neither can be applied
+  to prose. Until now they were served unconditioned on prose undertakings. No step, relation or force changed.
+
 - **Recovered source guidance, recorded without changing force** (Open Book workstream B).
   - `DIRECTIVE_047` adds two mitigations stated by its upstream directive, quickstart 022: split a document
     whose reader groups diverge too far, and signpost the sections of a multi-persona document.
