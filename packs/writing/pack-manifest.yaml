@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: b755e2ff9ea9dc761c9ace140e956bda86db4a35b7b25ec76030f92a94560382
+manifest_hash: 18218c8901f1652434a74925641ce02c29935b91594d53a3cf56e5e703356dc6
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -216,7 +216,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_047
   path: directives/047-audience-oriented-writing.directive.yaml
-  content_hash: 09fd39445badf133ed75017b5a04445bcdd7863d46b147f4cf93302ad19c5199
+  content_hash: 4ffd90b9d94497c00c41c22e4338220284a0d9af065583456c5fde496d8911ef
 - kind: directive
   id: ACTION_ITEM_ATTRIBUTION
   path: directives/action-item-attribution.directive.yaml

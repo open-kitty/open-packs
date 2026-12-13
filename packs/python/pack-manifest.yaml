@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1b49e25f324d67b7af6ba230ad20f6cf0f16e2da6fa441df6e43296045d12efe
+manifest_hash: d2f0f60d3c2cf8443eee7aa5842095ccb310016a9c1ac54c771245175421d7b6
 constituents:
 - kind: agent_profile
   id: python-pedro
@@ -36,4 +36,4 @@ constituents:
 - kind: toolguide
   id: python-supply-chain
   path: toolguides/python-supply-chain.toolguide.yaml
-  content_hash: 1b348996e59cae04af14131efb5325a8b77212663b10de7b5328a1b19f4c4585
+  content_hash: 166a01c9d5bdc64c28c43b61a7179011e210fd94ab6f5ce9a1ff375d25aa9461

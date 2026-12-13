@@ -80,6 +80,12 @@ considerations:
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Mitigation
     addresses:
     - dis-stale
+  - text: Split a document when its reader groups diverge too far to serve in one text
+    basis: source-stated
+    ref: quickstart_agent-augmented-development@141d273 doctrine/directives/022_audience_oriented_writing.md#Requirements
+  - text: Signpost the sections of a multi-persona document by the reader each one serves
+    basis: source-stated
+    ref: quickstart_agent-augmented-development@141d273 doctrine/directives/022_audience_oriented_writing.md#Requirements
   qualifications:
   - text: Use personas to drive decisions, but retain flexibility for readers who do not fit neatly into any single profile
     basis: source-stated

@@ -21,3 +21,15 @@ applicability:
   any_of:
   - source-code
   - machine-output
+considerations:
+  disadvantages:
+  - id: dis-confusion
+    text: 'Dependency confusion: with `--extra-index-url` or several configured indexes, a private package name can resolve from a public index instead of the organization''s private one'
+    basis: current
+    ref: python-supply-chain.guide.md#Registry authenticity and index pinning
+  mitigations:
+  - text: Avoid `--extra-index-url` for private package names, and scope a private index to only the packages it should serve (with uv, an explicit index)
+    basis: current
+    ref: python-supply-chain.guide.md#Registry authenticity and index pinning
+    addresses:
+    - dis-confusion
