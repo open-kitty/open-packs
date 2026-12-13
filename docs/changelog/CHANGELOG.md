@@ -27,6 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - 27 artefacts in the drupal, go, internal, java, javascript, python and rust packs move from
     `applies_to_languages: [...]` to `applicability: [{facet: foundation::language, any_of: [...]}]`.
     The 27 are 7 agent profiles, 9 styleguides and 11 toolguides.
+  - The 20 styleguides and toolguides also pertain only to work on code:
+    - `foundation::medium any_of [source-code]`;
+    - the three supply-chain toolguides also cover lockfiles and install configuration, so they read
+      `[source-code, machine-output]`.
+
+    A drafting read that states `medium: human-facing-text` therefore finds them inapplicable, even
+    where the undertaking establishes those languages. This condition is curator-derived and awaits the
+    Architect's confirmation.
   - The charter drops `applies_to_languages` with no alias.
   - A language now only says when an artefact pertains, and adoption no longer filters by it. A project
     states its languages as environment facts.

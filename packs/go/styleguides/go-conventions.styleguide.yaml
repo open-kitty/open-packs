@@ -260,3 +260,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - go
+- facet: foundation::medium
+  any_of:
+  - source-code

@@ -20,3 +20,6 @@ applicability:
   any_of:
   - php
   - twig
+- facet: foundation::medium
+  any_of:
+  - source-code

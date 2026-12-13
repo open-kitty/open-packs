@@ -75,3 +75,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - html
+- facet: foundation::medium
+  any_of:
+  - source-code

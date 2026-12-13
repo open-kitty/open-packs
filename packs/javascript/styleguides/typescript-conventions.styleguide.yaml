@@ -117,3 +117,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - typescript
+- facet: foundation::medium
+  any_of:
+  - source-code

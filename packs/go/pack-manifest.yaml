@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 417d5f56e1240ab274cd545500499c9db9712b4b9049e7e7623bf9fb45227ad1
+manifest_hash: 5c5e7c5e2328a9f90d3e1d61b6eb3a5dd4d94014a1a5cf6efcb3a19809c94767
 constituents:
 - kind: agent_profile
   id: go-gwen
@@ -40,11 +40,11 @@ constituents:
 - kind: styleguide
   id: go-conventions
   path: styleguides/go-conventions.styleguide.yaml
-  content_hash: ddfb9529e6a430eb8b816a3c205608ce6373af24a71d5cc81c7842f4d5ad21ee
+  content_hash: 8d5992188236f92698304b474df251b3b738a108f25b9085bd132c1b428ebedd
 - kind: toolguide
   id: go-review-checks
   path: toolguides/go-review-checks.toolguide.yaml
-  content_hash: 105a0564da66f6c9b4fbd052b258ec43db414666b65a06fcaf49f16fdf0e4859
+  content_hash: 92b36209297b936c0c67263a944210cf8065bc8c476bff82a6160b82a7ee6247
 presets:
 - id: go
   path: presets/go.yaml

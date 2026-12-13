@@ -166,3 +166,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - java
+- facet: foundation::medium
+  any_of:
+  - source-code

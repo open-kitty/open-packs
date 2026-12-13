@@ -16,3 +16,7 @@ applicability:
   any_of:
   - java
   - kotlin
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

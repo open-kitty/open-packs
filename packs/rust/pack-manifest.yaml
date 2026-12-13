@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 30ca5cddf03699e89cf3280fc7852d6dd6df547b97c9456f9914f4bce8058610
+manifest_hash: 08da154c8ab2a1f2425166e7ca9e13ee25f9ba6c391e8d28cf3a5913c6659252
 constituents:
 - kind: agent_profile
   id: rust-ruben
@@ -32,11 +32,11 @@ constituents:
 - kind: styleguide
   id: rust-conventions
   path: styleguides/rust-conventions.styleguide.yaml
-  content_hash: 67c251f5a33ea4a34984704a6b61edc2eebbc8293929d54eebf344ac3322169b
+  content_hash: 624c85c460d7d9a8e858dffc89075db6686fde5a39baff38b4b0ab83efaf12b2
 - kind: toolguide
   id: rust-review-checks
   path: toolguides/rust-review-checks.toolguide.yaml
-  content_hash: c175d429f3b733b1dce6fd84171ea7fbd143caf6d3fa8660341ff4a1f5dee342
+  content_hash: b4caa2392be1192a1e7ebe77a54f84367fb647d76a897fd4ac9f7c56e8e88ce8
 presets:
 - id: rust
   path: presets/rust.yaml

@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/javascript`
 - **Pack level:** `org`
 - **Declared version:** `2.4.0`
-- **Content checksum (sha256):** `d3396306071d082d54aaca23d312e4fa7d7476ad670d3fe69e53404a6762ade3`
+- **Content checksum (sha256):** `107577ab22fc92283f46486835ef041e560e5b642fca6829d1a78be63c0dd77d`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

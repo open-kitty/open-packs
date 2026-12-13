@@ -115,3 +115,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - css
+- facet: foundation::medium
+  any_of:
+  - source-code

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 31a82727cf8e7671f8870ae1a91d60ab899511f9970e72c23ec08c47fcb03b3b
+manifest_hash: 329441bf0627e5e47e155c800802c7716e61d1727d22c24057eba56a19a83e5e
 constituents:
 - kind: agent_profile
   id: java-jenny
@@ -28,12 +28,12 @@ constituents:
 - kind: styleguide
   id: java-conventions
   path: styleguides/java-conventions.styleguide.yaml
-  content_hash: 3d56a38a0bed704154d29ddc43d0d9562634ab372d90828fb224466f1519579a
+  content_hash: 3c284a072fea7bdc2dae154b91688ed502293ee3de1d0c94bb552c5f63e5d94a
 - kind: toolguide
   id: java-supply-chain
   path: toolguides/java-supply-chain.toolguide.yaml
-  content_hash: 7b69887a577c693c28258bf1dbeae285ba48b02c131d6ea1e4206296e23110ad
+  content_hash: c8d1b16a2671b338eb6401af19bf9526f764f8da4cbecf9614a981460af7d0e9
 - kind: toolguide
   id: maven-review-checks
   path: toolguides/maven-review-checks.toolguide.yaml
-  content_hash: f0021a9ff45d3bb2df5a46807220c45121fba2eb2ba43a4ca193e4c756b05a87
+  content_hash: 5425476838819e8ab2898747674aec7e71f2800e14826281d601ffaae29783cc

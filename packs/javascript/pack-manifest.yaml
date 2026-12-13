@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4868ba7d45ab6cf57199ea79f890fbfa68e9099e08ca2a312ace7d41df422a40
+manifest_hash: bfd7abb9c53666872b8a0860db2502135e52ae4b018b9ab11727854e9a8903c1
 constituents:
 - kind: agent_profile
   id: designer-dagmar
@@ -72,15 +72,15 @@ constituents:
 - kind: styleguide
   id: css-conventions
   path: styleguides/css-conventions.styleguide.yaml
-  content_hash: 5fd1bfaa9bea5ab384c274406f8bcea5df56ef995ccbc5e4379576c01c04dc93
+  content_hash: 75bf81b29b44f56b9db5bde3c67dc4cfd521bb5780d70a79777678b9546db4cd
 - kind: styleguide
   id: html-conventions
   path: styleguides/html-conventions.styleguide.yaml
-  content_hash: 7cf51cb193dded0f880a312b053450485721dae5e19efe3c07b0ee02ee1e7b34
+  content_hash: ba052096a6f2cbf47fc1bf936ece99c41ebdf05d856d283bf8f54888fb63e162
 - kind: styleguide
   id: typescript-conventions
   path: styleguides/typescript-conventions.styleguide.yaml
-  content_hash: 9c6e4ccdceffe1de2fac18ed26490843e018398f2bbb449f0d0b49278723ed8e
+  content_hash: bed4fde278d46c3cd4227dc136a4dc8e8da10a9fe4ee1e0cecce7498111833e7
 - kind: tactic
   id: atomic-design-review-checklist
   path: tactics/architecture/atomic-design-review-checklist.tactic.yaml
@@ -100,8 +100,8 @@ constituents:
 - kind: toolguide
   id: javascript-supply-chain
   path: toolguides/javascript-supply-chain.toolguide.yaml
-  content_hash: 6479ada86c36b7d41c2b5bbf1fd8fb14ae0d7811794a95379fd92e86c5a9308d
+  content_hash: 678687e43068714f91ad846291dfb49f88b8043a2a58e03a04333926d48c17de
 - kind: toolguide
   id: typescript-mutation-tools
   path: toolguides/typescript-mutation-tools.toolguide.yaml
-  content_hash: 5867e7dd38bfe992bc00bda8c43fa3942c6c15cdf1cf3f6c807024afc71f6597
+  content_hash: 5212d413207a2d6e5b4561392a8d6cd6dabdc8ae33fa9eda6074c1b290fc4ce1

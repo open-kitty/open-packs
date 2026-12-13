@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 365bfae5a100fd53014ccd7eaeb0d322ed3a078cff2e8c13e731c23a3540acba
+manifest_hash: e024808247fda30024ec779dff37224c1c04f71e1c7d6bcc94609973be15e821
 constituents:
 - kind: agent_profile
   id: python-pedro
@@ -24,16 +24,16 @@ constituents:
 - kind: styleguide
   id: python-conventions
   path: styleguides/python-conventions.styleguide.yaml
-  content_hash: 120194fd087fddfe82427c581edae44425361def3bc3bc7272f24ccfa9ca4620
+  content_hash: d54e125cdfbf795f26bc67fd8504552e5a5650ab39988f1be5504c687ef3d5fd
 - kind: toolguide
   id: python-mutation-tools
   path: toolguides/python-mutation-tools.toolguide.yaml
-  content_hash: 28d820896e5f2b8d87ff6e85d50676e71dc003de52ba8bf556b19019ce36cb46
+  content_hash: ae95b4d0ae28a2d05d532a79f813176ee2fc1a7093392ff9376a9211becd87af
 - kind: toolguide
   id: python-review-checks
   path: toolguides/python-review-checks.toolguide.yaml
-  content_hash: e66a33b75cb29ef80a6f0a5557f66283f12f52f2ca3692742ba04524df2c1711
+  content_hash: bfc00ead43d1d234324048539ebd5f6cfbbe65604aedca272286f949fd427c68
 - kind: toolguide
   id: python-supply-chain
   path: toolguides/python-supply-chain.toolguide.yaml
-  content_hash: a1aad7ccdf874fd81c2dc429c5f5eafe99e175ebdee5dd2edda1427bfda9b768
+  content_hash: 1b348996e59cae04af14131efb5325a8b77212663b10de7b5328a1b19f4c4585

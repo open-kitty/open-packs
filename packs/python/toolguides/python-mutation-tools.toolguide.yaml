@@ -14,3 +14,6 @@ applicability:
 - facet: foundation::language
   any_of:
   - python
+- facet: foundation::medium
+  any_of:
+  - source-code

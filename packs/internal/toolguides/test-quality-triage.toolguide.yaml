@@ -13,3 +13,6 @@ applicability:
   any_of:
   - python
   - java
+- facet: foundation::medium
+  any_of:
+  - source-code
