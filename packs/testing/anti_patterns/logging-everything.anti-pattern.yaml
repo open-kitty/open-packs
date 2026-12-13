@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: logging-everything
 title: Logging everything
-description: Broad untagged logging creates noise, hides the discriminating signal, and leaves cleanup debt.
+description: 'Broad untagged logging creates noise, hides the discriminating signal, and leaves cleanup debt. Procedure disciplined-defect-diagnosis, step "Instrument one prediction at a time", gives the remedy: "Use the least noisy probe that distinguishes the ranked hypotheses: debugger or REPL inspection first, then targeted logs, metrics, query plans, profilers, or trace markers. Tag every temporary log or probe with a unique prefix so cleanup can be verified mechanically."'
 severity: smell
 bad_example: Every function in the sync module logs its arguments at INFO while one ordering bug is chased, and the lines stay.
