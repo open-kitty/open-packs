@@ -222,7 +222,9 @@ def running_service(jar: Path, root: Path, *, registration: bool, log_dir: Path)
     if registration:
         command.append("--charter.registration.enabled=true")
     log_path = log_dir / f"service-{port}.log"
-    env = {**os.environ, "CHARTER_WORKTREE_TOKEN": token}
+    # The local token, generated in this job and never stored: CHARTER_TOKEN holds every scope (charter B2, ADR-0087;
+    # it replaced CHARTER_WORKTREE_TOKEN, with no alias).
+    env = {**os.environ, "CHARTER_TOKEN": token}
     with log_path.open("wb") as log:
         try:
             process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env)  # noqa: S603
