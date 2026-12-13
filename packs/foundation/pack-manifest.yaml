@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 61a80287ad9590966517983e4b31b0f8883cc28a5e395adc92ce644aae5e01e5
+manifest_hash: 8c3c87202d00abc7bd7e9f5e6b98da9b69d0fbc2c17fb556eb4ed4d75bd80c40
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -588,7 +588,7 @@ constituents:
 - kind: tactic
   id: premortem-risk-identification
   path: tactics/analysis/premortem-risk-identification.tactic.yaml
-  content_hash: 160e0e57873ac5572431741b0f7fdd7115457c8f66e5a8d0055ceee9916cd46a
+  content_hash: 8a3f28138449195e596899faa5f12adec7776cc25b3c398fad00718ad3be6e32
 - kind: tactic
   id: product-coherence-review
   path: tactics/analysis/product-coherence-review.tactic.yaml
@@ -608,7 +608,7 @@ constituents:
 - kind: tactic
   id: safe-to-fail-experiment
   path: tactics/analysis/safe-to-fail-experiment.tactic.yaml
-  content_hash: b90de0ef2228dfacf0cea71ac220047f0edaf4e1937920b1bc5d30318b002425
+  content_hash: 66d181aa5c98aa5db2af6505a4516c924a326b8d4c37f7fe7b25a114c884106a
 - kind: tactic
   id: split-brain-authority-detection
   path: tactics/analysis/split-brain-authority-detection.tactic.yaml
@@ -648,7 +648,7 @@ constituents:
 - kind: tactic
   id: avoid-gold-plating
   path: tactics/avoid-gold-plating.tactic.yaml
-  content_hash: 92134c4f9a330874552df1ed323fab9be97c7d59a410786dcb8a2bb2246012fe
+  content_hash: 7136ce659d4930f8bf0089e4839ade88a237dc08c032798d9c697bac8d2e2756
 - kind: tactic
   id: build-identity-stamp-verify-guard
   path: tactics/build-identity-stamp-verify-guard.tactic.yaml
@@ -692,11 +692,11 @@ constituents:
 - kind: tactic
   id: easy-to-change
   path: tactics/easy-to-change.tactic.yaml
-  content_hash: be62427cd5e9e3a002912dcbc0337e407bc1e06484c4cc2768bcae81186a13b8
+  content_hash: d5c37e8be4f890a5ad5e9f204b4e7f49315e704451be9c72e5a803941ba3ac4f
 - kind: tactic
   id: eisenhower-prioritisation
   path: tactics/eisenhower-prioritisation.tactic.yaml
-  content_hash: 04e9e67eed2fa667f59c92b7e2c3f81f51b68750e4637bcad0633b7f63e7bd6a
+  content_hash: f492281f24a4fa8ce24917e0828e82cd85dbd46f786475f7c837c4ed06a828c9
 - kind: tactic
   id: five-paradigm-parallel-debugging
   path: tactics/five-paradigm-parallel-debugging.tactic.yaml
