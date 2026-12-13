@@ -1081,6 +1081,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🔄 Changed
 
 - **5 testing anti-patterns quote their remedy from the procedure that names them** (open-packs content
+  review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
 - **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
   changes without their own version bumps; this entry carries the versions for all of them.
   - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,
