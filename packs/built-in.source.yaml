@@ -22,4 +22,4 @@ seeded_from:
 # (every file except pack-manifest.yaml; length-prefixed path + size + bytes).
 tree_digest:
   algorithm: spec-kitty-snapshot-sha256
-  value: 6b0692762a3e1caf497fd73953b0acf986ad356af8846d2f8c198dd50597f8f2
+  value: 91474db50115446819b3cb5cea264be991a75d80499ddcf0573008bc9ec54263
