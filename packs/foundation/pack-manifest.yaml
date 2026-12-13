@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 26de1f8fe1671cf97e982ccf438d1a3662d5a431029a043255504147dbebcda1
+manifest_hash: fc4915ea207b8e4a27e0dc7eb61eb6c1073128cfb7c95347836a8ffa7cada087
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -776,7 +776,7 @@ constituents:
 - kind: tactic
   id: acceptance-test-first
   path: tactics/testing/acceptance-test-first.tactic.yaml
-  content_hash: 764bf906ff3521657c8f990914658919c3ef26484e7ca4aa8497a329cb4d94cb
+  content_hash: 930308494c27600b55bf1d1479fe3adf765dd2b0cedb84d07ed3f91cd093b4c7
 - kind: tactic
   id: black-box-integration-testing
   path: tactics/testing/black-box-integration-testing.tactic.yaml
@@ -796,7 +796,7 @@ constituents:
 - kind: tactic
   id: tdd-red-green-refactor
   path: tactics/testing/tdd-red-green-refactor.tactic.yaml
-  content_hash: d7918eea1b4b39a5e6ff9e60a89cbd1a71d15fbfffdedbb79720df605494e32e
+  content_hash: e6242899cd430becb82f8639693ac7a4a0e45ab05ad2b4b271a8a66aadf0b193
 - kind: tactic
   id: test-boundaries-by-responsibility
   path: tactics/testing/test-boundaries-by-responsibility.tactic.yaml
