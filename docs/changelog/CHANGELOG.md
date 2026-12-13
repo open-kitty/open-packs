@@ -1081,7 +1081,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **The docs site builds on doc-kitty 0.8.0** (doc-kitty v0.8.0). `site/` moves from
+- **The docs site builds on doc-kitty 0.8.0** (#395; doc-kitty v0.8.0). `site/` moves from
   `@spec-kitty/doc-toolkit` 0.3.0 to 0.8.0, with its peers Astro 7, Starlight 0.42 and
   `@astrojs/markdown-remark` 7, and Node 22.22 or later; `site/package-lock.json` is regenerated. The site
   builds the same 66 pages at the same addresses. The frontmatter gate requires `kind` on every page since
