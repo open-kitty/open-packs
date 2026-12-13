@@ -1149,6 +1149,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Role separation is a means of assurance chosen in proportion, not a mandated different session**
+  (the Architect's proportionate-review definition, 2026-12-13).
+  - **Separation in proportion:** the `reviewer-implementer-role-separation` tactic keeps production, assessment
+    and acceptance apart in proportion to the work's consequence. A different agent, session or human reviewer
+    is one means among several, preferred for consequential work, and not required merely to satisfy an
+    independence label.
+  - **Renamed step:** "Do not review your own implementation" becomes "Do not accept your own implementation
+    unexamined". An agent continuing into review switches to the reviewer role and derives its verdict from
+    the evidence: rerunning, reproducing, challenging.
+  - **Kept:** never forge or self-certify an `approved` artifact, and switch the role before handoff.
+
+  No relation or enforcement changed.
 - **The TDD and ATDD tactics state the medium they pertain to** (Open Book C, from E8's practical-use run).
   - `tdd-red-green-refactor` pertains to source code. Its red-green cycle drives production code; quickstart
     017 scopes it to executable code; and configuration and glue take `DIRECTIVE_034`'s evidence rule instead.
