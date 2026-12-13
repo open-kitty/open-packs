@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 76fc018f2404d41b2706f2360737943817423cdafee3bee6ab65469a54b2d575
+manifest_hash: a319264472b803715d30866abed42817aa9ac050345b4f13c02c7036b4c7cdfa
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -16,7 +16,7 @@ constituents:
 - kind: agent_profile
   id: implementer-ivan
   path: agent_profiles/implementer-ivan.agent.yaml
-  content_hash: 6e8ba2f63daf5fe8ccbce34d8813394e270a2574eb1bc4648b4bf7e43c6fbf95
+  content_hash: 7855cb35a4625d325257689094c447c2897baf4b5951d57072bf851406532354
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
@@ -228,7 +228,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
-  content_hash: 449542bb8efcbed613cc2f4ec3440bfd213f6055081794eb9f9898be42b88528
+  content_hash: 128c1dd9a30c66eac4f37b81e27dbbd1c8c0721cd72cc6ae7c77b7db400c418f
 - kind: directive
   id: DIRECTIVE_044
   path: directives/044-canonical-sources-and-unification.directive.yaml
@@ -440,7 +440,7 @@ constituents:
 - kind: procedure
   id: defect-class-construction-gate
   path: procedures/defect-class-construction-gate.procedure.yaml
-  content_hash: a6db769707b87c2165eefc726247f3dfb1af54c8c07c2eec4aae804b3354bbcf
+  content_hash: 43ad30296355c6ef6062daea2ec6afd2c73735f0fa62b1ac2be2532b17ef4dd6
 - kind: procedure
   id: disciplined-refactoring-cycle
   path: procedures/disciplined-refactoring-cycle.procedure.yaml
@@ -620,7 +620,7 @@ constituents:
 - kind: tactic
   id: architectural-gate-non-vacuity
   path: tactics/architectural-gate-non-vacuity.tactic.yaml
-  content_hash: ff4596d22792d2b99ac44bc3310cfc3ae07b649f61830ea99cd6587f4c1ff383
+  content_hash: 4ef2aefea7904933f7662dcf59328438eac0f40087529fea7d077602221cc8ec
 - kind: tactic
   id: deepening-opportunity-assessment
   path: tactics/architecture/deepening-opportunity-assessment.tactic.yaml

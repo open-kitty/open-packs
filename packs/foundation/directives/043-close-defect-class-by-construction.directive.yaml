@@ -2,17 +2,18 @@ id: DIRECTIVE_043
 schema_version: '1.0'
 title: Close Defect Classes by Construction
 intent: |
-  A repeating defect class signals a missing structural constraint. The correct response is to eliminate the recurrence path with a structural mechanism — an AST call-site gate, a type invariant, or a shrink-only ratchet — rather than adding another process rule or discipline reminder. Structural enforcement closes the class permanently; process rules merely defer the next occurrence.
+  A repeating defect class signals a missing structural constraint. The correct response is to eliminate the recurrence path with a structural mechanism — an AST call-site gate, a type invariant, or a gate over a closed list of the existing offenders — rather than adding another process rule or discipline reminder. Structural enforcement closes the class permanently; process rules merely defer the next occurrence.
 enforcement: required
 scope: |
   Applies when a defect class has been identified as recurring or systemic: a convention every caller must remember, a boundary that is regularly crossed, or a pattern whose omission has caused defects more than once. Does not apply to one-off mistakes that have a clear root cause unrelated to a missing structural constraint.
 integrity_rules:
 - Adding a process rule or documentation reminder in response to a recurrent defect class, without a corresponding structural gate, is non-compliant with this directive.
 - A gate that trivially passes when the relevant call-site count is zero (vacuous gate) is non-compliant — the gate must have a concrete floor.
-- Growing a shrink-only allowlist without a justification comment and a tracker ticket reference is non-compliant.
+- Adding a new violation to a gate's grandfathered list is non-compliant — that list closes when the gate lands and only loses entries; a gate that admits new violations no longer closes the class.
+- Adding a sanctioned site to a gate's allowlist, or raising a count budget, without a justification comment is non-compliant. With one, it is an ordinary change.
 - Maintaining a process rule alongside a structural gate that already enforces the same constraint is non-compliant — the gate is the authority; the rule is redundant and creates drift.
 validation_criteria:
 - For each identified recurrent defect class there exists a CI gate (AST, type, or ratchet) that makes the violation a build failure.
 - Every gate has a concrete floor preventing vacuous passage.
-- Every allowlist entry carries a justification comment; allowlists only shrink or stay across releases.
+- Every allowlist entry carries a justification comment. A grandfathered list of existing violations has gained no entry since its gate landed; a list of sanctioned sites or a count budget has grown only by a reviewed edit with a reason.
 - Structural gates are accompanied by a deletion or archival of the corresponding process rule once the gate is green.

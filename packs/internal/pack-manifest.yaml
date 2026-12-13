@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4a7da08e9579f3f8f05cc6b681767fd9b438e56a77008564282608c18b3f4a16
+manifest_hash: 155242d68728cab7786d7e7a5903f71e6b6d30625fd60b26fa159ba7e2b26cde
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -436,7 +436,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-gate-non-vacuity-exemplar
   path: tactics/spec-kitty-gate-non-vacuity-exemplar.tactic.yaml
-  content_hash: b955a5dea65b9a4d3ed7cc615d77270eefc1b523724ff6b3e5317d25a0b40812
+  content_hash: cab40d9b8bf41512895eafb22c9962ff4da2e7a07d9901d49758af9cd0e47416
 - kind: tactic
   id: spec-kitty-mock-boundary-exemplar
   path: tactics/spec-kitty-mock-boundary-exemplar.tactic.yaml

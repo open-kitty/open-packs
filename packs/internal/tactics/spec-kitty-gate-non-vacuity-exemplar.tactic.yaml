@@ -7,7 +7,7 @@ steps:
 - title: Read the exemplar audit before extending the gate
   description: |
     Live exemplar: tests/architectural/test_protection_resolver_call_sites.py
-    (FR-010 / #1868). Shrink-only numeric ratchet companion:
+    (FR-010 / #1868). Numeric baseline companion:
     tests/architectural/_baselines.yaml (#2159).
 
     Four-element exemplar mapping (T007 audit — each element mapped to the live
@@ -26,8 +26,9 @@ steps:
        Resolving this requires either including tests/ in the scan scope or
        structuring the gate so its own module is scanned.
 
-    3. Shrink-only allowlist — DEMONSTRATED. _ALLOWLIST (frozenset, defined
-       at module level) names exactly the two sanctioned files. The gate
+    3. Closed exception list — DEMONSTRATED, with no exceptions. _ALLOWLIST
+       (frozenset, defined at module level) names exactly the two sanctioned
+       files and holds no grandfathered violation. The gate
        loop at "if rel in _ALLOWLIST: continue" skips sanctioned files and
        flags all others. Adding a new call site in a non-allowlisted file
        triggers a failure; extending the allowlist is a deliberate code
