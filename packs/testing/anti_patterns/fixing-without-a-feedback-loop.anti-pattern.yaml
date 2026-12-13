@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: fixing-without-a-feedback-loop
 title: Fixing without a feedback loop
-description: Changing production code before a repeatable signal exists turns debugging into guessing.
+description: 'Changing production code before a repeatable signal exists turns debugging into guessing. Procedure disciplined-defect-diagnosis, step "Build the feedback loop first", gives the remedy: "Spend disproportionate effort creating the fastest deterministic pass/fail signal that reaches the defect."'
 severity: severe
 bad_example: The retry timeout is raised from 5 s to 30 s on a hunch, with no test or reproduction that fails before the change.
