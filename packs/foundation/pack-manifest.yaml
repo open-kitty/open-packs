@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 821de19b1c6993e2a0c86c97bffa0547ca8b93a7574969046b27103045b768ba
+manifest_hash: 66cf1194367338d70fa5b6033310adbce2ff88eae4ca764021ea0cb8013458c1
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -16,11 +16,11 @@ constituents:
 - kind: agent_profile
   id: implementer-ivan
   path: agent_profiles/implementer-ivan.agent.yaml
-  content_hash: 1c65a7232a35d332fe20853a726f948a4bfe2558f79ec39ec1849818479d86b7
+  content_hash: 6e8ba2f63daf5fe8ccbce34d8813394e270a2574eb1bc4648b4bf7e43c6fbf95
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
-  content_hash: 089ebb8883af9373a41a4a1b4842847f0c1a03cf115d18ef9d35afe67acfd9f8
+  content_hash: 684212424a3f243c4bbcf6235eb29197dcfacd3f6972ca8886424993886e9c1b
 - kind: anti_pattern
   id: assert-on-internal-field-values
   path: anti_patterns/assert-on-internal-field-values.anti-pattern.yaml
@@ -200,7 +200,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_034
   path: directives/034-test-first-development.directive.yaml
-  content_hash: d38645de57fb11e71ca15e4a9fc97ae16d4e0f6fb989d37ead458399c33c460c
+  content_hash: c94978353ef2ed6d84242fee4e2ff6f1ae576cf4eac6a4abef069800cd497ef7
 - kind: directive
   id: DIRECTIVE_035
   path: directives/035-bulk-edit-occurrence-classification.directive.yaml
@@ -224,7 +224,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_041
   path: directives/041-tests-as-scaffold-not-friction.directive.yaml
-  content_hash: be951edfb5869025bcc674ed1394a37dc250458ccf3718d7680c2d0af76dc9c5
+  content_hash: 7aea2f8cac73c35e46eae26e540f974886e4e63b312483533e65abc9fa37249a
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
@@ -252,7 +252,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_050
   path: directives/050-credential-handling-discipline.directive.yaml
-  content_hash: 81e63815a50b5d87743b790aef2ff41a1c4ef7832f2e19e35a4368edc373394d
+  content_hash: a2e588637322c5fd371242f438736ba59c32943cae705588f0b78e688cab2af5
 - kind: directive
   id: DIRECTIVE_051
   path: directives/051-supply-chain-install-safety.directive.yaml
@@ -608,7 +608,7 @@ constituents:
 - kind: tactic
   id: safe-to-fail-experiment
   path: tactics/analysis/safe-to-fail-experiment.tactic.yaml
-  content_hash: 66d181aa5c98aa5db2af6505a4516c924a326b8d4c37f7fe7b25a114c884106a
+  content_hash: 4550d6bde792d8503f3bd95f68b38d5dd241f06564e6cba0f793c2890c8c0549
 - kind: tactic
   id: split-brain-authority-detection
   path: tactics/analysis/split-brain-authority-detection.tactic.yaml
@@ -648,7 +648,7 @@ constituents:
 - kind: tactic
   id: avoid-gold-plating
   path: tactics/avoid-gold-plating.tactic.yaml
-  content_hash: 7136ce659d4930f8bf0089e4839ade88a237dc08c032798d9c697bac8d2e2756
+  content_hash: cb9087eec84d184f8f83050a56470b4fdf083b44991487300a02fa7dc6a2e76d
 - kind: tactic
   id: build-identity-stamp-verify-guard
   path: tactics/build-identity-stamp-verify-guard.tactic.yaml
@@ -692,7 +692,7 @@ constituents:
 - kind: tactic
   id: easy-to-change
   path: tactics/easy-to-change.tactic.yaml
-  content_hash: d5c37e8be4f890a5ad5e9f204b4e7f49315e704451be9c72e5a803941ba3ac4f
+  content_hash: 061ebee1191d48e5d2d58b59f1a5ce4e6dd37319b3caa586fd6a3de3369f5146
 - kind: tactic
   id: eisenhower-prioritisation
   path: tactics/eisenhower-prioritisation.tactic.yaml

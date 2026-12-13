@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/foundation`
 - **Pack level:** `built-in`
 - **Declared version:** `3.12.3`
-- **Content checksum (sha256):** `8211964870ca7393291097a601192068f46ef78339f93ac9703f8891af2abd4d`
+- **Content checksum (sha256):** `b501186c36d0427ea099feadd6964e5028fa2ec3c9c6e4a3beb9b91e6f596c24`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -53,7 +53,7 @@ glossary.
 | `lifecycles` | 1 |
 | `missions` | 60 |
 | `routing_catalogs` | 1 |
-| **Total files** | **279** |
+| **Total files** | **280** |
 
 ### Full listing
 
