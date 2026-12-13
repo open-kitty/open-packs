@@ -1,12 +1,12 @@
 schema_version: '1.0'
 id: test-suite-quality-assessment
-title: Test-Suite Quality Assessment (static triage, domain squads, shrink-only follow-through)
+title: Test-Suite Quality Assessment (static triage, domain squads, closed-baseline follow-through)
 description: |
-  The maintainer workflow for assessing the quality of a Python/pytest or Java/JUnit test corpus, either the tests added in a recent window or the whole suite. A large corpus is too expensive to read end to end, so the assessment runs cheapest-first: a static triage pass ranks every file without running a single test, then profile-loaded review squads read only the top of each domain's ranked list against the Test Desiderata, and every confirmed finding lands as a fix, a retirement with its covering guard named, or a shrink-only baseline entry. The deliverable is a set of per-domain ledgers with a verdict for each reviewed file and the issues or PRs that act on them; it is not a report that restates the flags.
+  The maintainer workflow for assessing the quality of a Python/pytest or Java/JUnit test corpus, either the tests added in a recent window or the whole suite. A large corpus is too expensive to read end to end, so the assessment runs cheapest-first: a static triage pass ranks every file without running a single test, then profile-loaded review squads read only the top of each domain's ranked list against the Test Desiderata, and every confirmed finding lands as a fix, a retirement with its covering guard named, or an entry in a closed baseline of existing defects. The deliverable is a set of per-domain ledgers with a verdict for each reviewed file and the issues or PRs that act on them; it is not a report that restates the flags.
 entry_condition: |
   A maintainer has asked for a test-quality review of a window (for example the tests added in the last 48 hours) or of the whole corpus, or a nightly or landing pass has surfaced a pattern of vacuous or implementation-coupled tests. The repository is checked out at the revision under review with enough git history for the window (a shallow clone reports its graft point as the "added" date of older files).
 exit_condition: |
-  Every domain in scope has a ledger under work/test-quality/<date>/ledger/ whose top-ranked files each carry a verdict (KEEP, FIX, RETIRE with the covering guard named, or SPLIT-BY-KIND). Confirmed defects are fixed in a PR, filed as issues, or frozen in a shrink-only baseline, and the maintainer has a short summary per domain with the counts and the links. No test was run as part of the triage itself.
+  Every domain in scope has a ledger under work/test-quality/<date>/ledger/ whose top-ranked files each carry a verdict (KEEP, FIX, RETIRE with the covering guard named, or SPLIT-BY-KIND). Confirmed defects are fixed in a PR, filed as issues, or frozen in a closed baseline, and the maintainer has a short summary per domain with the counts and the links. No test was run as part of the triage itself.
 steps:
 - title: Fix the scope and the output folder
   description: |
@@ -32,4 +32,4 @@ steps:
     If the covering guard stays green on the planted break, the test is not redundant: change the verdict to KEEP or FIX and say which.
 - title: Land the follow-through where it shrinks the debt
   description: |
-    Turn verdicts into changes in small, domain-scoped PRs: fixes and retirements with the planted-break evidence in the PR body, new lint-time detectors where a pattern recurs, and shrink-only baseline entries for what cannot be fixed yet, so the debt can only go down. File an issue for anything larger than one domain PR. Report back per domain in a few lines: files reviewed, verdict counts, and the links.
+    Turn verdicts into changes in small, domain-scoped PRs: fixes and retirements with the planted-break evidence in the PR body, new lint-time detectors where a pattern recurs, and closed-baseline entries for what cannot be fixed yet: the baseline is fixed by this assessment and afterwards only loses entries, so a new defect is fixed, not listed. File an issue for anything larger than one domain PR. Report back per domain in a few lines: files reviewed, verdict counts, and the links.

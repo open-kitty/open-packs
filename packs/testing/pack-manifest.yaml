@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5edaf371caa16a3dbf2776d94ee9ac3f1cb0c74f803a2e4e93c8478b58ddc0bd
+manifest_hash: 8811f6de70391d68ac332050f4a347c997b9a318e3d9717bf61dfcddc9f52298
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -168,7 +168,7 @@ constituents:
 - kind: procedure
   id: development-assist-test-cleanup
   path: procedures/development-assist-test-cleanup.procedure.yaml
-  content_hash: ce96990f2be97bf6354972acbe987bf76f5224058ab7cb9bad00ab715aebcdbb
+  content_hash: 1fba5072217d4d75b66b51f1a51baccc8a01104ec34becd1b42c42de5f7954df
 - kind: procedure
   id: disciplined-defect-diagnosis
   path: procedures/disciplined-defect-diagnosis.procedure.yaml
@@ -196,11 +196,11 @@ constituents:
 - kind: styleguide
   id: test-desiderata-and-boundaries
   path: styleguides/test-desiderata-and-boundaries.styleguide.yaml
-  content_hash: 177dd6ab84063516e41d31f15182804447cdd1c8f5c092601193ba0875072e21
+  content_hash: 750a2a008b644cb780eec843cd551cb4e5f5fcfe99e7984bc419af681c5d4d62
 - kind: styleguide
   id: testing-principles
   path: styleguides/testing-principles.styleguide.yaml
-  content_hash: f93a6a3fc39587847c2d8fb6756c9fc7931ec0c8cf67c58880d3edb1acecdbe3
+  content_hash: 3263dd20a99aa398563a93e56ad6404092d79725b93b7fe0d55a3e7b6623beb8
 - kind: tactic
   id: atdd-adversarial-acceptance
   path: tactics/testing/atdd-adversarial-acceptance.tactic.yaml

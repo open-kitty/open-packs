@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 155242d68728cab7786d7e7a5903f71e6b6d30625fd60b26fa159ba7e2b26cde
+manifest_hash: e59f1d44c3becdc04b4bed743e16bb6001c31457ea5b816ec62e41cdb89a0f85
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -348,7 +348,7 @@ constituents:
 - kind: procedure
   id: semi-auto-delivery
   path: procedures/semi-auto-delivery.procedure.yaml
-  content_hash: 67e8bc5da2d53e3311dcb3ce2d69a556cb5465671f0eaab0bcf0b39ca7718794
+  content_hash: df3b06bc8649cbaa1c863defed8912b20ab2b9da4426c5ebda36d96e1af0461f
 - kind: procedure
   id: spec-kitty-arch-gate-adjudication
   path: procedures/spec-kitty-arch-gate-adjudication.procedure.yaml
@@ -372,7 +372,7 @@ constituents:
 - kind: procedure
   id: test-suite-quality-assessment
   path: procedures/test-suite-quality-assessment.procedure.yaml
-  content_hash: 5df849d3be1faaec39259f34c00b23d23da53aafe3a29ff78deec1fd00bbef89
+  content_hash: 5687e0aa7d3471f93bad17be751f050bc0ab17623aa11269f68bb2122390813a
 - kind: procedure
   id: tracker-organisation-workflow
   path: procedures/tracker-organisation-workflow.procedure.yaml
