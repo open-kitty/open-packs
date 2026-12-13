@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 464508b02199b5cc43981665c4b070b5048781f5f4613cadada92ebb0d04c262
+manifest_hash: 4a7da08e9579f3f8f05cc6b681767fd9b438e56a77008564282608c18b3f4a16
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -448,7 +448,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml
-  content_hash: 3c3617357fa6dcb3d005234293cc8c3d56ac92a4fd66f4900ebc318a46b5b8d2
+  content_hash: 763b4384d28f362109ff15d6565a06264ec4d73831e834336abb5a8f0f418805
 - kind: tactic
   id: tracker-backlog-iterative-deepening
   path: tactics/tracker-backlog-iterative-deepening.tactic.yaml

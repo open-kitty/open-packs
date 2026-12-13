@@ -1149,6 +1149,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The `frozen-baseline-shrink-only-ratchet` tactic is retitled "Frozen-Baseline Growth Cap" and no longer sets a shrinkage quota.** The identifier is unchanged, so existing references keep resolving. **Before:** every debt category "MUST shrink" by a minimum per major release, with an exit date verified at each release cut. **After:** the tactic separates an adjustable budget (raised with a reason when a list legitimately grows) from a deliberate monotonic restriction, and asks a debt list for an owner and an ending condition; no quota, no release-time check. The internal `spec-kitty-ratchet-cost` tactic is aligned.
 - **The TDD and ATDD tactics state the medium they pertain to** (Open Book C, from E8's practical-use run).
   - `tdd-red-green-refactor` pertains to source code. Its red-green cycle drives production code; quickstart
     017 scopes it to executable code; and configuration and glue take `DIRECTIVE_034`'s evidence rule instead.

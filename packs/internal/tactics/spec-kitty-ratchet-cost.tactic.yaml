@@ -2,7 +2,7 @@ id: spec-kitty-ratchet-cost
 schema_version: '1.0'
 name: Spec Kitty Ratchet Cost (allowlist ratchets are priced debt)
 purpose: |
-  Records why, in this repository, a shrink-only allowlist ratchet is expensive debt rather than a neutral safety net, and what a maintainer does about it. Refines the built-in frozen-baseline-shrink-only-ratchet tactic with the owner's ruling of 2026-09-30 and ADR docs/adr/4.x/2026-09-30-1-allowlist-ratchets-are-priced-debt.md.
+  Records why, in this repository, an allowlist of known offenders is expensive debt rather than a neutral safety net, and what a maintainer does about it. It applies to debt lists, not to every baseline: a cap that is raised with a reason when a list legitimately grows is an adjustable budget, and raising it is ordinary. Refines the built-in frozen-baseline-shrink-only-ratchet tactic (titled Frozen-Baseline Growth Cap) with the owner's ruling of 2026-09-30 and ADR docs/adr/4.x/2026-09-30-1-allowlist-ratchets-are-priced-debt.md.
 steps:
 - title: Price the ratchet before adding or keeping it
   description: |
@@ -14,9 +14,10 @@ steps:
   - Mission git-paths-are-data-01M3SSXR ships tests/architectural/test_git_path_listing_owner.py with an empty allowlist; the non-listing git runners it could not drain became a follow-up issue (#5475), not allowlist entries.
 - title: Drain existing ratchets as campsite work
   description: |
-    When a mission touches a surface covered by a non-empty ratchet, drain the entries in that surface as campsite work (charter standing order 2). A ratchet with no owner or exit date is a finding to raise, not a baseline to re-pin.
+    When a mission touches a surface covered by a non-empty ratchet, drain the entries in that surface as campsite work (charter standing order 2). A debt list with no owner or exit date is a finding to raise, not a baseline to re-pin. A passed exit date is also a finding to raise with the owner; it is not a reason for a gate to fail.
 failure_modes:
 - 'Ratchet shipped as the fix: a mission closes a defect class by freezing its offenders and moves on, leaving a per-run CI cost with no owner.'
-- 'Re-pin instead of drain: a baseline is lowered or re-pinned by hand while the remaining entries have no exit date.'
+- 'Re-pin instead of drain: a baseline is re-pinned by hand to keep debt in place while the remaining entries have no owner. Lowering a cap to the live count after entries were removed is not this failure.'
+- 'Offsetting cut: an unrelated entry is removed to stay under a cap that should have been raised with a reason.'
 notes: |
   Relates to, and does not supersede, ADR docs/adr/3.x/2026-09-14-1-census-floor-ratchet-adjudication.md, which adjudicated four specific census ratchets. This tactic sets the standing cost rule for all of them.

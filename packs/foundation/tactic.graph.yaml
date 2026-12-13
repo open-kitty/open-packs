@@ -190,7 +190,7 @@ nodes:
   label: Architectural Gate Non-Vacuity
 - urn: tactic:frozen-baseline-shrink-only-ratchet
   kind: tactic
-  label: Frozen-Baseline Shrink-Only Ratchet
+  label: Frozen-Baseline Growth Cap
 edges:
 - source: tactic:acceptance-test-first
   target: tactic:acceptance-criteria-non-vacuity
