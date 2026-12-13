@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5cee3421c2d066c22e49cf06fea7a5f53cc837cf18f07004456518f94cb1c493
+manifest_hash: 333d1a6a081a455976e25bbfd123294a5633826f28aa4b6ad9f41d6da2655717
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -24,7 +24,7 @@ constituents:
 - kind: anti_pattern
   id: fixing-without-a-feedback-loop
   path: anti_patterns/fixing-without-a-feedback-loop.anti-pattern.yaml
-  content_hash: 2e6550168de61b63be291707e3645ae862d9501f23e276cf28c3f5724d1492af
+  content_hash: 112fee94e73cfe506671334b1387c759dc7ffdc73bbe5fedf8bf7e58d6e8fcf0
 - kind: anti_pattern
   id: forgetting-that-a-stub-is-a-second-copy-of-the-contract
   path: anti_patterns/forgetting-that-a-stub-is-a-second-copy-of-the-contract.anti-pattern.yaml
@@ -60,7 +60,7 @@ constituents:
 - kind: anti_pattern
   id: logging-everything
   path: anti_patterns/logging-everything.anti-pattern.yaml
-  content_hash: af1161dc37ffb4237b871a38ce40e8962080f88cb3e061f55ab4d9a26fb9b6d4
+  content_hash: 5b94581e46115e1b95db49ef547cd8424f20c488be2ac8b64d4121177d1fd783
 - kind: anti_pattern
   id: merge-the-scaffolding-clean-it-up-later
   path: anti_patterns/merge-the-scaffolding-clean-it-up-later.anti-pattern.yaml
@@ -92,7 +92,7 @@ constituents:
 - kind: anti_pattern
   id: rubber-stamp-scenarios
   path: anti_patterns/rubber-stamp-scenarios.anti-pattern.yaml
-  content_hash: 07b81da7317a7e40fecc76b260de935d9122fa744e90a8f860d3f49d51ee95c6
+  content_hash: 77a5ed88632a58827cebc9ef348478b5a16ef2692bfc28fcfe3ed30b1b0819fe
 - kind: anti_pattern
   id: self-confirming-documentation-test
   path: anti_patterns/self-confirming-documentation-test.anti-pattern.yaml
@@ -116,7 +116,7 @@ constituents:
 - kind: anti_pattern
   id: single-hypothesis-anchoring
   path: anti_patterns/single-hypothesis-anchoring.anti-pattern.yaml
-  content_hash: 7b863107bf3e07aefaced026123891302c197281bc57b3bc184b38c067d4baa5
+  content_hash: bd8804020ab339864d7ce3c275d70e2b3629f7f4ae0ce17ba786668f17a5d47f
 - kind: anti_pattern
   id: stubbing-a-new-gate-out-of-an-old-harness
   path: anti_patterns/stubbing-a-new-gate-out-of-an-old-harness.anti-pattern.yaml
@@ -140,7 +140,7 @@ constituents:
 - kind: anti_pattern
   id: wrong-failure-reproduction
   path: anti_patterns/wrong-failure-reproduction.anti-pattern.yaml
-  content_hash: bddb7a781afe144f777224a6864e1aaea0150a477c5c1c33beaecaf639f5e608
+  content_hash: c734dd447d5a49b78f600acee2d6fe3293224fc7fdff52d59aa2b467ff618d06
 - kind: asset
   id: quad-a-test-structure
   path: assets/quad-a-test-structure.md.asset.yaml
