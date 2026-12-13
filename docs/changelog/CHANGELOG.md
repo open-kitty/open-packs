@@ -2,7 +2,8 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-11'
+updated: '2026-12-13'
+kind: Changelog
 ---
 # Changelog
 
@@ -1080,6 +1081,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The docs site builds on doc-kitty 0.8.0** (doc-kitty v0.8.0). `site/` moves from
+  `@spec-kitty/doc-toolkit` 0.3.0 to 0.8.0, with its peers Astro 7, Starlight 0.42 and
+  `@astrojs/markdown-remark` 7, and Node 22.22 or later; `site/package-lock.json` is regenerated. The site
+  builds the same 66 pages at the same addresses. The frontmatter gate requires `kind` on every page since
+  0.5.0, so the 45 authored pages that had none now carry one: `Hub` on the section indexes (which now also
+  list their child pages as cards), `ADR`, `Changelog`, `Glossary`, `Tutorial`, `How-To`, `Explanation`,
+  `Planning` or `Reference` on the rest. The home page is an `Explanation`, so it keeps its own section
+  table without a partial card list. No page's content changed, and [Contributing](../guides/contributing.md)
+  now lists `kind`. **What to do:** run `npm ci` in `site/` again, on Node 22.22 or later, and give every new
+  docs page a `kind`.
 - **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
   changes without their own version bumps; this entry carries the versions for all of them.
   - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,

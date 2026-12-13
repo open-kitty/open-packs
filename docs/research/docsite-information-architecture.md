@@ -3,6 +3,7 @@ title: Docsite information architecture
 description: Audience analysis, proposed navigation, and the generated-versus-authored separation for the open-packs docsite, reconciled with the existing docs tree and Common Docs.
 doc_status: active
 updated: '2026-07-18'
+kind: Explanation
 related:
 - research
 - architecture/docsite-design

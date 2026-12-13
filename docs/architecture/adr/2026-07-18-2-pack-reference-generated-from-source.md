@@ -3,6 +3,7 @@ title: 'ADR: Pack reference is generated from source, not hand-authored'
 description: Decision to generate per-pack reference pages and the catalog table from the pack directories plus a new author-facing pack.yaml, so docs cannot drift from source.
 doc_status: active
 updated: '2026-07-18'
+kind: ADR
 related:
 - architecture/docsite-design
 - research/docsite-feasibility-and-generator

@@ -3,6 +3,7 @@ title: Publish a pack
 description: Distribute a Spec Kitty Charter Pack via git, HTTPS bundle, or a custom API; version it for reproducibility; and account for the pack trust surface.
 doc_status: wip
 updated: '2026-10-20'
+kind: How-To
 related:
 - guides/validate-a-pack
 - guides/use-a-charter-pack

@@ -3,6 +3,7 @@ title: '[Short descriptive title]'
 description: 'ADR authoring template for spec-kitty-open-packs: filename convention, status/date/decider header, and the section structure every architecture decision record follows.'
 doc_status: active
 updated: '2026-07-18'
+kind: Reference
 related:
 - architecture
 ---

@@ -3,6 +3,7 @@ title: 'ADR: Docsite information architecture & ADR placement'
 description: Decision to adopt Common Docs section names with generated Pack and API reference, front-loaded for consumers, and to nest ADRs under docs/architecture/adr, surfaced in nav.
 doc_status: active
 updated: '2026-07-18'
+kind: ADR
 related:
 - architecture/docsite-design
 - research/docsite-information-architecture

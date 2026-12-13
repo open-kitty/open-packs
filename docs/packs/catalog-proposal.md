@@ -3,6 +3,7 @@ title: Pack Catalog Proposal
 description: Proposed set of domain and purpose Charter Packs carved from the Spec Kitty built-in corpus, with source-artifact mappings, dependencies, and compound stacks.
 doc_status: wip
 updated: '2026-11-16'
+kind: Explanation
 related:
 - guides/author-a-charter-pack
 - guides/compose-packs

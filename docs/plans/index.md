@@ -3,6 +3,7 @@ title: Plans
 description: "Where the open-packs backlog is going: the living roadmap of themes and horizons, and how it relates to the vision, the tracker and the changelog."
 doc_status: active
 updated: '2026-11-16'
+kind: Hub
 related:
 - plans/roadmap
 - architecture/vision

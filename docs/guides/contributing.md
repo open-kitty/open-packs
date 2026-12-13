@@ -2,7 +2,8 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-11-19'
+updated: '2026-12-13'
+kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
 - guides/author-a-charter-pack
@@ -72,7 +73,8 @@ path, from the proposal issue through `pack_id` minting, the gates and review. I
 ## Documentation conventions
 
 Docs follow the Spec Kitty core convention: Markdown with YAML frontmatter
-(`title`, `description`, `doc_status`, `updated`, optional `related`), an ordered nav in `docs/_meta/sections.yaml`
+(`title`, `description`, `doc_status`, `updated`, `kind`, optional `related`; `kind` is `Hub` for a
+section index, `ADR` for a decision record, else a Divio kind such as `How-To` or `Reference`), an ordered nav in `docs/_meta/sections.yaml`
 (the nav source of truth, built by doc-kitty/Astro — see [ADR 2026-10-17-1](../architecture/adr/2026-10-17-1-doc-kitty-astro-as-docsite-generator.md)), and
 a canonical changelog under `docs/changelog/` symlinked from the repository root.
 

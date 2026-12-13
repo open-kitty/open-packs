@@ -3,6 +3,7 @@ title: 'ADR: main lands through a merge queue, and pr:pause-ci pauses a parked p
 description: Decision that the one required check runs on merge_group, docs-site.yml stays path-filtered and non-required, and pr:pause-ci keeps a paused pull request red.
 doc_status: active
 updated: '2026-11-01'
+kind: ADR
 related:
 - guides/contributing
 - architecture/adr/2026-10-20-1-semver-releases-with-per-pack-archives

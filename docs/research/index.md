@@ -3,6 +3,7 @@ title: Research
 description: "Pre-decision investigations for spec-kitty-open-packs: feasibility studies, blocker analysis, and structural advice grounding the decisions recorded under docs/architecture/adr."
 doc_status: active
 updated: '2026-07-18'
+kind: Hub
 related:
 - architecture
 - architecture/vision

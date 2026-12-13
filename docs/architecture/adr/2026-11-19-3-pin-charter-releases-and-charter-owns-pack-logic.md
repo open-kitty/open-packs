@@ -3,6 +3,7 @@ title: 'ADR: The packs pin a charter release, and the charter owns the pack logi
 description: The packs pin a charter release by default and charter main only on demand, superseding the 2026-11-16 lockstep; the charter owns the pack logic.
 doc_status: active
 updated: '2026-12-01'
+kind: ADR
 related:
 - guides/validate-a-pack
 - plans/roadmap
