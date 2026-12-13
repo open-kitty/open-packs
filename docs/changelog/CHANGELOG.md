@@ -398,13 +398,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `activity`, cardinality one: analysis, design, design-review, implementation, review, exploration,
       drafting or revision;
     - `medium`, cardinality many: human-facing-text, source-code or machine-output.
-  - **Conditions.** Seven artefacts state when they pertain:
-    - the tactics `avoid-gold-plating`, `easy-to-change` and `safe-to-fail-experiment`;
-    - `DIRECTIVE_034` and `DIRECTIVE_041`, which pertain to implementation and review;
-    - writing's `DIRECTIVE_047`, which pertains to drafting and revision of human-facing text.
+  - **Conditions.** A condition marks an actual boundary, never a typical application. Three directives state
+    the medium they pertain to:
+    - `DIRECTIVE_034` pertains to executable behaviour and its configuration and glue (source-code,
+      machine-output);
+    - `DIRECTIVE_041` pertains to test code (source-code);
+    - writing's `DIRECTIVE_047` pertains to human-facing text, whether it is being drafted, revised or reviewed.
 
     A condition says only that the guidance pertains. An inapplicable directive is not exempt, and adoption is unchanged.
-  - **Considerations.** Four artefacts carry them: the three tactics and `DIRECTIVE_047`. They hold the
+    The three tactics carry no condition: the activities they are typically applied in are qualifications in their
+    considerations. `DIRECTIVE_034` adds that, in review, it is the standard a change is checked against, not an
+    obligation on the reviewer to work test-first.
+  - **Considerations.** Five artefacts carry them: the three tactics, `DIRECTIVE_034` and `DIRECTIVE_047`. They hold the
     author's enabling and resisting forces, benefits, disadvantages, mitigations, rationale, qualifications,
     alternatives and contraindications, recovered from the upstream quickstart and Pragmatic Penguin
     Patterns sources.

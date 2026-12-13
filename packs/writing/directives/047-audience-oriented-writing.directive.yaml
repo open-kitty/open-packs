@@ -17,10 +17,6 @@ applicability:
 - facet: foundation::medium
   any_of:
   - human-facing-text
-- facet: foundation::activity
-  any_of:
-  - drafting
-  - revision
 considerations:
   enabling_forces:
   - text: 'A diverse audience: one piece of content serves several roles'

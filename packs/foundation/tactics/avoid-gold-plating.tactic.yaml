@@ -30,12 +30,6 @@ steps:
   - 'A proposed retry abstraction: 12 failures in the last 30 deployments, impact measured, simpler options tried -- proceed, and record the decision per DIRECTIVE_003.'
 failure_modes:
 - Complexity creep — each small addition looks reasonable in isolation, but the cumulative effect degrades simplicity and the system becomes harder to understand and maintain.
-applicability:
-- facet: activity
-  any_of:
-  - design
-  - implementation
-  - review
 considerations:
   enabling_forces:
   - text: 'Clear immediate requirements: the problem is well-defined and unlikely to change drastically in the short term'
@@ -112,3 +106,6 @@ considerations:
   - text: Avoiding gold plating is not a licence to ignore architecture; the goal is sequencing improvements, not abandoning quality
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism
+  - text: Typically applied when designing, implementing or reviewing a design or an implementation, design review included, because that is where proposed abstractions surface. These are typical applications, not a boundary on when the challenge applies.
+    basis: current
+    ref: purpose

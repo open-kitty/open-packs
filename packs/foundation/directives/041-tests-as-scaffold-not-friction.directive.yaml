@@ -18,7 +18,6 @@ validation_criteria:
 - Touched test fixtures resolve through the production creation seam rather than a parallel hand-roll.
 - A remediated failing test carries an explicit verdict (stale-intent remediated / stub deleted / valid → product fixed), justified by code-path coupling rather than git-blame archaeology.
 applicability:
-- facet: activity
+- facet: medium
   any_of:
-  - implementation
-  - review
+  - source-code
