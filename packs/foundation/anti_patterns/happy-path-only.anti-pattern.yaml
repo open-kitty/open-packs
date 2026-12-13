@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: happy-path-only
 title: Happy-path only
-description: Capturing only success stories and missing the boundaries, exceptions, and rejection cases that actually define the contract.
+description: 'Capturing only success stories and missing the boundaries, exceptions, and rejection cases that actually define the contract. Procedure example-mapping-workshop, step "Collect concrete examples and counterexamples", gives the remedy: "Gather representative happy-path, edge-case, and failure examples using domain language."'
 severity: severe
 bad_example: Map only "a valid order is accepted", with no example of a rejected, boundary or exceptional order.

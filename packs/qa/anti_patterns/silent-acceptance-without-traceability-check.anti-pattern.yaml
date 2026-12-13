@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: silent-acceptance-without-traceability-check
 title: Silent acceptance without traceability check
-description: Approving a plan without confirming its test-area-to-requirement traceability defeats the purpose of the review.
+description: 'Approving a plan without confirming its test-area-to-requirement traceability defeats the purpose of the review. Procedure qa-test-plan-review-workshop, step "Trace each planned test area back to a requirement or risk item", gives the remedy: "Walk the plan''s test areas and confirm each one maps to a stated requirement, feature, or identified risk rather than existing without a traceable origin."'
 severity: severe
 bad_example: The test plan is approved although two of its test areas trace to no requirement, feature or risk item.

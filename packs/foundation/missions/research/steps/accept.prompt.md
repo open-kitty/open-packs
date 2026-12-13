@@ -19,6 +19,8 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Bootstrap
 
+Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+
 ```bash
 spec-kitty charter context --action accept --json
 ```

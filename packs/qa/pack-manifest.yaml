@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d63a73bc473aee81be8edef374065cbc21ccc7a050fc5dd195ea7eed1fde532e
+manifest_hash: e8246501fd8d4a41cda9d37d656bb5ca16a9149d930d0db404a58a7ecdabf990
 constituents:
 - kind: agent_profile
   id: qa-defect-triager-dmitri
@@ -28,7 +28,7 @@ constituents:
 - kind: anti_pattern
   id: silent-acceptance-without-traceability-check
   path: anti_patterns/silent-acceptance-without-traceability-check.anti-pattern.yaml
-  content_hash: 4519d458899b3b3b17e7ad996de0daebb03748fa46b9b5587f887ae8b9ee9034
+  content_hash: 793dc607ce02b082b3e39c6bd9d84102e335c014287cdee9f1c2a3e105c8f319
 - kind: asset
   id: qa-traceability-lint
   path: assets/qa_carrier_lint.py.asset.yaml

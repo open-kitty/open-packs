@@ -30,19 +30,19 @@ report sections; follow it. In short, so nothing is skipped under cave-dev:
   and nothing else: never the plain form, never `--refresh-planning-commit`, never `--allow-orphaned`.
   A refusal is CRITICAL. Could not run is HIGH (fail closed).
 - **Every WP prompt.** Review each `tasks/WP*.md` with `foundation` tactic
-  `wp-prompt-readiness-review` (`spec-kitty charter context --include tactic:wp-prompt-readiness-review`);
+  `wp-prompt-readiness-review` (from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:wp-prompt-readiness-review`);
   Per-WP Readiness row per WP, blockers apart from improvements.
 - **Requirement quality.** Judge requirements and audit scenarios with `foundation` tactic
-  `requirement-quality-ears` (`spec-kitty charter context --include tactic:requirement-quality-ears`):
+  `requirement-quality-ears` (from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:requirement-quality-ears`):
   five properties, EARS as a lens, scenario audit per user story with locations, clarification
   questions with concrete choices.
 - **Planning corpus.** Read every `artifact_files` / `artifact_dirs` entry not already loaded
   (never `feature_dir` as an artifact), plus `meta.json` creation intent, `occurrence_map.yaml` and
   recorded decisions (`decisions/`) when present, headings first, with `foundation` tactic
-  `planning-corpus-consistency` (`spec-kitty charter context --include tactic:planning-corpus-consistency`).
+  `planning-corpus-consistency` (from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:planning-corpus-consistency`).
   Contradictions and ungrounded work are `X` findings at normal severity.
 - **Product coherence.** Judge the plan against the creation intent with `foundation` tactic
-  `product-coherence-review` (`spec-kitty charter context --include tactic:product-coherence-review`).
+  `product-coherence-review` (from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:product-coherence-review`).
   `M` findings are MEDIUM or LOW and never block. End with exactly one
   `Recommendation: revise spec | revise plan | revise tasks | proceed` line.
 - **Judgement findings start with `Inferred:`.** No proof claimed.

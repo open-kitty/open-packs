@@ -19,6 +19,8 @@ Use `$ARGUMENTS` to focus formatting or audience concerns; it does not license i
 
 ## Bootstrap
 
+Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+
 ```bash
 spec-kitty charter context --action output --json
 ```

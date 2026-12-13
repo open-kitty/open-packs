@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: premature-decision-records
 title: Premature decision records
-description: Recording reversible, obvious, or non-trade-off choices bloats decision history.
+description: 'Recording reversible, obvious, or non-trade-off choices bloats decision history. Procedure domain-aware-decision-interview, step "Record durable outcomes inline", gives the remedy: "Propose a decision record only when the choice is hard to reverse, surprising without context, and the result of a real trade-off."'
 severity: smell
 bad_example: A decision record is opened for naming a local variable `count` rather than `n`.

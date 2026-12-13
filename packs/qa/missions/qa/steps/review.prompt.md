@@ -18,7 +18,7 @@ This step asks for the `qa-reporter` role. The pack's `qa` preset activates `qa-
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action review --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action review --mission-type qa --json`).
 2. Find the execution start time (`--since`, below).
 3. Build the carrier with `qa-result-ingest` (below).
 4. Score it with `qa-traceability-lint` (below). This writes `qa-coverage.json`.

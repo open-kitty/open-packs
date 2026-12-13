@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 00a6391c9d7672da6b1966457c6b793704b95f5433d2e89d010ed7d0c51d95d9
+manifest_hash: 387b62924e29d5f4995a16728e2225a1e5195eefc00bb610a3498f99452cb896
 constituents:
 - kind: agent_profile
   id: planner-priti
@@ -16,7 +16,7 @@ constituents:
 - kind: anti_pattern
   id: batch-questioning
   path: anti_patterns/batch-questioning.anti-pattern.yaml
-  content_hash: 97efb60e215e7704e85796f5eb7f0e0314cd7815f2fe6d12d6fb3ed42b4f8fd6
+  content_hash: 279a1247fec5f44ad39970c3505c67f3a14a50e6c84a5ab10cc0283aad75cc56
 - kind: anti_pattern
   id: blocking-on-the-optional-steps
   path: anti_patterns/blocking-on-the-optional-steps.anti-pattern.yaml
@@ -24,7 +24,7 @@ constituents:
 - kind: anti_pattern
   id: budgetless-spike
   path: anti_patterns/budgetless-spike.anti-pattern.yaml
-  content_hash: 83e29db3291b770a99a510a44143e6d1b129947398b010d90de9f800f85252ad
+  content_hash: 22c81b7b6bcde11897e4c6b823abe4568e5a993d8d7d232ce0074d7af15471cb
 - kind: anti_pattern
   id: child-ticket-checklist-in-the-epic-body
   path: anti_patterns/child-ticket-checklist-in-the-epic-body.anti-pattern.yaml
@@ -40,7 +40,7 @@ constituents:
 - kind: anti_pattern
   id: memory-only-rejection
   path: anti_patterns/memory-only-rejection.anti-pattern.yaml
-  content_hash: cf7f3d1de4af3df4a8291e3c21f95fb8163de6f74f2db7ad220b3e7fdefc5f18
+  content_hash: 89e58cdc69bfe08af1a994ccbe44dbd52a234891de5aacf7ed15a7334d8179f0
 - kind: anti_pattern
   id: meta-tracker-as-canonical-parent
   path: anti_patterns/meta-tracker-as-canonical-parent.anti-pattern.yaml
@@ -48,11 +48,11 @@ constituents:
 - kind: anti_pattern
   id: multiple-active-state-labels
   path: anti_patterns/multiple-active-state-labels.anti-pattern.yaml
-  content_hash: bb96101492d5c2bea8f530ae44701fcc03bad07a5912b26ed754f066b3357640
+  content_hash: b1eee008cf55a0bb81f6a2f69df836f5991823ca4fb0414a1ad3cf87271595b9
 - kind: anti_pattern
   id: over-interviewing
   path: anti_patterns/over-interviewing.anti-pattern.yaml
-  content_hash: 5273641d13554406f8632a41fb9a3cedd16f59769e4b49f95dd7894540b0ed5c
+  content_hash: 66f8bc9f435bab8c48c46f4f1430e23d5bf83b4ca1e325e7569ac6879bf691db
 - kind: anti_pattern
   id: over-reading-squash-merged-history
   path: anti_patterns/over-reading-squash-merged-history.anti-pattern.yaml
@@ -60,11 +60,11 @@ constituents:
 - kind: anti_pattern
   id: premature-decision-records
   path: anti_patterns/premature-decision-records.anti-pattern.yaml
-  content_hash: 30aa75b4c6620f5044020c6523ca8c1ab910e65d9e5a1cf6992df109a6fdb01b
+  content_hash: d34998faf34a99a00e44da6661905c510ab72f9d23c8c4e85338b88555f10ee5
 - kind: anti_pattern
   id: rationalised-outcome
   path: anti_patterns/rationalised-outcome.anti-pattern.yaml
-  content_hash: c56d9f3ca6200a2d230acc0bcacf360712948a3dd2aad0d7b483f1a7fdcee6ec
+  content_hash: 746bf84d8f51b5b312e71152293e683f4b6ea3e041db913c8060697f274c2c9a
 - kind: anti_pattern
   id: skipping-the-exclusion-list
   path: anti_patterns/skipping-the-exclusion-list.anti-pattern.yaml
@@ -84,7 +84,7 @@ constituents:
 - kind: anti_pattern
   id: unwritten-finding
   path: anti_patterns/unwritten-finding.anti-pattern.yaml
-  content_hash: fe1f291dc661ee55c3a5620cab4772b97f74dbecb2bb9fffaa1ed47a150804ca
+  content_hash: baa27ff4ef07327cd94c322e640a800c627a6adbc02a6a43524e8ade9b1a2652
 - kind: anti_pattern
   id: vague-needs-info-questions
   path: anti_patterns/vague-needs-info-questions.anti-pattern.yaml

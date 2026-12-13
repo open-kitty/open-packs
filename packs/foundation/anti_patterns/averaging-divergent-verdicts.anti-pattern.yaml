@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: averaging-divergent-verdicts
 title: Averaging divergent verdicts
-description: Averaging conflicting verdicts instead of adjudicating from the source or taking a focused second opinion.
+description: 'Averaging conflicting verdicts instead of adjudicating from the source or taking a focused second opinion. Procedure adversarial-squad-deployment, step "Synthesize, and get a second opinion on divergence", gives the remedy: "Where delegates disagree on a consequential point, do not average. Adjudicate from the source, or dispatch one more focused second-opinion delegate."'
 severity: severe
 bad_example: One delegate approves and another rejects; record the average of the two verdicts instead of adjudicating from the source.

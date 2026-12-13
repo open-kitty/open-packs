@@ -8,7 +8,7 @@ principles:
 - name: Preserve a single source of truth
   description: 'Preserve a single source of truth: consolidate duplicated business logic, state rules, constants, and fragile assumptions; leave harmless syntactic repetition alone when an abstraction would add indirection without preserving meaning.'
 - name: A new abstraction must earn its keep
-  description: A new abstraction must earn its keep -- apply avoid-gold-plating's evidence-gate checklist (5+ of 7 checks, including 3+ real instances of failure) as the single owned threshold before adding one; do not restate a second, competing bar here.
+  description: A new abstraction must earn its keep -- for an architectural one, reflect with avoid-gold-plating's evidence checklist rather than restating a second checklist here.
 - name: Comment only where reasoning would otherwise be lost
   description: Comment only where reasoning would otherwise be lost -- explain why the implementation diverges from the obvious pattern or records a non-obvious constraint, not what the code already says.
 patterns:
@@ -17,7 +17,7 @@ patterns:
     Review branches, loops, and data flow for directness during code review. Replace cleverness with familiar language idioms unless the clever option clearly improves correctness, safety, or change cost.
 - name: Abstraction earns its keep
   description: |
-    Accept a new abstraction in review only when it reduces real complexity, improves correctness, or makes future change safer. Apply avoid-gold-plating's evidence-gate checklist rather than a second, competing threshold.
+    Accept a new abstraction in review only when it reduces real complexity, improves correctness, or makes future change safer. Reflect with avoid-gold-plating's evidence checklist rather than a second, competing one.
 - name: Comment for lost reasoning only
   description: |
     Flag comments that narrate self-explanatory code, and require a comment where the implementation diverges from the obvious pattern or encodes a non-obvious constraint.
