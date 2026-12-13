@@ -1080,6 +1080,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The glossary's `preset` follows additive presets** (charter #755, J3; ADR-0087 amendment). The entry
+  says:
+  - applying a preset adds its members to each kind it lists and keeps the activation's selections;
+  - replacing a kind is an explicit `replace: true`, which needs `activation:compose`;
+  - unlisted kinds are untouched, and `--force` and the packs are unchanged.
+
+  It lands with the pin move to a charter commit carrying #755.
+
 - **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
   changes without their own version bumps; this entry carries the versions for all of them.
   - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,

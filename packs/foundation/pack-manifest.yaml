@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 61a80287ad9590966517983e4b31b0f8883cc28a5e395adc92ce644aae5e01e5
+manifest_hash: d68cea7222915f95d7b3af0f7911e9c5dc169df8833514d96ee0b3b516959ed2
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -292,7 +292,7 @@ constituents:
 - kind: glossary
   id: spec-kitty-core
   path: glossaries/spec-kitty-core.glossary.yaml
-  content_hash: b24f770e8a611f3f3b7598890d06ff1cdd25d32629d21e857edbca1f65cc3675
+  content_hash: 39c5daa087f22b25b8b1b74acebc836612faab9b06a84e240c6dcc250226f5db
 - kind: guard
   id: dependency-ready
   path: guards/dependency-ready.guard.yaml

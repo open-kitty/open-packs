@@ -609,7 +609,7 @@ terms:
   status: active
 - id: activation-preset
   name: activation preset
-  definition: A named set of activations that a Charter Pack ships (presets/<name>.yaml), applied with `spec-kitty charter activate [--pack <pack>] --preset <name>`. Applying it replaces every activation key it governs; changing a customised key needs --force; the applied preset name is not stored. The built-in pack ships default (no per-kind restriction, plus the built-in mission types) and minimal. Not a context-scoped activation entry (that is the activation registry).
+  definition: 'A named set of activations that a Charter Pack ships (presets/<name>.yaml), applied with `spec-kitty charter activate [--pack <pack>] --preset <name>`. Applying it is additive by default: it adds its members to each kind it lists and keeps every selection the activation already holds. Replacing a listed kind with exactly the preset''s members is an explicit request (`replace: true`, which needs the scope `activation:compose` beside `activation:modify`). A kind the preset does not list is untouched, changing a customised key still needs --force, the packs never change, and the applied preset name is not stored. The built-in pack ships default (no per-kind restriction, plus the built-in mission types) and minimal. Not a context-scoped activation entry (that is the activation registry).'
   avoid:
   - pack default charter
   - default charter pack
