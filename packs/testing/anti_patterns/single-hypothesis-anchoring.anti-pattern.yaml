@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: single-hypothesis-anchoring
 title: Single-hypothesis anchoring
-description: Testing the first plausible explanation anchors the diagnosis and misses cheaper disconfirming probes.
+description: 'Testing the first plausible explanation anchors the diagnosis and misses cheaper disconfirming probes. Procedure disciplined-defect-diagnosis, step "Rank falsifiable hypotheses", gives the remedy: "Generate three to five ranked hypotheses before testing any one of them."'
 severity: smell
 bad_example: The flaky upload is blamed on the network, and two days go into retry logic before anyone checks the clock skew between the hosts.
