@@ -13,11 +13,11 @@ steps:
   examples:
   - |
     # <architectural-tests>/_baselines.yaml
-    test_no_dead_modules:
-      category_7_grandfathered_orphans: 6  # justification: 6 pre-existing orphans; owner: #NNN
+    test_subprocess_call_sites:
+      category_2_sanctioned_launchers: 4  # justification: the four process launchers the runner design permits
 - title: Compare live count to baseline in CI and fail on growth
   description: |
-    In the gate test, load the baseline file and compare the live allowlist size to the recorded value. Fail the test if live_count > baseline_count. Emit a note (not a failure) if live_count < baseline_count so cleanup is not blocked. Include a remediation hint in the failure message naming the two valid resolutions: remove the new entry from the allowlist, or raise the baseline in the same PR with a justification comment. Neither is preferred by default; the right one depends on whether the new entry is legitimate.
+    In the gate test, load the baseline file and compare the live allowlist size to the recorded value. Fail the test if live_count > baseline_count. Emit a note (not a failure) if live_count < baseline_count so cleanup is not blocked. Include a remediation hint in the failure message naming the two valid resolutions: remove the new entry from the allowlist, or raise the baseline in the same PR with a justification comment. Neither is preferred by default; the right one depends on whether the new entry is legitimate. Where the baseline is a deliberate monotonic restriction (a closed grandfathered list), only the first applies: a new violation is fixed, not listed (DIRECTIVE_043).
   examples:
   - |
     if live_count > baseline:
@@ -35,7 +35,7 @@ steps:
   description: |
     When the list must grow, update the numeric value in the same PR as the allowlist change and add a justification comment on the changed line saying what grew and why. This is the ordinary response to legitimate growth. Do not remove an unrelated entry, or reshape the change, only to stay under the number. CI must never auto-update the baseline; the only valid update path is a human-authored, reviewed PR.
   examples:
-  - 'category_7_grandfathered_orphans: 7  # justification: +1 (6->7): new migration auto-discovered by pkgutil. Tracker: #NNN'
+  - 'category_2_sanctioned_launchers: 5  # justification: +1 (4->5): the sandbox runner launches its own process'
 - title: Say how a debt list ends
   description: |
     Where the entries are debt that is meant to disappear (grandfathered exceptions, backcompat shims, in-flight adapters), name an owner (a person or a tracker ticket) and the condition under which the list ends, in the baseline comment. State a date only if someone will act when it passes; a date nothing reads is decoration. When the count reaches zero, remove the allowlist and keep the gate as an empty-allowlist invariant rather than a zero-valued baseline entry. A list that is not debt (a set of sanctioned exceptions that is expected to persist) needs no ending condition; say so instead.

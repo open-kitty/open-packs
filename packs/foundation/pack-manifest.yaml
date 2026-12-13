@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1a974a090a22b7a4625424986f62ed7109c7bfff40e866a039c88f77083c6990
+manifest_hash: 61a80b14b7a900fb4fec22fd881e391a5ebf453468386fe6f657547175868c71
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -708,7 +708,7 @@ constituents:
 - kind: tactic
   id: frozen-baseline-shrink-only-ratchet
   path: tactics/frozen-baseline-shrink-only-ratchet.tactic.yaml
-  content_hash: c4850aa2cf09fa00a843bb501a7662b16fe8b2296522522dbf03d52f9e03e6fd
+  content_hash: 956571204d231253f585870a57bafcc3e66f55f14acfd4a06e220e936efe5001
 - kind: tactic
   id: generated-code-stewardship
   path: tactics/generated-code-stewardship.tactic.yaml
