@@ -1180,6 +1180,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
   procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
   are listed in the pull request and left as they are. No severity, edge or obligation changed.
+- **One version restamp for the batch #383, #384, #386 and #396.** Those four landed as wording changes without
+  their own version bumps; this entry carries the versions for all of them.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,
+    `testing`, `refactoring`, `architecture`, `planning-analysis`) moves 3.12.3 → 3.12.4 and `built-in`
+    5.12.3 → 5.12.4 with its exact pins; `internal` 4.7.1 → 4.7.2 (#396).
+    **What to do:** nothing.
 - **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
   changes without their own version bumps; this entry carries the versions for all of them.
   - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,
