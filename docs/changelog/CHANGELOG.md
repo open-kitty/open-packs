@@ -1149,6 +1149,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Recovered source guidance, recorded without changing force** (Open Book workstream B).
+  - `DIRECTIVE_047` adds two mitigations stated by its upstream directive, quickstart 022: split a document
+    whose reader groups diverge too far, and signpost the sections of a multi-persona document.
+  - The `python-supply-chain` toolguide states, as considerations, the hazard its own guide names:
+    dependency confusion through `--extra-index-url` or several indexes, and its mitigation.
+  - `DIRECTIVE_039` restores "environmental forces" in its suitability paragraph. A landing pass had dropped
+    it without a ruling, and the decision on #371-a was to keep the term.
+  - The authoring guide tells adopters to establish every value a project works in. A request outside the
+    established set reads as undetermined, not applicable.
+
+  No obligation, enforcement, condition or relation changed.
 - **Six anti-pattern remedy quotes keep the context their procedure step gives them** (Open Book workstream B).
   An audit of all 51 quoted remedies found every quote verbatim. In six, the quote omitted a sentence that the
   quoted text depends on, or that carries the rule:

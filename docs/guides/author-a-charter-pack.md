@@ -141,6 +141,14 @@ applicability:
 A condition says only when the artifact pertains. Adoption never reads it, and a project
 states its languages as environment facts (`language: [java]`), not as an activation filter.
 
+A project establishes the environment it works in as facts on its activation, and a request may
+refine them. Establish every value the project works in: a request that states a value outside the
+established set contradicts it, and every condition on that facet then reads as undetermined, not
+applicable. For example, a project that establishes `medium: [human-facing-text, source-code]` and
+then asks about a lockfile edit with `medium: machine-output` finds `DIRECTIVE_034` and the
+supply-chain toolguides undetermined. Establish `machine-output` too if the project edits
+configuration, lockfiles or other machine-readable files.
+
 - Use a value the facet declares: the language's own lowercase name, one per language. To add
   a language, add the value to `facets.yaml` (or extend the facet from your own pack).
 - Never use a runtime or platform family, such as `jvm`. Facet values are compared as plain
