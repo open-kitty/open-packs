@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: single-shard-inspection
 title: Single-shard inspection
-description: Running only the failing CI shard and declaring the investigation complete. Sibling gate failures with the same root cause are missed, and the full failure inventory is wrong.
+description: 'Running only the failing CI shard and declaring the investigation complete. Sibling gate failures with the same root cause are missed, and the full failure inventory is wrong. Procedure post-merge-arch-gate-adjudication, step "Inventory the architectural gate failures on the merged branch", gives the remedy: "Build the full inventory of failing architectural gates on the merged coordination or target branch — not just the shard that surfaced in CI."'
 severity: breaking
 bad_example: Only `shard-3` is re-run and investigated; `shard-5` fails on the same missing migration and is never looked at.

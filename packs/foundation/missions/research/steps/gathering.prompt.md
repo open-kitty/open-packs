@@ -19,6 +19,8 @@ Treat `$ARGUMENTS` as candidate leads (a source, a database, a search hint), not
 
 ## Bootstrap
 
+Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+
 ```bash
 spec-kitty charter context --action gathering --json
 ```

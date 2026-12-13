@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: scope-creep-into-activation
 title: Scope creep into activation
-description: Writing activate/deactivate/cascade scenarios into the offering suite. Activation is a separate layer that extracts later; mixing it in makes the offering conformance net not match the unit being extracted first.
+description: 'Writing activate/deactivate/cascade scenarios into the offering suite. Activation is a separate layer that extracts later; mixing it in makes the offering conformance net not match the unit being extracted first. Procedure charter-offering-scenario-extraction, step "Fix the scope to offering-owned consumer behaviour", gives the remedy: "Explicitly EXCLUDE: activation behaviour (activate/deactivate, cascade) — that is the activation layer, which extracts later; put it in a sibling charter-activation tree or leave it @wip."'
 severity: severe
 bad_example: 'The offering suite gains `Scenario: cascade deactivation removes dependent packs`.'

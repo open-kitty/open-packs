@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: unvalidated-examples
 title: Unvalidated examples
-description: Treating agent-generated examples as authoritative without stakeholder or source validation.
+description: 'Treating agent-generated examples as authoritative without stakeholder or source validation. Procedure example-mapping-workshop, step "Confirm the source-of-truth set", gives the remedy: "Review the selected examples and rules with the stakeholder or the operator. Resolve wording issues and confirm the examples match the intended business behavior."'
 severity: severe
 bad_example: Adopt the examples an agent generated as the specification, with no stakeholder or source checking them.

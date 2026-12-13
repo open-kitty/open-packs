@@ -17,7 +17,7 @@ This step asks for the `test-executor` role. The pack's `qa` preset activates `q
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action implement --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action implement --mission-type qa --json`).
 2. Move each work package to in progress before you run its tests
    (`spec-kitty agent tasks move-task <WP> --to doing --mission <handle>`). `review` reads the
    start of execution from that status change.

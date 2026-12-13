@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: multiple-active-state-labels
 title: Multiple active state labels
-description: Conflicting states make ownership and next action ambiguous.
+description: 'Conflicting states make ownership and next action ambiguous. Procedure issue-triage-state-machine, step "Enforce one category and one state", gives the remedy: "If existing tracker labels conflict, surface the conflict before making changes."'
 severity: severe
 bad_example: An issue carries both `ready-for-agent` and `needs-info`, and two maintainers act on different ones.

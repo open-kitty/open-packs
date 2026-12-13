@@ -19,6 +19,8 @@ Consider any refinement in `$ARGUMENTS`, but treat it as secondary to `kitty-spe
 
 ## Bootstrap
 
+Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+
 ```bash
 spec-kitty charter context --action methodology --json
 ```

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: memory-only-rejection
 title: Memory-only rejection
-description: Closing an enhancement without a persistent concept record causes future duplicate requests to be relitigated.
+description: 'Closing an enhancement without a persistent concept record causes future duplicate requests to be relitigated. Procedure issue-triage-state-machine, step "Preserve rejected enhancement decisions", gives the remedy: "For rejected enhancements, create or update an out-of-scope record keyed by concept. Capture the decision, durable rationale, and prior requests so future similar issues can be recognized without relying on memory."'
 severity: smell
 bad_example: The plugin-system request is closed with a comment in chat; four months later the same request is debated from scratch.

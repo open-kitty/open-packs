@@ -30,3 +30,5 @@ failure_modes:
 - 'False positives: flagging legitimate domain-specific usage as a conflict.'
 - 'Ignoring the signal: treating naming as ''just style'' when it reveals a structural problem.'
 - 'Glossary as power tool: weaponizing terminology standards in code review.'
+notes: |
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/approaches/language-first-architecture.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/tactic-language-driven-design.import.yaml, which records the adaptation intent at import as "Condensed from a full approach document into a spec-kitty tactic YAML with 5 actionable steps for reviewers. The source covers organizational governance, agentic feasibility, and success metrics — we extracted the reviewer-actionable core: detect, classify, assess, recommend, update glossary."

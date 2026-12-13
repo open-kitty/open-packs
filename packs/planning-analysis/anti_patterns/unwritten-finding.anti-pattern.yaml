@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: unwritten-finding
 title: Unwritten Finding
-description: Reaching a conclusion in the investigator's head and moving on without recording the hypothesis, evidence, and decision, so the uncertainty is only retired for one person.
+description: 'Reaching a conclusion in the investigator''s head and moving on without recording the hypothesis, evidence, and decision, so the uncertainty is only retired for one person. Procedure spike-timebox-policy, step "Decide or abandon and record the finding", gives the remedy: "Record the hypothesis, the budget spent, the observations, the decision, any residual uncertainty, and the recommended follow-up as evidence."'
 severity: severe
 bad_example: The investigator concludes the slow builds come from cache misses, tells nobody, and moves on; the next person repeats the investigation.

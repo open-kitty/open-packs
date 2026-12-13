@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d0388d467e6e98b8c1823050a8dfa004c640fe3f341232467ad63d1addd16011
+manifest_hash: d8f744f2f18dcfd59631127830f3b6cd5eb31aedaf5f0a4202088929e8b855d6
 constituents:
 - kind: agent_profile
   id: randy-reducer
@@ -8,31 +8,31 @@ constituents:
 - kind: anti_pattern
   id: big-bang-rewrite
   path: anti_patterns/big-bang-rewrite.anti-pattern.yaml
-  content_hash: 298423a19674c18482e5ea5bd7b54b46a56a1a7b818da18d403b788946c6813b
+  content_hash: 51dd06a60b099a7341a9e9c42a016ab5ff7241e27b84b46ff7b69d7c4d2c19f1
 - kind: anti_pattern
   id: feature-envy
   path: anti_patterns/feature-envy.anti-pattern.yaml
-  content_hash: 19ddcee6c429ad042136c554a9515ab14ec8fe2aaa81005691f6d6277876803f
+  content_hash: dd039155451ef5950af65c16ac9aa17e9b31adada01b92daf0450df371cb6a63
 - kind: anti_pattern
   id: global-data
   path: anti_patterns/global-data.anti-pattern.yaml
-  content_hash: a04fcb464c04a225a852124a781d0f8b07a837a5da83dd2a8b664b2fd021b2b2
+  content_hash: 26687d27cc539a3c9a7ce11d0330cdc2dacde7e81f5f6a12401f3e829d24d4dc
 - kind: anti_pattern
   id: implicit-concept
   path: anti_patterns/implicit-concept.anti-pattern.yaml
-  content_hash: d8a0339a6d5b82dc79be3b3746bec47ad8f70a57ba2df6b8535d69367ac5e4bb
+  content_hash: 45866a48991c90fc8ec6349a061f5e13149ac57c70dfad9223c10a6718bc9693
 - kind: anti_pattern
   id: misplaced-field
   path: anti_patterns/misplaced-field.anti-pattern.yaml
-  content_hash: 58f5d2a56dd6d7670f18642877818f350e2948bfe00f439852f4eae8fdc27d07
+  content_hash: 8f1739e826a77b78b1c7e757496635d1dcb2ea51be68739b1cca11a2daff8fa9
 - kind: anti_pattern
   id: repeated-switches-on-state
   path: anti_patterns/repeated-switches-on-state.anti-pattern.yaml
-  content_hash: 7206b9084a95447930f132fd46958ac75d5986acae99c0d23fa2dd8fdaa9b248
+  content_hash: 805f774a3e41e7f840f5338d989a983f4999b97291995c5a3940aee18f8a363b
 - kind: anti_pattern
   id: unencapsulated-record
   path: anti_patterns/unencapsulated-record.anti-pattern.yaml
-  content_hash: 7cc1998ccb83ee0da944ddc16b803f2bde718cfdb19570942236e85017c57fba
+  content_hash: ec628062a2958059b8b9ed9c66079e543c6d68f1ad065cb06f4eab040815410d
 - kind: paradigm
   id: semantic-compression
   path: paradigms/semantic-compression.paradigm.yaml

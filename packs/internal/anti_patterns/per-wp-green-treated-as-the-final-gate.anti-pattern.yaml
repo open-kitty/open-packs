@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: per-wp-green-treated-as-the-final-gate
 title: Per-WP green treated as the final gate
-description: Skipping the aggregate review because every work package already passed. The WPs only coexist after consolidation; the aggregate diff is where cross-WP integration breaks surface.
+description: 'Skipping the aggregate review because every work package already passed. The WPs only coexist after consolidation; the aggregate diff is where cross-WP integration breaks surface. Procedure mission-wrap-up-sequence, step "Independently review the aggregate diff before consolidating", gives the remedy: "Obtain an independent review of the aggregate diff (state its actual independence, DIRECTIVE_046) — the adversarial review squad (adversarial-squad-deployment) is the recommended mechanism — to catch cross-WP integration issues, behaviour drift, and any documented exception that no longer holds."'
 severity: severe
 bad_example: The mission is handed off once each work package's review passed, without a review of the consolidated diff.

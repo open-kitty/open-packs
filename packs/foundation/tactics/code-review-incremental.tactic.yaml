@@ -29,3 +29,5 @@ failure_modes:
 - Rewriting code mentally instead of reviewing it.
 - Treating stylistic preference as correctness issues.
 - Prescriptive feedback that removes author agency.
+notes: |
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/tactics/code-review-incremental.tactic.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/tactic-code-review-incremental.import.yaml, which records the adaptation intent at import as "Converted from markdown to spec-kitty tactic YAML schema. Preserved the 7-step flow. Added timing_guidance section. Cross-referenced to directive 024 (locality) and existing review-intent-and-risk-first tactic."

@@ -29,3 +29,5 @@ failure_modes:
 - 'Validation drift: rules become outdated as input specifications change.'
 - 'No batch mode: forcing callers to fix errors one at a time in large datasets.'
 - 'Silently ignoring errors: logging but never reviewing or acting on failures.'
+notes: |
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/tactics/input-validation-fail-fast.tactic.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/tactic-input-validation-fail-fast.import.yaml, which records the adaptation intent at import as "Converted from markdown to spec-kitty tactic YAML schema. Kept the 5-step validation sequence (categories, prioritize, sequence, feedback, security). Added cross-reference to python-conventions styleguide."
