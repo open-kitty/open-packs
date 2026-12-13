@@ -61,6 +61,10 @@ Each finding below keeps apart five things:
 - **C, activation read:** the effective item (`/activations/{id}/artifacts/directive/DIRECTIVE_034?include=considerations`) carries applicability, considerations and allowances. It does **not** carry `enforcement`, and it shows `"required": false, "policy": "open"`.
 - **O:** a consumer reading the item can take DIRECTIVE_034, which is `enforcement: required`, as not required. The I-1 specification (§3) says enforcement is passed through on each directive item.
 - **Class:** Charter behaviour. **Referred to E2.**
+- **Resolved (2026-12-13):** Charter #754 (`07a0cc34`) serves `enforcement` on every effective read. Re-read over Open-Packs `main`:
+  - DIRECTIVE_034 carries `enforcement: required`, both when applicable and when inapplicable under `env=medium:human-facing-text`, so an inapplicable directive still shows its force and does not read as exempt;
+  - DIRECTIVE_047 carries `enforcement: advisory`;
+  - `required: false, policy: open` stays on every item, as the adoption state.
 
 ### 3. One enforcement level covers statements of different force
 
