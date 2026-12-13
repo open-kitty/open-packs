@@ -2,7 +2,7 @@
 title: Charter artefacts
 description: "The structure of every charter artefact kind a Charter Pack can carry: directory, file naming and key fields."
 doc_status: draft
-updated: '2026-12-12'
+updated: '2026-12-13'
 kind: Reference
 related:
 - contracts

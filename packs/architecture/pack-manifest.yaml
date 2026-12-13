@@ -1,14 +1,14 @@
 schema_version: '1.0'
-manifest_hash: ed1975afff67cb6f1c8e528d2ec23d5b5373d8093733e73845b03b30bc6ca11b
+manifest_hash: 812105936144f0f1f465529d8b946db3f263565b948fdf139c03e581a06587f0
 constituents:
 - kind: agent_profile
   id: architect-alphonso
   path: agent_profiles/architect-alphonso.agent.yaml
-  content_hash: 85d1b9a3b2206c1d70c604a9a5c0801fa2dc0ed7ff1d6b565b28569f22a1ac5a
+  content_hash: 7fecf901f7d2d13c1f40d1507d545206b5e04e44f08b89f20adfcae12e951224
 - kind: agent_profile
   id: paula-patterns
   path: agent_profiles/paula-patterns.agent.yaml
-  content_hash: 8078dd0a02913f5b7fe47286c6feedfcf076b5918a390f96aa1f8d8f9bb4d052
+  content_hash: a2a17d8a62b3b494a7a8703af77d20e49750309e4af72fc3b2acb8f1436438e1
 - kind: anti_pattern
   id: anemic-domain-model
   path: anti_patterns/anemic-domain-model.anti-pattern.yaml
