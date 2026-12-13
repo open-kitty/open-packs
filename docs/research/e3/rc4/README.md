@@ -2,7 +2,7 @@
 title: 'E3: rc.4 staged artefacts (I-1)'
 description: The five add-only Open-Packs artefacts staged for Charter rc.4 increment I-1, in E1's candidate shape, with the expected consumer-scenario answers. Staged here until the Charter schema and the charter pin bump exist.
 doc_status: draft
-updated: '2026-12-12'
+updated: '2026-12-13'
 related:
 - research/e3
 ---
@@ -13,6 +13,33 @@ dispatcher. These files are **staged, not pack content**. They move into `packs/
 branch, as a PR, once the Charter schema exists and open-packs' `charter.lock.yaml` is bumped to
 it. Field names follow E1's candidate shape (design §4) and rulings D7 and D10, and are expected
 to change with the schema.
+
+## Architect's ruling on the derived conditions (2026-12-13), applied in #394 @d21c9e8
+
+This ruling **supersedes** the `applicability` column of the table below, the "Every `applicability` condition is `derived`" note, and the expected answers that follow from it. Those are kept as the staging history.
+
+**The principle, verbatim:** "Preserve the distinction between applicability conditions, enabling and resisting forces, and typical applications. The latter two must not accidentally become exhaustive applicability restrictions. Where a condition cannot be justified as an actual boundary, retain the knowledge without that restriction. Use existing considerations and explanatory material where appropriate."
+
+| Artefact | Staged condition | Now | Why |
+| --- | --- | --- | --- |
+| `avoid-gold-plating` | activity ∈ {design, implementation, review} | **none**; a `qualifications` entry (basis `current`, ref `purpose`) names design, implementation, review and design review as typical applications | The activity list is not a boundary. The challenge applies wherever a proposed abstraction appears |
+| `easy-to-change` | activity ∈ {design, design-review, review} | **none**; a `qualifications` entry: design, design review, implementation, review and the analysis of an existing design | Its purpose covers "a proposed or existing design". Implementation (where design decisions are made or revised) and analysis are counter-examples to any activity boundary |
+| `safe-to-fail-experiment` | activity ∈ {exploration} | **none**; a `qualifications` entry: exploration is typical, and experimentation is available in any activity | Exploration is a typical application, not a boundary |
+| `DIRECTIVE_034` | activity ∈ {implementation, review} | **medium ∈ {source-code, machine-output}**, plus a `qualifications` entry (basis `derived`, ref `scope`): in review it is the standard a change is checked against, not a test-first duty on the reviewer | Its scope is executable behaviour and its configuration and glue, and it excludes documentation, so the boundary is the medium. The obligation and its relevance in review are kept apart |
+| `DIRECTIVE_041` | activity ∈ {implementation, review} | **medium ∈ {source-code}** | Its scope is "all test code" |
+| `DIRECTIVE_047` | medium ∋ human-facing-text **and** activity ∈ {drafting, revision} | **medium ∋ human-facing-text** only | The medium is the scope's own boundary. Review of a human-facing text is now included |
+| 20 language styleguides and toolguides | (added after the book-demo review) | **medium ∋ source-code**, with the 3 supply-chain toolguides on {source-code, machine-output} | Approved as is |
+
+**Expected answers, revised.** The rule is the same as before: changing the stated activity never changes adoption (D4).
+- **No longer marked:** the three tactics. They are applicable in every read, and their typical activities are served as considerations.
+- **DIRECTIVE_034 and 041:**
+  - applicable under `medium: source-code` (034 also under machine-output);
+  - inapplicable under `medium: human-facing-text` alone;
+  - undetermined when the medium is unstated.
+- **DIRECTIVE_047:**
+  - applicable under `medium: human-facing-text`, in drafting, revision and review alike;
+  - inapplicable under `medium: source-code` alone;
+  - undetermined when the medium is unstated.
 
 ## The seven artefacts (five plus DIRECTIVE_034 and DIRECTIVE_041)
 
