@@ -1149,6 +1149,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Six anti-pattern remedy quotes keep the context their procedure step gives them** (Open Book workstream B).
+  An audit of all 51 quoted remedies found every quote verbatim. In six, the quote omitted a sentence that the
+  quoted text depends on, or that carries the rule:
+  - `no-domain-expert-validation` now keeps "Do not proceed to aggregate design with an unvalidated event set";
+  - `multiple-active-state-labels` now quotes the one-category, one-state rule itself;
+  - `arming-auto-merge-before-the-fix-is-complete` now says that merging is the operator's decision and that
+    the default is not to arm;
+  - `reviewing-the-wrong-tree` now names the review target's ref before the "also";
+  - `setting-priority-p0-silently` drops a dangling "First,";
+  - `batch-questioning` now quotes the whole one-branch-at-a-time step.
+
+  Each quote is still verbatim from its step. No procedure, edge, severity or obligation changed.
+
 - **Review independence is described by the review performed, not by who ran it** (Architect's ruling,
   2026-12-13). Independence is a characteristic of an assessment and its relationship to the work, not of the reviewer.
   - `DIRECTIVE_046`, `DIRECTIVE_056` and the `reviewer-implementer-role-separation` tactic no longer equate
