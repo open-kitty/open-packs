@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/javascript`
 - **Pack level:** `org`
-- **Declared version:** `2.4.0`
-- **Content checksum (sha256):** `107577ab22fc92283f46486835ef041e560e5b642fca6829d1a78be63c0dd77d`
+- **Declared version:** `3.0.0`
+- **Content checksum (sha256):** `8575221157f40d0e5accc0e2528d56df40d71315a98a321eafeb4ecd89fa301f`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The JavaScript and web stack: Node, frontend and design profiles, TypeScript, HTML and CSS conventions, atomic design, supply-chain and mutation tooling.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.8,<4`, [`testing`](testing.md) `>=3.6,<4`
+**Depends on:** [`foundation`](foundation.md) `>=3.13,<4`, [`testing`](testing.md) `>=3.6,<4`
 
 ## Artifact inventory
 

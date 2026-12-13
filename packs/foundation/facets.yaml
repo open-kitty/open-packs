@@ -2,7 +2,7 @@ schema_version: '1.0'
 facets:
 - id: activity
   title: Kind of activity
-  description: The kind of work being done at the moment guidance is asked for.
+  description: The kind of work being done at the moment guidance is asked for. One value per request, because a request asks about one activity; a session that implements and then reviews states each activity in the read it makes for it.
   use: applicability
   cardinality: one
   values:
@@ -29,7 +29,8 @@ facets:
   cardinality: many
   values:
   - id: human-facing-text
-    title: Text written for human readers
+    title: Content for human readers
+    description: Text, diagrams, slides and other content meant for a human reader rather than for a machine.
   - id: source-code
     title: Source code
   - id: machine-output

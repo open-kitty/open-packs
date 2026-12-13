@@ -89,5 +89,5 @@ considerations:
     basis: source-stated
     ref: penguin-pragmatic-patterns@fbffe04 content/practices/easy_to_change.md#Criticism
   - text: 'Typically applied wherever a design is made, revised or assessed: design, design review, implementation (where design decisions are made or revised), review, and the analysis of an existing design. These are typical applications, not a boundary.'
-    basis: current
+    basis: derived
     ref: purpose

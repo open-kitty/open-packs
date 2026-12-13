@@ -49,6 +49,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - markdown and yaml, which are media rather than languages, stay in the prose too.
   - **Upgrade:** a pack that sets `applies_to_languages` writes the same list as a `foundation::language`
     condition, and depends on foundation.
+  - **Versions** (DIRECTIVE_018):
+    - minor, because foundation adds `facets.yaml`: the lockstep set (`foundation`, `writing`, `testing`,
+      `refactoring`, `architecture`, `planning-analysis`) moves 3.12.4 → 3.13.0, and `built-in` 5.12.4 → 5.13.0
+      with its exact pins;
+    - major, because `applies_to_languages` is removed: `drupal` 2.4.0 → 3.0.0, `go` 1.3.0 → 2.0.0, `java`
+      2.5.0 → 3.0.0, `javascript` 2.4.0 → 3.0.0, `python` 2.5.1 → 3.0.0, `rust` 1.3.0 → 2.0.0 and `internal`
+      4.7.2 → 5.0.0, each now requiring `foundation >=3.13`, the first version that declares the facets their
+      conditions name;
+    - patch: `pack-authoring` 1.5.1 → 1.5.2 (a profile's language list moved to prose).
   - `charter.lock.yaml` moves to charter `main` at `68ec4a5f05c8c435e322b7c044f43ebf58505df7`. That commit
     carries I-1 (#741: facets, applicability, considerations, allowances and language as a facet; #748:
     conditional overrides). It is a main pin, so it has no release jar or pack-doctor checksum.

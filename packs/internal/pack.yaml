@@ -1,11 +1,11 @@
 pack_id: 01M4P01D5TWB5FKZGNNQG3943R
-pack_version: 4.7.2
+pack_version: 5.0.0
 name: spec-kitty-internal
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: '>=3.10,<4'
+  range: '>=3.13,<4'
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
   range: '>=3.8,<4'
 - pack_id: 01M75PCTD0V3AFZA9EAXDJ894D
