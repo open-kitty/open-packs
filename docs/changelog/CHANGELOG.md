@@ -49,6 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - markdown and yaml, which are media rather than languages, stay in the prose too.
   - **Upgrade:** a pack that sets `applies_to_languages` writes the same list as a `foundation::language`
     condition, and depends on foundation.
+  - `charter.lock.yaml` moves to charter `main` at `68ec4a5f05c8c435e322b7c044f43ebf58505df7`. That commit
+    carries I-1 (#741: facets, applicability, considerations, allowances and language as a facet; #748:
+    conditional overrides). It is a main pin, so it has no release jar or pack-doctor checksum.
 
 - **The gate runs the charter's pack-doctor, and the packs follow charter `main` at `acb4b140`** (#345,
   #349, #343; charter ADR-0083). `charter.lock.yaml` moves from the `service-v0.1.0-rc.3` release to
