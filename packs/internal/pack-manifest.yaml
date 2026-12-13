@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5bf487bf576023f70474b9afa17945e1d61aaea29341f24bc97dbe9cf4484054
+manifest_hash: c8d9e491e047210785424f3a6cece691e1223f1d84fc24276cea79aade9d5193
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -128,7 +128,7 @@ constituents:
 - kind: anti_pattern
   id: per-wp-green-treated-as-the-final-gate
   path: anti_patterns/per-wp-green-treated-as-the-final-gate.anti-pattern.yaml
-  content_hash: 76254a3a03cc7dbf21957fdfbd59c14d9d89162a062404e002774b6fcb59f7e6
+  content_hash: 44cee09193244538e50d1fc8a8a4a00546a3e978fd8aa8f32bb0cdf7ced149b2
 - kind: anti_pattern
   id: placeholder-prompts
   path: anti_patterns/placeholder-prompts.anti-pattern.yaml
@@ -336,7 +336,7 @@ constituents:
 - kind: procedure
   id: mission-wrap-up-sequence
   path: procedures/mission-wrap-up-sequence.procedure.yaml
-  content_hash: f43c4b293629cd16c4302c8f5436678df74885c22bfe90d0e9a3b1f4e7d2d0e4
+  content_hash: 4c695478285478e784a6f16e7ed07c74ee34d06400c34f8bcb48dcb44859f106
 - kind: procedure
   id: operator-signal-emission
   path: procedures/operator-signal-emission.procedure.yaml
