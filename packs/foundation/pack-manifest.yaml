@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: fc4915ea207b8e4a27e0dc7eb61eb6c1073128cfb7c95347836a8ffa7cada087
+manifest_hash: b4df41a0dd506111a405640807fb33ac0853c1dc279e38111c4c4c8a8337b5f5
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -752,7 +752,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: 866b406afa9e63eacba1acc5424476629c42caf4da40362bc5b1c4dbecdfa700
+  content_hash: ceb35b9877c91e36bad4be38dd8601901a029ee113c4d881ccfba0fa9d376b19
 - kind: tactic
   id: secure-design-checklist
   path: tactics/secure-design-checklist.tactic.yaml
