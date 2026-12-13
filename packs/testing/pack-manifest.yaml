@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 333d1a6a081a455976e25bbfd123294a5633826f28aa4b6ad9f41d6da2655717
+manifest_hash: 5edaf371caa16a3dbf2776d94ee9ac3f1cb0c74f803a2e4e93c8478b58ddc0bd
 constituents:
 - kind: agent_profile
   id: debugger-debbie
   path: agent_profiles/debugger-debbie.agent.yaml
-  content_hash: dcbbe7e3ac252461713c766e1e587dc93856b64b7ff4220d5cd4d8fe5a6954c6
+  content_hash: ecabb3849e317520eae929d5eff1e88ddcecc57177427454d1e827151064cd9d
 - kind: anti_pattern
   id: asserting-a-refactors-structural-change
   path: anti_patterns/asserting-a-refactors-structural-change.anti-pattern.yaml
