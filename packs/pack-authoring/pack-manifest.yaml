@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 0ee8ccd6b8e5379b7ac38a56d216af5cdbd48e0eccd97fc07116f914fc058ed2
+manifest_hash: 870af887d737591a738a6b1a8bfbcc163fa0bbe40b3f0ba6113dc839d63a8b0c
 constituents:
 - kind: agent_profile
   id: doctrine-daphne
   path: agent_profiles/doctrine-daphne.agent.yaml
-  content_hash: 9c4916560263ff8f564579495c34560b1e196559f837822e36e20b2d14476378
+  content_hash: 5d52412861f774d6c32ae10cd5f6b196767db4f902218809912fcde9c642b56b
 - kind: anti_pattern
   id: ambiguous-trigger-surface
   path: anti_patterns/ambiguous-trigger-surface.anti-pattern.yaml

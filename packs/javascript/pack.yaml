@@ -1,10 +1,10 @@
 pack_id: 01M75PCTHM1FQY6DY3ASNNGREB
-pack_version: 2.4.0
+pack_version: 3.0.0
 name: javascript
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: '>=3.8,<4'
+  range: '>=3.13,<4'
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP
   range: '>=3.6,<4'

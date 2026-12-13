@@ -100,26 +100,36 @@ class CommandAndSurfaceTest(unittest.TestCase):
 
 
 class RuntimeFamilyLanguageTest(unittest.TestCase):
-    """#202: a runtime family such as ``jvm`` is not a language name."""
+    """#202: a runtime family such as ``jvm`` is not a language name (charter I-1, A1)."""
 
-    def test_flags_block_and_flow_entries(self) -> None:
-        block = "id: x\napplies_to_languages:\n- java\n- jvm\nlast_updated: '2026-01-01'\n"
-        flow = "applies_to_languages: [java, 'dotnet']\n"
-        self.assertEqual(vocab.family_languages_in(block), [(4, "jvm")])
-        self.assertEqual(vocab.family_languages_in(flow), [(1, "dotnet")])
+    def test_flags_condition_values_block_and_flow(self) -> None:
+        block = "id: x\napplicability:\n- facet: foundation::language\n  any_of:\n  - java\n  - jvm\nlast_updated: '2026-01-01'\n"
+        flow = "applicability:\n- facet: foundation::language\n  none_of: [java, 'dotnet']\n"
+        self.assertEqual(vocab.family_languages_in(block), [(6, "jvm")])
+        self.assertEqual(vocab.family_languages_in(flow), [(3, "dotnet")])
         self.assertTrue(any("runtime family 'jvm'" in message for _, message in vocab.findings_in(block, "packs/java/x.yaml")))
 
-    def test_spares_languages_prose_and_later_lists(self) -> None:
+    def test_flags_declared_and_extended_facet_values(self) -> None:
+        declared = (
+            "facets:\n- id: activity\n  values:\n  - id: node\n    title: not a language here\n"
+            "- id: language\n  title: Language\n  values:\n  - id: java\n    title: Java\n  - id: jvm\n    title: JVM\n"
+        )
+        extended = "extends:\n- facet: foundation::language\n  values:\n  - {id: beam, title: BEAM}\n  - id: clr\n    title: CLR\n"
+        self.assertEqual(vocab.family_languages_in(declared), [(11, "jvm")])
+        self.assertEqual(vocab.family_languages_in(extended), [(4, "beam"), (5, "clr")])
+
+    def test_spares_other_facets_prose_and_later_lists(self) -> None:
         snippet = (
-            "applies_to_languages:\n  - java\n  - kotlin\n"
+            "applicability:\n- facet: foundation::language\n  any_of:\n  - java\n  - kotlin\n"
+            "- facet: foundation::activity\n  any_of:\n  - node\n"
             "summary: runs on the jvm\n"
             "commands:\n- jvm --version\n"
-            "applies_to_languages: []\n"
         )
         self.assertEqual(vocab.family_languages_in(snippet), [])
 
     def test_only_yaml_files_are_checked(self) -> None:
-        self.assertEqual(vocab.findings_in("applies_to_languages:\n- jvm\n", "packs/java/README.md"), [])
+        text = "applicability:\n- facet: foundation::language\n  any_of:\n  - jvm\n"
+        self.assertEqual(vocab.findings_in(text, "packs/java/README.md"), [])
 
 
 class SelfBindingTest(unittest.TestCase):

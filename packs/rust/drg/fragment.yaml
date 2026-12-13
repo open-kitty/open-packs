@@ -33,7 +33,7 @@ edges:
 - source: agent_profile:rust-ruben
   target: styleguide:rust-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (rust); spec-kitty-open-packs#131, operator ruling on spec-kitty-charter#405.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (rust); spec-kitty-open-packs#131, operator ruling on spec-kitty-charter#405.
 - source: agent_profile:rust-ruben
   target: toolguide:rust-review-checks
   relation: suggests

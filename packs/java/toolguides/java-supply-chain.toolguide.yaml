@@ -10,7 +10,13 @@ commands:
 - mvn -C dependency:resolve
 - gradle --write-verification-metadata sha256 help
 - gradle dependencies --write-locks
-applies_to_languages:
-- java
-- kotlin
 last_updated: '2026-09-28'
+applicability:
+- facet: foundation::language
+  any_of:
+  - java
+  - kotlin
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

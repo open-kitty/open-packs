@@ -256,5 +256,10 @@ tooling:
   test_runner: go test -race -count=1 ./...; fuzz targets with go test -fuzz
   supply_chain: govulncheck ./..., go mod verify and go mod tidy -diff
 quality_test: Can any value from outside the program reach a domain type without passing a Parse or constructor that rejects bad input, and does every goroutine started by the change have a visible owner that waits for it?
-applies_to_languages:
-- go
+applicability:
+- facet: foundation::language
+  any_of:
+  - go
+- facet: foundation::medium
+  any_of:
+  - source-code

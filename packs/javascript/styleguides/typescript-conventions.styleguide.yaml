@@ -113,5 +113,11 @@ tooling:
   mutation_testing: Stryker (see toolguide typescript-mutation-tools)
   dependency_install: lockfile-driven installs (see toolguide javascript-supply-chain)
 quality_test: Could a new contributor delete a guard, an annotation or a test and be told by the compiler or the test run, not by production?
-applies_to_languages:
-- typescript
+applicability:
+- facet: foundation::language
+  any_of:
+  - typescript
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

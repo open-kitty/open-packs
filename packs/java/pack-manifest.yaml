@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 7912f0befcc9c770a16670d4bd87d750d053c3d225d77ecfca83c3c358a42ef0
+manifest_hash: d4c8d448b3e119c9dd0afb785b4fc4399964a9746edadd46b63a38615a5a1074
 constituents:
 - kind: agent_profile
   id: java-jenny
   path: agent_profiles/java-jenny.agent.yaml
-  content_hash: 37abc21d5c9b3423075f6c3174b5c4b9226693de4467c10428a75cf39b3fd9b6
+  content_hash: a784536ffc825e80f2d9cee2dd474d3d8faa7abac7888d20c42b50ec45f21160
 - kind: anti_pattern
   id: catching-broad-exception-types
   path: anti_patterns/catching-broad-exception-types.anti-pattern.yaml
@@ -28,12 +28,12 @@ constituents:
 - kind: styleguide
   id: java-conventions
   path: styleguides/java-conventions.styleguide.yaml
-  content_hash: 188673747e500e4303b1f9ac8d93d506dfd90d49fcd2f7e4cad2153e32e7181b
+  content_hash: fdbe956a44180a11c9ffc24998f473d50898e687aa569fc3ade305700edffecd
 - kind: toolguide
   id: java-supply-chain
   path: toolguides/java-supply-chain.toolguide.yaml
-  content_hash: 5c63a993da48b635775b5ca9e0597f6c32e22cf9937cc73a35105ca158b628ae
+  content_hash: c8d1b16a2671b338eb6401af19bf9526f764f8da4cbecf9614a981460af7d0e9
 - kind: toolguide
   id: maven-review-checks
   path: toolguides/maven-review-checks.toolguide.yaml
-  content_hash: 2db826b70429c684dd1d493841d8c62318d5684e71938bf88d6ba2be9f996401
+  content_hash: ec0a5de2dac46c63d69379564376e6a026b7e87cffc652381505cef0fcb9811d

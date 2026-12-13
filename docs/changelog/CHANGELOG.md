@@ -22,6 +22,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 💥 Breaking
 
+- **Language is a facet: `applies_to_languages` becomes an applicability condition** (charter I-1, A1).
+  - The foundation pack's `facets.yaml` declares `language` (cardinality many): cobol, css, go, html,
+    java, javascript, kotlin, php, python, rust, twig and typescript.
+  - 27 artefacts in the drupal, go, internal, java, javascript, python and rust packs move from
+    `applies_to_languages: [...]` to `applicability: [{facet: foundation::language, any_of: [...]}]`.
+    The 27 are 7 agent profiles, 9 styleguides and 11 toolguides.
+  - The 20 styleguides and toolguides also state the medium they pertain to (`foundation::medium`), as approved
+    by the Architect's ruling on #394 ("approve the medium refinement, retaining appropriate coverage of machine
+    output for supply-chain guidance"):
+    - `[source-code, machine-output]` for the 13 whose own text names manifest, configuration, dependency or
+      supply-chain checks: the three drupal guides, `go-review-checks`, `java-conventions`,
+      `maven-review-checks`, `typescript-conventions`, `python-review-checks`, `rust-conventions`,
+      `rust-review-checks` and the three supply-chain toolguides;
+    - `[source-code]` for the other 7.
+
+    A drafting read that states `medium: human-facing-text` therefore finds them inapplicable, even
+    where the undertaking establishes those languages.
+  - The charter drops `applies_to_languages` with no alias.
+  - A language now only says when an artefact pertains, and adoption no longer filters by it. A project
+    states its languages as environment facts.
+  - The #202 vocabulary guard now reads language facet values and conditions on a language facet,
+    including the inline `- {id: jvm}` form.
+  - Sixteen agent profiles drop `specialization-context.languages` and `.frameworks`. Each list now closes
+    the profile's `specialization.secondary-awareness` as a sentence.
+    - They describe what a profile knows, not when it pertains. So only the seven stack specialists carry a
+      language condition, and no `framework` facet is declared (charter I-1 §3.1).
+    - The generalists apply everywhere. In particular, the base implementer stays applicable to COBOL work.
+    - markdown and yaml, which are media rather than languages, stay in the prose too.
+  - **Upgrade:** a pack that sets `applies_to_languages` writes the same list as a `foundation::language`
+    condition, and depends on foundation.
+  - **Versions** (DIRECTIVE_018):
+    - minor, because foundation adds `facets.yaml`: the lockstep set (`foundation`, `writing`, `testing`,
+      `refactoring`, `architecture`, `planning-analysis`) moves 3.12.4 → 3.13.0, and `built-in` 5.12.4 → 5.13.0
+      with its exact pins;
+    - major, because `applies_to_languages` is removed: `drupal` 2.4.0 → 3.0.0, `go` 1.3.0 → 2.0.0, `java`
+      2.5.0 → 3.0.0, `javascript` 2.4.0 → 3.0.0, `python` 2.5.1 → 3.0.0, `rust` 1.3.0 → 2.0.0 and `internal`
+      4.7.2 → 5.0.0, each now requiring `foundation >=3.13`, the first version that declares the facets their
+      conditions name;
+    - patch: `pack-authoring` 1.5.1 → 1.5.2 (a profile's language list moved to prose).
+  - `charter.lock.yaml` moves to charter `main` at `68ec4a5f05c8c435e322b7c044f43ebf58505df7`. That commit
+    carries I-1 (#741: facets, applicability, considerations, allowances and language as a facet; #748:
+    conditional overrides). It is a main pin, so it has no release jar or pack-doctor checksum.
+
 - **The gate runs the charter's pack-doctor, and the packs follow charter `main` at `acb4b140`** (#345,
   #349, #343; charter ADR-0083). `charter.lock.yaml` moves from the `service-v0.1.0-rc.3` release to
   `acb4b140b0a69172556ad168fe66f54be82297d5`, charter `main`, pinned on demand by operator ruling
@@ -364,6 +407,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (see Changed).
 
 ### ✨ Added
+
+- **Applicable environments: facets, conditions, considerations and allowances on real artefacts**
+  (charter I-1, rulings D5–D10).
+  - **Facets.** The foundation pack declares its first facets in `facets.yaml`:
+    - `activity`, cardinality one: analysis, design, design-review, implementation, review, exploration,
+      drafting or revision;
+    - `medium`, cardinality many: human-facing-text, source-code or machine-output.
+  - **Conditions.** A condition marks an actual boundary, never a typical application. Three directives state
+    the medium they pertain to:
+    - `DIRECTIVE_034` pertains to executable behaviour and its configuration and glue (source-code,
+      machine-output);
+    - `DIRECTIVE_041` pertains to test code and its configuration (source-code, machine-output);
+    - writing's `DIRECTIVE_047` pertains to human-facing text, whether it is being drafted, revised or reviewed.
+
+    A condition says only that the guidance pertains. An inapplicable directive is not exempt, and adoption is unchanged.
+    The three tactics carry no condition: the activities they are typically applied in are qualifications in their
+    considerations. `DIRECTIVE_034` adds that, in review, it is the standard a change is checked against, not an
+    obligation on the reviewer to work test-first.
+  - **Considerations.** Five artefacts carry them: the three tactics, `DIRECTIVE_034` and `DIRECTIVE_047`. They hold the
+    author's enabling and resisting forces, benefits, disadvantages, mitigations, rationale, qualifications,
+    alternatives and contraindications, recovered from the upstream quickstart and Pragmatic Penguin
+    Patterns sources.
+  - **Allowances.** No artefact declares `explicit_allowances: {none_declared}`: the source of `DIRECTIVE_050`
+    excludes one carve-out but does not declare that there are no allowances, so its allowances stay
+    unspecified (D10).
 
 - **Purpose before proxy** (#365). The foundation pack adds `DIRECTIVE_056` (Purpose Before Proxy,
   `required`): engineering practices serve outcomes, and observable adherence is not a substitute for

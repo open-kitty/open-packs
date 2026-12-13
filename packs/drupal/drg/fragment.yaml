@@ -97,7 +97,7 @@ edges:
 - source: agent_profile:drupal-dries
   target: styleguide:drupal-conventions
   relation: requires
-  reason: A language-specialist profile requires the conventions styleguide of each of its applies_to_languages (php, twig); operator ruling on spec-kitty-charter#405.
+  reason: A language-specialist profile requires the conventions styleguide of each language its applicability names (php, twig); operator ruling on spec-kitty-charter#405.
 - source: agent_profile:drupal-dries
   target: styleguide:drupal-security-performance
   relation: suggests

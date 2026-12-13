@@ -9,6 +9,11 @@ commands:
 - mutmut
 - uv
 - pytest
-applies_to_languages:
-- python
 last_updated: '2026-07-22'
+applicability:
+- facet: foundation::language
+  any_of:
+  - python
+- facet: foundation::medium
+  any_of:
+  - source-code

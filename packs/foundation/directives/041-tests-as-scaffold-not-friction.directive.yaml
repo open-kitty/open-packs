@@ -17,3 +17,8 @@ validation_criteria:
 - No new xfail or skip masks a known defect (the strict expected failure of procedure `red-first-bug-reproduction` is not a mask), and no new file.py:NNN-keyed ratchet entries are introduced.
 - Touched test fixtures resolve through the production creation seam rather than a parallel hand-roll.
 - A remediated failing test carries an explicit verdict (stale-intent remediated / stub deleted / valid → product fixed), justified by code-path coupling rather than git-blame archaeology.
+applicability:
+- facet: medium
+  any_of:
+  - source-code
+  - machine-output

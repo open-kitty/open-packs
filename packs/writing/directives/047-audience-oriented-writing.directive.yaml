@@ -13,3 +13,76 @@ validation_criteria:
 - The artifact names its target persona.
 - A reader unfamiliar with the artifact's origin can infer, from tone and detail level alone, roughly who it was written for.
 - For Common Docs pages, the named persona is expressed as an `audience:` frontmatter field that resolves to the project's persona source, or names the persona in plain words where the project keeps none (see DIRECTIVE_042 and the common-docs styleguide).
+applicability:
+- facet: foundation::medium
+  any_of:
+  - human-facing-text
+considerations:
+  enabling_forces:
+  - text: 'A diverse audience: one piece of content serves several roles'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Enablers
+  - text: Long-form content such as courses, whitepapers or documentation
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Enablers
+  - text: Concepts that vary in difficulty and must be framed differently by reader expertise
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Enablers
+  - text: The purpose of the content is clearly defined
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Enablers
+  resisting_forces:
+  - text: 'Time constraints: crafting personas takes additional effort'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Deterrents
+  - text: Highly specialised content for an ultra-niche audience
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Deterrents
+  - text: 'Audience homogeneity: all readers share the same background and expertise'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Deterrents
+  benefits:
+  - text: Aligns content with real reader expectations instead of an abstract, undefined reader
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Rationale
+  - text: Keeps technical clarity without alienating different skill levels
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Rationale
+  disadvantages:
+  - id: dis-seg
+    text: 'Over-segmentation: too many personas fragment the content'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Consequences
+  - id: dis-valid
+    text: Misalignment when personas rest on assumptions rather than real audience insight
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Consequences
+  - id: dis-stale
+    text: Personas become outdated as audiences change
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Consequences
+  - text: Cognitive load on writers switching between personas
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Consequences
+  mitigations:
+  - text: Limit to 2-4 core personas and consolidate overlaps
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Mitigation
+    addresses:
+    - dis-seg
+  - text: Test personas against real readers
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Mitigation
+    addresses:
+    - dis-valid
+  - text: Maintain personas as living artefacts
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Mitigation
+    addresses:
+    - dis-stale
+  qualifications:
+  - text: Use personas to drive decisions, but retain flexibility for readers who do not fit neatly into any single profile
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/target_audience_personas.md#Criticism
+  - text: Under a homogeneous audience, naming the audience still holds; segmenting into personas may not add value
+    basis: derived

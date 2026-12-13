@@ -118,6 +118,12 @@ tooling:
   formatter: phpcbf --standard=Drupal
   linter: phpcs --standard=Drupal,DrupalPractice
   analyzer: phpstan (with phpstan-drupal / drupal-check)
-applies_to_languages:
-- php
-- twig
+applicability:
+- facet: foundation::language
+  any_of:
+  - php
+  - twig
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

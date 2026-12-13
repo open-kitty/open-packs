@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 7cee75dd3b25b12bfd688e400e205e47c973352ed83d4b82b31ad3207de3357e
+manifest_hash: a3f0e47d126394a72b58fc16d098d17f7b93a449c31050f0c95c479eb8696e2b
 constituents:
 - kind: agent_profile
   id: rust-ruben
   path: agent_profiles/rust-ruben.agent.yaml
-  content_hash: 7c0ef400ec67dde1558608fb98f0cd052de6c83ee70a6f0305adf1a8be5bf019
+  content_hash: 8acf936416fa510fb90259633826f7119c01de421431784173f2026a014c8dbe
 - kind: anti_pattern
   id: anyhow-in-a-library-api
   path: anti_patterns/anyhow-in-a-library-api.anti-pattern.yaml
@@ -32,11 +32,11 @@ constituents:
 - kind: styleguide
   id: rust-conventions
   path: styleguides/rust-conventions.styleguide.yaml
-  content_hash: 0921dc1484f71e614df683107b214f0524325a32cf5c0b1a408911ab06e9f773
+  content_hash: 3d479c5090ba0eb1bec8549dc2e7829109ac94b3f3a77f96125f3e53c2b8e9a6
 - kind: toolguide
   id: rust-review-checks
   path: toolguides/rust-review-checks.toolguide.yaml
-  content_hash: e9fd5d6209208b006936918625ddef5b96d1e5d4d30af844421e1c40b54d599b
+  content_hash: f766f6d5d3a00487b0503d95791530617d2a46910209302c4c806da2e931678a
 presets:
 - id: rust
   path: presets/rust.yaml

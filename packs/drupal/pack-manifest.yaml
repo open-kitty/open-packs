@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 46ccf4236871ecf86aab87dc9fc969dc3d94e7a62daf5db14dc46c6e06080bc2
+manifest_hash: 878a2056e69962c0fe35a3ccd38687ae87b895cc77e739245740c5a2ab6dcfdd
 constituents:
 - kind: agent_profile
   id: drupal-dries
   path: agent_profiles/drupal-dries.agent.yaml
-  content_hash: 87ee2b5deaff875667c03ac182e4c043d9f40af38c0b9124b6392588d92a6984
+  content_hash: 082a836b240929f376d3072ecb4dec8def9fe5df13edf07633643235f98ec3fc
 - kind: anti_pattern
   id: business-logic-in-the-module-file
   path: anti_patterns/business-logic-in-the-module-file.anti-pattern.yaml
@@ -64,12 +64,12 @@ constituents:
 - kind: styleguide
   id: drupal-conventions
   path: styleguides/drupal-conventions.styleguide.yaml
-  content_hash: 86a7f06cb9d0321fb1e80a02cf91644908d3d35978938191a3807a8fd9739c70
+  content_hash: 36c25cea737ee23143fd6a059a4fbfaf0df04f2115cd0f93c4b02e65f870aa84
 - kind: styleguide
   id: drupal-security-performance
   path: styleguides/drupal-security-performance.styleguide.yaml
-  content_hash: dd1af347da60baa295cc2844fb1954b948fc55169980df7074c1904be65b5ccc
+  content_hash: 74c6e7af3444a77461189902237964978882ce0e837c08e938c624144ededfd1
 - kind: toolguide
   id: drupal-review-checks
   path: toolguides/drupal-review-checks.toolguide.yaml
-  content_hash: 184184822f7b02172f3284a49957342cb9df6c987945ca9c3e74100349a0ab03
+  content_hash: d4ad96c43a62bbe59a4a61c7a7fce146e323bab0103d24a6a38eeb146dcafa4c

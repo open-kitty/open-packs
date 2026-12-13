@@ -14,5 +14,11 @@ commands:
 - govulncheck ./...
 - go mod verify
 - go mod tidy -diff
-applies_to_languages:
-- go
+applicability:
+- facet: foundation::language
+  any_of:
+  - go
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

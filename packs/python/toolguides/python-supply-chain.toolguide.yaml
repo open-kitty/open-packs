@@ -12,6 +12,12 @@ commands:
 - pip install --require-hashes
 - poetry lock
 - poetry sync
-applies_to_languages:
-- python
 last_updated: '2026-09-28'
+applicability:
+- facet: foundation::language
+  any_of:
+  - python
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

@@ -8,6 +8,11 @@ summary: |
 commands:
 - spec-kitty charter pack asset path test-quality-scan
 - test-quality-scan.py
-applies_to_languages:
-- python
-- java
+applicability:
+- facet: foundation::language
+  any_of:
+  - python
+  - java
+- facet: foundation::medium
+  any_of:
+  - source-code

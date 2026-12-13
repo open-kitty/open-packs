@@ -17,5 +17,11 @@ commands:
 - cargo semver-checks
 - cargo +nightly miri test
 - cargo mutants
-applies_to_languages:
-- rust
+applicability:
+- facet: foundation::language
+  any_of:
+  - rust
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

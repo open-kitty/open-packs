@@ -111,5 +111,10 @@ tooling:
   validator: W3C CSS Validation Service (expect false alarms on newer syntax such as @layer, range queries and container queries)
   vendor_prefixes: Autoprefixer driven by a browserslist query (no hand-written prefixes)
 quality_test: Does the page work at 320px wide, at 200% zoom, printed, with reduced motion requested and on a touch-only device, without a single rule written for a named device?
-applies_to_languages:
-- css
+applicability:
+- facet: foundation::language
+  any_of:
+  - css
+- facet: foundation::medium
+  any_of:
+  - source-code

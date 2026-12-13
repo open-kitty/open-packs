@@ -235,5 +235,11 @@ tooling:
   supply_chain: cargo deny check (advisories, licenses, bans, sources); cargo audit is an advisories-only fallback where no deny.toml exists
   property_testing: proptest for parsers, codecs and arithmetic
 quality_test: Can any caller construct a value of a domain type, or a money amount, without going through a fallible constructor, and would adding a variant to any domain enum compile without touching the code that matches on it?
-applies_to_languages:
-- rust
+applicability:
+- facet: foundation::language
+  any_of:
+  - rust
+- facet: foundation::medium
+  any_of:
+  - source-code
+  - machine-output

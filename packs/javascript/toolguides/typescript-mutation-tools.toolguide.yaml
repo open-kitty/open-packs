@@ -8,7 +8,12 @@ summary: |
 commands:
 - npx
 - stryker
-applies_to_languages:
-- typescript
-- javascript
 last_updated: '2026-04-20'
+applicability:
+- facet: foundation::language
+  any_of:
+  - typescript
+  - javascript
+- facet: foundation::medium
+  any_of:
+  - source-code

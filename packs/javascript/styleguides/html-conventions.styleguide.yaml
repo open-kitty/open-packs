@@ -71,5 +71,10 @@ tooling:
   accessibility: axe-core (via Playwright or jest-axe) and Lighthouse accessibility audit
   formatter: Prettier
 quality_test: Could a keyboard-only user and a screen-reader user complete the page's main task, and does the page still make sense with its stylesheets turned off?
-applies_to_languages:
-- html
+applicability:
+- facet: foundation::language
+  any_of:
+  - html
+- facet: foundation::medium
+  any_of:
+  - source-code

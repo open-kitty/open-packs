@@ -12,10 +12,11 @@ change can reach a pin. Keep the rules in step with core's guards:
 * the retired governing glossary surface --
   ``tests/architectural/test_transition_guard_shrink_only.py``.
 
-Two rules are this repository's own. The first (spec-kitty/spec-kitty-open-packs#202): an
-``applies_to_languages`` entry names a language, never a runtime or platform family
-such as ``jvm``. The charter matches the field as a free string with no family alias,
-so a ``jvm`` tag silently filters the artifact out of a ``languages: [java]`` project.
+Two rules are this repository's own. The first (spec-kitty/spec-kitty-open-packs#202): a
+language value names a language, never a runtime or platform family such as ``jvm``. It
+applies to the values of a ``language`` facet and to applicability conditions on one
+(charter I-1, A1). The charter compares facet values as plain ids with no family alias, so
+a ``jvm`` value would never match a project that states ``language: java``.
 
 The second (spec-kitty/spec-kitty-open-packs#233): pack prose never states how strictly a
 directive binds ("advisory in v1", "this is advisory guidance", "binding charter content").
@@ -195,12 +196,15 @@ def self_binding_in(text: str, markdown: bool = True) -> list[tuple[int, str]]:
     return found
 
 
-#: Runtime and platform families that are not language names (#202). The charter
-#: compares ``applies_to_languages`` entries as plain strings, so a family tag never
-#: matches a project's ``languages``.
+#: Runtime and platform families that are not language names (#202). A language facet's
+#: values are compared as plain ids, so a family value never matches a stated language.
 RUNTIME_FAMILIES = frozenset({"jvm", "dotnet", "clr", "beam", "node", "nodejs"})
-_LANGUAGES_KEY = re.compile(r"^(?P<indent>[ \t]*)applies_to_languages:(?P<rest>.*)$")
-_BLOCK_ITEM = re.compile(r"^\s*-\s*(?P<value>[^#\s]+)")
+#: The start of a language region: a facet declared or extended with the id ``language``
+#: (``- id: language`` in facets.yaml, ``- facet: foundation::language`` under ``extends``)
+#: or an applicability condition on one (``- facet: foundation::language``).
+_LANGUAGE_START = re.compile(r"^(?P<lead>[ \t]*(?:-[ \t]+)?)(?:id|facet):[ \t]*['\"]?(?:[a-z0-9-]+::)?language['\"]?[ \t]*(?:#.*)?$")
+_REGION_ITEM = re.compile(r"^\s*-\s*(?:\{\s*id:\s*(?P<inline>[^,}\s]+)|(?:id:\s*)?(?P<value>[^#\s:{]+)\s*(?:#.*)?$)")
+_FLOW_LIST = re.compile(r"^\s*(?:any_of|none_of|values):\s*\[(?P<items>[^\]]*)\]")
 
 
 def _unquoted(value: str) -> str:
@@ -208,35 +212,35 @@ def _unquoted(value: str) -> str:
 
 
 def family_languages_in(text: str) -> list[tuple[int, str]]:
-    """(line, value) for every ``applies_to_languages`` entry that names a runtime family.
+    """(line, value) for every language value that names a runtime family.
 
-    Reads both the flow form (``[java, jvm]``) and the block form (``- jvm`` lines that
-    follow the key, indented at least as deep). Prose that merely mentions ``jvm`` is
-    not an entry and is not reported. Line-based by design (stdlib only): a flow list
-    split over several lines, a quoted key or a key inside a list item is not read.
-    No pack uses those forms.
+    A language is named in two places: a value of a facet whose id is ``language`` (declared
+    or extended in ``facets.yaml``) and a value of an applicability condition on such a facet
+    (``any_of`` / ``none_of``). Each starts a region that runs while lines stay indented at
+    least as deep as its key; list items (``- java``, ``- id: java``) and flow lists in the
+    region are read, including the inline ``- {id: jvm, ...}`` form. Prose that merely mentions ``jvm`` is not a value and is not reported.
+    Line-based by design (stdlib only).
     """
     found: list[tuple[int, str]] = []
     lines = text.splitlines()
     for index, line in enumerate(lines):
-        key = _LANGUAGES_KEY.match(line)
-        if not key:
+        start = _LANGUAGE_START.match(line)
+        if not start:
             continue
-        rest = key.group("rest").split("#", 1)[0].strip()
-        if rest.startswith("["):
-            for value in rest.strip("[]").split(","):
-                if _unquoted(value) in RUNTIME_FAMILIES:
-                    found.append((index + 1, _unquoted(value)))
-            continue
-        indent = len(key.group("indent"))
+        column = len(start.group("lead"))
         for offset, item in enumerate(lines[index + 1 :], start=index + 2):
             if not item.strip() or item.lstrip().startswith("#"):
                 continue
-            match = _BLOCK_ITEM.match(item)
-            if not match or len(item) - len(item.lstrip()) < indent:
+            if len(item) - len(item.lstrip()) < column:
                 break
-            if _unquoted(match.group("value")) in RUNTIME_FAMILIES:
-                found.append((offset, _unquoted(match.group("value"))))
+            flow = _FLOW_LIST.match(item)
+            if flow:
+                found.extend((offset, _unquoted(v)) for v in flow.group("items").split(",") if _unquoted(v) in RUNTIME_FAMILIES)
+                continue
+            match = _REGION_ITEM.match(item)
+            value = _unquoted(match.group("inline") or match.group("value")) if match else ""
+            if value in RUNTIME_FAMILIES:
+                found.append((offset, value))
     return found
 
 
@@ -283,7 +287,7 @@ def findings_in(text: str, rel: str) -> list[tuple[int, str]]:
                               "instead (term:spec-kitty-core/enforcement-level)"))
     if rel.endswith((".yaml", ".yml")):
         for number, family in family_languages_in(text):
-            found.append((number, f"applies_to_languages names the runtime family '{family}'; name the language (for example java, kotlin)"))
+            found.append((number, f"a language value names the runtime family '{family}'; name the language (for example java, kotlin)"))
     return found
 
 
