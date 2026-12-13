@@ -1081,6 +1081,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Review independence is described by the review performed, not by who ran it** (Architect's ruling,
+  2026-12-13). Independence is a characteristic of an assessment and its relationship to the work, not of the reviewer.
+  - `DIRECTIVE_046`, `DIRECTIVE_056` and the `reviewer-implementer-role-separation` tactic no longer equate
+    independence with a different model, profile or session. A PR or review report describes the review actually
+    performed (what it derived from evidence, reproduced or challenged) and discloses limitations that materially
+    affect confidence; no different model, profile or session is required merely to satisfy the label.
+  - The tactic's step "State the review's actual independence" becomes "State the review actually performed", and
+    adds that a separately reproduced behavioural result is useful corroboration even when the same model family
+    ran both.
+  - `mission-wrap-up-sequence` and the anti-pattern that quotes it follow.
+  - The foundation glossary adds `review independence`.
+
+  No obligation, enforcement level, gate or relation changed.
+
 - **The docs site builds on doc-kitty 0.8.0** (#395; doc-kitty v0.8.0). `site/` moves from
   `@spec-kitty/doc-toolkit` 0.3.0 to 0.8.0, with its peers Astro 7, Starlight 0.42 and
   `@astrojs/markdown-remark` 7, and Node 22.22 or later; `site/package-lock.json` is regenerated. The site

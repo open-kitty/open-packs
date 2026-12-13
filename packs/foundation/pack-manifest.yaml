@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 8c3c87202d00abc7bd7e9f5e6b98da9b69d0fbc2c17fb556eb4ed4d75bd80c40
+manifest_hash: 821de19b1c6993e2a0c86c97bffa0547ca8b93a7574969046b27103045b768ba
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -240,7 +240,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_046
   path: directives/046-readable-consistent-prs.directive.yaml
-  content_hash: e3166fbf6fb0aefd0f6e0279ced0b284587df76e48a72d9e82bb1943162b0a79
+  content_hash: 8ca868cacc182b8f92bb6402a3f9304572c83e7fd2a1c8f2a5325b9d3ebef54f
 - kind: directive
   id: DIRECTIVE_048
   path: directives/048-version-governance.directive.yaml
@@ -276,7 +276,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_056
   path: directives/056-purpose-before-proxy.directive.yaml
-  content_hash: 400c0ab7e4107a68d9a5d4364a303e089f30d53e8106b8b37d487217433e1247
+  content_hash: feb236d64985f445975a9d2249eb8cf64d19efed4daf3cb933145e5dd75a1c0a
 - kind: directive
   id: DISCIPLINED_REFACTORING
   path: directives/disciplined-refactoring.directive.yaml
@@ -292,7 +292,7 @@ constituents:
 - kind: glossary
   id: spec-kitty-core
   path: glossaries/spec-kitty-core.glossary.yaml
-  content_hash: b24f770e8a611f3f3b7598890d06ff1cdd25d32629d21e857edbca1f65cc3675
+  content_hash: c2f01ab6c7a5acee96a7349f259b73135b167c88ec15f71d5cd28d9177bf3ba6
 - kind: guard
   id: dependency-ready
   path: guards/dependency-ready.guard.yaml
@@ -752,7 +752,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: cfeb97a1adee522afe3a944da9681d759e061db17036434639fbbbeb7b2fa2b2
+  content_hash: 866b406afa9e63eacba1acc5424476629c42caf4da40362bc5b1c4dbecdfa700
 - kind: tactic
   id: secure-design-checklist
   path: tactics/secure-design-checklist.tactic.yaml
