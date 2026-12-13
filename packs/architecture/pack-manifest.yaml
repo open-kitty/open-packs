@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 812105936144f0f1f465529d8b946db3f263565b948fdf139c03e581a06587f0
+manifest_hash: d7004a4539d939ed1bd3acd0bc37f05457180d3f6eb2c2ec0aff47215ad4d2dc
 constituents:
 - kind: agent_profile
   id: architect-alphonso
@@ -36,7 +36,7 @@ constituents:
 - kind: anti_pattern
   id: no-domain-expert-validation
   path: anti_patterns/no-domain-expert-validation.anti-pattern.yaml
-  content_hash: c0d6d6637468d00a2dda3f9c7d92782fb9af58c4e07b70a8a221bd6b21c04f58
+  content_hash: f6c6ed535ca6e7fe535f76e7d2bbe815a4f088bcfb96bb37a07ce61939e6c11e
 - kind: anti_pattern
   id: premature-structure
   path: anti_patterns/premature-structure.anti-pattern.yaml

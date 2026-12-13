@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: af8f2ca00cb0499b6c4c9cdaeb89ada5a564d2375578341ac2020b0b6b8a0c43
+manifest_hash: 464508b02199b5cc43981665c4b070b5048781f5f4613cadada92ebb0d04c262
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -12,7 +12,7 @@ constituents:
 - kind: anti_pattern
   id: arming-auto-merge-before-the-fix-is-complete
   path: anti_patterns/arming-auto-merge-before-the-fix-is-complete.anti-pattern.yaml
-  content_hash: 47dea23998acbd80af960a68a7e3a969bef51561946b6340021ae4adc06ed838
+  content_hash: e266613282b0c8753ef955551f528c9f72868167a105e9dc3a7121136c83c362
 - kind: anti_pattern
   id: catch-all-root
   path: anti_patterns/catch-all-root.anti-pattern.yaml
@@ -172,7 +172,7 @@ constituents:
 - kind: anti_pattern
   id: setting-priority-p0-silently
   path: anti_patterns/setting-priority-p0-silently.anti-pattern.yaml
-  content_hash: 3f3033d719f635b7128390e4fb1e3bf91de72dd27aa78de5136ef15b33491f5c
+  content_hash: 420be17eeceae261e10de8394ac87a591583c9261267eab86667d3da4b210697
 - kind: anti_pattern
   id: skipping-the-assess-step
   path: anti_patterns/skipping-the-assess-step.anti-pattern.yaml

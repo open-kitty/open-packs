@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 68ad6e587ff687b9dc89cf12c22ac58eb19d82612c1435d6f2f9b226bf76deb4
+manifest_hash: cd01eabc50c10b2d37ca626d6ca4f5f8ca98bef095f6b952b68f37ebe2117fb7
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -104,7 +104,7 @@ constituents:
 - kind: anti_pattern
   id: reviewing-the-wrong-tree
   path: anti_patterns/reviewing-the-wrong-tree.anti-pattern.yaml
-  content_hash: e36b1e67ce86b5ca72d808693fd2a1449e362aa6b341302b94a3d4042cc471cc
+  content_hash: 54c408a8962eb0eaba054662f9890284d5bdface3b218e59c0366fdee9301878
 - kind: anti_pattern
   id: ruling-on-an-unreachable-test
   path: anti_patterns/ruling-on-an-unreachable-test.anti-pattern.yaml
