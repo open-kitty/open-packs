@@ -88,7 +88,7 @@ directive-references:
   rationale: Implementations must faithfully reflect the design specifications without unauthorized deviations
 - code: DIRECTIVE_043
   name: Close Defect Classes by Construction
-  rationale: Repeating defect patterns must be resolved structurally — AST gates, type invariants, or shrink-only ratchets — rather than by adding process rules; Ivan applies this during implementation to ensure the fix closes the class permanently
+  rationale: Repeating defect patterns must be resolved structurally — AST gates, type invariants, or gates over a closed list of existing offenders — rather than by adding process rules; Ivan applies this during implementation to ensure the fix closes the class permanently
 - code: DIRECTIVE_044
   name: Canonical Sources and Unification
   rationale: Always use canonical templates and CLI surfaces; never copy from prior kitty-specs/ missions; when a split-brain surface is found, consolidate to one canonical authority rather than adding parity to non-canonical copies; do not bypass a canonical prompt/skill/CLI surface on an unverified size assumption — measure or attempt to load it first, and if it is genuinely oversized, file an upstream gap rather than improvising a substitute (mirrors the missing-command remedy of DIRECTIVE_044, the step "Treat a missing command as a gap" in procedure canonical-source-discipline)

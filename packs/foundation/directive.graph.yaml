@@ -374,7 +374,7 @@ edges:
   target: procedure:defect-class-construction-gate
   relation: requires
   when: a defect class can be closed by a build-time constraint
-  reason: Finds the missing constraint, adds a non-vacuous gate with a shrink-only allowlist, and retires the process rule it replaces.
+  reason: Finds the missing constraint, adds a non-vacuous gate with a closed grandfathered list, and retires the process rule it replaces.
 - source: directive:DIRECTIVE_043
   target: tactic:pr-agent-worktree-isolation
   relation: suggests

@@ -6,7 +6,7 @@ description: |
 entry_condition: |
   A defect class recurs through omission or discipline lapses that review alone does not reliably catch.
 exit_condition: |
-  A non-vacuous gate makes the violation a build failure, existing sites sit in a shrink-only allowlist with one rationale each, and the superseded process rule is removed.
+  A non-vacuous gate makes the violation a build failure, the existing violations it could not yet remove sit in a closed grandfathered list with one rationale each, and the superseded process rule is removed.
 steps:
 - title: Identify the structural gap
   description: |
@@ -14,9 +14,10 @@ steps:
 - title: Author a non-vacuous gate
   description: |
     Write the gate (AST walk, type constraint or frozen-baseline ratchet) with a concrete floor and a self-mutation check so it cannot silently become a no-op.
-- title: Keep a shrink-only allowlist
+- title: Keep the grandfathered list closed
   description: |
-    Grandfather existing compliant sites in an allowlist with one rationale per entry; it shrinks with cleanup and never grows without explicit justification and a tracker ticket.
+    List the existing violations the gate cannot yet remove, with one rationale per entry. The list closes when the gate lands: it loses entries as the debt is cleared and gains none, because a gate that can be satisfied by listing each new violation closes nothing. A new violation is fixed, not listed.
+    Sites the constraint permits by design are not debt. Keep them in a separate list of sanctioned sites, which changes with the design by a reviewed edit with a reason.
 - title: Retire the superseded process rule
   description: |
     Remove the process rule or reminder the gate now enforces; do not keep both.

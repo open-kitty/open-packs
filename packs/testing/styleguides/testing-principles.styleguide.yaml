@@ -33,8 +33,8 @@ principles:
   description: 'Size metrics belong to static analysis: do not encode LOC ceilings, function-count limits, or complexity thresholds in pytest. These metrics belong in static-analysis tooling — Sonar, ruff C901 — configured project-wide.'
 - name: Convert or delete, never re-pin
   description: 'Convert or delete, never re-pin: when a test fails on a behavior-preserving refactor, either convert it to an invariant-stable form (behavioral or negative) or delete it with surviving-coverage proof.'
-- name: Shrink-only count ratchets are sanctioned
-  description: 'Shrink-only count ratchets are sanctioned: exception-set and allowlist count ratchets are acceptable only when they can shrink — new entries require a visible human approval step in code review.'
+- name: Count ratchets are sanctioned when growth is deliberate
+  description: 'Count ratchets are sanctioned when growth is deliberate: a closed list of legacy violations takes no new entry; any other list takes one only by a visible human approval step in code review.'
 - name: Transitional shape guards need a retirement plan
   description: 'Transitional shape guards need a retirement plan: tests written to enforce a transitional architectural state must carry a known retirement path — a comment referencing the issue that closes them when the migration completes.'
 patterns:
@@ -116,9 +116,9 @@ patterns:
 - name: Convert or delete, never re-pin
   description: |
     Convert or delete, never re-pin: when a test fails on a behavior-preserving refactor, either convert it to an invariant-stable form (behavioral or negative) or delete it with surviving-coverage proof. Re-pinning to the new literal shape teaches contributors that tests are friction not a safety net, and compounds the debt on every future cleanup.
-- name: Shrink-only count ratchets are sanctioned
+- name: Count ratchets are sanctioned when growth is deliberate
   description: |
-    Shrink-only count ratchets are sanctioned: exception-set and allowlist count ratchets are acceptable only when they can shrink — new entries require a visible human approval step in code review. A ratchet whose count increases silently is a debt accumulator; one that decreases only on cleaning is a health signal.
+    Count ratchets are sanctioned when growth is deliberate: an exception-set or allowlist count ratchet is acceptable only when its count cannot rise silently. A closed list of legacy violations takes no new entry and only loses them; any other list takes a new entry by a visible human approval step in code review, with a reason. A ratchet whose count increases silently is a debt accumulator; one that falls as violations are cleaned up is a health signal. Approved growth is not a defect: raising the count with a reason is an ordinary change.
 - name: Transitional shape guards need a retirement plan
   description: |
     Transitional shape guards need a retirement plan: tests written to enforce a transitional architectural state must carry a known retirement path — a comment referencing the issue that closes them when the migration completes. Tests without a plan outlive their purpose and accumulate into a quarantine backlog requiring a formal adjudication pass to clear.

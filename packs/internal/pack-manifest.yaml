@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 464508b02199b5cc43981665c4b070b5048781f5f4613cadada92ebb0d04c262
+manifest_hash: e59f1d44c3becdc04b4bed743e16bb6001c31457ea5b816ec62e41cdb89a0f85
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -348,7 +348,7 @@ constituents:
 - kind: procedure
   id: semi-auto-delivery
   path: procedures/semi-auto-delivery.procedure.yaml
-  content_hash: 67e8bc5da2d53e3311dcb3ce2d69a556cb5465671f0eaab0bcf0b39ca7718794
+  content_hash: df3b06bc8649cbaa1c863defed8912b20ab2b9da4426c5ebda36d96e1af0461f
 - kind: procedure
   id: spec-kitty-arch-gate-adjudication
   path: procedures/spec-kitty-arch-gate-adjudication.procedure.yaml
@@ -372,7 +372,7 @@ constituents:
 - kind: procedure
   id: test-suite-quality-assessment
   path: procedures/test-suite-quality-assessment.procedure.yaml
-  content_hash: 5df849d3be1faaec39259f34c00b23d23da53aafe3a29ff78deec1fd00bbef89
+  content_hash: 5687e0aa7d3471f93bad17be751f050bc0ab17623aa11269f68bb2122390813a
 - kind: procedure
   id: tracker-organisation-workflow
   path: procedures/tracker-organisation-workflow.procedure.yaml
@@ -436,7 +436,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-gate-non-vacuity-exemplar
   path: tactics/spec-kitty-gate-non-vacuity-exemplar.tactic.yaml
-  content_hash: b955a5dea65b9a4d3ed7cc615d77270eefc1b523724ff6b3e5317d25a0b40812
+  content_hash: cab40d9b8bf41512895eafb22c9962ff4da2e7a07d9901d49758af9cd0e47416
 - kind: tactic
   id: spec-kitty-mock-boundary-exemplar
   path: tactics/spec-kitty-mock-boundary-exemplar.tactic.yaml
@@ -448,7 +448,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml
-  content_hash: 3c3617357fa6dcb3d005234293cc8c3d56ac92a4fd66f4900ebc318a46b5b8d2
+  content_hash: 763b4384d28f362109ff15d6565a06264ec4d73831e834336abb5a8f0f418805
 - kind: tactic
   id: tracker-backlog-iterative-deepening
   path: tactics/tracker-backlog-iterative-deepening.tactic.yaml

@@ -33,7 +33,7 @@ patterns:
     # pyproject.toml: rejected by the linter, before any test runs
     [tool.ruff.lint]
     select = [..., "PT011", "PT012", "PT017", "PT030"]
-    # Legacy hits are frozen per file in a shrink-only baseline, with a guard
+    # Legacy hits are frozen per file in a closed baseline that only loses entries, with a guard
     # test that fails on growth, on stale entries, and on a planted violation.
 - name: Draw the boundary by functional responsibility
   description: |

@@ -48,7 +48,7 @@ packs/internal/
 │   ├── issue-to-mission-delivery.procedure.yaml     # issues to a green, ready-for-review PR (behind kitty-mission-from-issue)
 │   ├── memory-curation-and-escalation.procedure.yaml  # agent-memory curation and escalation
 │   ├── project-evolution-postmortem.procedure.yaml  # cycle postmortem: research squads + branded report
-│   ├── test-suite-quality-assessment.procedure.yaml # static triage, domain review squads, shrink-only follow-through
+│   ├── test-suite-quality-assessment.procedure.yaml # static triage, domain review squads, closed-baseline follow-through
 │   ├── executive-debrief-generation.procedure.yaml  # collect, synthesize, render and hand over a debrief (behind kitty-report-debrief)
 │   ├── cloud-session-dispatch.procedure.yaml        # hand tracker issues to an autonomous cloud runner (behind spk-dispatch-cloud)
 │   ├── semi-auto-delivery.procedure.yaml            # runner-side semi-auto standing orders: pause-and-escalate (behind kitty-semi-auto)
@@ -201,7 +201,7 @@ once. Only remove directories whose `<command>` is a Spec Kitty command; other
 The built-in Charter Pack is repository-agnostic; the Spec Kitty specifics of a
 built-in artifact live here in a node that **refines** it (the `spec-kitty-*`
 nodes above, #5203), rather than re-authoring the built-in artifact. A
-shrink-only census (`tests/architectural/test_builtin_pack_provenance_ratchet.py`)
+closed census (`tests/architectural/test_builtin_pack_provenance_ratchet.py`), which only loses entries,
 fails when new repo-local paths or provenance tokens (issue numbers, WP/FR ids)
 land in `packs/built-in/`. Only genuinely
 repo-only residue (PR-landing specifics, the internal glossary, the

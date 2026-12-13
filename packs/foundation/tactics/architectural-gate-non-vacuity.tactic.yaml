@@ -2,7 +2,7 @@ id: architectural-gate-non-vacuity
 schema_version: '1.0'
 name: Architectural Gate Non-Vacuity
 purpose: |
-  Concrete recipe for building an AST call-site gate that cannot silently pass because the codebase happens to have zero relevant calls, and cannot be defeated by allowlisting every violation. The four elements — concrete floor, self-mutation test, shrink-only allowlist, and routed-count floor — together ensure the gate remains meaningful as the codebase evolves.
+  Concrete recipe for building an AST call-site gate that cannot silently pass because the codebase happens to have zero relevant calls, and cannot be defeated by allowlisting every violation. The four elements — concrete floor, self-mutation test, closed exception list, and routed-count floor — together ensure the gate remains meaningful as the codebase evolves.
 steps:
 - title: Establish a concrete floor
   description: |
@@ -17,10 +17,11 @@ steps:
   examples:
   - Expand _SRC_ROOT to include the architectural test directory so the gate scans itself
   - 'Red-first: add a bare prohibited_call() to the gate file; assert the test fails; revert'
-- title: Maintain a shrink-only allowlist
+- title: Keep the exception list closed
   description: |
-    Record the set of permitted call sites as a frozenset constant (for named allowlists) or as a numeric entry in a shared baseline file (for count-based ratchets). The gate fails if any call appears outside the named set, or if the live count exceeds the numeric baseline. The allowlist/baseline update and burn-down discipline is owned by the `frozen-baseline-shrink-only-ratchet` tactic (referenced below) — follow it rather than restating it here.
-    Keep the sanctioned owner (the canonical surface itself) separate from grandfathered exceptions. Exceptions are transient debt with a per-run cost: prefer draining them so the gate closes with no exceptions left, as an empty-allowlist invariant.
+    Record the set of permitted call sites as a frozenset constant (for named allowlists) or as a numeric entry in a shared baseline file (for count-based ratchets). The gate fails if any call appears outside the named set, or if the live count exceeds the numeric baseline. How a numeric baseline is raised or lowered is owned by the `frozen-baseline-shrink-only-ratchet` tactic (titled Frozen-Baseline Growth Cap, referenced below) — follow it rather than restating it here.
+    Keep the sanctioned owner (the canonical surface itself) separate from grandfathered exceptions; the two are governed differently. Sanctioned sites are the design: the set changes when the design does, by a reviewed edit with a reason. Grandfathered exceptions are existing violations the gate tolerates so that it could land. That list is a deliberate monotonic restriction, and non-vacuity is what it protects: it loses entries as the debt is cleared and gains none, because a gate that can be satisfied by listing each new violation checks nothing. A new violation is fixed, not listed.
+    Exceptions carry a per-run cost for as long as they live: prefer draining them so the gate closes with no exceptions left, as an empty-allowlist invariant.
     Typical shape: a module-level _ALLOWLIST frozenset; the comparison at "if rel in _ALLOWLIST: continue" skips sanctioned files and flags all others. A numeric companion lives in the shared baseline file.
   examples:
   - '_ALLOWLIST: frozenset[str] = frozenset({''src/myproject/git/protection_policy.py'', ''src/myproject/git/commit_helpers.py''})'
@@ -42,6 +43,7 @@ steps:
 failure_modes:
 - 'Vacuous gate: all relevant calls are removed; gate trivially passes with zero violations and zero compliant calls.'
 - 'Self-blind gate: the gate module lives outside the scan scope; a violation introduced in the gate file is not detected.'
-- 'Allowlist growth without rationale: a new permitted call site is silently added, expanding rather than shrinking the allowlist.'
+- 'Exception list reopened: a new violation is added to the grandfathered exceptions instead of being fixed, so the gate passes by listing what it should refuse.'
+- 'Sanctioned site added without rationale: a new permitted call site is silently added, with no recorded reason for the design change.'
 - 'Routed-count absent: all existing calls are allowlisted; the canonical path has zero callers; gate still passes.'
 - 'Authority-parse vacuity: the gate''s authority source is mutated but the gate''s verdict does not change, because the gate reads a cached, hardcoded, or aliased copy instead of the live authority — a re-export or alias satisfies a name-based census check without ever being invoked. Distinct from the self-mutation failure mode above: self-mutation is about the gate detecting a violation in scanned code, authority-parse vacuity is about the gate actually consuming the authority it claims to enforce.'

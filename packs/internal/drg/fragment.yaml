@@ -169,7 +169,7 @@ nodes:
   body_path: toolguides/test-quality-triage.toolguide.yaml
 - id: test-suite-quality-assessment
   kind: procedures
-  title: Test-Suite Quality Assessment (static triage, domain squads, shrink-only follow-through)
+  title: Test-Suite Quality Assessment (static triage, domain squads, closed-baseline follow-through)
   body_path: procedures/test-suite-quality-assessment.procedure.yaml
 - id: CLOUD_SESSION_ORCHESTRATION
   kind: directives
