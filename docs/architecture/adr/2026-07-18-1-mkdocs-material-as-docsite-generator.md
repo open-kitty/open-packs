@@ -3,6 +3,7 @@ title: 'ADR: MkDocs Material as the docsite generator'
 description: Decision to build the open-packs docsite with MkDocs Material — one Python toolchain, content-from-code plugins, the largest OSS ecosystem; DocFX deferred, Hugo rejected.
 doc_status: active
 updated: '2026-10-17'
+kind: ADR
 related:
 - architecture/docsite-design
 - architecture/adr/2026-10-17-1-doc-kitty-astro-as-docsite-generator

@@ -3,6 +3,7 @@ title: 'ADR: Strict pack composition and the end of as-is CLI compatibility'
 description: Every pack follows the charter service's strict composition rules, and the packs stop working with the as-is Spec Kitty CLI after the tag pre-charter-cutover.
 doc_status: active
 updated: '2026-11-05'
+kind: ADR
 related:
 - guides/compose-packs
 - guides/validate-a-pack

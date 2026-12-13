@@ -3,6 +3,7 @@ title: Contracts
 description: "The machine contracts a Charter Pack meets: pack, README, preset, policy, manifest and DRG files, registration, commands and charter seams."
 doc_status: draft
 updated: '2026-11-28'
+kind: Reference
 related:
 - artefacts
 - organisations

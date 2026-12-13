@@ -3,6 +3,7 @@ title: 'ADR: README.md is the pack document, and org-charter.yaml is retired (ch
 description: Following charter slice B, each pack's README.md is its only document; pack.md, PROVENANCE.md, org-charter.yaml and active_charter are retired.
 doc_status: active
 updated: '2026-11-19'
+kind: ADR
 related:
 - contracts
 - guides/author-a-charter-pack

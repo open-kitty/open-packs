@@ -3,6 +3,7 @@ title: 'ADR: Record a tree digest for every pack'
 description: Every pack records a snapshot_sha256 tree digest in its own sidecar, checked fail-closed in the required gate and shipped with each release.
 doc_status: active
 updated: '2026-11-11'
+kind: ADR
 related:
 - packs
 - packs/built-in

@@ -3,6 +3,7 @@ title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
 updated: '2026-11-28'
+kind: Planning
 related:
 - plans
 - architecture/vision

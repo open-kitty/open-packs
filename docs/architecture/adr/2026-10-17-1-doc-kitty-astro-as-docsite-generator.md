@@ -3,6 +3,7 @@ title: 'ADR: doc-kitty (Astro) as the docsite generator'
 description: Decision to build the open-packs docsite with doc-kitty (Astro) for cross-product-line consistency and shared Brain Kitty branding; supersedes ADR-1 (MkDocs Material).
 doc_status: active
 updated: '2026-10-17'
+kind: ADR
 related:
 - architecture/docsite-design
 - architecture/adr/2026-07-18-1-mkdocs-material-as-docsite-generator

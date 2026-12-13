@@ -3,6 +3,7 @@ title: 'ADR: Split built-in into foundation, writing and opt-in bundles'
 description: built-in becomes a distribution pack over foundation, writing and (amended) the testing, refactoring, architecture and planning-analysis bundles; stacks stay opt-in.
 doc_status: active
 updated: '2026-11-19'
+kind: ADR
 related:
 - packs
 - packs/built-in
