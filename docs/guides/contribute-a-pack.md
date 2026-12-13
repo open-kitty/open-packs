@@ -3,6 +3,7 @@ title: Contribute a pack
 description: The path for an outside author who wants to propose a new Charter Pack or change an existing one here, from the proposal issue through identity, gates and review to the release.
 doc_status: wip
 updated: '2026-12-01'
+kind: How-To
 related:
 - guides/contributing
 - guides/author-a-charter-pack

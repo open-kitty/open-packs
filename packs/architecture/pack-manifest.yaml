@@ -1,14 +1,14 @@
 schema_version: '1.0'
-manifest_hash: 4c76e5c0499dd08c28258311782ea9d74f90da59592fa9a57e16b5c5f0b402c9
+manifest_hash: ed1975afff67cb6f1c8e528d2ec23d5b5373d8093733e73845b03b30bc6ca11b
 constituents:
 - kind: agent_profile
   id: architect-alphonso
   path: agent_profiles/architect-alphonso.agent.yaml
-  content_hash: 7fecf901f7d2d13c1f40d1507d545206b5e04e44f08b89f20adfcae12e951224
+  content_hash: 85d1b9a3b2206c1d70c604a9a5c0801fa2dc0ed7ff1d6b565b28569f22a1ac5a
 - kind: agent_profile
   id: paula-patterns
   path: agent_profiles/paula-patterns.agent.yaml
-  content_hash: a2a17d8a62b3b494a7a8703af77d20e49750309e4af72fc3b2acb8f1436438e1
+  content_hash: 8078dd0a02913f5b7fe47286c6feedfcf076b5918a390f96aa1f8d8f9bb4d052
 - kind: anti_pattern
   id: anemic-domain-model
   path: anti_patterns/anemic-domain-model.anti-pattern.yaml
@@ -92,7 +92,7 @@ constituents:
 - kind: tactic
   id: ammerse-impact-analysis
   path: tactics/analysis/ammerse-impact-analysis.tactic.yaml
-  content_hash: 2ddaef2a1fb7643e0a064586525f426fd7564c5a68ee750826b1d47c839e7467
+  content_hash: fac0f55e0fe3387bb529c1ad0e8ab479e74af0161012cce621bf6731dcb9c4f1
 - kind: tactic
   id: bounded-context-canvas-fill
   path: tactics/analysis/bounded-context-canvas-fill.tactic.yaml
@@ -100,7 +100,7 @@ constituents:
 - kind: tactic
   id: connascence-analysis
   path: tactics/analysis/connascence-analysis.tactic.yaml
-  content_hash: af28ea25b0568a084f4feec3893ecec4b84f92dedb189e8124edf1150ff07254
+  content_hash: ca2e401a32a0904b956f0f90190b3be91bb4a9a016d7a8ad716a7e1ff67c6a0c
 - kind: tactic
   id: context-mapping-classification
   path: tactics/analysis/context-mapping-classification.tactic.yaml

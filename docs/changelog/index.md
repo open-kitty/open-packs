@@ -3,6 +3,7 @@ title: Changelog
 description: Changelog landing page pointing to the canonical docs/changelog/CHANGELOG.md and explaining the root CHANGELOG.md symlink.
 doc_status: wip
 updated: '2026-07-12'
+kind: Hub
 related:
 - changelog/CHANGELOG
 ---

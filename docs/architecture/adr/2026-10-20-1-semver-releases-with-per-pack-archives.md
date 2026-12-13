@@ -3,6 +3,7 @@ title: 'ADR: Semver releases with a reproducible archive per pack'
 description: Decision to release spec-kitty-open-packs with repository-wide vX.Y.Z tags that publish a deterministic tar.gz and sha256 for every pack, and never to move or delete a release tag.
 doc_status: active
 updated: '2026-10-20'
+kind: ADR
 related:
 - architecture/adr/2026-07-18-3-build-time-checksum-tagging
 - guides/contributing

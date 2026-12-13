@@ -3,6 +3,7 @@ title: Use a Charter Pack
 description: Configure a Spec Kitty 4.x consumer project to fetch an open Charter Pack, activate it, and confirm it participates in context resolution.
 doc_status: wip
 updated: '2026-11-08'
+kind: How-To
 related:
 - guides/compose-packs
 - guides

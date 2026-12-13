@@ -3,6 +3,7 @@ title: Blockers & core dependencies
 description: "What missing Spec Kitty core functionality stands between today and a content-from-code docsite with checksum-tagged packs: a capability-to-epic map and a ranked blocker list."
 doc_status: active
 updated: '2026-11-16'
+kind: Explanation
 related:
 - research
 - research/docsite-feasibility-and-generator

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 2e4e199ef26c0c6911090d8a6d1eb3fb823b146d71a5c5593219b28422480f54
+manifest_hash: 9f83f8983db6123bee46c79f2cf3329431bfd82bc4a3b0f4ed45d8540255eeb8
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -8,7 +8,7 @@ constituents:
 - kind: agent_profile
   id: curator-carla
   path: agent_profiles/curator-carla.agent.yaml
-  content_hash: 7847420032f17cbac76a50c5d901647a32247f30340e26f1f76f16a553ee5207
+  content_hash: 892e047bb1ab5ed23d3bffe47277e171d49f3155203326c37e9393a481ca9931
 - kind: agent_profile
   id: diagram-daisy
   path: agent_profiles/diagram-daisy.agent.yaml
@@ -52,7 +52,7 @@ constituents:
 - kind: anti_pattern
   id: calling-the-llm-from-inside-the-optional-publish-step
   path: anti_patterns/calling-the-llm-from-inside-the-optional-publish-step.anti-pattern.yaml
-  content_hash: 4bcdd7efbbda2d5766476525b3144673f2392fd18172b303e26ce9a0b45f526c
+  content_hash: c5b838717b156ead1a684e1de89f1ff03c8110bab03047f17f34bd7cc969c5fb
 - kind: anti_pattern
   id: circular-definition
   path: anti_patterns/circular-definition.anti-pattern.yaml
@@ -216,7 +216,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_047
   path: directives/047-audience-oriented-writing.directive.yaml
-  content_hash: 09fd39445badf133ed75017b5a04445bcdd7863d46b147f4cf93302ad19c5199
+  content_hash: aaca6430e0f76c81e35bc0d59f7403df3ed0a315d8e2852da67927762a1763c5
 - kind: directive
   id: ACTION_ITEM_ATTRIBUTION
   path: directives/action-item-attribution.directive.yaml

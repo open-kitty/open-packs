@@ -3,6 +3,7 @@ title: Guides
 description: Usage and authoring how-to guides for Spec Kitty open Charter Packs — consuming a pack, composing packs, and authoring, validating, and publishing your own.
 doc_status: wip
 updated: '2026-11-19'
+kind: Hub
 related:
 - packs/catalog-proposal
 - guides/getting-started

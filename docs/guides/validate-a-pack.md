@@ -3,6 +3,7 @@ title: Validate a pack
 description: Validate a Charter Pack against the charter pack schemas, pack-doctor and the charter service, read the findings, and understand the CI gate run on every pull request.
 doc_status: wip
 updated: '2026-12-01'
+kind: How-To
 related:
 - guides/author-a-charter-pack
 - guides/publish-a-pack

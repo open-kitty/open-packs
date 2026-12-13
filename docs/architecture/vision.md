@@ -3,6 +3,7 @@ title: Vision — canonical publishing home for Spec Kitty Charter Packs
 description: The product vision for spec-kitty-open-packs as the curated, checksum-verifiable publishing home for Spec Kitty Charter Packs, served by a content-from-code docsite.
 doc_status: active
 updated: '2026-11-19'
+kind: Explanation
 related:
 - architecture
 - architecture/docsite-design

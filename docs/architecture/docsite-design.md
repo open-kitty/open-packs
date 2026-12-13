@@ -3,6 +3,7 @@ title: Docsite design — content-from-code publishing with checksum tagging
 description: "The architecture of the open-packs docsite: the source-of-truth model, the generation pipeline, the generated-versus-authored boundary, checksum tagging, and the CI drift gate."
 doc_status: active
 updated: '2026-11-16'
+kind: Explanation
 related:
 - architecture/vision
 - architecture/adr

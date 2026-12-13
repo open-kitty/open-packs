@@ -3,6 +3,7 @@ title: Docsite feasibility & generator selection
 description: Whether pack and validator reference pages can be generated from the actual code structure, the minimum machine-readable input needed, and a DocFX/Hugo/MkDocs Material comparison.
 doc_status: active
 updated: '2026-07-18'
+kind: Explanation
 related:
 - research
 - research/blockers-and-core-dependencies

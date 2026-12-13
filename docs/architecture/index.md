@@ -3,6 +3,7 @@ title: Architecture
 description: Design, vision, and architecture decision records for spec-kitty-open-packs — including the direction for a content-from-code, checksum-tagged docsite.
 doc_status: active
 updated: '2026-11-16'
+kind: Hub
 related:
 - architecture/overview
 - architecture/vision

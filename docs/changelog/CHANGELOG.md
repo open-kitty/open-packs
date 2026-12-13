@@ -2,7 +2,8 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-11'
+updated: '2026-12-13'
+kind: Changelog
 ---
 # Changelog
 
@@ -1132,6 +1133,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The docs site builds on doc-kitty 0.8.0** (#395; doc-kitty v0.8.0). `site/` moves from
+  `@spec-kitty/doc-toolkit` 0.3.0 to 0.8.0, with its peers Astro 7, Starlight 0.42 and
+  `@astrojs/markdown-remark` 7, and Node 22.22 or later; `site/package-lock.json` is regenerated. The site
+  builds the same 66 pages at the same addresses. The frontmatter gate requires `kind` on every page since
+  0.5.0, so the 45 authored pages that had none now carry one: `Hub` on the section indexes (which now also
+  list their child pages as cards), `ADR`, `Changelog`, `Glossary`, `Tutorial`, `How-To`, `Explanation`,
+  `Planning` or `Reference` on the rest. The home page is an `Explanation`, so it keeps its own section
+  table without a partial card list. No page's content changed, and [Contributing](../guides/contributing.md)
+  now lists `kind`. **What to do:** run `npm ci` in `site/` again, on Node 22.22 or later, and give every new
+  docs page a `kind`.
+- **Seven tactics imported from Penguin Pragmatic Patterns name their source** (open-packs content review 2026-12,
+  §6.2 and §6.3 item 5). Core's import ledgers (`spec-kitty/spec-kitty@623057f97`,
+  `src/doctrine/_reference/penguin-pragmatic-patterns/`) record where these came from, but that record stayed in
+  core. Each tactic's `notes` now carries one provenance line naming:
+  - the article and the ledger;
+  - the adaptation intent the ledger records, in quotation marks;
+  - the public repository path, saying plainly that the imported revision is not established;
+  - the published URL, where one resolves.
+
+  The seven are `ammerse-impact-analysis`, `avoid-gold-plating`, `connascence-analysis`, `eisenhower-prioritisation`,
+  `easy-to-change`, `premortem-risk-identification` and `safe-to-fail-experiment`. No rule changed.
+- **1 writing anti-pattern quotes its remedy from the procedure that names it** (open-packs content
+  review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
 - **5 testing anti-patterns quote their remedy from the procedure that names them** (open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`

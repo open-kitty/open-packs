@@ -3,6 +3,7 @@ title: Architectural overview
 description: "How a Charter Pack reaches a running Mission: pack source, the built-in pin, the three-layer Charter Offering, the Active Charter and the charter seams."
 doc_status: draft
 updated: '2026-11-16'
+kind: Explanation
 related:
 - architecture
 - contracts

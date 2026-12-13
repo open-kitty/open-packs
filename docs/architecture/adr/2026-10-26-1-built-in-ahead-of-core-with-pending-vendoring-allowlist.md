@@ -3,6 +3,7 @@ title: 'ADR: Author built-in ahead of core, with a pending-vendoring allowlist'
 description: Decision that org packs validate against this repository's built-in, with a report-only pass against the pinned core for an explicit allowlist of ids core has not vendored yet.
 doc_status: active
 updated: '2026-11-11'
+kind: ADR
 related:
 - architecture/adr/2026-10-20-1-semver-releases-with-per-pack-archives
 - guides/validate-a-pack

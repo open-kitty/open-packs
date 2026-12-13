@@ -3,6 +3,7 @@ title: Organisations
 description: "How organisations govern many projects with Charter Packs: tiers, governing presets, and the standard provisionings that ship."
 doc_status: draft
 updated: '2026-11-11'
+kind: Explanation
 related:
 - architecture/overview
 - contracts

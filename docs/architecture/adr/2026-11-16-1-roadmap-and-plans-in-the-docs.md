@@ -3,6 +3,7 @@ title: 'ADR: The roadmap and plans live in the docs, epics stay in the tracker'
 description: An authored roadmap of themes in docs/plans names tracker epics by number only; epic scope and progress stay in the tracker.
 doc_status: active
 updated: '2026-11-16'
+kind: ADR
 related:
 - plans
 - plans/roadmap
