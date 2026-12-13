@@ -1080,6 +1080,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Seven tactics imported from Penguin Pragmatic Patterns name their source** (open-packs content review 2026-12,
+  §6.2 and §6.3 item 5). Core's import ledgers (`spec-kitty/spec-kitty@623057f97`,
+  `src/doctrine/_reference/penguin-pragmatic-patterns/`) record where these came from, but that record stayed in
+  core. Each tactic's `notes` now carries one provenance line naming:
+  - the article and the ledger;
+  - the adaptation intent the ledger records, in quotation marks;
+  - the public repository path, saying plainly that the imported revision is not established;
+  - the published URL, where one resolves.
+
+  The seven are `ammerse-impact-analysis`, `avoid-gold-plating`, `connascence-analysis`, `eisenhower-prioritisation`,
+  `easy-to-change`, `premortem-risk-identification` and `safe-to-fail-experiment`. No rule changed.
 - **1 writing anti-pattern quotes its remedy from the procedure that names it** (open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
