@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: resolved-on-paper
 title: Resolved on paper
-description: Declaring a blocker resolved in a brief or ruling because a delegate argued it away, without reproducing it against the current head.
+description: 'Declaring a blocker resolved in a brief or ruling because a delegate argued it away, without reproducing it against the current head. Procedure adversarial-squad-deployment, step "Check claims first-hand before a ruling", gives the remedy: "Before a brief, synthesis or ruling calls a blocker resolved, reproduce the blocker against the current head and record how (the command and its result, or the quoted text that shows it); a blocker that no longer reproduces is resolved, one that was only argued away is not."'
 severity: severe
 bad_example: A brief marks the merge-race blocker resolved because a delegate argued the race cannot happen, and nobody re-runs the failing scenario on the current head.

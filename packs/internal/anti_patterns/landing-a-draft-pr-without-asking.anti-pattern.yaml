@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: landing-a-draft-pr-without-asking
 title: Landing a draft PR without asking
-description: A draft has not been handed off to the maintainers. Ask the operator first.
+description: 'A draft has not been handed off to the maintainers. Ask the operator first. Procedure landing-contributor-prs, step "Check the PR is handed off before anything else", gives the remedy: "If `isDraft` is true, stop before you touch the branch. The first thing in your reply to the operator is a prominent warning that the PR is STILL A DRAFT AND NOT HANDED OFF FOR LANDING, with its author and its CI state, and the question whether to land it anyway."'
 severity: breaking
 bad_example: A contributor's draft PR is rebased and two landing fixes are pushed to its branch without asking the operator.

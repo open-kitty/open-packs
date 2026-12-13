@@ -339,7 +339,7 @@ verdict. This is informational only - it does not gate `/spec-kitty.tasks`.
 
 ## Task Generation Rules
 
-**Plan the test work DIRECTIVE_034 already owes.** DIRECTIVE_034 decides when a change owes a test: behaviour with a lasting regression risk ships with a test shown to detect its failure, and configuration or glue work without that risk takes run or gate evidence instead. When unsure, treat the change as risky. Configuration that sets security or permission policy is not glue: it gets a test or a policy check, never run evidence. Full rules: `spec-kitty charter context --include directive:DIRECTIVE_034`.
+**Plan the test work DIRECTIVE_034 already owes.** DIRECTIVE_034 decides when a change owes a test: behaviour with a lasting regression risk ships with a test shown to detect its failure, and configuration or glue work without that risk takes run or gate evidence instead. When unsure, treat the change as risky. Configuration that sets security or permission policy is not glue: it gets a test or a policy check, never run evidence. Full rules: DIRECTIVE_034, from your Charter (with Spec Kitty: `spec-kitty charter context --include directive:DIRECTIVE_034`).
 
 Take each requirement's Delivery label from spec.md: a `[build]` or `[ratchet]` row gets a test subtask in the WP that builds the behaviour, an `[evidenced-by-run]` row gets a subtask that records the named run or gate, and a `[folded]` row points to the row that covers it. If a label looks wrong, flag it in the plan and do not change it. Each WP is reviewed on its own, so it carries its own test or evidence. Add test work beyond that only when the mission spec or the user asks for it. Why: implement and review enforce DIRECTIVE_034, so a plan without this work gets its WPs rejected.
 

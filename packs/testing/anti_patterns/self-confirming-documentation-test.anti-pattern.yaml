@@ -1,0 +1,14 @@
+schema_version: '1.0'
+id: self-confirming-documentation-test
+title: Self-confirming documentation test
+description: A test written for a documentation change reads the page and asserts that it contains the text just written. It cannot fail while the page exists, so it proves nothing about whether the documentation is correct, and it breaks the next time the wording is improved. A documentation change's evidence is its own checks (links, lint, rendering) and review; where documentation makes a claim about the system, check the claim against the system, for example by executing the documented example against it.
+severity: severe
+bad_example: |
+  def test_install_guide_mentions_uv():
+      page = Path("docs/guides/install.md").read_text()
+      assert "uv tool install spec-kitty" in page  # the sentence just added
+good_example: |
+  def test_documented_install_command_runs(tmp_path):
+      command = extract_code_block("docs/guides/install.md", lang="bash")
+      result = subprocess.run(command, shell=True, cwd=tmp_path)
+      assert result.returncode == 0  # fails if the documented command stops working

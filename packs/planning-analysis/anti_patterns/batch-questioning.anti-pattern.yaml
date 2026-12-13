@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: batch-questioning
 title: Batch questioning
-description: Asking many questions at once prevents the interview from adapting to resolved dependencies.
+description: 'Asking many questions at once prevents the interview from adapting to resolved dependencies. Procedure domain-aware-decision-interview, step "Ask one decision question at a time", gives the remedy: "Wait for the human''s response before opening the next branch."'
 severity: smell
 bad_example: The interview opens with nine questions in one message, three of which depend on the answer to the first.

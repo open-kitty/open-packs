@@ -17,7 +17,7 @@ This step asks for the `qa-strategist` role. The pack's `qa` preset activates `q
 
 ## What to do
 
-1. Load the step's governance: `spec-kitty charter context --action specify --mission-type qa --json`.
+1. Load the step's governance for this action from your Charter (with Spec Kitty: `spec-kitty charter context --action specify --mission-type qa --json`).
 2. Fill each section of `spec.md`:
    - **1. SUT / Test-Item Scope**: what is tested and what is explicitly out of scope.
    - **2. Risk Register**: each risk with likelihood and impact.

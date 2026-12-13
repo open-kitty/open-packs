@@ -3,14 +3,19 @@ schema_version: '1.0'
 title: Conceptual Alignment
 intent: |
   Agents must never assume that shared vocabulary implies shared meaning. Before acting on any task that contains domain-specific, ambiguous, or overloaded terminology, the agent must explicitly state its interpretation of each key term and confirm that interpretation with the requester. Misaligned understanding discovered after implementation is far more costly than a brief clarification exchange before it begins.
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/directives/038_ensure_conceptual_alignment.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/directive-038-conceptual-alignment.import.yaml, which records the adaptation intent at import as "Translate QAAD 038 into a directive that requires agents to identify domain terms, state their interpretation, and confirm understanding before proceeding with any design or implementation task." It also notes: "Retain the core principle: never assume understanding."
 enforcement: required
 scope: |
   Applies to every task that contains domain terms, bounded-context identifiers, architecture pattern names, or ambiguous pronouns referring to system components. Critical for cross-team integration tasks, first contact with a new domain or context, and high-stakes changes to production systems.
 integrity_rules:
-- An agent may not proceed to implementation while unresolved ambiguities exist in the task's key terms.
+- An agent may not proceed to implementation while unresolved ambiguities exist in the task's key terms, except as the explicit allowances permit; a consequential ambiguity, one that changes scope, data or an external contract, is never resolved by assumption.
 - Confirmed interpretations must not be silently revised mid-task. If new information changes the understanding of a term, surface the change explicitly.
-- Generic confirmation ("understood") is not sufficient. The agent must restate the interpretation in its own words and wait for explicit confirmation.
+- Generic confirmation ("understood") is not sufficient. The agent must restate the interpretation in its own words and, unless an explicit allowance applies, wait for explicit confirmation.
 validation_criteria:
 - The agent's response identifies at least the most domain-specific term in the task and states an interpretation.
-- Ambiguous terms are escalated with alternatives rather than resolved by assumption.
+- Consequential ambiguous terms are escalated with alternatives rather than resolved by assumption; any other term resolved under an allowance has its assumption stated and recorded.
 - Confirmed interpretations are traceable in the task artefact or conversation.
+explicit_allowances:
+- The agent proceeds without a confirmation exchange when the task's key terms carry their established meaning in the project's glossary or the task is complete and unambiguous; it still states its interpretation of the most domain-specific term.
+- Where details are left to the agent's judgement, or the unresolved term is a minor stylistic preference covered by project conventions, the agent decides and records the reading it used.
+- When the requester waives the question, or cannot answer before the work must proceed, the agent states the ambiguity, its proposed assumption and its consequence, proceeds on that assumption, and surfaces it for confirmation at the first opportunity. A consequential ambiguity, one that changes scope, data or an external contract, still waits for the requester or is referred.

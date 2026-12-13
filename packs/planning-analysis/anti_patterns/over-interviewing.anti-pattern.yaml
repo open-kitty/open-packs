@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: over-interviewing
 title: Over-interviewing
-description: Asking questions whose answers are already present in code, tests, docs, or the current plan wastes human attention.
+description: 'Asking questions whose answers are already present in code, tests, docs, or the current plan wastes human attention. Procedure domain-aware-decision-interview, step "Load local language and decisions", gives the remedy: "If the answer can be discovered from repository evidence, inspect that evidence instead of asking the human."'
 severity: smell
 bad_example: The interviewer asks which database the service uses, though the answer is in docker-compose.yml.

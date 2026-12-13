@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: ruling-on-an-unreachable-test
 title: Ruling on an unreachable test
-description: Basing a ruling on a named acceptance test that does not exist, is skipped, or cannot run, so the ruling rests on evidence nobody has seen.
+description: 'Basing a ruling on a named acceptance test that does not exist, is skipped, or cannot run, so the ruling rests on evidence nobody has seen. Procedure adversarial-squad-deployment, step "Check claims first-hand before a ruling", gives the remedy: "Before a ruling relies on a named acceptance test, check that the test exists and runs, and record that."'
 severity: severe
 bad_example: The ruling cites `test_offline_sync_roundtrip` as its proof, but that test is marked skip on every CI shard.

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: budgetless-spike
 title: Budgetless Spike
-description: Starting an investigation with no agreed stop rule, so the spike silently expands into open-ended work that competes with delivery.
+description: 'Starting an investigation with no agreed stop rule, so the spike silently expands into open-ended work that competes with delivery. Procedure spike-timebox-policy, step "Fix the time budget", gives the remedy: "Agree an explicit, small time budget (hours or a single day, not open ended) proportionate to the risk the hypothesis retires."'
 severity: severe
 bad_example: '"Look into replacing the ORM" starts with no time box or stop rule and is still open three sprints later.'

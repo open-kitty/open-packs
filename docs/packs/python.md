@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/python`
 - **Pack level:** `org`
-- **Declared version:** `2.5.0`
-- **Content checksum (sha256):** `8d4e6ff2c781b32abf6f309af3633df2ac590a350bdd9f52c056abeea2d01b97`
+- **Declared version:** `2.5.1`
+- **Content checksum (sha256):** `677a3d51fe3f4d159f8bf2553dea2722ef14e987fd77c8b082e90350358b56f2`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

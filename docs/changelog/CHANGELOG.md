@@ -1081,11 +1081,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🔄 Changed
 
 - **1 writing anti-pattern quotes its remedy from the procedure that names it** (open-packs content
+- **One version restamp for the batch #376, #387, #388, #375, #380, #381 and #373.** Those seven landed as wording
+  changes without their own version bumps; this entry carries the versions for all of them.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set (`foundation`, `writing`,
+    `testing`, `refactoring`, `architecture`, `planning-analysis`) moves 3.12.2 → 3.12.3 and `built-in`
+    5.12.2 → 5.12.3 with its exact pins; `python` 2.5.0 → 2.5.1 and `pack-authoring` 1.5.0 → 1.5.1 (#373).
+    **What to do:** nothing.
+- **Four agent profiles and one tactic name the missing-command remedy they mirror, instead of "Rule 3"** (#373;
+  open-packs content review 2026-12, §2.4). `implementer-ivan`, `python-pedro`, `architect-alphonso`,
+  `doctrine-daphne` and the `canonical-source-unification` tactic pointed to "Rule 3's missing-command remedy". That
+  rule was numbered in DIRECTIVE_044's former inline procedures, which have since moved to procedure
+  `canonical-source-discipline` (step "Treat a missing command as a gap"), so the reference no longer resolved. Each
+  one now names DIRECTIVE_044 and that step. No rule changed.
+- **12 foundation anti-patterns quote their remedy from the procedure that names them** (#381; open-packs
+  content review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
+- **8 planning-analysis anti-patterns quote their remedy from the procedure that names them** (#380; open-packs content
   review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
   the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
   now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
   procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
   are listed in the pull request and left as they are. No severity, edge or obligation changed.
+- **Seven refactoring anti-patterns name the tactic that remedies them** (#375; open-packs content review 2026-12, §6.2 C
+  and §6.3 item 1). The remedy was recorded only in each anti-pattern's `rejects` edge `reason` in
+  `packs/refactoring/drg/fragment.yaml`. That reason's first clause, for example "Move Method rejects the Feature
+  Envy smell", is now appended verbatim to each `description`, with the tactic id. The seven are
+  `big-bang-rewrite`, `feature-envy`, `global-data`, `implicit-concept`, `misplaced-field`,
+  `repeated-switches-on-state` and `unencapsulated-record`. No severity, edge or obligation changed.
+- **Quadruple-A states its relation to its Pragmatic Penguin Patterns source and restores clean-up;
+  DIRECTIVE_047 states importance instead of force** (#388; Operation Enlightened Kitty E3; findings R-E3-2 and R-E3-4, settled within remit).
+  - `testing` styleguide `quadruple-a-test-format`: a principle names the Quadruple-A in Pragmatic
+    Penguin Patterns (Arrange, Act, Assert, After) and how this styleguide differs (the assumption check is a
+    phase), and a pattern restores the clean-up guidance its After phase carried.
+    The four phases this styleguide names are unchanged.
+  - `writing` directive DIRECTIVE_047: the integrity rule "incomplete, not merely stylistically weak" claimed
+    more force than the directive's `advisory` default (ADR 2026-11-18-1: prose never restates force); it now
+    states what naming the audience prevents, in the directive's own words. The enforcement default is unchanged.
+- **The `zombies-tdd` tactic credits its source** (#387; open-packs content review 2026-12, §6.3 item 5). Core's import ledger
+  (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/example-zombies/candidates/zombies-tdd.import.yaml`)
+  records the tactic as adopted from James Grenning's article "TDD Guided by ZOMBIES" (the ledger titles it "ZOMBIES
+  TDD"). The tactic did not say so. Its `notes` now
+  names the article, its URL, the ledger and the adaptation intent the ledger records. No rule changed.
+- **`mock-owned-logic-to-pin-a-call-contract` names its remedy** (#376; open-packs content review 2026-12, §6.2 C). The
+  remedy was only in the `rejects` edge `reason` from procedure `unfake-an-over-mocked-test`
+  (`packs/foundation/procedure.graph.yaml`). It is now appended to the anti-pattern's `description` in the edge's
+  words, with "The procedure" replaced by the procedure's id. No severity, edge or obligation changed.
+- **Artefacts imported from the upstream quickstart name their source again** (#374; open-packs content review
+  2026-12, §6.2 and §6.3 item 5). The record of where this doctrine came from stayed in core's import ledgers
+  (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/quickstart-agent-augmented-development/`), so this
+  repository had none. Twelve artefacts now carry one provenance line naming the upstream file in
+  `sddevelopment-be/quickstart_agent-augmented-development` (at `141d273`), the ledger, and the adaptation intent
+  the ledger records, in quotation marks:
+  - in `intent`: DIRECTIVE_031 and DIRECTIVE_032;
+  - in `notes`: nine tactics and procedure `test-first-bug-fixing`.
+
+  The `python-pedro` profile, the `python-conventions` styleguide and the `python-review-checks` toolguide have no
+  non-normative field to carry such a line, so they are left as they are. No rule changed.
+  Versions (DIRECTIVE_018, patch: wording only): the lockstep set moves 3.12.1 → 3.12.2 and `built-in`
+  5.12.1 → 5.12.2 with its exact pins.
 - **Test-first reads as a default, not an absolute** (#367; follow-up to #365). `DIRECTIVE_034`'s intent now
   opens with what its rules already said (applying `DIRECTIVE_056`): test-first is the default practice where
   it gives useful feedback, design discovery or defect reproduction, and the commit or PR reports the
@@ -1101,6 +1157,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     and `built-in` 5.10.4 → 5.11.0 with its exact pins; `drupal` 2.3.0 → 2.4.0, `go` 1.2.0 → 1.3.0,
     `java` 2.4.0 → 2.5.0, `javascript` 2.3.0 → 2.4.0, `python` 2.4.0 → 2.5.0, `rust` 1.2.0 → 1.3.0.
     **What to do:** nothing.
+
+- **Mission step prompts ask the Charter for guidance instead of naming one consumer's command** (#392;
+  see charter #719). 29 step prompts and guidelines and one template in the
+  `foundation`, `qa`, `writing` and `cave-kitty` missions told the agent to run `spec-kitty charter context`. They
+  now say what to load ("Load the step's governance for this action from your Charter", "fetch it from your Charter")
+  and keep the Spec Kitty command as the example ("with Spec Kitty: `…`"), so an organisation consuming Charter
+  without Spec Kitty reads how to load guidance in terms it can follow; workflow commands only Spec Kitty provides
+  (such as `--mission <handle>` or `retrospect create`) are unchanged. The fetch-command lists of the implement and review prompts say
+  they are shown in Spec Kitty's form. The `internal` pack (Spec Kitty's own) and pack READMEs keep the command;
+  the mission types' `command:` fields (plan, research, software-dev, qa, documentation) are workflow definitions and
+  are left unchanged. No guidance, obligation or step changed.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.12.0 → 3.12.1
+    and `built-in` 5.12.0 → 5.12.1 with its exact pins. **What to do:** nothing.
+
+- **Small changes no longer have to pass a 5-of-7 permission gate before adding structure** (#390).
+  avoid-gold-plating's evidence checklist is a prompt for judgement again, scoped to architectural changes. The seven questions come from the
+  quickstart doctrine's Locality of Change directive, which read "Use this checklist before proposing architectural
+  changes … If 5+ boxes cannot be checked, pause and reassess the problem framing". On the way to this pack the
+  checklist had become a permission gate ("Proceed with the added complexity only if 5+ of these 7 apply", "Apply
+  this gate to small additions too") that easy-to-change and boring-code-review cited as "the single owned threshold".
+  The tactic step now takes back the upstream register, scope and rationale ("Don't add complexity to solve problems
+  that don't exist"); recording follows DIRECTIVE_003 for material decisions. easy-to-change, boring-code-review
+  and the deepening-opportunity-assessment relation point to it as a reflection, and they stop calling it the
+  "evidence-gate checklist", a name too close to the foundation glossary's *Evidence gate* (the commands that turn a
+  Mission's status into a durable verdict). Question (6) asks whether the pattern is left to emerge, so that every
+  question reads with "yes" as the good answer, as the upstream "Emergence Respected" label intends.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.11.1 → 3.11.2
+    and `built-in` 5.11.1 → 5.11.2 with its exact pins. **What to do:** nothing.
+
+- **Agents no longer stop for a confirmation exchange that DIRECTIVE_032 never needed** (#391). Before, Conceptual
+  Alignment told an agent to confirm every key term with the requester and gave no case where it could go ahead.
+  Now three `explicit_allowances` say when it may: a key term with its established glossary meaning, or a complete
+  and unambiguous task, needs no confirmation exchange (the agent still states its reading of the most
+  domain-specific term); details left to the agent's judgement and minor stylistic terms are decided and the
+  reading recorded; and when the requester waives the question or cannot answer in time, the agent states its assumption and its
+  consequence, proceeds, and asks for confirmation at the first opportunity. An ambiguity that changes scope, data
+  or an external contract still waits or is referred. The first two allowances follow the upstream quickstart
+  doctrine, where 038 "Ensure Conceptual Alignment" sits beside 023 "Clarification Before Execution": 023 grades
+  MUST and MAY ask, and lists "Should NOT Request Clarification When:" with "Minor stylistic preferences are
+  unspecified (follow project conventions)", "Implementation details are left to agent's judgment" and "Prompt is
+  complete and unambiguous". The third adapts 023's "Proposed Assumptions (if you must proceed)" and its waived-
+  clarification steps; it goes further than 023, which tells an agent whose requester does not respond to wait and
+  escalate, so it is limited to ambiguities that are not consequential. Integrity rules 1 and 3 and the second
+  validation criterion now defer to the allowances; the `required` default is unchanged.
+  - **Versions** (DIRECTIVE_018, patch; no id added, removed or renamed). The lockstep set moves 3.11.0 → 3.11.1
+    and `built-in` 5.11.0 → 5.11.1 with its exact pins. **What to do:** nothing.
 
 - **Six architecture anti-patterns name their remedy in the artifact** (#372; open-packs content review 2026-12, §6.2 C
   and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
@@ -1121,6 +1223,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both paragraphs separate that suitability from activation, which is the adopter's choice, and from scope and
   enforcement, which bind wherever the directive is active. Neither directive's scope, rules, validation
   criteria or enforcement changed.
+- **18 internal anti-patterns quote their remedy from the procedure that names them** (#385; open-packs content
+  review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
+  `internal` moves 4.7.0 → 4.7.1 (patch: wording only).
+- **One qa anti-pattern quotes its remedy from the procedure that names it** (#382; open-packs content
+  review 2026-12, §6.2 C and §6.3 item 1). When the anti-patterns moved into their own files, the remedy stayed in
+  the owning procedure's steps, so the anti-pattern file alone did not say what to do instead. Each `description`
+  now ends with that remedy, quoted verbatim and attributed to its procedure and step. Anti-patterns whose
+  procedure gives no specific remedy, or where a quote would repeat the description or read wrongly on its own,
+  are listed in the pull request and left as they are. No severity, edge or obligation changed.
+  `quality-assurance` moves 5.3.0 → 5.3.1 (patch: wording only).
+- **Test-first guidance now says when a test is the wrong evidence, and reaches the places it is needed**
+  (#389). Before, an agent could read DIRECTIVE_034 as asking for a new test on every refactor or documentation edit,
+  which produces change-detector tests. DIRECTIVE_034's scope excluded behavior-preserving refactors and documentation only by naming "refactoring that changes
+  observable output"; the upstream quickstart TDD directive implied it (TDD covers "all executable code", and "Tests
+  must remain green throughout refactoring"). The scope now says it outright: a refactor's evidence is
+  the green suite, a documentation change's is its own checks and review, and a test asserting a structure was
+  removed or a document contains its own text is a change detector. When unsure whether a change preserves behavior, 034's second integrity rule still applies.
+  - New relations: DIRECTIVE_034 and DISCIPLINED_REFACTORING `require` DIRECTIVE_056, so the
+    counterweight travels with them; DISCIPLINED_REFACTORING, DIRECTIVE_037 and DIRECTIVE_042 `suggest` the
+    non-vacuity tactic.
+  - New `testing` anti-patterns: `asserting-a-refactors-structural-change` and `self-confirming-documentation-test`,
+    rejected by `testing-principles`.
+  - No enforcement level, allowance or validation criterion changed.
+  - **Versions** (DIRECTIVE_018, minor; two ids added, none removed or renamed). The lockstep set moves 3.11.2 → 3.12.0 and
+    `built-in` 5.11.2 → 5.12.0 with its exact pins. **What to do:** nothing.
+
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no

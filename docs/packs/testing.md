@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/testing`
 - **Pack level:** `built-in`
-- **Declared version:** `3.11.0`
-- **Content checksum (sha256):** `6cc15e5255fa41089dab1d3cb7e8f2cc9fc4610e14687bf2276fc178e9570663`
+- **Declared version:** `3.12.3`
+- **Content checksum (sha256):** `4224d97944c126827cb7954d2ee50f8d4ac029dfc7231fc9b2db4282db47f800`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Test design and test-first practice beyond the foundation basics: BDD and specification by example, test minimisation and reconstruction, mutation testing, Gherkin, and the debugging profile.
 
-**Depends on:** [`foundation`](foundation.md) `==3.11.0`
+**Depends on:** [`foundation`](foundation.md) `==3.12.3`
 
 ## Artifact inventory
 
@@ -41,11 +41,11 @@ Test design and test-first practice beyond the foundation basics: BDD and specif
 | `toolguides` | 2 |
 | `paradigms` | 2 |
 | `procedures` | 5 |
-| `anti_patterns` | 32 |
+| `anti_patterns` | 34 |
 | `agent_profiles` | 1 |
 | `assets` | 4 |
 | `drg` | 1 |
-| **Total files** | **66** |
+| **Total files** | **68** |
 
 ### Full listing
 
@@ -111,8 +111,9 @@ Test design and test-first practice beyond the foundation basics: BDD and specif
 </details>
 
 <details>
-<summary><code>anti_patterns</code> (32)</summary>
+<summary><code>anti_patterns</code> (34)</summary>
 
+- `asserting-a-refactors-structural-change.anti-pattern.yaml`
 - `delete-a-mega-file-wholesale.anti-pattern.yaml`
 - `exception-only-assertion.anti-pattern.yaml`
 - `fabricated-unrealistic-test-data.anti-pattern.yaml`
@@ -134,6 +135,7 @@ Test design and test-first practice beyond the foundation basics: BDD and specif
 - `refactoring-beyond-the-fix.anti-pattern.yaml`
 - `retire-coverage-disguised-as-a-duplicate.anti-pattern.yaml`
 - `rubber-stamp-scenarios.anti-pattern.yaml`
+- `self-confirming-documentation-test.anti-pattern.yaml`
 - `self-constructed-oracle-an-injection-proof-that-never-injects.anti-pattern.yaml`
 - `shared-mutable-state-between-scenarios.anti-pattern.yaml`
 - `side-script-investigation.anti-pattern.yaml`

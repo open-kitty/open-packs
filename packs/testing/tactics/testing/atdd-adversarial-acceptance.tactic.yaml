@@ -27,3 +27,5 @@ failure_modes:
 - Creating tests that require internal implementation detail to pass.
 - 'Pinning configuration shape as an acceptance test: a change detector, not an adversarial boundary.'
 - Mixing exploration (analysis) and enforcement (tests) without triage.
+notes: |
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/tactics/ATDD_adversarial-acceptance.tactic.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/tactic-atdd-adversarial-acceptance.import.yaml, which records the adaptation intent at import as "Converted from markdown to spec-kitty tactic YAML schema. Preserved the 5-step flow (baseline, generate failures, triage, convert, review). Mapped references to existing spec-kitty tactics (acceptance-test-first, test-boundaries, input-validation-fail-fast)."

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: decision-drip
 title: Decision drip
-description: Sending choices one at a time, acting irreversibly on a recommendation, or re-deciding a settled convention independently in each runner.
+description: 'Sending choices one at a time, acting irreversibly on a recommendation, or re-deciding a settled convention independently in each runner. Procedure cloud-session-dispatch, step "Write the dispatch prompt, with every field filled in", gives the remedy: "A runner sends one batched decision message, with a recommendation for each item, rather than acting independently or sending decisions piecemeal. Work started on a recommendation must be reversible, and a later operator ruling overrides it."'
 severity: severe
 bad_example: The runner asks the operator three questions in three messages over an hour, and drops the legacy `orders_v1` table on its own recommendation for the first before the answer comes.

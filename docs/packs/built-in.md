@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/built-in`
 - **Pack level:** `built-in`
-- **Declared version:** `5.11.0`
-- **Content checksum (sha256):** `6742514502052cf084788a7e027208e2c9588561abe4ce6f78b806ff56ab984e`
+- **Declared version:** `5.12.3`
+- **Content checksum (sha256):** `c307053406d2037980a468f968806c051d771b3971b9e8a6826d99938dc4c59e`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -40,7 +40,7 @@ built-in-level pack, so it depends only on built-in-level packs (decision 7). Th
 
 It has no `parent_pack` (it is the root of every lineage chain).
 
-**Depends on:** [`foundation`](foundation.md) `==3.11.0`, [`writing`](writing.md) `==3.11.0`, [`testing`](testing.md) `==3.11.0`, [`refactoring`](refactoring.md) `==3.11.0`, [`architecture`](architecture.md) `==3.11.0`, [`planning-analysis`](planning-analysis.md) `==3.11.0`
+**Depends on:** [`foundation`](foundation.md) `==3.12.3`, [`writing`](writing.md) `==3.12.3`, [`testing`](testing.md) `==3.12.3`, [`refactoring`](refactoring.md) `==3.12.3`, [`architecture`](architecture.md) `==3.12.3`, [`planning-analysis`](planning-analysis.md) `==3.12.3`
 
 ## Artifact inventory
 
