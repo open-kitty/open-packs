@@ -29,6 +29,6 @@ integrity_rules:
 - 'Complexity: Consider the maintenance burden introduced by implementation and verification together.'
 - 'Complexity: Do not undertake unrelated historical cleanup merely to demonstrate compliance with this directive.'
 - 'Evidence and authority: State what verification establishes and what remains unverified.'
-- 'Evidence and authority: Do not describe delegated review as independent without explaining its actual independence.'
+- 'Evidence and authority: Do not describe delegated review as independent without describing the review actually performed and its limitations; a different actor, session or model does not by itself establish independence.'
 - 'Evidence and authority: Technical permission does not establish delegated decision authority.'
 - 'Evidence and authority: Existing integrity protections, mandatory checks and release requirements remain in force.'

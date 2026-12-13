@@ -11,6 +11,10 @@ terms:
   name: adversarial squad
   definition: A bounded set of profile-loaded delegates, dispatched at an SDD point-cut, each casting a distinct doctrine lens chosen for that point-cut's question so independent perspectives converge on findings a single reviewer would miss. Optional, never a gate. Owned by the built-in adversarial-squad-deployment procedure (the single owner of when, who, and how).
   status: active
+- id: review-independence
+  name: review independence
+  definition: A characteristic of an assessment and its relationship to the work being assessed, not an intrinsic characteristic of the reviewer. Separate actors, sessions, profiles, models, organisations and evidence sources may reduce correlated errors, anchoring and conflicts of interest, but none establishes independence merely by being different. Where more assurance is warranted, derive conclusions directly from evidence, reproduce behaviour, challenge assumptions, add complementary perspectives, or separate production, assessment and acceptance. A review report describes the review actually performed and discloses limitations that materially affect confidence in its conclusions; complete independence is not a prerequisite for useful assurance.
+  status: active
 - id: advise-mode
   name: advise mode
   definition: An execution mode in which the harness proposes answers to interview questions for mission owner confirmation, without acting autonomously. The mission owner retains final authority on every decision.
