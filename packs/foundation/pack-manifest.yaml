@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 86fac651da1587fa11c8dc2284c9d0814c44d1a6b24341d89c806504d70fca8e
+manifest_hash: 721fe319a0b3c6dd4fc5318b567900b870163f1c9172a5961e5ef1914b773165
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -252,7 +252,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_050
   path: directives/050-credential-handling-discipline.directive.yaml
-  content_hash: 72eac7cc7d2d94324514d113e84fd03f001aecedc547e7e14c8d848c80dd3d8c
+  content_hash: a2e588637322c5fd371242f438736ba59c32943cae705588f0b78e688cab2af5
 - kind: directive
   id: DIRECTIVE_051
   path: directives/051-supply-chain-install-safety.directive.yaml
