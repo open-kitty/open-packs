@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5c5e7c5e2328a9f90d3e1d61b6eb3a5dd4d94014a1a5cf6efcb3a19809c94767
+manifest_hash: e7c4cf9945ecf8ec37a0be9c173effde77617e887517ebd6128f974680546677
 constituents:
 - kind: agent_profile
   id: go-gwen
@@ -44,7 +44,7 @@ constituents:
 - kind: toolguide
   id: go-review-checks
   path: toolguides/go-review-checks.toolguide.yaml
-  content_hash: 92b36209297b936c0c67263a944210cf8065bc8c476bff82a6160b82a7ee6247
+  content_hash: 54789091a2b05f19e3e6234a1ea1ec6ac8cec02302526643d9ad93d8ee93bb8c
 presets:
 - id: go
   path: presets/go.yaml

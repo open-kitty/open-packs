@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: b5eb9e0aac78842d9508f1b8ed52b284ab72ece1406dc608d5828adb692371f6
+manifest_hash: 878a2056e69962c0fe35a3ccd38687ae87b895cc77e739245740c5a2ab6dcfdd
 constituents:
 - kind: agent_profile
   id: drupal-dries
@@ -64,12 +64,12 @@ constituents:
 - kind: styleguide
   id: drupal-conventions
   path: styleguides/drupal-conventions.styleguide.yaml
-  content_hash: 88a4e56e2db7bac48c19485df2ea1411e95288fd8494c9337f23ef0b15999845
+  content_hash: 36c25cea737ee23143fd6a059a4fbfaf0df04f2115cd0f93c4b02e65f870aa84
 - kind: styleguide
   id: drupal-security-performance
   path: styleguides/drupal-security-performance.styleguide.yaml
-  content_hash: 57f39d41f8e7ec401963a7c7085ae28f616939165a3c92b95e3686e924890242
+  content_hash: 74c6e7af3444a77461189902237964978882ce0e837c08e938c624144ededfd1
 - kind: toolguide
   id: drupal-review-checks
   path: toolguides/drupal-review-checks.toolguide.yaml
-  content_hash: e3fbdb5f2ee122811cc131e00db81a84677d5cc9b4f4eeb5cea4aca5a1d22c60
+  content_hash: d4ad96c43a62bbe59a4a61c7a7fce146e323bab0103d24a6a38eeb146dcafa4c

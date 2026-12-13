@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: e024808247fda30024ec779dff37224c1c04f71e1c7d6bcc94609973be15e821
+manifest_hash: 1b49e25f324d67b7af6ba230ad20f6cf0f16e2da6fa441df6e43296045d12efe
 constituents:
 - kind: agent_profile
   id: python-pedro
@@ -32,7 +32,7 @@ constituents:
 - kind: toolguide
   id: python-review-checks
   path: toolguides/python-review-checks.toolguide.yaml
-  content_hash: bfc00ead43d1d234324048539ebd5f6cfbbe65604aedca272286f949fd427c68
+  content_hash: 4ab820ddad6663643cb4f9e9c1e89d1d410549bff39a2a047fa273ced70af52c
 - kind: toolguide
   id: python-supply-chain
   path: toolguides/python-supply-chain.toolguide.yaml

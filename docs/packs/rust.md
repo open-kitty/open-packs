@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/rust`
 - **Pack level:** `org`
 - **Declared version:** `2.0.0`
-- **Content checksum (sha256):** `58b87d011e606264f6b8ca3bed5c6b545b6763fe9da755db71e9d3a0a1345061`
+- **Content checksum (sha256):** `a3530ffa020bbb63684148cbd343dee4efdb0b6829fd88f5b7e9c04d76f33990`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

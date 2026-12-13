@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: bfd7abb9c53666872b8a0860db2502135e52ae4b018b9ab11727854e9a8903c1
+manifest_hash: 1aedfb8c6108a6dc2ac7f9007e35b099d21d1b5ef5a40ce6696454f2bbeacf07
 constituents:
 - kind: agent_profile
   id: designer-dagmar
@@ -80,7 +80,7 @@ constituents:
 - kind: styleguide
   id: typescript-conventions
   path: styleguides/typescript-conventions.styleguide.yaml
-  content_hash: bed4fde278d46c3cd4227dc136a4dc8e8da10a9fe4ee1e0cecce7498111833e7
+  content_hash: c0f1d1f5651f147008d3aabc0dc82668654301b71954ba87601c0110f0f97f27
 - kind: tactic
   id: atomic-design-review-checklist
   path: tactics/architecture/atomic-design-review-checklist.tactic.yaml

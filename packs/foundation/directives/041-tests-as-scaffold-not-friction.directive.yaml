@@ -21,3 +21,4 @@ applicability:
 - facet: medium
   any_of:
   - source-code
+  - machine-output

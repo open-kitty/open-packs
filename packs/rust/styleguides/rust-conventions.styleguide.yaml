@@ -242,3 +242,4 @@ applicability:
 - facet: foundation::medium
   any_of:
   - source-code
+  - machine-output

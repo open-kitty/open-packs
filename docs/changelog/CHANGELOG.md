@@ -28,14 +28,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - 27 artefacts in the drupal, go, internal, java, javascript, python and rust packs move from
     `applies_to_languages: [...]` to `applicability: [{facet: foundation::language, any_of: [...]}]`.
     The 27 are 7 agent profiles, 9 styleguides and 11 toolguides.
-  - The 20 styleguides and toolguides also pertain only to work on code:
-    - `foundation::medium any_of [source-code]`;
-    - the three supply-chain toolguides also cover lockfiles and install configuration, so they read
-      `[source-code, machine-output]`.
+  - The 20 styleguides and toolguides also state the medium they pertain to (`foundation::medium`), as approved
+    by the Architect's ruling on #394 ("approve the medium refinement, retaining appropriate coverage of machine
+    output for supply-chain guidance"):
+    - `[source-code, machine-output]` for the 13 whose own text names manifest, configuration, dependency or
+      supply-chain checks: the three drupal guides, `go-review-checks`, `java-conventions`,
+      `maven-review-checks`, `typescript-conventions`, `python-review-checks`, `rust-conventions`,
+      `rust-review-checks` and the three supply-chain toolguides;
+    - `[source-code]` for the other 7.
 
     A drafting read that states `medium: human-facing-text` therefore finds them inapplicable, even
-    where the undertaking establishes those languages. This condition is curator-derived and awaits the
-    Architect's confirmation.
+    where the undertaking establishes those languages.
   - The charter drops `applies_to_languages` with no alias.
   - A language now only says when an artefact pertains, and adoption no longer filters by it. A project
     states its languages as environment facts.
@@ -415,7 +418,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     the medium they pertain to:
     - `DIRECTIVE_034` pertains to executable behaviour and its configuration and glue (source-code,
       machine-output);
-    - `DIRECTIVE_041` pertains to test code (source-code);
+    - `DIRECTIVE_041` pertains to test code and its configuration (source-code, machine-output);
     - writing's `DIRECTIVE_047` pertains to human-facing text, whether it is being drafted, revised or reviewed.
 
     A condition says only that the guidance pertains. An inapplicable directive is not exempt, and adoption is unchanged.
@@ -426,8 +429,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     author's enabling and resisting forces, benefits, disadvantages, mitigations, rationale, qualifications,
     alternatives and contraindications, recovered from the upstream quickstart and Pragmatic Penguin
     Patterns sources.
-  - **Allowances.** `DIRECTIVE_050` declares `explicit_allowances: {none_declared}`: the author declared no
-    allowance, which does not say that no exception can be authorised.
+  - **Allowances.** No artefact declares `explicit_allowances: {none_declared}`: the source of `DIRECTIVE_050`
+    excludes one carve-out but does not declare that there are no allowances, so its allowances stay
+    unspecified (D10).
 
 - **Purpose before proxy** (#365). The foundation pack adds `DIRECTIVE_056` (Purpose Before Proxy,
   `required`): engineering practices serve outcomes, and observable adherence is not a substitute for

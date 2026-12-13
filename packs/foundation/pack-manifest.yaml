@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5777988785bc5f87f4fe2a6d3b152dc818e9536278e17fcb9bd28bd5d1083d0c
+manifest_hash: 68ad6e587ff687b9dc89cf12c22ac58eb19d82612c1435d6f2f9b226bf76deb4
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -224,7 +224,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_041
   path: directives/041-tests-as-scaffold-not-friction.directive.yaml
-  content_hash: 7aea2f8cac73c35e46eae26e540f974886e4e63b312483533e65abc9fa37249a
+  content_hash: 4986e58bd7d3dc927c97d5c3c5a24b714a8df6378dee429377854261d95d7787
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
@@ -252,7 +252,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_050
   path: directives/050-credential-handling-discipline.directive.yaml
-  content_hash: a2e588637322c5fd371242f438736ba59c32943cae705588f0b78e688cab2af5
+  content_hash: 81e63815a50b5d87743b790aef2ff41a1c4ef7832f2e19e35a4368edc373394d
 - kind: directive
   id: DIRECTIVE_051
   path: directives/051-supply-chain-install-safety.directive.yaml
