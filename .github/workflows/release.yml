@@ -2,7 +2,8 @@ name: Release
 
 # A vX.Y.Z tag publishes one GitHub release carrying, for every pack under packs/,
 # a deterministic <pack>-vX.Y.Z.tar.gz, its .sha256 and <pack>-vX.Y.Z.source.yaml, the pack's
-# recorded tree digest (spec-kitty-open-packs#53, #194).
+# recorded tree digest (spec-kitty-open-packs#53, #194), and one registration-index-vX.Y.Z.json:
+# each pack's declared name, asset digest, dependencies and an order to register them in.
 # Core pins {tag, commit, archive_sha256}, so a release tag is never moved or
 # deleted: a bad release is superseded by a new version (see CONTRIBUTING.md).
 
@@ -71,11 +72,14 @@ jobs:
       - name: Release notes from CHANGELOG.md
         run: scripts/release/release_assets.py notes "$TAG" > release-notes.md
       - name: Build archives
-        run: scripts/release/release_assets.py build "$TAG" --out dist
+        run: |
+          scripts/release/release_assets.py build "$TAG" --out dist
+          scripts/release/registration_index.py "$TAG" --assets dist
       - name: Archives are reproducible
         run: |
           scripts/release/release_assets.py build "$TAG" --out dist-rebuild > /dev/null
-          diff <(cd dist && sha256sum *.tar.gz *.source.yaml) <(cd dist-rebuild && sha256sum *.tar.gz *.source.yaml)
+          scripts/release/registration_index.py "$TAG" --assets dist-rebuild > /dev/null
+          diff <(cd dist && sha256sum *.tar.gz *.source.yaml *.json) <(cd dist-rebuild && sha256sum *.tar.gz *.source.yaml *.json)
           (cd dist && sha256sum --check *.sha256)
       - name: Publish
         env:
@@ -83,7 +87,7 @@ jobs:
         # Upload into a draft and publish only once every asset is there, so a failed upload
         # never leaves a published release with missing packs. A leftover draft from a failed
         # run is replaced; a published release is never touched. The asset count below includes
-        # each pack's .source.yaml.
+        # each pack's .source.yaml and the registration index.
         run: |
           if [[ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null)" == "true" ]]; then
             gh release delete "$TAG" --yes

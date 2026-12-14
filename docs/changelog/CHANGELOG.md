@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-13'
+updated: '2026-12-14'
 kind: Changelog
 ---
 # Changelog
@@ -407,6 +407,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (see Changed).
 
 ### ✨ Added
+
+- **A release carries a registration index** (`registration-index-vX.Y.Z.json`, built by
+  `scripts/release/registration_index.py`). For each pack it gives the name to register it under, its asset and
+  digest, its level, its dependencies resolved to pack names, and an order in which each pack follows the packs it
+  depends on. A party that registers a release reads it instead of unpacking every archive. The release job builds it
+  twice and checks the two are identical, like the archives.
 
 - **Applicable environments: facets, conditions, considerations and allowances on real artefacts**
   (charter I-1, rulings D5–D10).
