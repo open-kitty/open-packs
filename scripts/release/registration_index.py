@@ -13,8 +13,12 @@ a release (a deployer, an aggregator, a person) needs, for each pack:
 
 This script writes that as ``registration-index-vX.Y.Z.json`` next to the archives ``release_assets.py build``
 wrote, reading each ``pack.yaml`` from the git tree of the tagged commit and each digest from the ``.sha256`` asset.
-It describes the release; it names no service and grants no standing to any pack. A dependency no pack of the release
-declares, or a cycle, fails the build.
+It describes the release; it names no service and grants no standing to any pack. The build fails on a dependency no
+pack of the release declares, on two packs that declare the same ``name`` or the same ``pack_id``, and on a cycle.
+A dependency's version ``range`` is recorded as declared and not checked against the version of the pack it resolves
+to; a registration refuses a range that is not met.
+
+Unlike ``release_assets.py``, this script needs PyYAML (the release job installs it before the build).
 
 Usage (from the repository root, after ``release_assets.py build``)::
 
@@ -60,27 +64,45 @@ def _sha256(assets: Path, asset: str) -> str:
 
 
 def _in_registration_order(entries: dict[str, dict]) -> list[dict]:
-    """Every pack after the packs it depends on; ties by name, so the order is reproducible."""
+    """Every pack after the packs it depends on; ties by name, so the order is reproducible.
+
+    Each round places at least one pack, so at most ``len(entries)`` rounds are needed; the loop is bounded by that
+    count, and what is left unplaced after it is a cycle.
+    """
     ordered: list[dict] = []
     placed: set[str] = set()
-    while len(ordered) < len(entries):
+    for _ in range(len(entries)):
         ready = sorted(
             name for name, entry in entries.items()
             if name not in placed and all(dep["name"] in placed for dep in entry["depends_on"])
         )
         if not ready:
-            stuck = sorted(set(entries) - placed)
-            raise ReleaseError(f"the dependencies of {', '.join(stuck)} form a cycle")
+            break
         for name in ready:
             ordered.append(entries[name])
             placed.add(name)
+    if len(ordered) < len(entries):
+        stuck = sorted(set(entries) - placed)
+        raise ReleaseError(f"the dependencies of {', '.join(stuck)} form a cycle")
     return ordered
+
+
+def _unique(packs: dict[str, dict], key: str) -> dict[str, str]:
+    """Maps each declared ``key`` value to its pack directory; two packs declaring the same value fail the build."""
+    seen: dict[str, str] = {}
+    for pack, data in packs.items():
+        value = data[key]
+        if value in seen:
+            raise ReleaseError(f"{PACKS_DIR}/{seen[value]} and {PACKS_DIR}/{pack} both declare {key} {value}")
+        seen[value] = pack
+    return seen
 
 
 def build_index(repo: Path, rev: str, tag: str, assets: Path) -> dict:
     version_of(tag)
     packs = {pack: _pack_yaml(repo, rev, pack) for pack in list_packs(repo, rev)}
-    by_descriptor = {data["pack_id"]: data["name"] for data in packs.values()}
+    _unique(packs, "name")
+    by_descriptor = {pack_id: packs[pack]["name"] for pack_id, pack in _unique(packs, "pack_id").items()}
     entries: dict[str, dict] = {}
     for pack, data in packs.items():
         asset = f"{pack}-{tag}.tar.gz"

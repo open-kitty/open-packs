@@ -161,7 +161,7 @@ During a pile-up, a maintainer can label a parked pull request `pr:pause-ci`:
 A release is a `vX.Y.Z` [semver](https://semver.org/) tag on a commit on `main`, and it covers
 the whole repository. Pushing the tag runs `.github/workflows/release.yml`, which re-runs pack
 validation and then publishes one GitHub release with, for **every** pack under `packs/`, a
-`<pack>-vX.Y.Z.tar.gz` and its `<pack>-vX.Y.Z.tar.gz.sha256`, and one
+`<pack>-vX.Y.Z.tar.gz`, its `<pack>-vX.Y.Z.tar.gz.sha256` and its `<pack>-vX.Y.Z.source.yaml`, and one
 `registration-index-vX.Y.Z.json`. The index lists, for each pack, the name it is registered under (its
 `pack.yaml` `name`, which is not always the directory name), its asset and digest, its level, its
 dependencies resolved to pack names, and an order in which each pack follows the packs it depends on.

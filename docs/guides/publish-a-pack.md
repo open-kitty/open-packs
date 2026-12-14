@@ -2,7 +2,7 @@
 title: Publish a pack
 description: Distribute a Spec Kitty Charter Pack via git, HTTPS bundle, or a custom API; version it for reproducibility; and account for the pack trust surface.
 doc_status: wip
-updated: '2026-10-20'
+updated: '2026-12-14'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -38,7 +38,9 @@ extract.
 
 Every `spec-kitty-open-packs` release already does this: the release page carries a
 `<pack>-vX.Y.Z.tar.gz` and its `.sha256` for each pack, and a `<pack>-vX.Y.Z.source.yaml`, the
-pack's recorded tree digest at the tagged commit. The archive holds the pack under a
+pack's recorded tree digest at the tagged commit, plus one `registration-index-vX.Y.Z.json` for
+the whole release: each pack's declared name, asset and digest, level and dependencies, in an
+order in which each pack follows the packs it depends on. The archive holds the pack under a
 single `<pack>/` top-level directory and is reproducible from the tag. For your own pack:
 
 ```bash

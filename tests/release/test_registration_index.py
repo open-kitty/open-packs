@@ -93,6 +93,35 @@ class RegistrationIndexTest(unittest.TestCase):
         with self.assertRaisesRegex(release_assets.ReleaseError, "form a cycle"):
             self._index()
 
+    def test_two_packs_declaring_one_name_fail_the_build(self) -> None:
+        self._seed({"other": _pack("ID-OTHER", "base", "org")})
+        with self.assertRaisesRegex(release_assets.ReleaseError, "packs/base and packs/other both declare name base"):
+            self._index()
+
+    def test_two_packs_declaring_one_pack_id_fail_the_build(self) -> None:
+        self._seed({"other": _pack("ID-BASE", "other", "org")})
+        with self.assertRaisesRegex(release_assets.ReleaseError, "both declare pack_id ID-BASE"):
+            self._index()
+
+    def test_packs_that_are_ready_together_are_ordered_by_declared_name(self) -> None:
+        # Directory order (aaa, zzz) is the reverse of declared-name order (aa-early, zz-late), so only a sort by
+        # declared name gives this order.
+        self._seed({"aaa": _pack("ID-AAA", "zz-late", "org", "ID-BASE"), "zzz": _pack("ID-ZZZ", "aa-early", "org", "ID-BASE")})
+        names = [p["name"] for p in self._index()["packs"]]
+        self.assertEqual(names, ["base", "aa-early", "middle", "zz-late", "spec-kitty-internal"])
+
+    def test_a_missing_digest_fails_the_build(self) -> None:
+        release_assets.write_assets(self.repo, self.TAG, self.TAG, self.dist)
+        (self.dist / "base-v1.2.3.tar.gz.sha256").unlink()
+        with self.assertRaisesRegex(release_assets.ReleaseError, "base-v1.2.3.tar.gz.sha256 is missing or malformed"):
+            index_module.build_index(self.repo, self.TAG, self.TAG, self.dist)
+
+    def test_a_digest_naming_another_asset_fails_the_build(self) -> None:
+        release_assets.write_assets(self.repo, self.TAG, self.TAG, self.dist)
+        (self.dist / "base-v1.2.3.tar.gz.sha256").write_text(f"{'0' * 64}  middle-v1.2.3.tar.gz\n")
+        with self.assertRaisesRegex(release_assets.ReleaseError, "names middle-v1.2.3.tar.gz, not base-v1.2.3.tar.gz"):
+            index_module.build_index(self.repo, self.TAG, self.TAG, self.dist)
+
     def test_the_entry_point_writes_the_index_next_to_the_archives(self) -> None:
         release_assets.write_assets(self.repo, self.TAG, self.TAG, self.dist)
         cwd = os.getcwd()
