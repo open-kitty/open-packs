@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-13'
+updated: '2026-12-14'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -161,7 +161,12 @@ During a pile-up, a maintainer can label a parked pull request `pr:pause-ci`:
 A release is a `vX.Y.Z` [semver](https://semver.org/) tag on a commit on `main`, and it covers
 the whole repository. Pushing the tag runs `.github/workflows/release.yml`, which re-runs pack
 validation and then publishes one GitHub release with, for **every** pack under `packs/`, a
-`<pack>-vX.Y.Z.tar.gz` and its `<pack>-vX.Y.Z.tar.gz.sha256`.
+`<pack>-vX.Y.Z.tar.gz`, its `<pack>-vX.Y.Z.tar.gz.sha256` and its `<pack>-vX.Y.Z.source.yaml`, and one
+`registration-index-vX.Y.Z.json`. The index lists, for each pack, the name it is registered under (its
+`pack.yaml` `name`, which is not always the directory name), its asset and digest, its level, its
+dependencies resolved to pack names, and an order in which each pack follows the packs it depends on.
+A party that registers the release, a person or a deployer, reads it instead of unpacking every archive.
+It grants no standing to any pack.
 
 To cut a release:
 
@@ -173,7 +178,8 @@ To cut a release:
 
 The archives are reproducible: each one is built from the tagged commit's git tree (sorted
 entries, fixed mtimes, no owner, fixed gzip header), so rebuilding a tag gives the same
-sha256. Build them locally with `scripts/release/release_assets.py build vX.Y.Z --rev HEAD`.
+sha256. Build them locally with `scripts/release/release_assets.py build vX.Y.Z --rev HEAD`, then
+the index with `scripts/release/registration_index.py vX.Y.Z --rev HEAD --assets dist`.
 A pack may hold only regular files; a symlink or submodule fails the release. Prerelease tags
 (`vX.Y.Z-rc1`) are not released. Assets are uploaded to a draft that is published only once
 every archive is present, so a failed run never leaves a half-published release.
