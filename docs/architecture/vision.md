@@ -2,7 +2,7 @@
 title: Vision — canonical publishing home for Spec Kitty Charter Packs
 description: The product vision for spec-kitty-open-packs as the curated, checksum-verifiable publishing home for Spec Kitty Charter Packs, served by a content-from-code docsite.
 doc_status: active
-updated: '2026-11-19'
+updated: '2026-12-15'
 kind: Explanation
 related:
 - architecture
@@ -87,8 +87,9 @@ vision, and their order, are on the [roadmap](../plans/roadmap.md).
 
 ## What success looks like
 
-- A published docsite at a `spec-kitty.ai` presence where a visitor can browse every materialized
-  pack, read its purpose and artifact inventory, and copy its checksum — all generated.
+- A published docsite on the open-kitty GitHub Pages presence (`open-kitty.github.io`) where a
+  visitor can browse every materialized pack, read its purpose and artifact inventory, and copy
+  its checksum — all generated.
 - A contributor adds a pack by opening a PR with `packs/<name>/` + a small `pack.yaml`; CI validates
   it and the docsite regenerates. The contributor writes **zero** reference docs.
 - Maintainers record every material decision as an ADR, and the trust model is explicit and
