@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-14'
+updated: '2026-12-15'
 kind: Changelog
 ---
 # Changelog
@@ -1155,6 +1155,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The licence names Open Kitty Community as copyright holder.** Spec Kitty, Inc. is shutting down and the
+  Open Kitty community takes the project over (operator decision, 2026-12-15). `LICENSE` read
+  `Spec Kitty, Inc.`; the MIT grant is unchanged, and contributors keep the copyright in their own contributions.
 - **The `frozen-baseline-shrink-only-ratchet` tactic is retitled "Frozen-Baseline Growth Cap" and no longer sets a shrinkage quota.** The identifier is unchanged, so existing references keep resolving. **Before:** every debt category "MUST shrink" by a minimum per major release, with an exit date verified at each release cut. **After:** the tactic separates an adjustable budget (raised with a reason when a list legitimately grows) from a deliberate monotonic restriction, and asks a debt list for an owner and an ending condition; no quota, no release-time check. The internal `spec-kitty-ratchet-cost` tactic is aligned.
 - **`DIRECTIVE_043`, `defect-class-construction-gate`, `architectural-gate-non-vacuity` and the `implementer-ivan` profile no longer call every allowlist "shrink-only".** Identifiers are unchanged. **Before:** one phrase, "shrink-only allowlist", covered a list that the same sentence allowed to grow with a justification and a tracker ticket, and the directive checked that "allowlists only shrink or stay across releases". **After:** two lists are named apart. A gate's grandfathered list of existing violations is closed when the gate lands and only loses entries, because that is what keeps the gate non-vacuous; a new violation is fixed, not listed. A list of sanctioned sites, or a count budget, changes by a reviewed edit with a reason, and that is ordinary. The tracker-ticket requirement on growth goes with the growth it governed. **Stricter for one list:** a grandfathered list could grow with a justification comment and a tracker ticket; adding a new violation to it is now non-compliant with `DIRECTIVE_043` (`required`), so a consumer whose grandfathered list grew that way fixes each new violation instead of listing it. No quota, no deadline, no new check. The internal `spec-kitty-gate-non-vacuity-exemplar` tactic follows the renamed third element.
 - **The remaining "shrink-only" wording in `packs/testing` and `packs/internal` uses the same distinction.** In testing: the `testing-principles` styleguide's principle and pattern "Shrink-only count ratchets are sanctioned" is renamed "Count ratchets are sanctioned when growth is deliberate" (it always allowed an approved new entry), and `test-desiderata-and-boundaries` and `development-assist-test-cleanup` call a frozen list of legacy hits a closed baseline or census that only loses entries. In internal: `test-suite-quality-assessment` is retitled "(static triage, domain squads, closed-baseline follow-through)", and `semi-auto-delivery` and the README follow. Identifiers are unchanged.
