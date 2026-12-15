@@ -6,8 +6,8 @@ import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.
 // The docs tree lives at the repository root (../docs); this site/ project only
 // renders it. GitHub Pages serves a project site under /<repo>, so BASE is that
 // path. SITE and BASE can be overridden for a local preview at the domain root.
-const SITE = process.env.DK_SITE ?? 'https://spec-kitty.github.io';
-const BASE = process.env.DK_BASE ?? '/spec-kitty-open-packs';
+const SITE = process.env.DK_SITE ?? 'https://open-kitty.github.io';
+const BASE = process.env.DK_BASE ?? '/open-packs';
 
 export default defineConfig({
   site: SITE,

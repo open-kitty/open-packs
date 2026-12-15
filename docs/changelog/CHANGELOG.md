@@ -1872,6 +1872,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The charter track's main-only jobs run again.** After the move to `open-kitty/open-packs`, seven
+  `charter-track.yml` guards still named `spec-kitty/spec-kitty-open-packs`, so pin bumps, proposal PRs and the
+  release-red issue silently skipped. They name `open-kitty/open-packs` now; the charter release attestations are
+  verified against `open-kitty/spec-kitty-charter`, and the docs site builds for `open-kitty.github.io/open-packs`.
 - **The review guidelines send a rejected work package to `in_progress`, as the review prompt and lifecycle do**
   (#370; open-packs content review 2026-12, §2.2). `foundation/missions/software-dev/steps/review.guidelines.md` said
   to move a rejected WP back to `planned`, the lifecycle's `reset` event. `review.prompt.md` and the
