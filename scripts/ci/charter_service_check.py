@@ -35,7 +35,7 @@ Three phases, every one of which runs even when an earlier one failed:
 
 ``expected-code`` holds ``key: value`` lines (``#`` starts a comment)::
 
-    composition: pack_unreadable     # the code of the refusal of GET /offering
+    composition: pack_unreadable     # the code GET /offering refuses it with (see composition_refusal)
     registration: validation_failed  # the code of the refused registration's problem
     precheck: accepted               # optional; ``accepted`` = the per-pack schema pass cannot see it
     pack-doctor: retired             # what pack-doctor must refuse it with (scripts/ci/charter_pack_doctor.py)
@@ -222,7 +222,10 @@ def running_service(jar: Path, root: Path, *, registration: bool, log_dir: Path)
     if registration:
         command.append("--charter.registration.enabled=true")
     log_path = log_dir / f"service-{port}.log"
-    env = {**os.environ, "CHARTER_WORKTREE_TOKEN": token}
+    # The charter reads its token from CHARTER_TOKEN since contract 0.2.0-rc.4 (ADR-0087, charter #746) and from
+    # CHARTER_WORKTREE_TOKEN before it. Both are set while the pin can be either side of that release; the service
+    # ignores the name it does not read. Drop CHARTER_WORKTREE_TOKEN once charter.lock.yaml pins rc.4 or later.
+    env = {**os.environ, "CHARTER_TOKEN": token, "CHARTER_WORKTREE_TOKEN": token}
     with log_path.open("wb") as log:
         try:
             process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env)  # noqa: S603
@@ -414,6 +417,8 @@ def check_composition(jar: Path, packs: list[Path], scratch: Path, report: Repor
         if answer.status != 200:
             report.fail(f"composition: GET /offering answered {answer.status}", answer.json())
             return
+        for refused in answer.json().get("refusedClosures", []):
+            report.fail(f"composition: {refused.get('root')} does not compose: {refused.get('code')}", refused)
         offered = {entry["packId"]: entry for entry in answer.json().get("packs", [])}
         report.ok(f"composition: GET /offering composes {len(offered)} packs")
         by_id = {read_descriptor(pack).get("pack_id"): pack.name for pack in packs}
@@ -469,14 +474,30 @@ def check_registration(jar: Path, packs: list[Path], built_in: list[Path], scrat
             else:
                 report.fail(f"registration: {pack.name} was refused", result.get("problem"))
         offering = service.get("/offering")
-        if offering.status == 200:
+        refused = offering.json().get("refusedClosures", []) if offering.status == 200 else []
+        if offering.status == 200 and not refused:
             report.ok(f"registration: the registered packs compose ({len(offering.json().get('packs', []))} in the offering)")
+        elif refused:
+            report.fail(f"registration: GET /offering over the registered packs refuses {[item.get('root') for item in refused]}", refused)
         else:
             report.fail(f"registration: GET /offering over the registered packs answered {offering.status}", offering.json())
 
 
 def refusal_code(document: Any) -> str | None:
     return document.get("code") if isinstance(document, dict) else None
+
+
+def composition_refusal(status: int, document: Any, pack: str) -> str | None:
+    """The code GET /offering refuses ``pack`` with, or None when the offering composes it.
+
+    Since charter contract 0.2.0-rc.4 (B3-3, charter #704) the offering judges each configured pack over its own
+    closure: it answers 200 and names a pack whose closure does not compose in ``refusedClosures`` (``root``, ``code``).
+    Before it, and still for ``pack_unreadable`` and ``stale_input``, the whole answer is refused with the code.
+    """
+    if status != 200:
+        return refusal_code(document)
+    refused = document.get("refusedClosures", []) if isinstance(document, dict) else []
+    return next((item.get("code") for item in refused if isinstance(item, dict) and item.get("root") == pack), None)
 
 
 def check_invalid(jar: Path, fixtures: list[Path], built_in: list[Path], scratch: Path, report: Report) -> None:
@@ -486,8 +507,8 @@ def check_invalid(jar: Path, fixtures: list[Path], built_in: list[Path], scratch
         stage(compose_root, [*built_in, fixture])
         with running_service(jar, compose_root, registration=False, log_dir=scratch) as service:
             answer = service.get("/offering")
-            code = refusal_code(answer.json())
-            if answer.status == 200:
+            code = composition_refusal(answer.status, answer.json(), fixture.name)
+            if code is None:
                 report.fail(f"non-vacuity: {fixture.name} composes, but must be refused {expected['composition']}")
             elif code != expected["composition"]:
                 report.fail(f"non-vacuity: {fixture.name} composition refused {code!r}, expected {expected['composition']!r}", answer.json())
