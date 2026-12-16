@@ -157,6 +157,26 @@ class ReleaseAssetsTest(unittest.TestCase):
         self.assertEqual(release.changelog_section(changelog, "1.2.3"), "- Shipped, see [ADR].\n\n[ADR]: docs/adr.md\n")
         self.assertEqual(release.changelog_section(changelog, "1.2.2"), "- Old.\n")
 
+    def test_release_notes_stay_under_githubs_body_limit(self) -> None:
+        def changelog(body: str) -> str:
+            return f"# Changelog\n\n## [Unreleased]\n\n## [1.2.3] - 2026-10-20\n\n{body}\n## [1.2.2]\n\n- Old.\n"
+
+        # An ordinary section, and one exactly at the limit, are the release body unchanged.
+        ordinary = changelog("Lead.\n\n### Added\n\n- One.\n")
+        self.assertEqual(release.release_notes(ordinary, "1.2.3", "v1.2.3"), release.changelog_section(ordinary, "1.2.3"))
+        head = "Lead.\n\n### Added\n\n- "
+        at_limit = changelog(head + "x" * (release.NOTES_LIMIT - len(head) - 1) + "\n")
+        self.assertEqual(len(release.changelog_section(at_limit, "1.2.3")), release.NOTES_LIMIT)
+        self.assertEqual(release.release_notes(at_limit, "1.2.3", "v1.2.3"), release.changelog_section(at_limit, "1.2.3"))
+        # Over it (the v0.2.0 publish failed with 192k characters): the lead, a count per heading and a link.
+        entry = "- " + "y" * 998 + "\n"
+        over = changelog("The first release.\n\n### 💥 Breaking\n\n" + entry * 70 + "\n### 🐛 Fixed\n\n" + entry * 60 + "  more\n")
+        notes = release.release_notes(over, "1.2.3", "v1.2.3", "open-kitty/open-packs")
+        self.assertLess(len(notes), release.NOTES_LIMIT)
+        self.assertTrue(notes.startswith("The first release.\n"))
+        self.assertIn("- 💥 Breaking: 70 entries\n- 🐛 Fixed: 60 entries\n", notes)
+        self.assertIn("(https://github.com/open-kitty/open-packs/blob/v1.2.3/docs/changelog/CHANGELOG.md)", notes)
+
     def test_missing_changelog_section_fails(self) -> None:
         with self.assertRaisesRegex(release.ReleaseError, r"no '## \[1.2.3\]'"):
             release.changelog_section("# Changelog\n\n## [Unreleased]\n\n- Pending.\n", "1.2.3")
