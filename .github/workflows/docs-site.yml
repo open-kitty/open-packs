@@ -13,7 +13,7 @@ name: Docs site
 #   the `build` + `drift-gate` gates work regardless.
 #
 # PACKAGE AUTH:
-#   @spec-kitty/doc-toolkit is a public package on GitHub Packages, but the npm registry there still
+#   @open-kitty/doc-toolkit is a public package on GitHub Packages, but the npm registry there still
 #   needs a token to install from. `npm ci` authenticates with NODE_AUTH_TOKEN: the default
 #   GITHUB_TOKEN with `packages: read` is enough. If that ever stops working, create a repo secret
 #   DOC_TOOLKIT_TOKEN (a PAT with read:packages) and change the NODE_AUTH_TOKEN line below to:
@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      # @spec-kitty/doc-toolkit is installed from GitHub Packages.
+      # @open-kitty/doc-toolkit is installed from GitHub Packages.
       packages: read
     defaults:
       run:
@@ -67,7 +67,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-          scope: '@spec-kitty'
+          scope: '@open-kitty'
           cache: npm
           cache-dependency-path: site/package-lock.json
       - name: Install
