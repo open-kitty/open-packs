@@ -14,11 +14,14 @@ All notable changes to the Spec Kitty Open Packs repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> **🚧 Pre-release.** This repository has no released version yet. It is bootstrapping the
-> doctrine-pack marketplace direction in the open. Entries below record the scaffolding as it
-> lands; pack boundaries and the manifest schema are still subject to change.
-
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-16
+
+The first published release: one archive per pack, with its `.sha256`, its `.source.yaml` and a
+registration index. The `v0.1.0` tag (2026-10-17) was cut before the release workflow existed and
+has no published release. It stays as it is, because a release tag is never moved, so this release
+is `0.2.0`, and the entries below cover everything since the repository began.
 
 ### 💥 Breaking
 
