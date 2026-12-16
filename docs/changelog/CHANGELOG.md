@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `unknown-dependency` fixture for composed, so the charter-track bump to rc.4 could not go green.
   `scripts/ci/charter_service_check.py` sets both token names until the pin reaches rc.4 and reads a composition
   refusal from either shape. A refused closure among the real packs now fails the check.
+- **A release whose changelog section is too long for GitHub still publishes** (#411). The v0.2.0 release
+  run built and verified every archive, then GitHub refused the release with "body is too long (maximum is
+  125000 characters)": the first release's section held every entry since the repository began, about
+  192,000 characters. Nothing was published. `scripts/release/release_assets.py notes` now passes a section
+  under the limit through unchanged and summarises a longer one: its lead paragraph, the entries per
+  heading and a link to the full section at the tag.
 
 ## [0.2.0] - 2026-12-16
 

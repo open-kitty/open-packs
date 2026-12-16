@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-14'
+updated: '2026-12-16'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -172,7 +172,9 @@ To cut a release:
 
 1. Rename `## [Unreleased]` in the changelog to `## [X.Y.Z] - YYYY-MM-DD`, add a fresh empty
    `## [Unreleased]` above it, and merge that to `main`. The release fails if the changelog has
-   no section for the version; that section becomes the release notes. On the first release,
+   no section for the version; that section becomes the release notes. A section over GitHub's
+   125,000-character limit for a release body is summarised instead: its lead paragraph, the number
+   of entries under each heading and a link to the full section at the tag. On the first release,
    also remove the changelog's "no released version yet" banner in the same change.
 2. Tag the merged commit and push the tag: `git tag vX.Y.Z <sha> && git push origin vX.Y.Z`.
 

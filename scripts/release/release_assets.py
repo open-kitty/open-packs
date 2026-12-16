@@ -31,6 +31,7 @@ import argparse
 import gzip
 import hashlib
 import io
+import os
 import re
 import subprocess
 import sys
@@ -173,6 +174,40 @@ def changelog_section(changelog: str, version: str) -> str:
     return body + "\n"
 
 
+# GitHub refuses a release body over 125,000 characters (HTTP 422 "body is too long"), which is what
+# stopped the v0.2.0 publish: a first release's section held every entry since the repository began.
+NOTES_LIMIT = 125_000
+DEFAULT_REPOSITORY = "open-kitty/open-packs"
+
+
+def release_notes(changelog: str, version: str, tag: str, repository: str = DEFAULT_REPOSITORY) -> str:
+    """The release body: the ``## [version]`` section, or a summary of it when it is over ``NOTES_LIMIT``.
+
+    The summary keeps the section's lead (the text before its first ``###`` heading), counts the
+    entries under each heading, and links the full section in the changelog at the tag."""
+    section = changelog_section(changelog, version)
+    if len(section) <= NOTES_LIMIT:
+        return section
+    lead, _, _ = section.partition("\n### ")
+    counts: list[str] = []
+    for block in section.split("\n### ")[1:]:
+        heading, _, entries = block.partition("\n")
+        count = sum(1 for line in entries.splitlines() if line.startswith("- "))
+        counts.append(f"- {heading.strip()}: {count} {'entry' if count == 1 else 'entries'}")
+    url = f"https://github.com/{repository}/blob/{tag}/docs/changelog/CHANGELOG.md"
+    notes = "\n".join([
+        lead.strip(),
+        "",
+        f"The changelog section for {version} is {len(section):,} characters, more than a GitHub release can hold, "
+        f"so it is summarised here. Read it in full in [docs/changelog/CHANGELOG.md at {tag}]({url}).",
+        "",
+        *counts,
+    ]) + "\n"
+    if len(notes) > NOTES_LIMIT:
+        raise ReleaseError(f"the summary of CHANGELOG.md section '## [{version}]' is still over {NOTES_LIMIT} characters")
+    return notes
+
+
 def write_assets(repo: Path, rev: str, tag: str, out: Path) -> list[Path]:
     """Write every pack's archive, ``.sha256`` and recorded-digest sidecar into ``out``.
 
@@ -202,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("tag")
     build.add_argument("--rev", help="commit to archive (default: the tag)")
     build.add_argument("--out", type=Path, default=Path("dist"))
-    notes = sub.add_parser("notes", help="print the CHANGELOG.md section for the tag")
+    notes = sub.add_parser("notes", help="print the release notes for the tag: its CHANGELOG.md section, summarised when too long")
     notes.add_argument("tag")
     args = parser.parse_args(argv)
 
@@ -212,7 +247,8 @@ def main(argv: list[str] | None = None) -> int:
             for path in write_assets(repo, args.rev or args.tag, args.tag, args.out):
                 print(path)
         else:
-            sys.stdout.write(changelog_section((repo / "CHANGELOG.md").read_text(), version_of(args.tag)))
+            repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPOSITORY)
+            sys.stdout.write(release_notes((repo / "CHANGELOG.md").read_text(), version_of(args.tag), args.tag, repository))
     except ReleaseError as err:
         print(f"::error::{err}", file=sys.stderr)
         return 1
