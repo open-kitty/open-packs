@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: 📖 Contributing guide
-    url: https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/docs/guides/contributing.md
+    url: https://github.com/open-kitty/open-packs/blob/main/docs/guides/contributing.md
     about: How to propose, author, and submit Charter Packs and docs.
   - name: 🧠 Charter logic & pack mechanics (spec-kitty-charter)
     url: https://github.com/spec-kitty/spec-kitty-charter/issues

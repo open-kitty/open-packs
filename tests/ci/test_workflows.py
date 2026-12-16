@@ -86,7 +86,7 @@ def dispatch_event(run_id: int = 4001) -> dict[str, Any]:
 
 
 def contexts(github: dict[str, Any], needs: dict[str, str] | None = None) -> dict[str, Any]:
-    github = {"repository": "spec-kitty/spec-kitty-open-packs", "workflow": "Validate packs",
+    github = {"repository": "open-kitty/open-packs", "workflow": "Validate packs",
               "sha": "c" * 40, "token": "x", **github}
     return {
         "github": github,
@@ -431,7 +431,7 @@ class CharterTrack(unittest.TestCase):
     def test_a_scheduled_run_that_cannot_resolve_the_release_says_so_on_main_only(self) -> None:
         self.assertTrue(self.runs("alert", schedule_event(), {}, checks="skipped", resolve="failure"))
         for event in (track_dispatch("release"), schedule_event("refs/heads/issue-253"),
-                      {**schedule_event(), "repository": "someone/spec-kitty-open-packs"}):
+                      {**schedule_event(), "repository": "someone/open-packs"}):
             with self.subTest(event=event["event_name"], ref=event["ref"]):
                 self.assertFalse(self.runs("alert", event, {}, checks="skipped", resolve="failure"))
         self.assertFalse(self.runs("bump", schedule_event(), {}, checks="skipped", resolve="failure"))
@@ -469,7 +469,7 @@ class CharterTrack(unittest.TestCase):
     def test_nothing_is_opened_off_main_in_a_fork_or_for_a_release_that_is_not_newer(self) -> None:
         cases = {
             "a dispatch on a branch": (track_dispatch("release", "refs/heads/issue-253"), self.RELEASE),
-            "a fork's schedule": ({**schedule_event(), "repository": "someone/spec-kitty-open-packs"}, self.RELEASE),
+            "a fork's schedule": ({**schedule_event(), "repository": "someone/open-packs"}, self.RELEASE),
             "an older release asked for": (track_dispatch("release"), {**self.RELEASE, "act": "false"}),
             "the on-demand track on main": (track_dispatch("ref"), {"track": "ref", "run": "true", "act": "false"}),
             "a labelled pull request": (pr_event(labels=("charter:head",)), {"track": "ref", "run": "true", "act": "false"}),
@@ -658,7 +658,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                                                                  encoding="utf-8")
             (work / "artifact" / "head").write_text(head + "\n" if head_file is None else head_file, encoding="utf-8")
             env = {**os.environ, "RUNNER_TEMP": tmp, "ARTIFACT": str(work / "artifact"), "HEAD_SHA": "a" * 40,
-                   "REPO": "spec-kitty/spec-kitty-open-packs", "BRANCH": branch,
+                   "REPO": "open-kitty/open-packs", "BRANCH": branch,
                    "RELEASE_TAG": "service-v2.0.0", "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0",
                    "JAR_SHA256": "d" * 64, "PACK_DOCTOR_SHA256": "e" * 64, "RED": "12",
                    "RUN_URL": "https://example.invalid/run/1", "ATTEST_SERVICE": states[0],
@@ -685,7 +685,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(request["query"], self.QUERY)
         given = request["variables"]["input"]
-        self.assertEqual(given["branch"], {"repositoryNameWithOwner": "spec-kitty/spec-kitty-open-packs",
+        self.assertEqual(given["branch"], {"repositoryNameWithOwner": "open-kitty/open-packs",
                                            "branchName": "charter/service-release-service-v2.0.0"})
         self.assertEqual(given["expectedHeadOid"], "a" * 40)
         self.assertEqual([a["path"] for a in given["fileChanges"]["additions"]], self.REAL)
@@ -876,7 +876,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             log.touch()
             output = work / "output"
             given = {"GH_LOG": str(log), "RUNNER_TEMP": tmp, "ARTIFACT": str(artifact), "HEAD_SHA": "a" * 40,
-                     "GH_TOKEN": "job", "PR_TOKEN": "pat", "REPO": "spec-kitty/spec-kitty-open-packs",
+                     "GH_TOKEN": "job", "PR_TOKEN": "pat", "REPO": "open-kitty/open-packs",
                      "BRANCH": "charter/service-release-service-v2.0.0", "RELEASE_TAG": "service-v2.0.0",
                      "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0", "JAR_SHA256": "d" * 64,
                      "PACK_DOCTOR_SHA256": "e" * 64, "RED": "", "RUN_URL": "https://example.invalid/run/1",
@@ -987,7 +987,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             with self.subTest(states=states):
                 code, output, _, body = self.build_request(self.REAL, states=states)
                 self.assertEqual(code, 0, output)
-                self.assertEqual(body.count("verified against `spec-kitty/spec-kitty-charter`"), verified)
+                self.assertEqual(body.count("verified against `open-kitty/spec-kitty-charter`"), verified)
                 self.assertEqual(body.count("**not verified**"), unverified)
                 self.assertEqual("by hand" in body, by_hand)
         code, _, request, _ = self.build_request(self.REAL, states=("mismatch", "verified"))
@@ -1041,7 +1041,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                 log = work / "gh.log"
                 log.touch()
                 env = {**os.environ, "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "GH_LOG": str(log), "FAIL": fail,
-                       "GH_TOKEN": "job", "PR_TOKEN": "pat", "REPO": "spec-kitty/spec-kitty-open-packs",
+                       "GH_TOKEN": "job", "PR_TOKEN": "pat", "REPO": "open-kitty/open-packs",
                        "BRANCH": "charter/service-release-service-v2.0.0", "RELEASE_TAG": "service-v2.0.0",
                        "RUNNER_TEMP": tmp, "GITHUB_STEP_SUMMARY": str(work / "summary.md")}
                 done = subprocess.run(["bash", "-c", self.open["run"]], env=env, capture_output=True, text=True)
@@ -1049,9 +1049,9 @@ class CharterTrackBumpBoundary(unittest.TestCase):
         code, calls = run("")
         self.assertEqual(code, 0)
         self.assertTrue(calls[0].startswith("pat:pr create"))
-        self.assertIn("pat:api -X PATCH repos/spec-kitty/spec-kitty-open-packs/pulls/5 -f state=closed", calls)
-        self.assertIn("job:api -X DELETE repos/spec-kitty/spec-kitty-open-packs/git/refs/heads/charter/service-release-service-v1.0.0", calls)
-        self.assertIn("job:api -X DELETE repos/spec-kitty/spec-kitty-open-packs/git/refs/heads/charter/service-release-service-v1.1.0", calls)
+        self.assertIn("pat:api -X PATCH repos/open-kitty/open-packs/pulls/5 -f state=closed", calls)
+        self.assertIn("job:api -X DELETE repos/open-kitty/open-packs/git/refs/heads/charter/service-release-service-v1.0.0", calls)
+        self.assertIn("job:api -X DELETE repos/open-kitty/open-packs/git/refs/heads/charter/service-release-service-v1.1.0", calls)
         for fail in ("pulls/5", "refs/heads/charter/service-release-service-v1.0.0"):
             with self.subTest(failing=fail):
                 code, calls = run(fail)
@@ -1087,7 +1087,7 @@ class CharterTrackProvenance(unittest.TestCase):
     - A build attestation that is missing or does not verify (signer workflow and tag pinned) is a warning only
       (operator ruling); the bump pull request says so."""
 
-    SIGNER = "spec-kitty/spec-kitty-charter/.github/workflows/service-release.yml"
+    SIGNER = "open-kitty/spec-kitty-charter/.github/workflows/service-release.yml"
 
     def setUp(self) -> None:
         self.jobs = load(TRACK)["jobs"]
@@ -1101,7 +1101,7 @@ class CharterTrackProvenance(unittest.TestCase):
         self.assertNotIn("secrets.", text)
         self.assertNotIn("actions/checkout", text)
         self.assertNotIn("python", text)
-        self.assertEqual(self.step["env"]["CHARTER"], "spec-kitty/spec-kitty-charter")
+        self.assertEqual(self.step["env"]["CHARTER"], "open-kitty/spec-kitty-charter")
         # The states the bump body reports are the ones this step wrote, not a constant.
         build = next(s for s in self.jobs["bump"]["steps"] if s.get("id") == "build")
         for output, env in (("service", "ATTEST_SERVICE"), ("pack_doctor", "ATTEST_PACK_DOCTOR")):
@@ -1112,7 +1112,7 @@ class CharterTrackProvenance(unittest.TestCase):
         for job_id in ("provenance", "derive", "bump"):
             condition = str(self.jobs[job_id]["if"])
             for part in ("needs.resolve.outputs.track == 'release'", "needs.resolve.outputs.act == 'true'",
-                         "github.repository == 'spec-kitty/spec-kitty-open-packs'", "github.ref == 'refs/heads/main'"):
+                         "github.repository == 'open-kitty/open-packs'", "github.ref == 'refs/heads/main'"):
                 with self.subTest(job=job_id, part=part):
                     self.assertIn(part, condition)
             self.assertNotIn("always()", condition)
@@ -1147,7 +1147,7 @@ class CharterTrackProvenance(unittest.TestCase):
             out, summary = work / "out", work / "summary"
             env = {**os.environ, "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "RUNNER_TEMP": tmp,
                    "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "job",
-                   "GH_LOG": str(log), "CHARTER": "spec-kitty/spec-kitty-charter", "RELEASE_TAG": "service-v2.0.0",
+                   "GH_LOG": str(log), "CHARTER": "open-kitty/spec-kitty-charter", "RELEASE_TAG": "service-v2.0.0",
                    "JAR_SHA256": digest("spec-kitty-charter-service-2.0.0.jar") if digest_ok else "0" * 64,
                    "PACK_DOCTOR_SHA256": digest("pack-doctor-2.0.0.jar"),
                    "FAIL_DOWNLOAD": download, "FAIL_ATTEST": attest}
@@ -1259,7 +1259,7 @@ class CharterTrackNightlyMain(unittest.TestCase):
             log = work / "gh.log"
             log.touch()
             env = {**os.environ, "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "GH_LOG": str(log),
-                   "OPEN_ISSUE": open_issue, "OLD_TITLE": old_title, "REPO": "spec-kitty/spec-kitty-open-packs",
+                   "OPEN_ISSUE": open_issue, "OLD_TITLE": old_title, "REPO": "open-kitty/open-packs",
                    "RUN_URL": "https://example.invalid/run/1", "RESOLVED": resolved, "RESULT": result,
                    "COMMIT": "d" * 40, "CURRENT": "service-v1.0.0", "GITHUB_SHA": "c" * 40,
                    "GITHUB_RUN_ID": "1", "RUNNER_TEMP": tmp}
@@ -1292,7 +1292,7 @@ class CharterTrackNightlyMain(unittest.TestCase):
     def test_nothing_is_opened_or_closed_off_main_in_a_fork_or_by_another_track(self) -> None:
         cases = {
             "a dispatch on a branch": (track_dispatch("main", "refs/heads/issue-311"), self.MAIN),
-            "a fork's nightly": ({**nightly_event(), "repository": "someone/spec-kitty-open-packs"}, self.MAIN),
+            "a fork's nightly": ({**nightly_event(), "repository": "someone/open-packs"}, self.MAIN),
             "the release track": (schedule_event(), CharterTrack.RELEASE),
             "the on-demand track": (track_dispatch("ref"), {"track": "ref", "run": "true", "act": "false"}),
             "a labelled pull request": (pr_event(labels=("charter:head",)), {"track": "ref", "run": "true", "act": "false"}),
@@ -1369,7 +1369,7 @@ class CharterTrackReport(unittest.TestCase):
                 "esac\n", encoding="utf-8")
             gh.chmod(0o755)
             env = {**os.environ, "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "WORK": str(work), "GH_MODE": gh_mode,
-                   "GITHUB_REPOSITORY": "spec-kitty/spec-kitty-open-packs"}
+                   "GITHUB_REPOSITORY": "open-kitty/open-packs"}
             return subprocess.run(["bash", str(self.REPORT), "1"], env=env, capture_output=True, text=True, check=True)
 
     def test_the_errors_of_a_failed_job_are_quoted_whichever_gh_reads_the_log(self) -> None:

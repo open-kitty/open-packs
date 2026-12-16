@@ -41,7 +41,7 @@ name: Charter track
 #   tooling runs in the derive job, which holds no write scope, exposes no token to any step and hands over only
 #   file changes; the bump job checks
 #   every path and builds the commit request from fixed text (#310);
-# - the repository secret PR_CREATION_TOKEN, a fine-grained PAT on spec-kitty-charter and spec-kitty-open-packs
+# - the repository secret PR_CREATION_TOKEN, a fine-grained PAT on open-kitty/spec-kitty-charter and open-kitty/open-packs
 #   with Actions and Pull requests read and write and no Contents, opens the bump pull request and closes a
 #   superseded one. A pull request opened with it starts the pull_request workflows, so the required check
 #   runs on the bump pull request itself. Only the step that opens and closes pull requests holds it, and that
@@ -253,7 +253,7 @@ jobs:
           COMMIT: ${{ needs.resolve.outputs.commit }}
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           RESULT: ${{ needs.checks.result }}
-          ON_MAIN: ${{ github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main' }}
+          ON_MAIN: ${{ github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main' }}
         run: |
           set -euo pipefail
           {
@@ -288,7 +288,7 @@ jobs:
     needs: resolve
     if: >-
       ${{ needs.resolve.outputs.track == 'release' && needs.resolve.outputs.act == 'true'
-      && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main' }}
+      && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -303,7 +303,7 @@ jobs:
         id: verify
         env:
           GH_TOKEN: ${{ github.token }}
-          CHARTER: spec-kitty/spec-kitty-charter
+          CHARTER: open-kitty/spec-kitty-charter
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
           PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
@@ -345,7 +345,7 @@ jobs:
     if: >-
       ${{ needs.resolve.outputs.track == 'release' && needs.resolve.outputs.act == 'true'
       && needs.checks.result == 'success'
-      && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main' }}
+      && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -400,7 +400,7 @@ jobs:
     if: >-
       ${{ needs.resolve.outputs.track == 'release' && needs.resolve.outputs.act == 'true'
       && needs.checks.result == 'success'
-      && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main' }}
+      && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -563,7 +563,7 @@ jobs:
           # What stands behind each digest (#310): the provenance job's states. A mismatch never gets here.
           attested() {  # <what> <state>
             case "$2" in
-              verified) echo "- $1: verified against \`spec-kitty/spec-kitty-charter\`'s release workflow (\`gh attestation verify\`)" ;;
+              verified) echo "- $1: verified against \`open-kitty/spec-kitty-charter\`'s release workflow (\`gh attestation verify\`)" ;;
               unverified) echo "- $1: **not verified**: the jar could not be downloaded again, or no build attestation was found, or it did not verify" ;;
               *) echo "- $1: **not verified**" ;;  # unreachable: the states were checked above
             esac
@@ -657,7 +657,7 @@ jobs:
     name: Open the red-release issue
     needs: [resolve, checks]
     if: >-
-      ${{ always() && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main'
+      ${{ always() && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main'
       && (needs.resolve.outputs.track == 'release' && needs.resolve.outputs.act == 'true'
       && needs.checks.result == 'failure'
       || needs.resolve.result == 'failure' && github.event_name == 'schedule' && github.event.schedule != '23 2 * * *') }}
@@ -735,7 +735,7 @@ jobs:
     needs: resolve
     if: >-
       ${{ needs.resolve.outputs.track == 'release'
-      && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main' }}
+      && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -778,7 +778,7 @@ jobs:
     name: Keep the charter:main-red issue
     needs: [resolve, checks]
     if: >-
-      ${{ always() && github.repository == 'spec-kitty/spec-kitty-open-packs' && github.ref == 'refs/heads/main'
+      ${{ always() && github.repository == 'open-kitty/open-packs' && github.ref == 'refs/heads/main'
       && (needs.resolve.outputs.track == 'main' && (needs.checks.result == 'failure' || needs.checks.result == 'success')
       || needs.resolve.result == 'failure'
       && (github.event_name == 'schedule' && github.event.schedule == '23 2 * * *'
