@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-15'
+updated: '2026-12-16'
 kind: Changelog
 ---
 # Changelog
@@ -1154,6 +1154,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the required gate.
 
 ### 🔄 Changed
+
+- **The docs site builds on doc-kitty 0.8.2, published as `@open-kitty/doc-toolkit`.** doc-kitty moved to
+  the `open-kitty` organization, and GitHub Packages ties an npm scope to its owner, so the toolkit is now
+  `@open-kitty/doc-toolkit`. `site/package.json`, `site/.npmrc`, the site's imports and the docs-site workflow
+  follow the new name, and `site/package-lock.json` is regenerated. 0.8.2 is 0.8.1 renamed, and 0.8.1 adds
+  paged hub listings to 0.8.0. **What to do:** run `npm ci` in `site/` again.
 
 - **The licence names Open Kitty Community as copyright holder.** Spec Kitty, Inc. is shutting down and the
   Open Kitty community takes the project over (operator decision, 2026-12-15). `LICENSE` read
