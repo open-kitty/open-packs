@@ -1,6 +1,7 @@
 # The codes the charter service must refuse this pack with (scripts/ci/charter_service_check.py).
 # The files are valid, so the per-pack schema pass accepts them: only the service can refuse the
-# dependency, once when the offering composes it and once when it is registered.
+# dependency, once when the offering composes it (since charter 0.2.0-rc.4 the offering answers 200 and
+# names it in refusedClosures) and once when it is registered.
 composition: pack_dependency_unknown
 registration: pack_dependency_unknown
 precheck: accepted

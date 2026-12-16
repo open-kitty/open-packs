@@ -125,6 +125,17 @@ class ExpectedCode(unittest.TestCase):
         self.assertIn("legacy-shapes", names)
         self.assertEqual(check.parse_expected_code(ROOT / "tests" / "fixtures" / "invalid" / "legacy-shapes")["composition"], "pack_unreadable")
 
+    def test_a_composition_refusal_is_read_from_a_refused_answer_or_from_the_refused_closures(self) -> None:
+        refused = {"code": "pack_dependency_unknown", "detail": "…"}
+        closure = {"root": "bad", "code": "pack_dependency_unknown", "detail": "…", "packs": [], "violations": []}
+        # Before charter 0.2.0-rc.4, and for pack_unreadable since: the whole offering is refused.
+        self.assertEqual(check.composition_refusal(422, refused, "bad"), "pack_dependency_unknown")
+        # Since rc.4 (B3-3): 200, and the pack's own closure is named in refusedClosures.
+        self.assertEqual(check.composition_refusal(200, {"packs": [], "refusedClosures": [closure]}, "bad"), "pack_dependency_unknown")
+        # A closure rooted at another pack does not count for this one, and a clean offering refuses nothing.
+        self.assertIsNone(check.composition_refusal(200, {"packs": [], "refusedClosures": [{**closure, "root": "other"}]}, "bad"))
+        self.assertIsNone(check.composition_refusal(200, {"packs": [{"packId": "bad"}]}, "bad"))
+
 
 class Packs(unittest.TestCase):
     def make(self, root: Path, name: str, pack_id: str, level: str = "org", depends_on: tuple[str, ...] = ()) -> Path:
