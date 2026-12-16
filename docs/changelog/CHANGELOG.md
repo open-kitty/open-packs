@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **The charter service check works against charter 0.2.0-rc.4** (#410). The service now reads its token from
+  `CHARTER_TOKEN`, and `GET /offering` names a pack whose closure does not compose in `refusedClosures` instead of
+  refusing the whole answer. The check refused to start the service, and its non-vacuity check took the
+  `unknown-dependency` fixture for composed, so the charter-track bump to rc.4 could not go green.
+  `scripts/ci/charter_service_check.py` sets both token names until the pin reaches rc.4 and reads a composition
+  refusal from either shape. A refused closure among the real packs now fails the check.
+
 ## [0.2.0] - 2026-12-16
 
 The first published release: one archive per pack, with its `.sha256`, its `.source.yaml` and a
