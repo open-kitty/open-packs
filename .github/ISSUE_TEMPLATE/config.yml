@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/open-kitty/open-packs/blob/main/docs/guides/contributing.md
     about: How to propose, author, and submit Charter Packs and docs.
   - name: 🧠 Charter logic & pack mechanics (spec-kitty-charter)
-    url: https://github.com/spec-kitty/spec-kitty-charter/issues
+    url: https://github.com/open-kitty/spec-kitty-charter/issues
     about: Changes to resolution, pack validation, or the pack schemas belong in the charter repository.

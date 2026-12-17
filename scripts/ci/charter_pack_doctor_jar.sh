@@ -4,7 +4,7 @@
 #
 #   scripts/ci/charter_pack_doctor_jar.sh <work-dir>
 #
-# - `release_tag` set: download pack-doctor-<version>.jar from that service-v* release of spec-kitty/spec-kitty-charter
+# - `release_tag` set: download pack-doctor-<version>.jar from that service-v* release of open-kitty/spec-kitty-charter
 #   and refuse it unless its SHA-256 is `pack_doctor_sha256`. Never a floating "latest". The tag must point at the
 #   lock's `commit`, the commit the schema pass reads its schemas at, so a hand-edited lock cannot judge the packs
 #   against two charters.
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repository="spec-kitty/spec-kitty-charter"
+repository="open-kitty/spec-kitty-charter"
 # shellcheck source=charter_release_asset.sh
 source "$here/charter_release_asset.sh"
 

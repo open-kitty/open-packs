@@ -126,7 +126,7 @@ class ReleaseListing(unittest.TestCase):
             return f"{PACK_DIGEST}  pack-doctor-1.0.0.jar\n".encode()
         with mock.patch.object(charter_pin, "_request", side_effect=fake):
             self.assertEqual(charter_pin.jar_digest("service-v1.0.0", charter_pin.PACK_DOCTOR_JAR), PACK_DIGEST)
-        self.assertEqual(urls, ["https://github.com/spec-kitty/spec-kitty-charter/releases/download/service-v1.0.0/"
+        self.assertEqual(urls, ["https://github.com/open-kitty/spec-kitty-charter/releases/download/service-v1.0.0/"
                                 "pack-doctor-1.0.0.jar.sha256"])
         with mock.patch.object(charter_pin, "_request",
                                return_value=f"{PACK_DIGEST}  spec-kitty-charter-service-1.0.0.jar\n".encode()), \

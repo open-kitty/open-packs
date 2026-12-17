@@ -33,6 +33,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `kitty-report-debrief` skill copies now match the pack's own neutral `repos` default (the pack source was
   already neutral). There is no replacement planning repository. The `foundation` and `internal` digests are
   restamped.
+- **The charter checks fetch the charter from `open-kitty/spec-kitty-charter`.** `charter_pin.py`,
+  `validate_pack_schemas.py`, `charter_service_jar.sh` and `charter_pack_doctor_jar.sh` named the former
+  `spec-kitty/spec-kitty-charter`, so every required charter check reached its tags, release jars and schemas
+  only through GitHub's rename redirect, which some proxies answer with 404. The issue and pull request
+  templates and the README now send charter issues to the `open-kitty` repository too.
 
 ## [0.2.1] - 2026-12-16
 

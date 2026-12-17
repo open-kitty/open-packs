@@ -8,7 +8,7 @@ assignees: []
 
 <!--
 Proposing a whole new pack? Use the "Pack proposal" template instead.
-Changing charter mechanics? File in spec-kitty/spec-kitty-charter.
+Changing charter mechanics? File in open-kitty/spec-kitty-charter.
 -->
 
 ## What & why

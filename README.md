@@ -24,7 +24,7 @@ Spec Kitty has three product lines:
 | Line | What it is |
 | --- | --- |
 | **Build Kitty** | The free CLI that runs Missions, and its Mission Status Read API. |
-| **Brain Kitty** | Governance: the charter ([`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)) and the Charter Packs it serves — **this repository**. |
+| **Brain Kitty** | Governance: the charter ([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)) and the Charter Packs it serves — **this repository**. |
 | **Team Kitty** | "Multiplayer Mode": UI and multiplayer surfaces that consume the open-core APIs. |
 
 ## How packs reach the CLI
@@ -51,7 +51,7 @@ flowchart LR
 
 The **logic** — the pack schemas and structure, validation, resolution, the Doctrine
 Relationship Graph (DRG) and activation — is owned by the charter repository,
-[`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter). Core is the deployable
+[`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter). Core is the deployable
 surface that assembles the charter and the packs into the CLI. This repository holds **content
 and packaging**, pinned to a charter release (`service-v*`) by default.
 
@@ -104,7 +104,7 @@ Full walkthrough: [Getting started](https://spec-kitty.github.io/spec-kitty-open
 
 Packs are layered **built-in → org → project**. An org pack can make artefacts mandatory for
 every project whose closure holds it with a governing preset (preset items marked `must_have: true`)
-and lock them with `policy.yaml` ([Enforce presets on an organization's projects](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)); the built-in pack ships `default` and `minimal` presets as standard
+and lock them with `policy.yaml` ([Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)); the built-in pack ships `default` and `minimal` presets as standard
 provisionings. See [Organisations](https://spec-kitty.github.io/spec-kitty-open-packs/organisations/).
 
 ## Documentation
@@ -122,7 +122,7 @@ The docsite is built with [doc-kitty](https://github.com/spec-kitty/doc-kitty) f
 | Aspect | State |
 | --- | --- |
 | Packs | `built-in` (distribution of `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` core bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from it (#73), the `rust` and `go` stack packs, and `qa`, `event-driven`, `cave-kitty`, `spdd`, `internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
-| Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/spec-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
+| Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/open-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
 | Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/spec-kitty/spec-kitty/issues/2467)). |
 | Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/spec-kitty/spec-kitty/issues/2539)). |
 

@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import charter_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = "spec-kitty/spec-kitty-charter"
+REPOSITORY = "open-kitty/spec-kitty-charter"
 GIT_URL = f"https://github.com/{REPOSITORY}.git"
 API = f"https://api.github.com/repos/{REPOSITORY}"
 VERSION = re.compile(r"service-v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
