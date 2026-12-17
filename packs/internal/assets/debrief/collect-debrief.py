@@ -20,15 +20,15 @@ discipline the maintainer runbook prescribes.
 
 Usage
 -----
-    # window mode (across both repos)
+    # window mode (pass --repo once per repository to cover)
     python packs/internal/assets/debrief/collect-debrief.py window \
-        --repo spec-kitty/spec-kitty --repo spec-kitty/spec-kitty-planning \
+        --repo open-kitty/spec-kitty \
         --since 2026-09-26T06:00:00Z --until 2026-09-28T05:50:00Z \
         --out debrief.json
 
     # scope mode (a milestone)
     python packs/internal/assets/debrief/collect-debrief.py scope \
-        --repo spec-kitty/spec-kitty --milestone 11 --out milestone-11.json
+        --repo open-kitty/spec-kitty --milestone 11 --out milestone-11.json
 
 The emitted JSON is the sole input to the synthesis stage.
 """

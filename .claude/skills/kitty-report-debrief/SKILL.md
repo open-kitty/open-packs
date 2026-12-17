@@ -19,7 +19,7 @@ Before acting, load the doctrine this skill depends on:
 ## Parameters
 
 - `scope` (required): What the debrief covers: a time window (for example 'since Friday 08:00', read in the requester's local time and converted to UTC) or a milestone, label or query
-- `repos` (optional): Repositories to cover. Default: spec-kitty/spec-kitty; add spec-kitty/spec-kitty-planning only when the request covers it
+- `repos` (optional): Repositories to cover. Default: the repository being worked in; add others (for example a planning repository) only when the request covers them
 - `readers` (optional): Who the debrief is for (for example CTO, CEO, Head of QA, maintainers). Ask if the request does not say
 - `layout` (optional): one-pager or long-form. Default: choose by the rule in the executive-debrief styleguide
 
