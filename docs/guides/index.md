@@ -49,6 +49,6 @@ For maintainers who want to *produce* and distribute packs.
 
 The mechanics these guides drive live in Spec Kitty core. The most complete upstream
 reference is
-[How to create an org Charter Pack (core)](https://github.com/spec-kitty/spec-kitty/blob/main/docs/guides/how-to/governance/create-an-org-doctrine-pack.md).
+[How to create an org Charter Pack (core)](https://github.com/open-kitty/spec-kitty/blob/main/docs/guides/how-to/governance/create-an-org-doctrine-pack.md).
 These guides adapt that material for the open-packs marketplace direction and will track it
 as the pack ecosystem (`#2466`) evolves.

@@ -16,10 +16,10 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#233](https://github.com/spec-kitty/spec-kitty-open-packs/issues/233), the
+**Technical Story:** [#233](https://github.com/open-kitty/open-packs/issues/233), the
 open-packs half of core
-[spec-kitty#5207](https://github.com/spec-kitty/spec-kitty/issues/5207); epic
-[#245](https://github.com/spec-kitty/spec-kitty-open-packs/issues/245).
+[spec-kitty#5207](https://github.com/open-kitty/spec-kitty/issues/5207); epic
+[#245](https://github.com/open-kitty/open-packs/issues/245).
 
 ---
 

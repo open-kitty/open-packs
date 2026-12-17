@@ -17,8 +17,8 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#194](https://github.com/spec-kitty/spec-kitty-open-packs/issues/194) (epic
-[#190](https://github.com/spec-kitty/spec-kitty-open-packs/issues/190)), mission
+**Technical Story:** [#194](https://github.com/open-kitty/open-packs/issues/194) (epic
+[#190](https://github.com/open-kitty/open-packs/issues/190)), mission
 `per-pack-digest-gate-01M75YJ0`
 
 ---

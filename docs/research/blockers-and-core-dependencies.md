@@ -15,14 +15,14 @@ related:
 > Its premise that core owns the pack manifest schema, the validator and verified distribution no
 > longer holds: by operator ruling, packs and their schema, structure and validation are no longer
 > a core repository concern. The charter repository
-> ([`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)) owns that logic, core
+> ([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)) owns that logic, core
 > is the deployable surface that assembles it, and this repository validates against the charter
 > commit pinned in `charter.lock.yaml`. Read the core issue numbers below as history. Current
 > ownership is in the [vision](../architecture/vision.md#division-of-responsibility); current work
 > is on the [roadmap](../plans/roadmap.md).
 
 > Research capture, 2026-07-18. Read-only investigation of `spec-kitty-open-packs` and the core
-> tracker/codebase (`spec-kitty/spec-kitty`). Issue states verified at time of writing. Feeds
+> tracker/codebase (`open-kitty/spec-kitty`). Issue states verified at time of writing. Feeds
 > [ADR-3 (build-time checksum tagging)](../architecture/adr/2026-07-18-3-build-time-checksum-tagging.md)
 > and the open-packs docsite epic.
 

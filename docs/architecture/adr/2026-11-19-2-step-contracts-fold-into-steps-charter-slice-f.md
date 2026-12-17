@@ -14,16 +14,16 @@ related:
 **Status:** Accepted
 
 **Date:** 2026-11-17 (the pin move landed in
-[PR #293](https://github.com/spec-kitty/spec-kitty-open-packs/pull/293); the additive items in
-[PR #289](https://github.com/spec-kitty/spec-kitty-open-packs/pull/289) on 2026-11-16); recorded
+[PR #293](https://github.com/open-kitty/open-packs/pull/293); the additive items in
+[PR #289](https://github.com/open-kitty/open-packs/pull/289) on 2026-11-16); recorded
 2026-11-19
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#285](https://github.com/spec-kitty/spec-kitty-open-packs/issues/285); charter
-[#537](https://github.com/spec-kitty/spec-kitty-charter/issues/537), PR
-[#567](https://github.com/spec-kitty/spec-kitty-charter/pull/567) and its ADR-0077; epic
-[#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287)
+**Technical Story:** [#285](https://github.com/open-kitty/open-packs/issues/285); charter
+[#537](https://github.com/open-kitty/spec-kitty-charter/issues/537), PR
+[#567](https://github.com/open-kitty/spec-kitty-charter/pull/567) and its ADR-0077; epic
+[#287](https://github.com/open-kitty/open-packs/issues/287)
 
 **Supersedes:** no ADR. It amends one rule of
 [ADR 2026-11-11-1](2026-11-11-1-split-built-in-into-foundation-writing-and-opt-in-bundles.md)

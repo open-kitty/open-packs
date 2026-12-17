@@ -52,5 +52,5 @@ Superseded** by [ADR 2026-10-17-1](2026-10-17-1-doc-kitty-astro-as-docsite-gener
 adopts doc-kitty (Astro) as the shared product-line docs toolchain.
 
 The 2026-11-19 ADRs record decisions taken earlier (2026-11-12 to 2026-11-18) that had lived only
-in pull requests, issues and the changelog ([#295](https://github.com/spec-kitty/spec-kitty-open-packs/issues/295)).
+in pull requests, issues and the changelog ([#295](https://github.com/open-kitty/open-packs/issues/295)).
 Each gives its decision date in its **Date** field.

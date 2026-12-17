@@ -14,10 +14,10 @@ MIT, and work-in-progress.
 
 **Ownership (operator ruling, 2026-11-16).** Packs and their schema, structure
 and validation are no longer a concern of the core repository. Core
-([`spec-kitty/spec-kitty`](https://github.com/spec-kitty/spec-kitty)) is the
+([`open-kitty/spec-kitty`](https://github.com/open-kitty/spec-kitty)) is the
 deployable, assembler surface; the canonical owner of the logic (the pack
 schemas, validation, resolution, the DRG, activation) is the charter repository
-([`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)).
+([`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)).
 Content ownership is in the packs repositories.
 
 **Pinned to a charter release.** This repository aligns to the charter, not to

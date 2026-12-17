@@ -30,6 +30,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The cloud-session dispatch fallback installs the released CLI from the Open Kitty index, never from PyPI.**
+  `cloud-session-dispatch` named `uv tool install --prerelease allow spec-kitty-cli` with no index, which resolves
+  the name on PyPI, where it carries a different product line. The one documented fallback is now
+  `uv tool install --prerelease allow --index https://open-kitty.github.io/spec-kitty/simple/ spec-kitty-cli==4.0.0rc9`,
+  under uv's default first-index strategy; the procedure forbids `--index-strategy unsafe-best-match`, and a failed
+  install still means report and stop.
+- **Links and references to repositories that moved to the `open-kitty` organisation now name it.** `spec-kitty`,
+  `spec-kitty-charter`, `spec-kitty-events`, `spec-kitty-analyzer` and `doc-kitty` moved to `open-kitty`, and
+  `spec-kitty-open-packs` is now `open-kitty/open-packs`, across the docs, the charter, pack READMEs and pack prose.
+  Commit-pinned provenance (`spec-kitty/<repo>@<sha>`), the changelog's history and Mission records are left as written.
 - **The internal pack no longer uses the retired agent fleet's labels.** Claiming an issue is now a
   comment plus an assignment; `status:claimed`, `taken-by-human` and `ready-for-squad` are gone from
   the mission-from-issue skill, the issue-to-mission-delivery and issue-triage-pass procedures, the

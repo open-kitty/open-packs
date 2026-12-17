@@ -76,11 +76,11 @@ Publishing a pack that others run is a supply-chain action. As the pack ecosyste
 
 - Packs that ship **executable gate assets** must declare their executable paths/requirements,
   and consumers are warned at activation
-  ([core #2536](https://github.com/spec-kitty/spec-kitty/issues/2536),
-  [#2542](https://github.com/spec-kitty/spec-kitty/issues/2542)).
+  ([core #2536](https://github.com/open-kitty/spec-kitty/issues/2536),
+  [#2542](https://github.com/open-kitty/spec-kitty/issues/2542)).
 - **Content-hash integrity / tamper-evidence** and a graduated trust signal
   (built-in / org-pack / third-party / verified) are on the roadmap
-  ([core #2539](https://github.com/spec-kitty/spec-kitty/issues/2539)).
+  ([core #2539](https://github.com/open-kitty/spec-kitty/issues/2539)).
 
 Read the [security position](../../SECURITY.md) before publishing a code-bearing pack.
 

@@ -23,7 +23,7 @@ session's context** with charter artefacts it does not need.
 and purpose slices a team adopts deliberately, composed both **vertically** (built-in → org →
 project) and **horizontally** (independent packs, plus compound stacks shipped as curated **presets
 on `built-in`**, not as separate packs that `depends_on` a stack; see epic
-[#17](https://github.com/spec-kitty/spec-kitty-open-packs/issues/17)).
+[#17](https://github.com/open-kitty/open-packs/issues/17)).
 
 ## The vision statement
 
@@ -67,11 +67,11 @@ the logic is the charter repository; content ownership is in the packs repositor
 | --- | --- |
 | Charter artefacts, packs, presets (including the compound stacks), **the docsite** | **this repo** (`spec-kitty-open-packs`) |
 | Pack authoring & usage guides | **this repo** (`docs/guides/`) |
-| Pack schemas and structure, validation, resolution, DRG, activation | the charter ([`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)) |
-| Assembling and shipping the CLI that consumes the packs | core (`spec-kitty/spec-kitty`) |
+| Pack schemas and structure, validation, resolution, DRG, activation | the charter ([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)) |
+| Assembling and shipping the CLI that consumes the packs | core (`open-kitty/spec-kitty`) |
 
 Packs follow the charter through one pin: this repository pins a charter commit in
-[`charter.lock.yaml`](https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/charter.lock.yaml),
+[`charter.lock.yaml`](https://github.com/open-kitty/open-packs/blob/main/charter.lock.yaml),
 validates every pack against the schemas at that pin, and moves the pin forward as the charter
 publishes releases. The pin names a charter release or pre-release tag (`service-v*`) by default,
 and the charter's `main` HEAD only on demand (operator ruling, 2026-11-18;

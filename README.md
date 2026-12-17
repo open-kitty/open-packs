@@ -16,7 +16,7 @@
 
 A **Charter Pack** is a distributable bundle of charter artefacts — directives, tactics,
 styleguides, toolguides, paradigms, procedures, agent profiles, skills, glossaries and
-presets — that shapes how AI agents work on a governed [Spec Kitty](https://github.com/spec-kitty/spec-kitty)
+presets — that shapes how AI agents work on a governed [Spec Kitty](https://github.com/open-kitty/spec-kitty)
 project. This repository is where those packs are **authored, validated and published**.
 
 Spec Kitty has three product lines:
@@ -87,7 +87,7 @@ charter_packs:
       - name: qa
         local_path: "${SPEC_KITTY_PACK_HOME}/qa"
         source_type: git
-        url: "https://github.com/spec-kitty/spec-kitty-open-packs.git"
+        url: "https://github.com/open-kitty/open-packs.git"
         ref: "<commit SHA or tag>"   # never a branch
         subdir: packs/qa
 ```
@@ -109,7 +109,7 @@ provisionings. See [Organisations](https://spec-kitty.github.io/spec-kitty-open-
 
 ## Documentation
 
-The docsite is built with [doc-kitty](https://github.com/spec-kitty/doc-kitty) from [`docs/`](docs/):
+The docsite is built with [doc-kitty](https://github.com/open-kitty/doc-kitty) from [`docs/`](docs/):
 
 - [Overview](https://spec-kitty.github.io/spec-kitty-open-packs/) and [architecture](https://spec-kitty.github.io/spec-kitty-open-packs/architecture/overview/)
 - [Charter artefacts](https://spec-kitty.github.io/spec-kitty-open-packs/artefacts/) — the structure of each kind
@@ -123,10 +123,10 @@ The docsite is built with [doc-kitty](https://github.com/spec-kitty/doc-kitty) f
 | --- | --- |
 | Packs | `built-in` (distribution of `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` core bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from it (#73), the `rust` and `go` stack packs, and `qa`, `event-driven`, `cave-kitty`, `spdd`, `internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
 | Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/open-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
-| Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/spec-kitty/spec-kitty/issues/2467)). |
-| Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/spec-kitty/spec-kitty/issues/2539)). |
+| Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/open-kitty/spec-kitty/issues/2467)). |
+| Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/open-kitty/spec-kitty/issues/2539)). |
 
-Issues here track **pack content**; issues in [core](https://github.com/spec-kitty/spec-kitty/issues)
+Issues here track **pack content**; issues in [core](https://github.com/open-kitty/spec-kitty/issues)
 track **charter behaviour**.
 
 ## Contributing

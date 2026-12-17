@@ -13,7 +13,7 @@ related:
 
 This guide walks a pack author from an empty directory to a validated pack. It adapts the
 canonical upstream reference,
-[How to create an org Charter Pack (core)](https://github.com/spec-kitty/spec-kitty/blob/main/docs/guides/how-to/governance/create-an-org-doctrine-pack.md),
+[How to create an org Charter Pack (core)](https://github.com/open-kitty/spec-kitty/blob/main/docs/guides/how-to/governance/create-an-org-doctrine-pack.md),
 for the open-packs marketplace. Where that guide and the artifact schemas disagree, the schemas
 (`src/charter/offering/schemas/`) and `spec-kitty charter pack validate` win. You do **not** need a Spec Kitty project to author a pack.
 
@@ -88,7 +88,7 @@ enforcement: required        # default level: required | lenient-adherence | adv
 
 The `enforcement` value is the directive's **default** [enforcement level](../glossary/index.md); which
 level applies in a project is the adopting charter's decision
-([spec-kitty#5207](https://github.com/spec-kitty/spec-kitty/issues/5207)). A `lenient-adherence`
+([spec-kitty#5207](https://github.com/open-kitty/spec-kitty/issues/5207)). A `lenient-adherence`
 directive must list at least one `explicit_allowances` entry: the deviations it permits. Write the
 rule in the directive's text, never how strictly it binds ("advisory in v1", "this is mandatory",
 "binding"), in the directive or in a step, tactic or graph edge that cites it. The vocabulary guard
@@ -258,7 +258,7 @@ activated_directives:
 Keep a pack opt-in by shipping only convenience presets (no must-have items).
 `org-charter.yaml` and the `active_charter` key of `pack.yaml` are retired: the charter refuses a
 pack that ships the file (`retired`) and cannot read a descriptor that declares the key. The
-charter's guide [Enforce presets on an organization's projects](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) shows how to convert one.
+charter's guide [Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) shows how to convert one.
 
 ### Mission step inputs
 

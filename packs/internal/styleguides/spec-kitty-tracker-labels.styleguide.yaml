@@ -4,7 +4,7 @@ title: Spec Kitty Tracker Label Scheme
 scope: operations
 principles:
 - name: Concrete tracker label scheme
-  description: This styleguide is the Spec Kitty core team's concrete label scheme for spec-kitty/spec-kitty. It refines the tracker-neutral built-in planning-and-tracking styleguide, which states the hierarchy and hygiene principles without naming labels.
+  description: This styleguide is the Spec Kitty core team's concrete label scheme for open-kitty/spec-kitty. It refines the tracker-neutral built-in planning-and-tracking styleguide, which states the hierarchy and hygiene principles without naming labels.
 - name: Priority is one `priority:P0`..`priority:P3` label
   description: Priority is one `priority:P0`..`priority:P3` label; `priority:P2` is the canonical provisional default, paired with `triage:needs-revision` when the priority is a guess.
 - name: Community precedence keys off author association
@@ -21,7 +21,7 @@ patterns:
     (one canonical priority; kind expressed via the native issue type, not a label)
 - name: Native issue type carries the kind of work
   description: |
-    The kind of work is expressed by the native GitHub issue type (Bug / Feature / Task), not by a kind label. The `bug` and `enhancement` labels and the whole `type:*` label family duplicated the native type and were deleted from spec-kitty/spec-kitty on 2026-10-19; if one reappears, strip it and set the native type. A defect is typed Bug, an epic or new capability is typed Feature, everything else is typed Task. Type is derived objectively from the conventional-commit prefix (`fix:` -> Bug, `feat:`/epic -> Feature, else Task).
+    The kind of work is expressed by the native GitHub issue type (Bug / Feature / Task), not by a kind label. The `bug` and `enhancement` labels and the whole `type:*` label family duplicated the native type and were deleted from open-kitty/spec-kitty on 2026-10-19; if one reappears, strip it and set the native type. A defect is typed Bug, an epic or new capability is typed Feature, everything else is typed Task. Type is derived objectively from the conventional-commit prefix (`fix:` -> Bug, `feat:`/epic -> Feature, else Task).
   bad_example: |
     Defect left untyped, or its kind smuggled into a label (`bug`, `type:bug`,
     `enhancement`); epic left untyped.
@@ -62,4 +62,4 @@ patterns:
     A live issue still labelled `legacy:hosted` that edits the consolidation
     executor: replace it with `domain:consolidation`.
 quality_test: |
-  For any open ticket on spec-kitty/spec-kitty, does it carry exactly one `priority:Px` label, a native issue type, and at most one `triage:*` label?
+  For any open ticket on open-kitty/spec-kitty, does it carry exactly one `priority:Px` label, a native issue type, and at most one `triage:*` label?

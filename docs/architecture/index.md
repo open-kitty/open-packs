@@ -16,7 +16,7 @@ related:
 The design and decision surface for `spec-kitty-open-packs`. This repository holds Charter Pack
 **content and packaging**; charter **logic** (the pack schemas and structure, validation,
 resolution, the DRG, activation) is owned by the charter repository,
-[`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter). Core is the
+[`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter). Core is the
 deployable surface that assembles both into the CLI. The architecture here is therefore mostly about **how content is organized, published, and
 trusted** — not about charter mechanics.
 

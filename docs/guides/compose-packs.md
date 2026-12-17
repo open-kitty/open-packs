@@ -51,7 +51,7 @@ a testing pack for a single project.
 Two packs must not declare the same artifact id: the later-listed pack silently shadows the
 earlier one, and `doctor charter-packs` only reports it (this repository's CI fails on it).
 
-> **Known gap ([spec-kitty#5779](https://github.com/spec-kitty/spec-kitty/issues/5779)).** Up to
+> **Known gap ([spec-kitty#5779](https://github.com/open-kitty/spec-kitty/issues/5779)).** Up to
 > 4.0.0rc7, `charter context --include` and `charter activate KIND ID` see only the
 > first-listed org pack; the action context and `doctor charter-packs` see all of them. Fixed by
 > spec-kitty#6005.

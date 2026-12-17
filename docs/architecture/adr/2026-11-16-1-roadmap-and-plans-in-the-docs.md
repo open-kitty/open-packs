@@ -20,17 +20,17 @@ related:
 **Deciders:** Stijn Dejongh (operator)
 
 **Technical Story:** the open epics
-[#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287),
-[#263](https://github.com/spec-kitty/spec-kitty-open-packs/issues/263),
-[#207](https://github.com/spec-kitty/spec-kitty-open-packs/issues/207),
-[#244](https://github.com/spec-kitty/spec-kitty-open-packs/issues/244),
-[#288](https://github.com/spec-kitty/spec-kitty-open-packs/issues/288),
-[#190](https://github.com/spec-kitty/spec-kitty-open-packs/issues/190),
-[#17](https://github.com/spec-kitty/spec-kitty-open-packs/issues/17),
-[#245](https://github.com/spec-kitty/spec-kitty-open-packs/issues/245),
-[#294](https://github.com/spec-kitty/spec-kitty-open-packs/issues/294),
-[#19](https://github.com/spec-kitty/spec-kitty-open-packs/issues/19); generated progress is
-deferred to [doc-kitty#350](https://github.com/spec-kitty/doc-kitty/issues/350).
+[#287](https://github.com/open-kitty/open-packs/issues/287),
+[#263](https://github.com/open-kitty/open-packs/issues/263),
+[#207](https://github.com/open-kitty/open-packs/issues/207),
+[#244](https://github.com/open-kitty/open-packs/issues/244),
+[#288](https://github.com/open-kitty/open-packs/issues/288),
+[#190](https://github.com/open-kitty/open-packs/issues/190),
+[#17](https://github.com/open-kitty/open-packs/issues/17),
+[#245](https://github.com/open-kitty/open-packs/issues/245),
+[#294](https://github.com/open-kitty/open-packs/issues/294),
+[#19](https://github.com/open-kitty/open-packs/issues/19); generated progress is
+deferred to [doc-kitty#350](https://github.com/open-kitty/doc-kitty/issues/350).
 
 ---
 
@@ -67,7 +67,7 @@ facts (`DIRECTIVE_044`). Where should each live so that neither is restated?
 **Chosen option:** "An authored roadmap that names epics by number only", because it holds only
 authored facts (goal, horizon, exit criteria) and leaves every tracker fact in the tracker.
 Rendering epic progress on the docsite is doc-kitty's job
-([doc-kitty#350](https://github.com/spec-kitty/doc-kitty/issues/350)), so this repository ships no
+([doc-kitty#350](https://github.com/open-kitty/doc-kitty/issues/350)), so this repository ships no
 generator, snapshot or status page.
 
 The layering is:

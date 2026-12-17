@@ -13,7 +13,7 @@ related:
 ---
 # Spec Kitty Open Packs
 
-**Open, free Charter Packs for [Spec Kitty](https://github.com/spec-kitty/spec-kitty).** A
+**Open, free Charter Packs for [Spec Kitty](https://github.com/open-kitty/spec-kitty).** A
 Charter Pack is a distributable bundle of charter artefacts — directives, tactics,
 styleguides, procedures, agent profiles, skills and more — that shapes how AI agents work on
 a governed project. This repository is where those packs are authored, validated and
@@ -28,8 +28,8 @@ Spec Kitty is organised in three product lines:
 
 | Line | What it is | Repositories |
 | --- | --- | --- |
-| **Build Kitty** | The free CLI that runs Missions, plus its Mission Status Read API. | [`spec-kitty`](https://github.com/spec-kitty/spec-kitty) |
-| **Brain Kitty** | Governance: the charter and the Charter Packs it serves. | **this repository**, [`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) |
+| **Build Kitty** | The free CLI that runs Missions, plus its Mission Status Read API. | [`spec-kitty`](https://github.com/open-kitty/spec-kitty) |
+| **Brain Kitty** | Governance: the charter and the Charter Packs it serves. | **this repository**, [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) |
 | **Team Kitty** | "Multiplayer Mode": UI and multiplayer surfaces that consume the open-core APIs. | — |
 
 Open packs are the **content** half of Brain Kitty: governed, distributable behavioural
@@ -86,8 +86,8 @@ Read the [architecture overview](architecture/overview.md) for the full picture.
 | Concern | Lives in |
 | --- | --- |
 | Charter artefacts, packs, presets, authoring and usage guides | this repository |
-| Pack schemas and structure, validation, resolution, DRG merge, activation | the charter, [`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) (canonical owner of the logic) |
-| Assembling the CLI and running Missions | core, the Spec Kitty CLI ([`spec-kitty`](https://github.com/spec-kitty/spec-kitty)) |
+| Pack schemas and structure, validation, resolution, DRG merge, activation | the charter, [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) (canonical owner of the logic) |
+| Assembling the CLI and running Missions | core, the Spec Kitty CLI ([`spec-kitty`](https://github.com/open-kitty/spec-kitty)) |
 
 Issues here track **pack content**; issues in the charter track **charter behaviour**. Where the
 work is going is on the [roadmap](plans/roadmap.md).

@@ -8,9 +8,9 @@ answers:
     members, opt-in org packs, presets (compound stacks are curated presets on built-in, not
     depends_on stack packs), authoring/usage guides, and a published documentation site.
     Ownership (operator ruling, 2026-11-16): packs and their schema, structure and validation
-    are no longer a core repository concern. Core (spec-kitty/spec-kitty) is the deployable,
+    are no longer a core repository concern. Core (open-kitty/spec-kitty) is the deployable,
     assembler surface; the canonical owner of the LOGIC (pack schemas, validation, resolution,
-    DRG, activation) is the charter repository (spec-kitty/spec-kitty-charter); content
+    DRG, activation) is the charter repository (open-kitty/spec-kitty-charter); content
     ownership is in the packs repositories. This repository follows the charter through the
     commit pinned in charter.lock.yaml: a charter release or pre-release tag (service-v*) by
     default, charter main HEAD only on demand (operator ruling, 2026-11-18).

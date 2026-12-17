@@ -13,9 +13,9 @@ related:
 # Contracts
 
 The files and interfaces a pack is held to. The **schemas are owned by the charter**
-([`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter), `contracts/packs/`), and CI validates against them; this page describes them as consumed here. Generated, schema-derived
+([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter), `contracts/packs/`), and CI validates against them; this page describes them as consumed here. Generated, schema-derived
 reference pages are tracked in
-[#24](https://github.com/spec-kitty/spec-kitty-open-packs/issues/24).
+[#24](https://github.com/open-kitty/open-packs/issues/24).
 
 ## Pack layout
 
@@ -101,7 +101,7 @@ interchangeable with a core pin's digests. CI fails on a stale, missing or orpha
 
 The retired file's `skill_namespace`, `org_name`, `interview_defaults` and advisory
 `governance_policies` have no charter equivalent. See the charter's
-[Enforce presets on an organization's projects](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) and [Organisations](../organisations/index.md).
+[Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) and [Organisations](../organisations/index.md).
 
 ## `presets/<id>.yaml` — activation presets
 
@@ -146,7 +146,7 @@ producer's output is `blocking`.
 
 This covers org Charter Pack fragments; the built-in-level packs' `<kind>.graph.yaml` shards are a
 separate, generated format. The authoritative schema is spec-kitty-charter's pack schema
-([charter#114](https://github.com/spec-kitty/spec-kitty-charter/issues/114), charter ADR-0017);
+([charter#114](https://github.com/open-kitty/spec-kitty-charter/issues/114), charter ADR-0017);
 this table summarises it.
 
 | Field | Meaning |
@@ -175,7 +175,7 @@ charter_packs:
       - name: qa
         local_path: "${SPEC_KITTY_PACK_HOME}/qa"
         source_type: git            # git | https | artifactory | api
-        url: "https://github.com/spec-kitty/spec-kitty-open-packs.git"
+        url: "https://github.com/open-kitty/open-packs.git"
         ref: "<commit SHA or tag>"  # never a branch
         subdir: packs/qa
 ```
@@ -209,6 +209,6 @@ charter_packs:
 | `charter.activation.api` | Reads and changes the Active Charter. |
 
 Both are Python packages in the core CLI today. The
-[`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) repository will hold
+[`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) repository will hold
 the OpenAPI 3.1 contract (`contracts/charter/`, planned) that a charter service and the CLI both
 generate their data types from. Pack files are unaffected by that move.

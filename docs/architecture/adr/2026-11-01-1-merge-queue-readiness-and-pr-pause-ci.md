@@ -24,7 +24,7 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [open-packs #106](https://github.com/spec-kitty/spec-kitty-open-packs/issues/106) (multi-runner
+**Technical Story:** [open-packs #106](https://github.com/open-kitty/open-packs/issues/106) (multi-runner
 landing). The same remedy is applied in spec-kitty-charter (ADR-0047), doc-kitty (ADR-0072),
 spec-kitty-events (ADR-0005) and core (#6961).
 

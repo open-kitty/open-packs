@@ -22,7 +22,7 @@ related:
 
 **Deciders:** maintainers
 
-**Technical Story:** [open-packs #74](https://github.com/spec-kitty/spec-kitty-open-packs/pull/74)
+**Technical Story:** [open-packs #74](https://github.com/open-kitty/open-packs/pull/74)
 
 ---
 

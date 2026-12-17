@@ -14,18 +14,18 @@ related:
 
 **Status:** Accepted
 
-**Date:** 2026-11-12 (landed in [PR #248](https://github.com/spec-kitty/spec-kitty-open-packs/pull/248));
+**Date:** 2026-11-12 (landed in [PR #248](https://github.com/open-kitty/open-packs/pull/248));
 recorded 2026-11-19
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#241](https://github.com/spec-kitty/spec-kitty-open-packs/issues/241),
-[#242](https://github.com/spec-kitty/spec-kitty-open-packs/issues/242); charter
-[#451](https://github.com/spec-kitty/spec-kitty-charter/issues/451),
-[#431](https://github.com/spec-kitty/spec-kitty-charter/issues/431) and
-[PR #501](https://github.com/spec-kitty/spec-kitty-charter/pull/501); mission
+**Technical Story:** [#241](https://github.com/open-kitty/open-packs/issues/241),
+[#242](https://github.com/open-kitty/open-packs/issues/242); charter
+[#451](https://github.com/open-kitty/spec-kitty-charter/issues/451),
+[#431](https://github.com/open-kitty/spec-kitty-charter/issues/431) and
+[PR #501](https://github.com/open-kitty/spec-kitty-charter/pull/501); mission
 `charter-slice-b-migration-01M78K20`. Pin moves were later tracked under epic
-[#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287).
+[#287](https://github.com/open-kitty/open-packs/issues/287).
 
 **Supersedes:** no ADR. [ADR 2026-11-04-1](2026-11-04-1-strict-pack-composition-and-the-end-of-cli-compatibility.md)
 still holds: this decision changes which documents a pack holds, not its descriptor or its
@@ -102,7 +102,7 @@ What changed, in all 19 packs:
 
 * Validator gaps found by the review squad (`file_not_held` diagnostics, the `ignored` and
   case-variant rules) were deferred to
-  [#249](https://github.com/spec-kitty/spec-kitty-open-packs/issues/249).
+  [#249](https://github.com/open-kitty/open-packs/issues/249).
 
 ### Confirmation
 

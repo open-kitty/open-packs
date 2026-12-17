@@ -20,9 +20,9 @@ pack are in [Author a Charter Pack](author-a-charter-pack.md) and
 [Validate a pack](validate-a-pack.md).
 
 > **The pack contract still changes often.** The pack schemas, file rules and validation belong to
-> [`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter), and this repository
+> [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter), and this repository
 > follows its releases ([ADR 2026-11-19-3](../architecture/adr/2026-11-19-3-pin-charter-releases-and-charter-owns-pack-logic.md),
-> epic [#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287)). A pin move can
+> epic [#287](https://github.com/open-kitty/open-packs/issues/287)). A pin move can
 > require changes to every pack, sometimes weekly. Expect your pack to be migrated with the others
 > after it lands, and expect a long-open pull request to need a rebase onto a new pin.
 
@@ -34,10 +34,10 @@ Open an issue first, and wait until the scope is agreed before you write the pac
 | --- | --- |
 | Add a new pack | a **Pack proposal** issue |
 | Change an existing pack (add, fix or remove an artifact) | an **Enhancement / idea** issue |
-| Change how packs are validated, resolved or composed | an issue in [`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter/issues), not here |
+| Change how packs are validated, resolved or composed | an issue in [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter/issues), not here |
 
 Before you file, check the [pack catalog proposal](../packs/catalog-proposal.md) and the
-[open issues](https://github.com/spec-kitty/spec-kitty-open-packs/issues): the pack may already be
+[open issues](https://github.com/open-kitty/open-packs/issues): the pack may already be
 proposed. A small fix to wording or a broken reference can go straight to a pull request.
 
 ## 2. Identity: `pack_id` and `name`
@@ -81,7 +81,7 @@ well; the reviewer will tell you if your change does.
 ## 4. Open the pull request
 
 - Open it from your fork against `main`, and allow edits from maintainers.
-- Fill in the [pull request template](https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/.github/PULL_REQUEST_TEMPLATE.md),
+- Fill in the [pull request template](https://github.com/open-kitty/open-packs/blob/main/.github/PULL_REQUEST_TEMPLATE.md),
   including its **New pack** checklist when you add one, and link the agreed issue.
 - Add an entry under `## [Unreleased]` in the [changelog](../changelog/CHANGELOG.md).
 - If an AI coding agent wrote much of the change, say so in the description.
@@ -108,7 +108,7 @@ land by rebase.
 
 The maintainers' landing flow is the `landing-contributor-prs` procedure of the
 `spec-kitty-internal` pack. Its steps still name Spec Kitty core's repository and tooling, so
-until [#270](https://github.com/spec-kitty/spec-kitty-open-packs/issues/270) makes it
+until [#270](https://github.com/open-kitty/open-packs/issues/270) makes it
 repository-neutral, maintainers land pull requests here as [Contributing](contributing.md)
 describes.
 

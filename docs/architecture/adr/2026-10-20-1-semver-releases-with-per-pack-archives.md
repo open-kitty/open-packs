@@ -19,8 +19,8 @@ related:
 
 **Deciders:** maintainers (operator-directed)
 
-**Technical Story:** [open-packs #53](https://github.com/spec-kitty/spec-kitty-open-packs/issues/53);
-consumer [core #6492](https://github.com/spec-kitty/spec-kitty/issues/6492)
+**Technical Story:** [open-packs #53](https://github.com/open-kitty/open-packs/issues/53);
+consumer [core #6492](https://github.com/open-kitty/spec-kitty/issues/6492)
 
 ---
 

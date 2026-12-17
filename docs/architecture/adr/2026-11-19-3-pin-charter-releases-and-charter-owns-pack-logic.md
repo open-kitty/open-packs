@@ -18,14 +18,14 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** epic [#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287)
-(the [2026-11-18 pin policy comment](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287#issuecomment-6970620025));
-[#253](https://github.com/spec-kitty/spec-kitty-open-packs/issues/253) and
-[#311](https://github.com/spec-kitty/spec-kitty-open-packs/issues/311); PRs
-[#298](https://github.com/spec-kitty/spec-kitty-open-packs/pull/298) (ownership),
-[#306](https://github.com/spec-kitty/spec-kitty-open-packs/pull/306) (first release pin),
-[#308](https://github.com/spec-kitty/spec-kitty-open-packs/pull/308) (release tracking) and
-[#314](https://github.com/spec-kitty/spec-kitty-open-packs/pull/314) (nightly `main` check)
+**Technical Story:** epic [#287](https://github.com/open-kitty/open-packs/issues/287)
+(the [2026-11-18 pin policy comment](https://github.com/open-kitty/open-packs/issues/287#issuecomment-6970620025));
+[#253](https://github.com/open-kitty/open-packs/issues/253) and
+[#311](https://github.com/open-kitty/open-packs/issues/311); PRs
+[#298](https://github.com/open-kitty/open-packs/pull/298) (ownership),
+[#306](https://github.com/open-kitty/open-packs/pull/306) (first release pin),
+[#308](https://github.com/open-kitty/open-packs/pull/308) (release tracking) and
+[#314](https://github.com/open-kitty/open-packs/pull/314) (nightly `main` check)
 
 **Supersedes:** the operator's 2026-11-16 ruling that the packs move in lockstep with charter
 `main`. That ruling was never recorded as an ADR; it is recorded here, as superseded. No ADR is
@@ -74,8 +74,8 @@ on-demand and nightly runs against `main` keep the early warning.
 
 | Repository | Owns |
 | --- | --- |
-| [`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) | The pack logic: schemas, structure, validation, resolution, the DRG, activation. |
-| [`spec-kitty`](https://github.com/spec-kitty/spec-kitty) (core) | The deployable assembler. |
+| [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) | The pack logic: schemas, structure, validation, resolution, the DRG, activation. |
+| [`spec-kitty`](https://github.com/open-kitty/spec-kitty) (core) | The deployable assembler. |
 | Pack repositories, this one included | The content. |
 
 This builds on the earlier operator ruling of 2026-11-06: packs align with the charter contracts,
@@ -208,7 +208,7 @@ charter accepts fail only here, and it has to be kept in step with the charter b
 
 **Confirmation.**
 * Each retired rule has a real-jar test in `tests/ci/test_charter_pack_doctor.py` that pins the charter's answer.
-* The reference and cycle acceptance tests cite spec-kitty/spec-kitty-charter#685, which asks whether REFERENCES
+* The reference and cycle acceptance tests cite open-kitty/spec-kitty-charter#685, which asks whether REFERENCES
   should be stricter. The slot-word acceptance test cites its ruling. When the charter becomes stricter, those tests
   turn red, and the charter's new answer is the rule.
 * The schema pass keeps its per-file schema validation, its read guard against symbolic links (rulings

@@ -13,7 +13,7 @@ related:
 # Contributing to Spec Kitty Open Packs
 
 Thanks for your interest. This repository distributes **open, free Charter Packs** for
-[Spec Kitty](https://github.com/spec-kitty/spec-kitty). It is deliberately **early and
+[Spec Kitty](https://github.com/open-kitty/spec-kitty). It is deliberately **early and
 in-the-open** — a product-direction shift toward Charter-Packs-as-a-marketplace. Conventions
 here will change; contributions that help shape them are welcome.
 
@@ -23,16 +23,16 @@ here will change; contributions that help shape them are welcome.
 | --- | --- |
 | Propose or author a Charter Pack | **this repository** |
 | Improve a usage or authoring guide | **this repository** |
-| Change how charter artefacts are resolved, validated, or composed | [`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) |
-| Change the pack schemas (`contracts/packs/`) | [`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) |
-| Change how the CLI is assembled, installed or runs Missions | [`spec-kitty/spec-kitty`](https://github.com/spec-kitty/spec-kitty) |
+| Change how charter artefacts are resolved, validated, or composed | [`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) |
+| Change the pack schemas (`contracts/packs/`) | [`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) |
+| Change how the CLI is assembled, installed or runs Missions | [`open-kitty/spec-kitty`](https://github.com/open-kitty/spec-kitty) |
 
 If you are unsure, open an issue here first and we will help route it. Cross-referencing
 between the repositories is expected.
 
 ### Contracts, not core releases
 
-Packs align with the contracts in [`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)
+Packs align with the contracts in [`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)
 (operator ruling, 2026-11-06). A pack change is gated on those contracts, which
 `scripts/ci/validate-packs.sh` and the charter service job check, and not on a Spec Kitty core release. Core becomes
 compatible by wiring in the charter service's generated client. Following the contracts, and
@@ -45,7 +45,7 @@ Authors outside the maintainer team: [Contribute a pack](contribute-a-pack.md) w
 path, from the proposal issue through `pack_id` minting, the gates and review. In short:
 
 1. Check the [pack catalog proposal](../packs/catalog-proposal.md) and the
-   [issue tracker](https://github.com/spec-kitty/spec-kitty-open-packs/issues) — the pack you
+   [issue tracker](https://github.com/open-kitty/open-packs/issues) — the pack you
    have in mind may already be proposed or in progress.
 2. Open an issue using the **Pack proposal** template. Describe the pack's purpose, the
    artifacts it would contain (ideally referencing existing built-in artifacts), any

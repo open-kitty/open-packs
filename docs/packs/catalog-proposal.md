@@ -15,7 +15,7 @@ related:
 > is the grounding for the per-pack tracking issues in this repository. Names, boundaries,
 > and membership are **subject to change** and will be refined issue-by-issue. Doctrine
 > *logic* is owned by the charter repository,
-> [`spec-kitty/spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter); this
+> [`open-kitty/spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter); this
 > repository owns the *content* and *packaging*.
 
 > **Status (2026-11-11, #73).** `built-in` has been carved: it is now a distribution pack over
@@ -40,10 +40,10 @@ inherits the whole multi-domain corpus and floods every session's context. Packs
 monolith with opt-in slices. This proposal is the downstream content plan for the core
 pack-ecosystem epics:
 
-- [#2466 — Doctrine/Charter extensibility & pack ecosystem](https://github.com/spec-kitty/spec-kitty/issues/2466) (umbrella)
-- [#2467 — Split built-in doctrine into packs + compound packs (KEYSTONE)](https://github.com/spec-kitty/spec-kitty/issues/2467)
-- [#2471 — Standalone pack validator](https://github.com/spec-kitty/spec-kitty/issues/2471)
-- [#2539 — Pack trust, verifiability & verified distribution](https://github.com/spec-kitty/spec-kitty/issues/2539)
+- [#2466 — Doctrine/Charter extensibility & pack ecosystem](https://github.com/open-kitty/spec-kitty/issues/2466) (umbrella)
+- [#2467 — Split built-in doctrine into packs + compound packs (KEYSTONE)](https://github.com/open-kitty/spec-kitty/issues/2467)
+- [#2471 — Standalone pack validator](https://github.com/open-kitty/spec-kitty/issues/2471)
+- [#2539 — Pack trust, verifiability & verified distribution](https://github.com/open-kitty/spec-kitty/issues/2539)
 
 ## Design principles
 
@@ -238,7 +238,7 @@ its way of working. Partly a curation of built-in artifacts that describe the pr
 process, partly **net-new artifacts** derived from the repository's own maintainer/contributor
 material (`HOW_TO_MAINTAIN.md`, `CONTRIBUTING.md`, `RELEASE_CHECKLIST.md`, tracker
 conventions). Ships the project's own governing preset (must-have items). Grounded in the catfooding epic
-[core #2196](https://github.com/spec-kitty/spec-kitty/issues/2196).
+[core #2196](https://github.com/open-kitty/spec-kitty/issues/2196).
 
 - **Directives:** `039-lynn-cole-engineering-culture`, `025-boy-scout-rule` (curated),
   `044-canonical-sources-and-unification` (curated); net-new: contributor-workflow and
@@ -282,7 +282,7 @@ in consumers) for any team that builds that way.
 ### 18. `rust`
 
 **Materialized** in [`packs/rust/`](../../packs/rust/README.md) for
-[#191](https://github.com/spec-kitty/spec-kitty-open-packs/issues/191). **Net-new** content: the
+[#191](https://github.com/open-kitty/open-packs/issues/191). **Net-new** content: the
 built-in corpus holds no Rust doctrine. It is an opt-in stack pack (#73), which `built-in` does not
 aggregate. It depends on `foundation` and `testing` from #73's split.
 
@@ -294,7 +294,7 @@ aggregate. It depends on `foundation` and `testing` from #73's split.
 ### 19. `go`
 
 **Materialized** in [`packs/go/`](../../packs/go/README.md) for
-[#192](https://github.com/spec-kitty/spec-kitty-open-packs/issues/192). **Net-new** content: the
+[#192](https://github.com/open-kitty/open-packs/issues/192). **Net-new** content: the
 built-in corpus holds no Go doctrine. It is an opt-in stack pack (#73), which `built-in` does not
 aggregate. It depends on `foundation` and `testing` from #73's split.
 
@@ -332,5 +332,5 @@ Each of the **19 base packs** above maps to its own tracking issue in this repos
 labelled `pack` + `doctrine` and cross-referencing the relevant core epic. The **four
 compound packs** are tracked under a single `epic` + `compound-pack` umbrella issue rather
 than one issue each. See the
-[issue tracker](https://github.com/spec-kitty/spec-kitty-open-packs/issues). Membership lists
+[issue tracker](https://github.com/open-kitty/open-packs/issues). Membership lists
 here are a **starting point** — each issue refines its own pack's contents during authoring.

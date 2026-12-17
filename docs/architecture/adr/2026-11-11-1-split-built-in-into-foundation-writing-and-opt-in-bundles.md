@@ -19,8 +19,8 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#73](https://github.com/spec-kitty/spec-kitty-open-packs/issues/73) (epic
-[#190](https://github.com/spec-kitty/spec-kitty-open-packs/issues/190)), mission
+**Technical Story:** [#73](https://github.com/open-kitty/open-packs/issues/73) (epic
+[#190](https://github.com/open-kitty/open-packs/issues/190)), mission
 `foundation-writing-split-01M75HV3`
 
 ---

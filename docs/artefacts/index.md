@@ -113,7 +113,7 @@ profile may have several parents. Set `performer: human` on a profile a person c
 ## Asset
 
 Key fields: `id`, `mime`, `path`, `title`. Assets that carry executable code are part of the
-pack's trust surface — read the [security position](https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/SECURITY.md).
+pack's trust surface — read the [security position](https://github.com/open-kitty/open-packs/blob/main/SECURITY.md).
 
 ## Glossary
 

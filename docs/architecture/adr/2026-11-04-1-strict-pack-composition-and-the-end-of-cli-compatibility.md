@@ -18,7 +18,7 @@ related:
 
 **Deciders:** Stijn Dejongh (operator)
 
-**Technical Story:** [#118](https://github.com/spec-kitty/spec-kitty-open-packs/issues/118), mission
+**Technical Story:** [#118](https://github.com/open-kitty/open-packs/issues/118), mission
 `strict-pack-composition-01M6M0W4`
 
 ---
@@ -45,7 +45,7 @@ that satisfies the service is one the CLI rejects. A pack can satisfy one of the
 ## Considered Options
 
 * Follow the service's rules and end compatibility with the as-is CLI.
-* Hold the packs back until the CLI reads `depends_on` (spec-kitty/spec-kitty#7153 tracks the core
+* Hold the packs back until the CLI reads `depends_on` (open-kitty/spec-kitty#7153 tracks the core
   side).
 * Carry the composition data somewhere the CLI ignores.
 
@@ -135,9 +135,9 @@ and is not caused by it.
   sees the same thing.
 * Core's asset resolver (`_anchor_for`) breaks at its next pin bump, because the six `built-in`
   sidecars now name their payload relative to `assets/`; that break is tracked in
-  [spec-kitty/spec-kitty#7193](https://github.com/spec-kitty/spec-kitty/issues/7193), and core's
+  [open-kitty/spec-kitty#7193](https://github.com/open-kitty/spec-kitty/issues/7193), and core's
   strict composition work in
-  [spec-kitty/spec-kitty#7153](https://github.com/spec-kitty/spec-kitty/issues/7153).
+  [open-kitty/spec-kitty#7153](https://github.com/open-kitty/spec-kitty/issues/7153).
 
 #### Neutral
 
@@ -146,12 +146,12 @@ and is not caused by it.
   id's `charter context --include` stanza into a "catalog entry not found" line. This was not shown
   end to end: core already reported these `qa` profiles as not found in a run before the migration.
   Qualifying them needs a coordinated charter and core change, tracked in
-  [#119](https://github.com/spec-kitty/spec-kitty-open-packs/issues/119).
+  [#119](https://github.com/open-kitty/open-packs/issues/119).
 
 ### Follow-through: the charter's pin
 
 **One step of this decision remains, and the operator triggers it.**
-[spec-kitty-charter#378](https://github.com/spec-kitty/spec-kitty-charter/pull/378) stays a draft
+[spec-kitty-charter#378](https://github.com/open-kitty/spec-kitty-charter/pull/378) stays a draft
 until the pull request carrying this work merges to `main`. Its pin points at a lane branch's head
 for now, and a rebase merge changes the commit, so the pin cannot be set until then. After the merge,
 the operator triggers the re-point to the final `main` commit.

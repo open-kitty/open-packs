@@ -17,7 +17,7 @@ cutover (`spec-kitty charter pack validate --help` works) and an initialized pro
 
 > **Spec Kitty 3.x?** The `spec-kitty doctrine …` commands and the `doctrine.org` config key
 > were removed in 4.x without aliases. Run `spec-kitty upgrade` once and follow the
-> [Charter Pack cutover runbook](https://github.com/spec-kitty/spec-kitty/blob/main/docs/migrations/charter-pack-cutover.md).
+> [Charter Pack cutover runbook](https://github.com/open-kitty/spec-kitty/blob/main/docs/migrations/charter-pack-cutover.md).
 
 ## 1. Point your config at the pack
 
@@ -33,7 +33,7 @@ charter_packs:
       - name: qa
         local_path: "${SPEC_KITTY_PACK_HOME}/qa"
         source_type: git
-        url: "https://github.com/spec-kitty/spec-kitty-open-packs.git"
+        url: "https://github.com/open-kitty/open-packs.git"
         ref: "<vX.Y.Z release tag or commit SHA>"   # never a branch
         subdir: packs/qa
 ```
@@ -83,7 +83,7 @@ A preset writes ordinary `activated_<kind>` keys into `.kittify/config.yaml`; ed
 afterwards as you like. In the charter service, an org pack can also put artifacts in force for
 every project whose closure holds it with a governing preset, whose `must_have: true` items cannot
 be deactivated
-([Enforce presets on an organization's projects](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)).
+([Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)).
 Spec Kitty core does not apply `must_have` yet.
 
 ## 5. Confirm it participates in resolution
@@ -114,7 +114,7 @@ Four artifacts changed kind or were folded into another artifact. Update `select
 - **Pin versions** so a moving `main` doesn't silently change behaviour for every consumer on
   every fetch. Each `vX.Y.Z` release also publishes every pack as a reproducible
   `<pack>-vX.Y.Z.tar.gz` with a `.sha256`. Once core can fetch release archives
-  ([spec-kitty/spec-kitty#6492](https://github.com/spec-kitty/spec-kitty/issues/6492)), you
+  ([open-kitty/spec-kitty#6492](https://github.com/open-kitty/spec-kitty/issues/6492)), you
   will be able to pin and verify the archive digest instead of fetching the repository.
   Release tags are never moved.
 - **Opt in deliberately.** The point of packs is to *avoid* loading charter artefacts you don't need.
