@@ -2,7 +2,7 @@
 title: Validate a pack
 description: Validate a Charter Pack against the charter pack schemas, pack-doctor and the charter service, read the findings, and understand the CI gate run on every pull request.
 doc_status: wip
-updated: '2026-12-01'
+updated: '2026-12-17'
 kind: How-To
 related:
 - guides/author-a-charter-pack
@@ -114,6 +114,9 @@ check, `Validate packs gate`, needs both.
    `expected-code` file is well formed file by file, so it must pass here and is refused by the
    service instead);
 3. checks the packs together for the house rules, what the charter does not judge by ruling (see
+   [The house rules](#the-house-rules));
+4. checks the content of every pack for the two pack-content house rules: no citation of a Spec Kitty
+   source file in a consumer pack, and no relative link that leaves its pack (see
    [The house rules](#the-house-rules)).
 
 The vocabulary guard and the release and vocabulary tests run even when validation fails, so one
@@ -381,8 +384,26 @@ beside its ruling:
   slot.
 
 The schema pass also keeps two per-pack house rules, a missing manifest and the graph node no file declares
-(`unlisted_nodes`; see [Pack manifests](#pack-manifests)). So five house rules remain in all. Each has a test in
+(`unlisted_nodes`; see [Pack manifests](#pack-manifests)). Each of these five has a test in
 `RealPackDoctor` that pins the charter's acceptance and fails when a later pin refuses the case.
+
+Two pack-content house rules read what a pack says rather than its shape. Each is its own script, run by
+`validate-packs.sh` after the schema pass:
+
+- a pack other than `packs/internal` cites no file of the Spec Kitty source repository
+  ([`check_source_repo_citations.py`](../../scripts/ci/check_source_repo_citations.py)). A consumer project
+  does not have `src/specify_cli/` or `tests/architectural/`, so such a path sends the reader nowhere. Spec
+  Kitty vocabulary a consumer does have (`kitty-specs/<mission>/`, `WP01`, `FR-001`) is not a citation, and
+  neither is a path pinned to a commit (`spec-kitty/spec-kitty@623057f97 src/doctrine/...`), which is
+  provenance;
+- a relative markdown link resolves to a file inside its own pack
+  ([`check_relative_links.py`](../../scripts/ci/check_relative_links.py)). A pack is installed on its own,
+  so a link into the rest of this repository is dead where the pack is used. Mission templates are skipped:
+  they are rendered into the consumer's Mission directory, where their links resolve.
+
+Each script keeps a closed grandfathered list, `ALLOWED`, of the offenders present when it landed, with one
+reason per entry. The list takes no new entry and only loses entries: a new offender is fixed, not listed, and
+an entry that no longer occurs fails until it is removed. So seven house rules remain in all.
 
 Everything else across packs is pack-doctor's, the agent-profile references and the `specializes_from` cycles
 included. These Python rules are retired:
