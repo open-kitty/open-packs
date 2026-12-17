@@ -16,9 +16,10 @@ reader to a local file. An unpinned provenance line ("Recovered from spec-kitty
 core, src/charter/...") is treated as a citation; pin it (``<owner>/<repo>@<sha>``)
 or drop the path.
 
-Known citations are listed in ``ALLOWED`` with the condition under which each
-entry ends. A citation not in ``ALLOWED`` fails, and so does an ``ALLOWED`` entry
-that no longer matches anything (so the list only shrinks).
+Citations present when this check landed sit in ``ALLOWED``, a closed
+grandfathered list: it takes no new entry and only loses entries. A citation not
+in ``ALLOWED`` fails and is fixed, not listed; an ``ALLOWED`` entry that no longer
+matches anything fails too, so the list loses it.
 
 Usage: python scripts/ci/check_source_repo_citations.py [--packs-root packs]
 """
@@ -52,16 +53,17 @@ TEXT_SUFFIXES = frozenset({".md", ".yaml", ".yml", ".py", ".txt", ".json", ".tom
 GENERATED_SUFFIXES = (".graph.yaml",)
 GENERATED_NAMES = frozenset({"pack-manifest.yaml"})
 
-#: (pack-relative file, cited source-repository root) pairs present when this
-#: check was introduced. Each ends when the file stops citing that root: reword
-#: the guidance to name the behaviour or the command instead of the source file,
-#: or move the artifact to packs/internal if it is in-house guidance.
+#: Closed grandfathered list: (pack-relative file, cited source-repository root)
+#: pairs present when this check landed. It takes no new entry. Each entry ends
+#: when the file stops citing that root: reword the guidance to name the
+#: behaviour or the command instead of the source file, pin the provenance, or
+#: move the artifact to packs/internal if it is in-house guidance.
 ALLOWED: frozenset[tuple[str, str]] = frozenset(
     {
-        ('architecture/templates/user-journey-template.md', 'src/charter'),
-        ('foundation/missions/README.md', 'src/charter'),
-        ('foundation/tactics/avoid-gold-plating.tactic.yaml', 'src/doctrine'),
-        ('writing/templates/stakeholder-persona-template.md', 'src/charter'),
+        ('architecture/templates/user-journey-template.md', 'src/charter'),  # unpinned provenance of the recovered template; ends when pinned to a commit
+        ('foundation/missions/README.md', 'src/charter'),  # names where core keeps the mission logic modules; ends when reworded to name the package, not its path
+        ('foundation/tactics/avoid-gold-plating.tactic.yaml', 'src/doctrine'),  # rationale ref to a never-shipped directive, pinned without an owner; ends when qualified as spec-kitty/spec-kitty@<sha>
+        ('writing/templates/stakeholder-persona-template.md', 'src/charter'),  # unpinned provenance of the recovered template; ends when pinned to a commit
     }
 )
 
