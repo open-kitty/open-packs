@@ -18,4 +18,4 @@ steps:
     CI-only shards in this repository include `tests/integration/` and `tests/git/`. Reproduce a CI-only failure by running the specific test files the failing CI job names, never a full `tests/integration/` sweep.
 - title: Record against the tracker
   description: |
-    File or cite the tracking issue for each pre-existing failure on spec-kitty/spec-kitty and classify reds with the baseline-red gotcha from CLAUDE.md (pre-existing known-P0, CI-environment, stale install, stale venv).
+    File or cite the tracking issue for each pre-existing failure on open-kitty/spec-kitty and classify reds with the baseline-red gotcha from CLAUDE.md (pre-existing known-P0, CI-environment, stale install, stale venv).

@@ -12,7 +12,7 @@ related:
 
 A Charter Pack is valid when every file in it matches the JSON Schema the charter assigns to
 that kind of file. The schemas are owned by
-[`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter) (`contracts/packs/schemas/`,
+[`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter) (`contracts/packs/schemas/`,
 mapped to files by `contracts/packs/file-kinds.yaml`). This repository validates against them
 directly; it does not use the spec-kitty core CLI as its validator, and compatibility with core's
 own pack validator is not a requirement.
@@ -179,7 +179,7 @@ canonical form. The meaning stays the same, but comments, quoting, key order and
 (charter ADR-0036), and a key whose value is null or empty is dropped. Neither a comment in a modelled file, a
 `pack.yaml` included, nor such a key survives a restamp (operator ruling `01M8A5ZNJTETCBFCC4H5G0VHQ6`). Files the
 charter does not hold are left as they are. What `remediate` repairs and refuses is in the charter's guide,
-[Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md#repair-a-pack).
+[Check packs](https://github.com/open-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md#repair-a-pack).
 
 The schema pass keeps two manifest checks of its own, both house rules in
 [`validate_pack_schemas.py`](../../scripts/ci/validate_pack_schemas.py):
@@ -197,7 +197,7 @@ The schema pass keeps two manifest checks of its own, both house rules in
 ## The charter service job
 
 **`Charter service validation`** asks the charter service itself (charter
-[ADR-0070](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/adr/0070-charter-tests-own-example-packs-not-open-packs-content.md):
+[ADR-0070](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/adr/0070-charter-tests-own-example-packs-not-open-packs-content.md):
 the charter no longer tests this repository's content, so this repository proves its own packs
 valid through the service, at a pinned charter version). The job:
 
@@ -219,7 +219,7 @@ valid through the service, at a pinned charter version). The job:
    The report lists `RELATIONS` only when pack-doctor judged a root with it, which needs a root whose closure
    composes and has no `REFERENCES` problem. What each check judges, the report and the exit codes are in the
    charter's guide,
-   [Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md).
+   [Check packs](https://github.com/open-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md).
    What pack-doctor judges and what stays in this repository is in
    [What pack-doctor covers and what stays here](#what-pack-doctor-covers-and-what-stays-here).
    - **The jar.** [`charter_pack_doctor_jar.sh`](../../scripts/ci/charter_pack_doctor_jar.sh) gets the jar of
@@ -326,7 +326,7 @@ it: every row has a test in `RealPackDoctor` (above), which also checks, for a r
 causes the refusal. What pack-doctor refuses is retired from the schema pass: the charter's answer is the rule
 (#348). What it accepts stays here as a house rule, unless an operator ruling retires it (see
 [The house rules](#the-house-rules)). For what pack-doctor judges beyond these rows, see the charter's
-[Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md#check-what-registration-checks).
+[Check packs](https://github.com/open-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/docs/guides/check-packs.md#check-what-registration-checks).
 
 | Fault | pack-doctor at the pin | Judged by |
 | --- | --- | --- |
@@ -339,10 +339,10 @@ causes the refusal. What pack-doctor refuses is retired from the schema pass: th
 | A stale `content_hash` or `manifest_hash` in `pack-manifest.yaml` | refused: `manifest_stale` | pack-doctor |
 | An agent-profile reference that is bare and held only by another pack of the writer's `depends_on` closure, qualified with a pack outside that closure, or qualified with a pack that does not hold it. pack-doctor reads all five reference lists and their `excluding` values; the real-jar tests cover `directive-references`, `tactic-references` and `collaboration.operating-procedures` | refused: `pack_reference_unqualified`, `pack_reference_pack_missing`, `pack_reference_artifact_missing` (`REFERENCES`) | pack-doctor |
 | A directive reference written as a short code (`010`, `foundation::003`) | refused: `validation_failed`, holding `artifact_schema_error` at `#/directive-references/<n>/code` (`PACK`) | pack-doctor |
-| An agent-profile reference that is bare and held by no pack, or qualified with the profile's own pack | accepted ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
-| An agent-profile reference that is bare and held only by a pack outside the writer's `depends_on` closure | accepted ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
+| An agent-profile reference that is bare and held by no pack, or qualified with the profile's own pack | accepted ([spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
+| An agent-profile reference that is bare and held only by a pack outside the writer's `depends_on` closure | accepted ([spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
 | A cycle among agent profiles' `specializes_from` edges within one closure | refused: `specialization_cycle` (`RELATIONS`) | pack-doctor |
-| A `specializes_from` cycle between packs that are never in one closure | accepted: from each root, the other pack's profile is a bare endpoint the root does not hold ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NX792SNKX0EYTHMNTS36` |
+| A `specializes_from` cycle between packs that are never in one closure | accepted: from each root, the other pack's profile is a bare endpoint the root does not hold ([spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NX792SNKX0EYTHMNTS36` |
 | An id declared by a pack of another level | accepted: a layer override | `--cross-pack` |
 | A bare graph edge end that resolves to no node of any pack | accepted | `--cross-pack` (DIV-007) |
 | A graph node that no file of the pack declares, left out of the manifest | accepted: `manifest_membership` derives its lists from the files | the schema pass (`unlisted_nodes`) |
@@ -362,7 +362,7 @@ id, written `[<pack>::]DIRECTIVE_NNN`: bare for a directive of the profile's own
 qualified for one of another pack (`foundation::DIRECTIVE_003`). The pinned charter refuses a short code (`010`,
 `foundation::003`), because the `code` does not match the schema's pattern. pack-doctor reports
 `validation_failed` holding `artifact_schema_error` at `#/directive-references/<n>/code`
-([spec-kitty-charter#673](https://github.com/spec-kitty/spec-kitty-charter/issues/673)). It then runs only
+([spec-kitty-charter#673](https://github.com/open-kitty/spec-kitty-charter/issues/673)). It then runs only
 `PACK` and `ROUND_TRIP`, and lists `CLOSURE`, `REFERENCES` and `RELATIONS` under `skipped`. Write the id, not a
 number to expand.
 
@@ -412,7 +412,7 @@ included. These Python rules are retired:
   not hold the reference). Each has a real-jar test of the refusal;
 - by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`, the two stricter agent-profile reference rules, which
   were never charter rules (charter
-  [`kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md`](https://github.com/spec-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md)
+  [`kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md`](https://github.com/open-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md)
   row 6): a bare reference that no pack holds, and a reference qualified with the profile's own pack.
   pack-doctor accepts both;
 - by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE`, the refusal
@@ -428,7 +428,7 @@ included. These Python rules are retired:
   text, and pack-doctor accepts the pack.
 
 `RealPackDoctor` pins the charter's acceptance of each case the retired house rules refused that pack-doctor accepts. Its tests cite
-[spec-kitty/spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685), the charter
+[spec-kitty/spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685), the charter
 issue the reference and cycle rulings asked for. A `--cross-pack` test checks that nothing is reported for
 an own-pack-qualified profile reference, a bare profile reference no pack holds, or a two-profile
 `specializes_from` cycle, so a retired rule cannot come back under another name.

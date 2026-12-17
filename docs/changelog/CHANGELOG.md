@@ -52,6 +52,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **Install and repository references point at GitHub and the `open-kitty` organisation.** The
+  `cloud-session-dispatch` fallback install, `uv tool install --prerelease allow spec-kitty-cli`, resolved from PyPI,
+  where Spec Kitty is no longer published after 4.0.0rc8; it now passes the release index
+  (`--index https://open-kitty.github.io/spec-kitty/simple/`), and `cloud-session-orchestration` calls it the
+  release-index install fallback. Docsite links move from `spec-kitty.github.io/spec-kitty-open-packs` to
+  `open-kitty.github.io/open-packs`; repository, issue and `url:` links in the README, `SECURITY.md`, the live docs and
+  the pack READMEs move from `github.com/spec-kitty/...` to `github.com/open-kitty/...` (`spec-kitty-open-packs` is now
+  `open-packs`); and the internal tracker and red-main guidance names `open-kitty/spec-kitty`. ADRs, research notes,
+  this changelog's history, mission records, commit-pinned provenance (`spec-kitty/<repo>@<sha>`) and
+  `built-in.source.yaml`'s `seeded_from` keep the names they were written with.
+
 - **Pack content no longer points at the retired planning and verdict arrangement.** The `github-tracker`
   toolguide (foundation) drops its "exe.dev proxy caveat": that proxy host is retired. The internal debrief
   collector's usage examples drop `spec-kitty/spec-kitty-planning`, and this repository's installed

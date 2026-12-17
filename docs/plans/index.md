@@ -2,7 +2,7 @@
 title: Plans
 description: "Where the open-packs backlog is going: the living roadmap of themes and horizons, and how it relates to the vision, the tracker and the changelog."
 doc_status: active
-updated: '2026-11-16'
+updated: '2026-12-17'
 kind: Hub
 related:
 - plans/roadmap
@@ -18,7 +18,7 @@ and no page repeats what another page owns:
 | --- | --- | --- |
 | Why does this repository exist, and what does success look like? | [Vision](../architecture/vision.md) | Rarely changes; edited by ADR-level decisions. |
 | Which themes are we pursuing, and in which horizon? | [Roadmap](roadmap.md) | A pull request at each horizon review. |
-| What is in scope for an epic, and how far along is it? | The [issue tracker](https://github.com/spec-kitty/spec-kitty-open-packs/issues?q=is%3Aissue%20label%3Aepic) | The tracker itself (sub-issues). |
+| What is in scope for an epic, and how far along is it? | The [issue tracker](https://github.com/open-kitty/open-packs/issues?q=is%3Aissue%20label%3Aepic) | The tracker itself (sub-issues). |
 | What has landed? | [Changelog](../changelog/CHANGELOG.md) | Every user-facing pull request. |
 | Why was a structural choice made? | [ADRs](../architecture/adr/index.md) | One ADR per decision; superseded, never edited. |
 
@@ -34,7 +34,7 @@ The split is recorded in
 
 Epic progress is a tracker fact, so it is never written into these pages. Rendering it on the
 docsite from the tracker at build time is planned in
-[doc-kitty#350](https://github.com/spec-kitty/doc-kitty/issues/350). Until then, read it on each
+[doc-kitty#350](https://github.com/open-kitty/doc-kitty/issues/350). Until then, read it on each
 epic in the tracker.
 
 Dated plans that order the next pull requests may be added to this section later. A dated plan is

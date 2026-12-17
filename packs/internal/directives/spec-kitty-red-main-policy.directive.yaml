@@ -11,4 +11,4 @@ integrity_rules:
   Every red on main traces to a `priority:P0` issue. A red that cannot be traced to one is a defect to triage, not an acceptable resting state.
 validation_criteria:
 - |
-  The built-in RED_MAIN_RELEASE_DISCIPLINE validation criteria hold, and every red on main is traceable to a `priority:P0` issue on spec-kitty/spec-kitty.
+  The built-in RED_MAIN_RELEASE_DISCIPLINE validation criteria hold, and every red on main is traceable to a `priority:P0` issue on open-kitty/spec-kitty.

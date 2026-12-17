@@ -50,7 +50,7 @@ charter_packs:
       - name: qa
         local_path: "${SPEC_KITTY_PACK_HOME}/qa"
         source_type: git
-        url: "https://github.com/spec-kitty/spec-kitty-open-packs.git"
+        url: "https://github.com/open-kitty/open-packs.git"
         ref: "<commit SHA or pack/qa/vX.Y.Z tag>"   # never a branch; SPEC_KITTY_PACK_HOME is any directory
         subdir: packs/qa
 ```
