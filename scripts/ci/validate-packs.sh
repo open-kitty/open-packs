@@ -92,6 +92,10 @@ if (( ${#service_only[@]} > 0 )); then
   python3 scripts/ci/validate_pack_schemas.py "${service_only[@]}" || status=$?
 fi
 # Pack-content house rules: a consumer pack cites no Spec Kitty source file, and its relative links stay in the pack.
-python3 scripts/ci/check_source_repo_citations.py || status=$?
-python3 scripts/ci/check_relative_links.py || status=$?
+# Keep the highest status, so a fail-closed exit 2 above is not lowered to 1.
+for check in scripts/ci/check_source_repo_citations.py scripts/ci/check_relative_links.py; do
+  rc=0
+  python3 "$check" || rc=$?
+  if (( rc > status )); then status=$rc; fi
+done
 exit "$status"
