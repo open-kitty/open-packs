@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: ab4c21a1f2f552a20675bf9bd8a8c98f096ba935caa976230f13803b9b16754e
+manifest_hash: 11282b3158c7546c15b6a318e4e0c48a3b5c60d98cd7ff31a543af6c1d8dedef
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -288,7 +288,7 @@ constituents:
 - kind: directive
   id: SPEC_KITTY_BUILD_IDENTITY
   path: directives/spec-kitty-build-identity.directive.yaml
-  content_hash: bd7abb6ee8d1cb7df061621b29c702579d2f560383e221b4813b27ab06d0dfa7
+  content_hash: f225eb11ed7a39f53b9e3a2199f857b738d2429ddff2d807afdd278f966639e1
 - kind: directive
   id: SPEC_KITTY_DOCS_CONVENTIONS
   path: directives/spec-kitty-docs-conventions.directive.yaml
@@ -296,7 +296,7 @@ constituents:
 - kind: directive
   id: SPEC_KITTY_RED_MAIN_POLICY
   path: directives/spec-kitty-red-main-policy.directive.yaml
-  content_hash: ba00807bdffc83f3eb0dcb914a901fb68d7adc62dc72b83eeeb91839073f2ced
+  content_hash: 48eed84364e5b85c6b60aaf568d9b2a140e8ff4c5702bf7e1ee37b969ba84515
 - kind: glossary
   id: spk-internal-glossary
   path: glossaries/spk-internal-glossary.glossary.yaml
@@ -308,7 +308,7 @@ constituents:
 - kind: procedure
   id: cloud-session-dispatch
   path: procedures/cloud-session-dispatch.procedure.yaml
-  content_hash: bff0463cf1632b15d9d4edfef71cfe2c9035b341da46e1be99000cfbdc9936b3
+  content_hash: ab419376a2c93b99d5a26a4cdd0641083609a439193eb2dc70d527b2486f0178
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml
@@ -352,7 +352,7 @@ constituents:
 - kind: procedure
   id: spec-kitty-arch-gate-adjudication
   path: procedures/spec-kitty-arch-gate-adjudication.procedure.yaml
-  content_hash: 4f2b43829b45c0e8e5aca2847fdee03e52059d3b15e6f676dc9e67fb430029a6
+  content_hash: 15b7e222630947c820d31233eb81847f7a32d7047ff53eaf71f4005da7b7e881
 - kind: procedure
   id: spec-kitty-common-docs-layout
   path: procedures/spec-kitty-common-docs-layout.procedure.yaml
@@ -364,7 +364,7 @@ constituents:
 - kind: procedure
   id: spec-kitty-red-main-triage
   path: procedures/spec-kitty-red-main-triage.procedure.yaml
-  content_hash: 26a191472d99f60947ac41105056806de3328432396f57421d20c7e9521fc935
+  content_hash: a1498ea13c1f23ca718507685dd437054b5f4d94f257d5c591fe32ba75210077
 - kind: procedure
   id: targeted-mission-test-run
   path: procedures/targeted-mission-test-run.procedure.yaml
@@ -420,7 +420,7 @@ constituents:
 - kind: styleguide
   id: spec-kitty-tracker-labels
   path: styleguides/spec-kitty-tracker-labels.styleguide.yaml
-  content_hash: 1fff9700cae28eecb88542b94a26ee7eb1e12222270ab38066698835768e325d
+  content_hash: 7606a620bdee7cd20b0d8f36bbe3324321c3a4bc2813f79b4fe5930e0cc146cc
 - kind: styleguide
   id: tiered-standards
   path: styleguides/tiered-standards.styleguide.yaml
