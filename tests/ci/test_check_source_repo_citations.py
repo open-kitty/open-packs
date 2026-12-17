@@ -83,20 +83,6 @@ class CitationCheckTest(unittest.TestCase):
             ],
         )
 
-    def test_print_allowed_freezes_exactly_the_live_offenders(self) -> None:
-        _write(
-            self.packs,
-            "qa/x.md",
-            "see src/specify_cli/a.py and tests/architectural/b.py\n",
-        )
-        namespace: dict[str, object] = {}
-        exec(citations.allowed_literal(citations.live_pairs(self.packs)), namespace)
-        frozen = namespace["ALLOWED"]
-        self.assertEqual(
-            frozen, {("qa/x.md", "src/specify_cli"), ("qa/x.md", "tests/architectural")}
-        )
-        self.assertEqual(citations.check(self.packs, allowed=frozen), [])
-
     def test_generated_graph_shards_are_skipped(self) -> None:
         _write(
             self.packs, "qa/directive.graph.yaml", "# generated from src/charter/drg\n"

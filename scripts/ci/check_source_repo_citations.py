@@ -107,20 +107,6 @@ def consumer_packs(packs_root: Path) -> list[Path]:
     )
 
 
-def live_pairs(packs_root: Path) -> set[tuple[str, str]]:
-    """Every offending ``(file, item)`` pair under ``packs_root``."""
-    pairs: set[tuple[str, str]] = set()
-    for pack in consumer_packs(packs_root):
-        pairs.update(citations(pack))
-    return pairs
-
-
-def allowed_literal(pairs: set[tuple[str, str]]) -> str:
-    """Render ``pairs`` as the ``ALLOWED`` assignment to paste into this file."""
-    body = "".join(f"        ({file!r}, {item!r}),\n" for file, item in sorted(pairs))
-    return f"ALLOWED: frozenset[tuple[str, str]] = frozenset(\n    {{\n{body}    }}\n)"
-
-
 def check(packs_root: Path, allowed: frozenset[tuple[str, str]] = ALLOWED) -> list[str]:
     """Return one message per new citation and per stale allowlist entry."""
     live: dict[tuple[str, str], list[int]] = {}
@@ -141,15 +127,7 @@ def check(packs_root: Path, allowed: frozenset[tuple[str, str]] = ALLOWED) -> li
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--packs-root", type=Path, default=Path("packs"))
-    parser.add_argument(
-        "--print-allowed",
-        action="store_true",
-        help="print an ALLOWED literal for the current offenders (to freeze them once)",
-    )
     args = parser.parse_args(argv)
-    if args.print_allowed:
-        print(allowed_literal(live_pairs(args.packs_root)))
-        return 0
     problems = check(args.packs_root)
     for problem in problems:
         print(problem, file=sys.stderr)
