@@ -48,11 +48,30 @@ class RelativeLinkCheckTest(unittest.TestCase):
         )
 
     def test_a_link_out_of_the_pack_fails_even_when_the_target_exists(self) -> None:
-        _write(self.packs, "other/doc.md", "exists\n")
-        _write(self.packs, "qa/a.md", "See [doc](../other/doc.md).\n")
+        for name in ("doc", "a b", "c", "d", "e", "f"):
+            _write(self.packs, f"other/{name}.md", "exists\n")
+        _write(
+            self.packs,
+            "qa/a.md",
+            "See [doc](../other/doc.md).\n"
+            "[absolute](/other/doc.md)\n"
+            "[angle](<../other/a b.md>)\n"
+            "[quoted](../other/c.md 'title')\n"
+            "[parenthesised](../other/d.md (title))\n"
+            "[see [nested] text](../other/e.md)\n"
+            "[ref]: ../other/f.md\n",
+        )
         self.assertEqual(
             links.check(self.packs, allowed=frozenset()),
-            ["qa/a.md:1: link '../other/doc.md' resolves outside the pack"],
+            [
+                "qa/a.md:3: link '../other/a b.md' resolves outside the pack",
+                "qa/a.md:4: link '../other/c.md' resolves outside the pack",
+                "qa/a.md:5: link '../other/d.md' resolves outside the pack",
+                "qa/a.md:1: link '../other/doc.md' resolves outside the pack",
+                "qa/a.md:6: link '../other/e.md' resolves outside the pack",
+                "qa/a.md:7: link '../other/f.md' resolves outside the pack",
+                "qa/a.md:2: link '/other/doc.md' resolves outside the pack",
+            ],
         )
 
     def test_code_examples_and_placeholders_are_skipped(self) -> None:
