@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: b2522c38851962ea0a2817151cac1b930e9c1ce420e66607f3cf6a0da47d824f
+manifest_hash: ab4c21a1f2f552a20675bf9bd8a8c98f096ba935caa976230f13803b9b16754e
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -300,7 +300,7 @@ constituents:
 - kind: glossary
   id: spk-internal-glossary
   path: glossaries/spk-internal-glossary.glossary.yaml
-  content_hash: 1d73a216238c55afe646060cc14549568a941090ed21a53837268a0be2684886
+  content_hash: 66b59a94035d8ce1731561231d3b3b118f282494206193f3581fdd5a95c3187d
 - kind: procedure
   id: charter-offering-scenario-extraction
   path: procedures/charter-offering-scenario-extraction.procedure.yaml
