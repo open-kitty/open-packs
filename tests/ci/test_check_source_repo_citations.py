@@ -32,15 +32,28 @@ class CitationCheckTest(unittest.TestCase):
         self.assertEqual(citations.check(REPO_PACKS), [])
 
     def test_a_source_repository_citation_in_a_consumer_pack_fails(self) -> None:
+        _write(self.packs, "qa/tactics/x.tactic.yaml", "see src/specify_cli/status/store.py\n")
         _write(
             self.packs,
-            "qa/tactics/x.tactic.yaml",
-            "see src/specify_cli/status/store.py\n",
+            "qa/templates/journey.md",
+            "  - Recovered from spec-kitty core, src/charter/offering/templates/architecture/\n",
         )
-        problems = citations.check(self.packs, allowed=frozenset())
-        self.assertEqual(len(problems), 1)
-        self.assertIn("qa/tactics/x.tactic.yaml:1", problems[0])
-        self.assertIn("src/specify_cli", problems[0])
+        _write(self.packs, "qa/a.template", "load ./src/doctrine/x.yaml\n")
+        _write(self.packs, "qa/b.feature", "Given tests\\architectural\\test_x.py\n")
+        _write(self.packs, "qa/c.csv", "row,src/mission_runtime/x.py\n")
+        _write(self.packs, "qa/d.md", "Ledger: someone/spec-kitty@623057f97 src/charter/x.yaml\n")
+        cites = "cites the Spec Kitty source repository"
+        self.assertEqual(
+            citations.check(self.packs, allowed=frozenset()),
+            [
+                f"qa/a.template:1: {cites} (src/doctrine); consumers do not have it",
+                f"qa/b.feature:1: {cites} (tests/architectural); consumers do not have it",
+                f"qa/c.csv:1: {cites} (src/mission_runtime); consumers do not have it",
+                f"qa/d.md:1: {cites} (src/charter); consumers do not have it",
+                f"qa/tactics/x.tactic.yaml:1: {cites} (src/specify_cli); consumers do not have it",
+                f"qa/templates/journey.md:1: {cites} (src/charter); consumers do not have it",
+            ],
+        )
 
     def test_the_in_house_pack_may_cite_the_source_repository(self) -> None:
         _write(
@@ -65,23 +78,10 @@ class CitationCheckTest(unittest.TestCase):
             "notes: >\n"
             "  The import ledger, spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/x.yaml, records it.\n"
             "  Provenance: spec-kitty/spec-kitty@623057f97\n"
-            "  src/doctrine/_reference/y.yaml (folded onto the next line).\n",
+            "  src/doctrine/_reference/y.yaml (folded onto the next line).\n"
+            "  Also open-kitty/spec-kitty-charter@abcdef1 src/charter/z.yaml.\n",
         )
         self.assertEqual(citations.check(self.packs, allowed=frozenset()), [])
-
-    def test_unpinned_provenance_is_a_citation(self) -> None:
-        _write(
-            self.packs,
-            "qa/templates/journey.md",
-            "  - Recovered from spec-kitty core, src/charter/offering/templates/architecture/\n",
-        )
-        self.assertEqual(
-            citations.check(self.packs, allowed=frozenset()),
-            [
-                "qa/templates/journey.md:1: cites the Spec Kitty source repository "
-                "(src/charter); consumers do not have it"
-            ],
-        )
 
     def test_generated_graph_shards_are_skipped(self) -> None:
         _write(
