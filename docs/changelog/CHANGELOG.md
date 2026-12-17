@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+The first published release. `v0.2.0` was tagged on 2026-12-16, but its release run stopped at the
+publish step: GitHub refused the release because its notes, the whole `0.2.0` changelog section, were
+over the 125,000-character limit, so nothing was published. The tag stays as it is, because a release tag
+is never moved. The packs in `0.2.1` are the same as in `v0.2.0`; only the release tooling and the charter
+service check changed, as listed below. For everything the packs gained since the repository began, read
+the `0.2.0` section.
+
 ### 🐛 Fixed
 
 - **The charter service check works against charter 0.2.0-rc.4** (#410). The service now reads its token from
