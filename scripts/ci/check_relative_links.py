@@ -7,7 +7,8 @@ repository it was authored in, which the reader does not have.
 
 Not checked:
 
-* links inside fenced code blocks or inline code (examples of link syntax);
+* links inside fenced or indented code blocks or inline code (examples of link
+  syntax);
 * targets carrying a ``{placeholder}``;
 * ``missions/**/templates/**``: mission templates are rendered into a consumer's
   Mission directory, so their relative links resolve there (``research.md`` next
@@ -27,8 +28,10 @@ import argparse
 import re
 import sys
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote
 
-FENCE = re.compile(r"^\s*(?:```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
 INLINE_CODE = re.compile(r"`[^`]*`")
 #: An optional link title: ``"t"``, ``'t'`` or ``(t)``.
 _TITLE = r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?"""
@@ -65,12 +68,32 @@ def _rendered_elsewhere(rel: PurePosixPath) -> bool:
 
 def _targets(text: str) -> list[tuple[int, str]]:
     found: list[tuple[int, str]] = []
-    in_fence = False
+    fence = ""  # the fence that opened the current fenced block, if any
+    in_list = False
+    in_indented_code = False
+    previous_blank = True
     for number, line in enumerate(text.splitlines(), start=1):
-        if FENCE.match(line):
-            in_fence = not in_fence
+        opener = FENCE.match(line)
+        if fence:
+            # Only the same character, at least as long, closes a fence.
+            if opener and opener.group(1).startswith(fence) and not line[opener.end() :].strip():
+                fence = ""
             continue
-        if in_fence:
+        if opener:
+            fence = opener.group(1)
+            continue
+        blank = not line.strip()
+        indented = line.startswith(("    ", "\t"))
+        # An indented code block starts after a blank line, outside a list, and runs
+        # until a line that is not indented.
+        if not blank:
+            in_indented_code = indented and not in_list and (previous_blank or in_indented_code)
+            if LIST_ITEM.match(line):
+                in_list = True
+            elif not indented:
+                in_list = False
+        previous_blank = blank
+        if in_indented_code:
             continue
         line = INLINE_CODE.sub("", line)
         targets = LINK.findall(line) + REFERENCE.findall(line)
@@ -96,7 +119,7 @@ def offenders(pack_root: Path) -> dict[tuple[str, str], tuple[int, str]]:
         for number, target in _targets(md.read_text(encoding="utf-8")):
             if not target or NOT_A_PATH.match(target) or "{" in target or "}" in target:
                 continue
-            bare = target.split("#", 1)[0]
+            bare = unquote(re.split(r"[?#]", target, maxsplit=1)[0])
             if not bare:
                 continue
             # An absolute path resolves against wherever the pack is installed, never inside it.
