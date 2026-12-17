@@ -43,7 +43,17 @@
 #      stricter agent-profile rules and the pooled specializes_from cycle rule are retired by operator ruling, and
 #      no one judges what only they refused (docs/guides/validate-a-pack.md, "The house rules").
 #
-# The validator fails closed (exit 2) on an unloadable schema, a known-kind file with no schema
+#   4. Pack content (every pack under packs/): two more house rules, each its own script with a closed grandfathered
+#      list (ALLOWED) of the offenders present when it landed; a new offender fails, and so does an entry that no
+#      longer occurs:
+#      - a pack other than packs/internal cites no file of the Spec Kitty source repository (src/specify_cli/...,
+#        tests/architectural/...); a path pinned to a commit (spec-kitty/<repo>@<sha> <path>) is provenance
+#        (scripts/ci/check_source_repo_citations.py);
+#      - a relative markdown link resolves to a file inside its own pack; mission templates are skipped, since they
+#        are rendered into the consumer's Mission directory (scripts/ci/check_relative_links.py).
+#      With the five of steps 1 and 3, seven house rules in all.
+#
+# The schema validator fails closed (exit 2) on an unloadable schema, a known-kind file with no schema
 # mapping, or a pack with zero files checked.
 #
 # Needs python3 with pyyaml and jsonschema. Usage: scripts/ci/validate-packs.sh (repository root)

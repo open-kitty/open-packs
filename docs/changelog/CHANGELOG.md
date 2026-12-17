@@ -16,6 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **The pack validation now refuses a consumer pack that cites a Spec Kitty source file, and a relative link that leaves its pack** (#413).
+  A pack is installed into projects that have neither the Spec Kitty source tree nor the rest of this repository, so a
+  path such as `src/specify_cli/...` or a link such as `../../docs/guides/compose-packs.md` sends the reader to a file
+  that is not there. `scripts/ci/validate-packs.sh` now runs `check_source_repo_citations.py` and
+  `check_relative_links.py`. `packs/internal` may cite the source repository, a path pinned to a commit
+  (`spec-kitty/spec-kitty@<sha> <path>`) counts as provenance, and mission templates are skipped because their links
+  resolve where they are rendered. The 4 citations and 7 links already on `main` sit in a closed grandfathered list,
+  each with the reason it is there and what ends it; the list takes no new entry, so a new offender is fixed, not
+  listed.
+
 ### 🔄 Changed
 
 - **The internal pack no longer uses the retired agent fleet's labels.** Claiming an issue is now a
