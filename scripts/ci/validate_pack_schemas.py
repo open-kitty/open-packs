@@ -55,7 +55,7 @@ from jsonschema import Draft202012Validator
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import charter_lock  # noqa: E402
 
-CHARTER_REPOSITORY = "spec-kitty/spec-kitty-charter"
+CHARTER_REPOSITORY = "open-kitty/spec-kitty-charter"
 # The commit of spec-kitty-charter whose contracts/packs/ this repository validates against is the
 # `commit` of charter.lock.yaml at the repository root, the one pin of every charter check (the
 # charter service job reads the same file). Read by `charter_commit()`, which fails closed unless it is

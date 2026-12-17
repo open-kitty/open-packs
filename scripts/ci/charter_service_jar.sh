@@ -5,7 +5,7 @@
 #   scripts/ci/charter_service_jar.sh <work-dir>
 #
 # - `release_tag` set: download spec-kitty-charter-service-<version>.jar from that service-v* release
-#   of spec-kitty/spec-kitty-charter and refuse it unless its SHA-256 is `jar_sha256`. The tag must point at the lock's
+#   of open-kitty/spec-kitty-charter and refuse it unless its SHA-256 is `jar_sha256`. The tag must point at the lock's
 #   `commit` (charter_release_asset.sh).
 # - `release_tag` empty (no release exists yet): fetch the pinned `commit` and build the jar with
 #   `./gradlew :deployable:bootJar`. Needs Java 25 on the PATH or in JAVA_HOME, and network access to
@@ -15,7 +15,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repository="spec-kitty/spec-kitty-charter"
+repository="open-kitty/spec-kitty-charter"
 # shellcheck source=charter_release_asset.sh
 source "$here/charter_release_asset.sh"
 

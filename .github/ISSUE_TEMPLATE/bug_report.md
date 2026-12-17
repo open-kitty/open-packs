@@ -8,7 +8,7 @@ assignees: []
 
 <!--
 If the problem is in charter resolution, pack validation, or the pack schemas,
-file it in spec-kitty/spec-kitty-charter instead — that is where charter logic lives.
+file it in open-kitty/spec-kitty-charter instead — that is where charter logic lives.
 -->
 
 ## What's wrong

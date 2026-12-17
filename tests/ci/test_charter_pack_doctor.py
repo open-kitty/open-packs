@@ -550,7 +550,7 @@ class JarScript(unittest.TestCase):
     # script, the lock key holding its jar's digest, the jar it prints
     SCRIPTS = (("charter_pack_doctor_jar.sh", "pack_doctor_sha256", "pack-doctor-1.0.0.jar"),
                ("charter_service_jar.sh", "jar_sha256", "spec-kitty-charter-service-1.0.0.jar"))
-    RELEASE = "https://github.com/spec-kitty/spec-kitty-charter/releases/download/service-v1.0.0/"
+    RELEASE = "https://github.com/open-kitty/spec-kitty-charter/releases/download/service-v1.0.0/"
 
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
