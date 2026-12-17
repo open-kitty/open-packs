@@ -15,7 +15,7 @@ Follow the `issue-triage-pass` procedure. It carries the rules and the commands;
 ## Two rules to repeat in every brief
 
 - Never set `priority:P0` yourself. Name the criterion the issue meets and flag it for the operator.
-- Flag rather than guess. Remove the triage label (for example `status:triage`) once an issue is triaged and nothing is pending on it; never touch the other workflow-state labels (for example `status:ready`, `status:claimed`, `status:blocked`, `taken-by-human`), which are leases set by a person or by contributor tooling. Never apply a label the tracker guide lists as retired or renamed; mark a pending human call with the guide's decision label (for example `triage:needs-decision`).
+- Flag rather than guess. Remove the triage label (for example `status:triage`) once an issue is triaged and nothing is pending on it; never touch the other workflow-state labels (for example `status:ready`, `status:blocked`), which a person sets. Never apply a label the tracker guide lists as retired or renamed; mark a pending human call with the guide's decision label (for example `triage:needs-decision`).
 
 ## Stop and ask the operator when
 
