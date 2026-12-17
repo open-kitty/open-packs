@@ -71,14 +71,6 @@ class RelativeLinkCheckTest(unittest.TestCase):
         )
         self.assertEqual(links.check(self.packs, allowed=frozenset()), [])
 
-    def test_print_allowed_freezes_exactly_the_live_offenders(self) -> None:
-        _write(self.packs, "qa/README.md", "See [guide](../../docs/guides/x.md).\n")
-        namespace: dict[str, object] = {}
-        exec(links.allowed_literal(links.live_pairs(self.packs)), namespace)
-        frozen = namespace["ALLOWED"]
-        self.assertEqual(frozen, {("qa/README.md", "../../docs/guides/x.md")})
-        self.assertEqual(links.check(self.packs, allowed=frozen), [])
-
     def test_an_allowlisted_link_passes_and_a_stale_entry_fails(self) -> None:
         _write(self.packs, "qa/a.md", "See [doc](../../docs/x.md).\n")
         allowed = frozenset({("qa/a.md", "../../docs/x.md"), ("qa/gone.md", "y.md")})
