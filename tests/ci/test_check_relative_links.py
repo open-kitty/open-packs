@@ -33,10 +33,19 @@ class RelativeLinkCheckTest(unittest.TestCase):
 
     def test_a_link_to_a_file_in_the_pack_passes(self) -> None:
         _write(self.packs, "qa/tactics/b.md", "target\n")
+        _write(self.packs, "qa/tactics/my file.md", "target\n")
         _write(
             self.packs,
             "qa/tactics/a.md",
-            "See [b](b.md#section) and [web](https://example.org).\n",
+            "See [b](b.md#section), [raw](b.md?plain=1), [space](my%20file.md)"
+            " and [web](https://example.org).\n"
+            "\n"
+            "    [indented code](missing.md)\n"
+            "\n"
+            "```\n"
+            "~~~\n"
+            "[still fenced](gone.md)\n"
+            "```\n",
         )
         self.assertEqual(links.check(self.packs, allowed=frozenset()), [])
 
