@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-16'
+updated: '2026-12-17'
 kind: Changelog
 ---
 # Changelog
@@ -24,6 +24,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   issue-triage skill and the workflow-state anti-pattern. The landing procedure drops its step for
   fleet-prepared PRs, and the tracker-labels styleguide lists the fleet's labels as deleted without
   promising to recreate them.
+
+### 🐛 Fixed
+
+- **Pack content no longer points at the retired planning and verdict arrangement.** The `github-tracker`
+  toolguide (foundation) drops its "exe.dev proxy caveat": that proxy host is retired. The internal debrief
+  collector's usage examples drop `spec-kitty/spec-kitty-planning`, and this repository's installed
+  `kitty-report-debrief` skill copies now match the pack's own neutral `repos` default (the pack source was
+  already neutral). There is no replacement planning repository. The `foundation` and `internal` digests are
+  restamped.
 
 ## [0.2.1] - 2026-12-16
 
