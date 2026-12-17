@@ -30,8 +30,16 @@ from pathlib import Path, PurePosixPath
 
 FENCE = re.compile(r"^\s*(?:```|~~~)")
 INLINE_CODE = re.compile(r"`[^`]*`")
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-NOT_RELATIVE = ("http://", "https://", "mailto:", "#", "<", "/")
+#: An optional link title: ``"t"``, ``'t'`` or ``(t)``.
+_TITLE = r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?"""
+#: A link target: ``<...>`` (which may hold spaces) or a run without spaces.
+_DEST = r"(<[^>\n]*>|[^\s()<>]+)"
+#: An inline link or image; its text may hold one level of nested brackets.
+LINK = re.compile(r"\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*" + _DEST + _TITLE + r"\s*\)")
+#: A reference definition, ``[label]: target``; a footnote (``[^1]:``) is not one.
+REFERENCE = re.compile(r"^ {0,3}\[(?!\^)[^\]]+\]:\s*" + _DEST + _TITLE + r"\s*$")
+#: A URL with a scheme (``https:``, ``mailto:``), a protocol-relative URL, or an anchor.
+NOT_A_PATH = re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.-]*:|//|#)")
 
 #: Closed grandfathered list: (pack-relative file, link target) pairs present
 #: when this check landed. It takes no new entry. Each entry ends when the link
@@ -64,10 +72,17 @@ def _targets(text: str) -> list[tuple[int, str]]:
             continue
         if in_fence:
             continue
-        found.extend(
-            (number, target) for target in LINK.findall(INLINE_CODE.sub("", line))
-        )
+        line = INLINE_CODE.sub("", line)
+        targets = LINK.findall(line) + REFERENCE.findall(line)
+        found.extend((number, _unwrap(target)) for target in targets)
     return found
+
+
+def _unwrap(target: str) -> str:
+    """``<../x.md>`` is ``../x.md``."""
+    if target.startswith("<") and target.endswith(">"):
+        return target[1:-1].strip()
+    return target
 
 
 def offenders(pack_root: Path) -> dict[tuple[str, str], tuple[int, str]]:
@@ -79,13 +94,14 @@ def offenders(pack_root: Path) -> dict[tuple[str, str], tuple[int, str]]:
         if _rendered_elsewhere(rel):
             continue
         for number, target in _targets(md.read_text(encoding="utf-8")):
-            if target.startswith(NOT_RELATIVE) or "{" in target or "}" in target:
+            if not target or NOT_A_PATH.match(target) or "{" in target or "}" in target:
                 continue
             bare = target.split("#", 1)[0]
             if not bare:
                 continue
+            # An absolute path resolves against wherever the pack is installed, never inside it.
             resolved = (md.parent / bare).resolve()
-            if root not in resolved.parents and resolved != root:
+            if bare.startswith("/") or (root not in resolved.parents and resolved != root):
                 reason = "resolves outside the pack"
             elif not resolved.exists():
                 reason = "target does not exist"
