@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="site/src/assets/brain-kitty.png" alt="Brain Kitty logo" width="160"/>
+    <img src=".github/assets/readme-banner.png" alt="Open Packs: reusable knowledge, shared craftsmanship. Bespectacled cats unpack a case of books and tools in an archive of card drawers." width="100%"/>
     <h1>Spec Kitty Open Packs</h1>
     <p><strong>Open, free Charter Packs for Spec Kitty — the governed, distributable behavioural configuration of the Brain Kitty line.</strong></p>
 </div>
