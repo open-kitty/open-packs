@@ -13,9 +13,10 @@ Not checked:
   Mission directory, so their relative links resolve there (``research.md`` next
   to ``plan.md``), not in the pack.
 
-Known offenders are listed in ``ALLOWED`` with the condition under which each
-entry ends. A new offender fails, and so does an ``ALLOWED`` entry that no
-longer occurs (so the list only shrinks).
+Offenders present when this check landed sit in ``ALLOWED``, a closed
+grandfathered list: it takes no new entry and only loses entries. A new offender
+fails and is fixed, not listed; an ``ALLOWED`` entry that no longer occurs fails
+too, so the list loses it.
 
 Usage: python scripts/ci/check_relative_links.py [--packs-root packs]
 """
@@ -32,18 +33,19 @@ INLINE_CODE = re.compile(r"`[^`]*`")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 NOT_RELATIVE = ("http://", "https://", "mailto:", "#", "<", "/")
 
-#: (pack-relative file, link target) pairs present when this check was
-#: introduced. Each ends when the link is removed, replaced by an absolute URL
-#: to published documentation, or its target is added to the pack.
+#: Closed grandfathered list: (pack-relative file, link target) pairs present
+#: when this check landed. It takes no new entry. Each entry ends when the link
+#: is removed, replaced by an absolute URL to published documentation, or its
+#: target is added to the pack.
 ALLOWED: frozenset[tuple[str, str]] = frozenset(
     {
-        ('foundation/missions/README.md', '../../../docs/artefacts/index.md'),
-        ('foundation/missions/README.md', '../../../docs/glossary/index.md'),
-        ('go/README.md', '../../docs/guides/compose-packs.md'),
-        ('go/README.md', '../../docs/guides/use-a-charter-pack.md'),
-        ('qa/README.md', '../../docs/guides/use-a-charter-pack.md'),
-        ('rust/README.md', '../../docs/guides/compose-packs.md'),
-        ('rust/README.md', '../../docs/guides/use-a-charter-pack.md'),
+        ('foundation/missions/README.md', '../../../docs/artefacts/index.md'),  # repository docs page linked from the pack README; ends when it links the published artefacts page
+        ('foundation/missions/README.md', '../../../docs/glossary/index.md'),  # repository docs page linked from the pack README; ends when it links the published glossary
+        ('go/README.md', '../../docs/guides/compose-packs.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
+        ('go/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
+        ('qa/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide named for the configuration fields; ends when it links the published guide
+        ('rust/README.md', '../../docs/guides/compose-packs.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
+        ('rust/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
     }
 )
 
