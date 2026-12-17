@@ -9,7 +9,7 @@ maintainer-only doctrine must not be force-shipped on the wheel.
 ## Why this is a separate pack — and why it is NOT built-in
 
 - The `built-in` tier (`packs/built-in/`) is the **public product doctrine** that
-  ships to every consumer via the PyPI wheel. It is single-rooted and resolved by
+  ships to every consumer in the CLI wheel. It is single-rooted and resolved by
   a kernel ancestor-walk (`kernel.sibling_paths.resolve_installed_sibling`), so it
   **cannot** host a second pack.
 - Maintainer-only doctrine (how *we* land PRs, process the tracker, keep main

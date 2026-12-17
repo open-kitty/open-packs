@@ -372,7 +372,7 @@ terms:
   - term:spk-internal-glossary/git-repo-test-marker
 - id: contract-test-marker
   name: Contract (core test marker)
-  definition: A consumer-surface test that pins the shape of an external public API this project depends on (currently the `spec-kitty-events` and `spec-kitty-tracker` PyPI packages and the pinned service assets). The test fails when an upstream contract changes in a way that would break this CLI's consumption.
+  definition: A consumer-surface test that pins the shape of an external public API this project depends on (currently the `spec-kitty-events` and `spec-kitty-tracker` packages and the pinned service assets). The test fails when an upstream contract changes in a way that would break this CLI's consumption.
   status: active
   see_also:
   - term:spk-internal-glossary/integration-test-marker

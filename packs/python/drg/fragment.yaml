@@ -93,7 +93,7 @@ edges:
 - source: agent_profile:python-pedro
   target: foundation::tactic:dependency-hygiene
   relation: requires
-  reason: Pin direct dependency versions in pyproject.toml/uv.lock, restrict resolution to PyPI, audit license compliance, and regenerate the SBOM after any dependency change — the pip/uv checks this tactic already covers for Python.
+  reason: Pin direct dependency versions in pyproject.toml/uv.lock, restrict resolution to the approved index (PyPI, or an organization's approved index/proxy), audit license compliance, and regenerate the SBOM after any dependency change — the pip/uv checks this tactic already covers for Python.
 - source: agent_profile:python-pedro
   target: foundation::tactic:supply-chain-install-safety
   relation: requires

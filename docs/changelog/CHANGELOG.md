@@ -24,6 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   issue-triage skill and the workflow-state anti-pattern. The landing procedure drops its step for
   fleet-prepared PRs, and the tracker-labels styleguide lists the fleet's labels as deleted without
   promising to recreate them.
+- **Pack prose no longer names PyPI as where Spec Kitty's own packages come from** (Clean Sweep §2: Open Kitty
+  distributes its internal packages through its own release channels, not PyPI). Python Pedro's
+  `dependency-hygiene` rationale (and the matching DRG edge reason) now says to restrict resolution to the approved
+  index (PyPI, or an organization's approved index/proxy), the wording `python-supply-chain` already uses, instead
+  of "restrict resolution to PyPI", which barred a project from resolving its organization's own packages from that
+  organization's index. In the internal pack, the `contract-test-marker` glossary term no longer calls
+  `spec-kitty-events` and `spec-kitty-tracker` "PyPI packages", and the README says built-in ships in the CLI wheel
+  rather than "the PyPI wheel". The `python` and `internal` digests are restamped.
 
 ### 🐛 Fixed
 

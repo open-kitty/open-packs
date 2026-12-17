@@ -126,7 +126,7 @@ tactic-references:
     When a touched test is friction (green for the wrong reason or false-red on a correct change), replace its assertion with a contract-pinned, red-first one and keep the setup/edge-cases — mine the non-obvious regressions first. Delete a whole test only when it is provably zero-coverage or superseded; never delete to dodge a red.
 - id: foundation::dependency-hygiene
   rationale: |
-    Pin direct dependency versions in pyproject.toml/uv.lock, restrict resolution to PyPI, audit license compliance, and regenerate the SBOM after any dependency change — the pip/uv checks this tactic already covers for Python.
+    Pin direct dependency versions in pyproject.toml/uv.lock, restrict resolution to the approved index (PyPI, or an organization's approved index/proxy), audit license compliance, and regenerate the SBOM after any dependency change — the pip/uv checks this tactic already covers for Python.
 - id: foundation::supply-chain-install-safety
   rationale: |
     Run the checklist, per DIRECTIVE_051, before accepting a new or changed pip/uv dependency, using the python-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
