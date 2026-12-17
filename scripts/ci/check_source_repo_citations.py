@@ -9,12 +9,12 @@ Spec Kitty vocabulary that *does* exist in a consumer project is not a
 citation: ``kitty-specs/<mission>/``, work package ids (``WP01``) and
 requirement ids (``FR-001``) are left alone.
 
-A path qualified by a commit-pinned repository reference
-(``spec-kitty/spec-kitty@623057f97 src/doctrine/...``) is provenance, not a
-citation: it is a permalink into a published repository and does not send the
-reader to a local file. An unpinned provenance line ("Recovered from spec-kitty
-core, src/charter/...") is treated as a citation; pin it (``<owner>/<repo>@<sha>``)
-or drop the path.
+A path qualified by a commit-pinned Spec Kitty repository reference
+(``spec-kitty/spec-kitty@623057f97 src/doctrine/...``; ``open-kitty/<repo>@<sha>``
+likewise) is provenance, not a citation: it is a permalink into a published
+repository and does not send the reader to a local file. An unpinned provenance line ("Recovered from spec-kitty
+core, src/charter/...") is treated as a citation, and so is one pinned into any
+other repository; pin it (``spec-kitty/<repo>@<sha>``) or drop the path.
 
 Citations present when this check landed sit in ``ALLOWED``, a closed
 grandfathered list: it takes no new entry and only loses entries. A citation not
@@ -38,16 +38,22 @@ IN_HOUSE_PACKS = frozenset({"internal"})
 #: names a consumer project may have too (``src/runtime``, ``tests/unit``,
 #: ``tests/integration``) are deliberately absent: templates use them as
 #: examples of the consumer's own layout.
+#: A path may start with ``./`` and may use ``\`` as its separator.
 CITATION = re.compile(
-    r"(?<![\w./-])(?:src/(?:specify_cli|charter|doctrine|mission_runtime)|src/runtime/next"
-    r"|tests/(?:architectural|charter|charter_offering|specify_cli))(?=[/\s`'\")\],.:;]|$)"
+    r"(?<![\w./\\-])(?:\.[/\\])?"
+    r"(?P<root>src[/\\](?:specify_cli|charter|doctrine|mission_runtime)|src[/\\]runtime[/\\]next"
+    r"|tests[/\\](?:architectural|charter|charter_offering|specify_cli))(?=[/\\\s`'\")\],.:;]|$)"
 )
 
-#: ``<owner>/<repo>@<sha>`` immediately before a path (whitespace, including a
-#: line break inside folded YAML or wrapped prose, may separate them).
-PINNED_PREFIX = re.compile(r"[\w.-]+/[\w.-]+@[0-9a-f]{7,40}\s*[:,]?\s*$")
+#: ``spec-kitty/<repo>@<sha>`` (or ``open-kitty/<repo>@<sha>``) immediately before
+#: a path (whitespace, including a line break inside folded YAML or wrapped prose,
+#: may separate them). A pin into any other repository, a fork included, is no
+#: provenance for a Spec Kitty path.
+PINNED_PREFIX = re.compile(r"(?<![\w.-])(?:spec|open)-kitty/[\w.-]+@[0-9a-f]{7,40}\s*[:,]?\s*$")
 
-TEXT_SUFFIXES = frozenset({".md", ".yaml", ".yml", ".py", ".txt", ".json", ".toml"})
+TEXT_SUFFIXES = frozenset(
+    {".md", ".yaml", ".yml", ".py", ".txt", ".json", ".toml", ".template", ".feature", ".csv"}
+)
 
 #: Generated files are checked through their sources.
 GENERATED_SUFFIXES = (".graph.yaml",)
@@ -97,7 +103,8 @@ def citations(pack_root: Path) -> dict[tuple[str, str], list[int]]:
             if _pinned(text, match.start()):
                 continue
             line = text.count("\n", 0, match.start()) + 1
-            found.setdefault((rel, match.group(0)), []).append(line)
+            root = match.group("root").replace("\\", "/")
+            found.setdefault((rel, root), []).append(line)
     return found
 
 
