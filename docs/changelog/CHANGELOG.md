@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The internal pack no longer uses the retired agent fleet's labels.** Claiming an issue is now a
+  comment plus an assignment; `status:claimed`, `taken-by-human` and `ready-for-squad` are gone from
+  the mission-from-issue skill, the issue-to-mission-delivery and issue-triage-pass procedures, the
+  issue-triage skill and the workflow-state anti-pattern. The landing procedure drops its step for
+  fleet-prepared PRs, and the tracker-labels styleguide lists the fleet's labels as deleted without
+  promising to recreate them.
+
 ## [0.2.1] - 2026-12-16
 
 The first published release. `v0.2.0` was tagged on 2026-12-16, but its release run stopped at the

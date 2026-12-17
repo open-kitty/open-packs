@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: e59f1d44c3becdc04b4bed743e16bb6001c31457ea5b816ec62e41cdb89a0f85
+manifest_hash: b2522c38851962ea0a2817151cac1b930e9c1ce420e66607f3cf6a0da47d824f
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -200,7 +200,7 @@ constituents:
 - kind: anti_pattern
   id: touching-workflow-state-leases
   path: anti_patterns/touching-workflow-state-leases.anti-pattern.yaml
-  content_hash: a2351df1b296a086ebac3919151f40b3d66527223b70e39933a158c33f5ee2e7
+  content_hash: a021d4afd90e8ce76c594142304e65094374c959e7816de19517f94866dacbcc
 - kind: anti_pattern
   id: transcribing-the-e2e-mechanism
   path: anti_patterns/transcribing-the-e2e-mechanism.anti-pattern.yaml
@@ -316,15 +316,15 @@ constituents:
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml
-  content_hash: bc3f224e48f087d3ce7b4af1a344537b6108a3eb6a41386c9af31599554b90c5
+  content_hash: e0eda059ab7fd6e5a76d57c2fa17b826d190cc546482e29194367d717906ab56
 - kind: procedure
   id: issue-triage-pass
   path: procedures/issue-triage-pass.procedure.yaml
-  content_hash: 519d862c17afc66415acdd1b58d00b2bb4b6e767e826d52d78fb3efb31e196ee
+  content_hash: 05a76021c7792a008a6d38d5d84c08d7d950b3dffce0c4e87634fc49494329fa
 - kind: procedure
   id: landing-contributor-prs
   path: procedures/landing-contributor-prs.procedure.yaml
-  content_hash: 22e8507530ab1a5601f54718d9497f0344cd659fecc7da9920eda5e7d0a75e0c
+  content_hash: 1d5c156d7a571af24159f28131994068dc9ed4913c3f4fd759132684a6e49dd7
 - kind: procedure
   id: memory-curation-and-escalation
   path: procedures/memory-curation-and-escalation.procedure.yaml
@@ -420,7 +420,7 @@ constituents:
 - kind: styleguide
   id: spec-kitty-tracker-labels
   path: styleguides/spec-kitty-tracker-labels.styleguide.yaml
-  content_hash: c9b6072b59cf3dc4ad4b1e68b5bdeb93a3cfd1406d3e1590f7b58f76546bde91
+  content_hash: 1fff9700cae28eecb88542b94a26ee7eb1e12222270ab38066698835768e325d
 - kind: styleguide
   id: tiered-standards
   path: styleguides/tiered-standards.styleguide.yaml
