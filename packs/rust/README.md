@@ -26,7 +26,7 @@ charter_packs:
       - name: rust
         local_path: "${SPEC_KITTY_PACK_HOME}/rust"
         source_type: git
-        url: "https://github.com/spec-kitty/spec-kitty-open-packs.git"
+        url: "https://github.com/open-kitty/open-packs.git"
         ref: "<vX.Y.Z release tag or commit SHA>"   # never a branch
         subdir: packs/rust
       # and its dependencies, the same way: foundation (subdir packs/foundation)
@@ -44,7 +44,7 @@ Registering the pack activates nothing on its own. See
 [Use a Charter Pack](../../docs/guides/use-a-charter-pack.md).
 
 `built-in` does not include this pack. Stack packs are opt-in
-([#73](https://github.com/spec-kitty/spec-kitty-open-packs/issues/73)).
+([#73](https://github.com/open-kitty/open-packs/issues/73)).
 
 ## Not covered
 
@@ -56,7 +56,7 @@ Registering the pack activates nothing on its own. See
 ## Provenance
 
 This pack is **not** a port. It was authored fresh in this repository for
-[#191](https://github.com/spec-kitty/spec-kitty-open-packs/issues/191) and is distributed under the
+[#191](https://github.com/open-kitty/open-packs/issues/191) and is distributed under the
 repository's MIT licence.
 
 ### Seed

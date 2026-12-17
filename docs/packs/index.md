@@ -2,7 +2,7 @@
 title: Packs
 description: The open Charter Pack catalog — what packs are, when to use them, and a link to each pack's generated reference page plus the forward-looking catalog.
 doc_status: active
-updated: '2026-11-11'
+updated: '2026-12-17'
 kind: Hub
 related:
 - packs/catalog-proposal
@@ -32,7 +32,7 @@ related:
 # Packs
 
 This is the landing page for the open **Charter Packs** distributed for
-[Spec Kitty](https://github.com/spec-kitty/spec-kitty). A pack is a coherent,
+[Spec Kitty](https://github.com/open-kitty/spec-kitty). A pack is a coherent,
 composable, opt-in slice of governance behaviour — directives, tactics,
 styleguides, toolguides, paradigms, procedures, agent profiles, glossary packs,
 and the DRG edges that wire them together — that a consumer project pulls in
@@ -53,7 +53,7 @@ Each pack is a directory of artifact-kind subdirectories (`directives/`,
 
 Content and packaging live in this repository; charter **logic** — resolution,
 the DRG, activation, the manifest schema, and the pack validator — lives in
-[`spec-kitty/spec-kitty`](https://github.com/spec-kitty/spec-kitty).
+[`open-kitty/spec-kitty`](https://github.com/open-kitty/spec-kitty).
 
 ## When to use which
 

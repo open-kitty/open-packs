@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-11-28'
+updated: '2026-12-17'
 kind: Planning
 related:
 - plans
@@ -37,9 +37,9 @@ The roadmap turns the [vision](../architecture/vision.md) into themes. Each them
   [changelog](../changelog/CHANGELOG.md).
 
 Scope and progress live in the tracker: each epic's sub-issues are its scope, and GitHub shows their
-progress on the epic. Open the [epics in the tracker](https://github.com/spec-kitty/spec-kitty-open-packs/issues?q=is%3Aissue%20label%3Aepic)
+progress on the epic. Open the [epics in the tracker](https://github.com/open-kitty/open-packs/issues?q=is%3Aissue%20label%3Aepic)
 to see all of them at once. Rendering that progress here is planned in
-[doc-kitty#350](https://github.com/spec-kitty/doc-kitty/issues/350).
+[doc-kitty#350](https://github.com/open-kitty/doc-kitty/issues/350).
 
 ## At a glance
 
@@ -59,7 +59,7 @@ builds on the charter commit this repository pins; moving that pin first keeps l
 (AGENTS.md), and packs follow the charter through one pin, a charter release by default
 ([vision](../architecture/vision.md#division-of-responsibility)).
 
-**Epics:** [#287](https://github.com/spec-kitty/spec-kitty-open-packs/issues/287)
+**Epics:** [#287](https://github.com/open-kitty/open-packs/issues/287)
 
 **Exit criteria:**
 
@@ -89,9 +89,9 @@ the catalog faster than missing content does.
 ([vision](../architecture/vision.md#the-vision-statement)), with docs kept "in sync with shipped
 behaviour" (charter, `DIRECTIVE_037`).
 
-**Epics:** [#263](https://github.com/spec-kitty/spec-kitty-open-packs/issues/263),
-[#207](https://github.com/spec-kitty/spec-kitty-open-packs/issues/207),
-[#244](https://github.com/spec-kitty/spec-kitty-open-packs/issues/244)
+**Epics:** [#263](https://github.com/open-kitty/open-packs/issues/263),
+[#207](https://github.com/open-kitty/open-packs/issues/207),
+[#244](https://github.com/open-kitty/open-packs/issues/244)
 
 **Exit criteria:**
 
@@ -109,7 +109,7 @@ behaviour" (charter, `DIRECTIVE_037`).
 **Goal:** "Content ownership is in the packs repositories" (charter, operator ruling 2026-11-16):
 new doctrine is authored here, not extracted from core.
 
-**Epics:** [#288](https://github.com/spec-kitty/spec-kitty-open-packs/issues/288)
+**Epics:** [#288](https://github.com/open-kitty/open-packs/issues/288)
 
 **Exit criteria:**
 
@@ -127,10 +127,10 @@ redistribution and on the charter's graph shape.
 `built-in` ([vision](../architecture/vision.md#the-problem-this-repository-answers)), published as
 versioned, checksummed releases.
 
-**Epics:** [#190](https://github.com/spec-kitty/spec-kitty-open-packs/issues/190),
-[#17](https://github.com/spec-kitty/spec-kitty-open-packs/issues/17),
-[#245](https://github.com/spec-kitty/spec-kitty-open-packs/issues/245),
-[#294](https://github.com/spec-kitty/spec-kitty-open-packs/issues/294)
+**Epics:** [#190](https://github.com/open-kitty/open-packs/issues/190),
+[#17](https://github.com/open-kitty/open-packs/issues/17),
+[#245](https://github.com/open-kitty/open-packs/issues/245),
+[#294](https://github.com/open-kitty/open-packs/issues/294)
 
 **Exit criteria:**
 
@@ -151,7 +151,7 @@ versioned, checksummed releases.
 **Goal:** "Documented from source, not by hand" and "Verifiable by checksum"
 ([vision](../architecture/vision.md#the-vision-statement)).
 
-**Epics:** [#19](https://github.com/spec-kitty/spec-kitty-open-packs/issues/19)
+**Epics:** [#19](https://github.com/open-kitty/open-packs/issues/19)
 
 **Exit criteria:**
 

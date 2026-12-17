@@ -2,7 +2,7 @@
 title: Organisations
 description: "How organisations govern many projects with Charter Packs: tiers, governing presets, and the standard provisionings that ship."
 doc_status: draft
-updated: '2026-11-11'
+updated: '2026-12-17'
 kind: Explanation
 related:
 - architecture/overview
@@ -63,7 +63,7 @@ activated_skills:
 - To stop projects changing an artefact as well, lock it with `policy.yaml` (levels `open`,
   `extendable`, `locked`).
 - `org-charter.yaml`, its `required_<kind>` lists and `skill_namespace` are retired (charter #431; tracked here as #242). See the
-  charter's [Enforce presets on an organization's projects](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) to convert one.
+  charter's [Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md) to convert one.
 
 An org pack can also stay **inert**: ship artefacts and presets but require nothing, so each
 project opts in. The open packs here (`qa`, `event-driven`, `cave-kitty`) are inert by design.
@@ -101,7 +101,7 @@ spec-kitty charter pack list        # packs in the offering and the presets each
 ## Planned
 
 - **Compound packs in the CLI** — the charter service reads `depends_on` today, and the as-is CLI
-  rejects it (core [#2467](https://github.com/spec-kitty/spec-kitty/issues/2467)). See
+  rejects it (core [#2467](https://github.com/open-kitty/spec-kitty/issues/2467)). See
   [Compose packs](../guides/compose-packs.md).
 - **Pack trust and verified distribution** (core
-  [#2539](https://github.com/spec-kitty/spec-kitty/issues/2539)).
+  [#2539](https://github.com/open-kitty/spec-kitty/issues/2539)).

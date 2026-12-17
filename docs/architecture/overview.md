@@ -2,7 +2,7 @@
 title: Architectural overview
 description: "How a Charter Pack reaches a running Mission: pack source, the built-in pin, the three-layer Charter Offering, the Active Charter and the charter seams."
 doc_status: draft
-updated: '2026-11-16'
+updated: '2026-12-17'
 kind: Explanation
 related:
 - architecture
@@ -16,7 +16,7 @@ This page follows a charter artefact from the file it is authored in to the guid
 receives during a Mission.
 
 Ownership (operator ruling, 2026-11-16): the charter repository
-([`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter)) owns the pack schemas,
+([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)) owns the pack schemas,
 structure and validation; core is the deployable surface that assembles the charter and the packs
 into the CLI; content is owned here. See the [vision](vision.md#division-of-responsibility).
 
@@ -87,11 +87,11 @@ The CLI does not reach into charter internals. It calls two seams:
 - `charter.activation.api` — read and change what is active.
 
 Today these are Python packages inside the core CLI. The charter is being extracted into
-[`spec-kitty-charter`](https://github.com/spec-kitty/spec-kitty-charter): first as an external
+[`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter): first as an external
 contract package, then as a service built against an OpenAPI 3.1 contract, with reads moving
 behind the same seam before writes. Pack content and formats do not change with that move.
 The charter service is not an event producer: Mission events come from the CLI and follow the
-[`spec-kitty-events`](https://github.com/spec-kitty/spec-kitty-events) contracts.
+[`spec-kitty-events`](https://github.com/open-kitty/spec-kitty-events) contracts.
 
 ## Where built-in content comes from
 
@@ -100,6 +100,6 @@ keeps no copy (spec-kitty/spec-kitty#6451): it pins a commit and tree digest of 
 fetches the pack from it for tests and wheel builds. Since #73 `packs/built-in/` holds no doctrine
 of its own, so core must fetch the members at the same pin before it moves its pin.
 Content changes land here first; a core pin bump then picks them up (see
-[`packs/built-in.source.yaml`](https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/packs/built-in.source.yaml)).
+[`packs/built-in.source.yaml`](https://github.com/open-kitty/open-packs/blob/main/packs/built-in.source.yaml)).
 The maintainer-only `internal` pack is also authored here, but it is an org pack and never
 ships in the CLI wheel.

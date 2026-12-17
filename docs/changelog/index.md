@@ -2,7 +2,7 @@
 title: Changelog
 description: Changelog landing page pointing to the canonical docs/changelog/CHANGELOG.md and explaining the root CHANGELOG.md symlink.
 doc_status: wip
-updated: '2026-07-12'
+updated: '2026-12-17'
 kind: Hub
 related:
 - changelog/CHANGELOG
@@ -18,4 +18,4 @@ canonical.
 
 For where this repository is going next, see the
 [pack catalog proposal](../packs/catalog-proposal.md) and the
-[open-packs issue tracker](https://github.com/spec-kitty/spec-kitty-open-packs/issues).
+[open-packs issue tracker](https://github.com/open-kitty/open-packs/issues).

@@ -2,7 +2,7 @@
 title: Charter artefacts
 description: "The structure of every charter artefact kind a Charter Pack can carry: directory, file naming and key fields."
 doc_status: draft
-updated: '2026-12-13'
+updated: '2026-12-17'
 kind: Reference
 related:
 - contracts
@@ -113,7 +113,7 @@ profile may have several parents. Set `performer: human` on a profile a person c
 ## Asset
 
 Key fields: `id`, `mime`, `path`, `title`. Assets that carry executable code are part of the
-pack's trust surface — read the [security position](https://github.com/spec-kitty/spec-kitty-open-packs/blob/main/SECURITY.md).
+pack's trust surface — read the [security position](https://github.com/open-kitty/open-packs/blob/main/SECURITY.md).
 
 ## Glossary
 
