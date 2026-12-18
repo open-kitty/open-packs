@@ -14,6 +14,9 @@ steps:
 - title: Recover the purpose
   description: |
     Recover what the undertaking is for from its commission and the decision records it cites, not only from its latest activity. Where the purpose recorded and the latest activity disagree, say so.
+- title: Recover the guidance it was commissioned under
+  description: |
+    Re-retrieve the reusable material the commission named (procedures, agent profiles, toolguides, styleguides) at its source. Separately, re-consult the project governance that applies to the undertaking through its charter, where one is established; a charter governs the work only where its project is the work's context.
 - title: Establish what was done and what remains
   description: |
     Summarise what appears to have been done last and what is still open, tracing each point to its record. Prefer what the records show to what a summary or handover claims; where only a claim exists, mark it as such.

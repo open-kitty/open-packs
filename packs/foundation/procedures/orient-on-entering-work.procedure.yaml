@@ -2,18 +2,18 @@ schema_version: '1.0'
 id: orient-on-entering-work
 title: Orient on Entering Work
 description: |
-  Help a contributor entering work find its undertaking, the instruments present, the authoritative material, where applicable guidance can be consulted and who decides what, before it chooses how to proceed. Orientation decides nothing, installs nothing and starts nothing; it ends in a choice the contributor makes and can explain.
+  Help a contributor entering work find its undertaking, the instruments present, the authoritative material, where applicable guidance can be consulted and who decides what, before it chooses how to proceed. How much to orient depends on the risk of the work and on how much the brief already settles: a low-risk task with a clear brief needs little, a consequential one more. Orientation decides nothing, installs nothing and starts nothing; it ends in a choice the contributor makes and can explain.
 entry_condition: |
   A contributor is starting a new piece of work and is not resuming one that already has a record, and it is not yet sure which repository, instrument, authority, guidance or unit of work applies.
 exit_condition: |
-  The contributor has established, for each of the six questions, whether the answer is present, absent, unavailable or undetermined, knows what it did not check, and has chosen how to proceed or asked the person who decides.
+  The contributor has established, for its undertaking, instruments, location, authoritative material, guidance and decision boundaries, whether each is present, absent, unavailable or undetermined, knows what it did not check, and has chosen how to proceed or asked the person who decides.
 steps:
 - title: Tell entering from resuming
   description: |
     If the brief continues work that already has a record (a handover note, an open Op, a Mission in progress, a research record marked in progress), this is resuming: follow rehydrate-an-undertaking instead. Orientation may still check the instruments; it does not reconstruct progress.
 - title: Establish the undertaking
   description: |
-    Read what is asked, by whom and with what authority, and what the brief names or leaves open, including the unit of work. Where the unit is left open, the choice and its options are in DIRECTIVE_053 and the op-or-mission-selection tactic; read them there and make the choice after orienting, saying why.
+    Read what is asked, by whom and with what authority, and what the brief names or leaves open, including the unit of work. Where the work is to be governed by Spec Kitty and the unit is left open, the choice and its options are in DIRECTIVE_053 and the op-or-mission-selection tactic; read them there and make the choice after orienting, saying why.
 - title: Establish the instruments
   description: |
     Check which instruments are present and that they are the ones intended: presence, version, and whether something else shadows them. Absence is ordinary; say so and carry on without them. How to acquire, install or upgrade an instrument belongs to its toolguide or product documentation, read at its source; do not install or repair anything to make orientation succeed.
@@ -31,10 +31,10 @@ steps:
     Find the environment's and the repository's own statements of who decides what, including what they say about outward actions and about relayed or second-hand instructions, and follow them. Note which decisions are the contributor's own and which must be asked for.
 - title: Choose, or ask
   description: |
-    Choose how to proceed and say why, or ask the person who decides. Report what is missing or unavailable and who provisions or decides it, rather than working around it. A working note of what was established can help; it is the contributor's aid, not a deliverable or proof of orientation.
+    Choose how to proceed and say why, or ask the person who decides. Report what is missing or unavailable and who provisions or decides it, rather than substituting for it or installing it. A working note of what was established can help; it is the contributor's aid, not a deliverable or proof of orientation.
 notes: |
   Applicability: this procedure serves a contributor who enters work without a knowledgeable commissioner, a comprehensive brief or an established project context. A contributor whose brief already names the undertaking, the unit of work, the authority and the sources (see commission-by-reference) may need little of it. It is available guidance, not a gate, and asks for no record of having been followed.
 
-  Never as a side effect of orienting: installing, upgrading, attaching or configuring anything; creating project governance (for example `spec-kitty dispatch` creates `.kittify/` and `kitty-ops/` where they are missing); treating "nothing established here" as "nothing applies".
+  Never as a side effect of orienting: installing, upgrading, attaching or configuring anything; creating project governance (some instruments create it on first use; check the instrument's documentation before running such a command where governance is not established); treating "nothing established here" as "nothing applies".
 
   Provenance: recovered and adapted from the SDD agent-augmented development framework's bootstrap guideline and runtime sheet (sddevelopment-be/quickstart_agent-augmented-development, doctrine/guidelines/bootstrap.md and runtime_sheet.md at 141d273c7e: start without context, prefer references to pasted guidance, consult in proportion to risk), without its fixed precedence order, mode aliases, universal progress log or minimal/full switch. Shaped by Operation Front Door (open-kitty/wayfinder, docs/research/operation-front-door-2026-12/, design sections 1 to 4 and 11).
