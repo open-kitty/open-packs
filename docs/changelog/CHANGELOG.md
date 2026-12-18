@@ -30,6 +30,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The landing procedure's remediation summary describes the review actually performed** (Architect's ruling,
+  2026-12-13, which named the landing procedure). `landing-contributor-prs` no longer asks for "the verdicts of the
+  independent review" bare: the summary describes the review performed and any limitation that materially affects
+  confidence, as DIRECTIVE_046 requires. No step, obligation or gate changed.
+
 - **The internal pack no longer uses the retired agent fleet's labels.** Claiming an issue is now a
   comment plus an assignment; `status:claimed`, `taken-by-human` and `ready-for-squad` are gone from
   the mission-from-issue skill, the issue-to-mission-delivery and issue-triage-pass procedures, the
