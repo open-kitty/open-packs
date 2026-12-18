@@ -54,12 +54,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Install and repository references point at GitHub and the `open-kitty` organisation.** The
   `cloud-session-dispatch` fallback install, `uv tool install --prerelease allow spec-kitty-cli`, resolved from PyPI,
-  where Spec Kitty is no longer published after 4.0.0rc8, so it quietly installed an old release. It now passes the
-  release index (`--index https://open-kitty.github.io/spec-kitty/simple/`) and pins `spec-kitty-cli==4.0.0rc9`, and
-  `cloud-session-orchestration` calls it the release-index install fallback. The procedure says the route can fail
-  closed today (4.0.0rc9 needs `spec-kitty-events` below 12; the index holds only 12.0.0), and that a runner then
-  reports and stops, never adding `--index-strategy unsafe-best-match` or a second index. Docsite links move from `spec-kitty.github.io/spec-kitty-open-packs` to
-  `open-kitty.github.io/open-packs`; repository, issue and `url:` links in the README, `SECURITY.md`, the live docs and
+  where Spec Kitty is no longer published after 4.0.0rc8, so it quietly installed an old release. It now follows Core's
+  verified RC9 route (open-kitty/spec-kitty#8341, merged as f3b75e1e): pip, or pipx with `--backend pip`, pinned to
+  `spec-kitty-cli==4.0.0rc9` with the release index as an extra index. This is an RC9 accommodation: RC9's
+  `spec-kitty-events` 11.5.x and `spec-kitty-tracker` 0.5.x come from PyPI. The route never uses
+  `--index-strategy unsafe-best-match`, and `cloud-session-orchestration` calls it the RC9 install fallback.
+  Docsite links move from `spec-kitty.github.io/spec-kitty-open-packs` to `open-kitty.github.io/open-packs`; repository, issue and `url:` links in the README, `SECURITY.md`, the live docs and
   the pack READMEs move from `github.com/spec-kitty/...` to `github.com/open-kitty/...` (`spec-kitty-open-packs` is now
   `open-packs`); and the internal tracker and red-main guidance names `open-kitty/spec-kitty`. ADRs, research notes,
   this changelog's history, mission records, commit-pinned provenance (`spec-kitty/<repo>@<sha>`) and
