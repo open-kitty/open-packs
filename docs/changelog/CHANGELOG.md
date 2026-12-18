@@ -18,6 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **Three foundation procedures for entering, resuming and commissioning work** (#425; Operation Front Door,
+  open-kitty/wayfinder#72; placement in `foundation` by operator ruling, 2026-12-20). `orient-on-entering-work` helps
+  a contributor, inside or outside a repository, establish its undertaking, instruments, location, authoritative
+  material, guidance by artefact kind and decision boundaries, each as present, absent, unavailable or undetermined,
+  before choosing how to proceed: a refused repository is worked under its own practice, an unresolvable Charter
+  leaves obligations undetermined, and unreachable architectural intent is reported as not consulted.
+  `rehydrate-an-undertaking` resumes recorded work from the records the undertaking keeps.
+  `commission-by-reference` commissions the undertaking, not the operating manual; material a tool resolves verbatim
+  from its source, such as an injected profile, is not retyping. They are recovered from the SDD agent-augmented
+  development framework and Wayfinder's Front Door research; no directive, and none asks for a record of being
+  followed. The internal `cloud-session-dispatch` and `semi-auto-delivery` procedures now point to them. The
+  foundation restamp these additions owe is a **minor** one (three ids added), left to the next batch restamp.
 - **The pack validation now refuses a consumer pack that cites a Spec Kitty source file, and a relative link that leaves its pack** (#413).
   A pack is installed into projects that have neither the Spec Kitty source tree nor the rest of this repository, so a
   path such as `src/specify_cli/...` or a link such as `../../docs/guides/compose-packs.md` sends the reader to a file
