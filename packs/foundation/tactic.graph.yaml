@@ -563,3 +563,7 @@ edges:
   target: anti_pattern:assert-on-internal-field-values
   relation: rejects
   reason: 'Over-assertion: verifying internal implementation details instead of functional outcomes.'
+- source: tactic:op-or-mission-selection
+  target: procedure:orient-on-entering-work
+  relation: suggests
+  reason: Choosing a unit of work is easier once the undertaking, instruments, location and authority have been established.

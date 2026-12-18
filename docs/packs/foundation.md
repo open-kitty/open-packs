@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/foundation`
 - **Pack level:** `built-in`
 - **Declared version:** `3.13.0`
-- **Content checksum (sha256):** `d45dce3881fdadd402eff54331d6684de7d7eee547a9f2c72ad493e1a7c4cbc8`
+- **Content checksum (sha256):** `a9d09e412eb26253725f5ce314f9a3a3b2befe32af7d94ab412b699a41acc320`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -44,7 +44,7 @@ glossary.
 | `styleguides` | 1 |
 | `toolguides` | 12 |
 | `paradigms` | 2 |
-| `procedures` | 41 |
+| `procedures` | 44 |
 | `anti_patterns` | 30 |
 | `agent_profiles` | 6 |
 | `assets` | 4 |
@@ -53,7 +53,7 @@ glossary.
 | `lifecycles` | 1 |
 | `missions` | 60 |
 | `routing_catalogs` | 1 |
-| **Total files** | **280** |
+| **Total files** | **283** |
 
 ### Full listing
 
@@ -201,7 +201,7 @@ glossary.
 </details>
 
 <details>
-<summary><code>procedures</code> (41)</summary>
+<summary><code>procedures</code> (44)</summary>
 
 - `adversarial-squad-deployment.procedure.yaml`
 - `agent-commit-signing.procedure.yaml`
@@ -211,6 +211,7 @@ glossary.
 - `bulk-edit-occurrence-mapping.procedure.yaml`
 - `canonical-source-discipline.procedure.yaml`
 - `change-scope-tension-resolution.procedure.yaml`
+- `commission-by-reference.procedure.yaml`
 - `component-boundary-definition.procedure.yaml`
 - `credential-exposure-prevention.procedure.yaml`
 - `decision-record-keeping.procedure.yaml`
@@ -228,11 +229,13 @@ glossary.
 - `local-tooling-selection.procedure.yaml`
 - `observable-contract-test-authoring.procedure.yaml`
 - `op-or-mission-lifecycle.procedure.yaml`
+- `orient-on-entering-work.procedure.yaml`
 - `post-merge-arch-gate-adjudication.procedure.yaml`
 - `read-intent-before-high-risk-operation.procedure.yaml`
 - `readable-pr-preparation.procedure.yaml`
 - `red-first-bug-reproduction.procedure.yaml`
 - `red-main-handling.procedure.yaml`
+- `rehydrate-an-undertaking.procedure.yaml`
 - `small-explicit-code-shaping.procedure.yaml`
 - `specification-traceability-check.procedure.yaml`
 - `targeted-staging.procedure.yaml`
