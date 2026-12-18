@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 61a80b14b7a900fb4fec22fd881e391a5ebf453468386fe6f657547175868c71
+manifest_hash: b35feeac8c641481efcfdf3a357bfd4cb9da71c6d4730a81d14903924f37c052
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -426,6 +426,10 @@ constituents:
   path: procedures/change-scope-tension-resolution.procedure.yaml
   content_hash: 213985d8f5058b36f948f0ec75ee0e77689709ae58aecb090cdb6444e9cade66
 - kind: procedure
+  id: commission-by-reference
+  path: procedures/commission-by-reference.procedure.yaml
+  content_hash: dba204752cb5479bab02479ee892218c35d0832ace1b10531825d37f6466d2c7
+- kind: procedure
   id: component-boundary-definition
   path: procedures/component-boundary-definition.procedure.yaml
   content_hash: e58d528b0cd1d325ed49291c17a95dcc254c22f9cbb9b7060aaba0f5bea41c20
@@ -494,6 +498,10 @@ constituents:
   path: procedures/op-or-mission-lifecycle.procedure.yaml
   content_hash: 3a665f6ca07505135814f2546141533ed7be84419ff86e27cffdff3b37595333
 - kind: procedure
+  id: orient-on-entering-work
+  path: procedures/orient-on-entering-work.procedure.yaml
+  content_hash: 89625b5e6cabca1c14264016472e3fa104240b4558283d54b4f903e5ceee8501
+- kind: procedure
   id: post-merge-arch-gate-adjudication
   path: procedures/post-merge-arch-gate-adjudication.procedure.yaml
   content_hash: 61a1ab9197435401b393b5fb81884d3699e6815d09835d0e1735fa0eefb60711
@@ -513,6 +521,10 @@ constituents:
   id: red-main-handling
   path: procedures/red-main-handling.procedure.yaml
   content_hash: f1030bef4ca281fa6e128d115d2ec26220d9766423a9c1742faeca72c0e49fd4
+- kind: procedure
+  id: rehydrate-an-undertaking
+  path: procedures/rehydrate-an-undertaking.procedure.yaml
+  content_hash: d93dded49c13cdff0801a9209ef6d087555d03342e83ecbef33cf3253f201cad
 - kind: procedure
   id: small-explicit-code-shaping
   path: procedures/small-explicit-code-shaping.procedure.yaml

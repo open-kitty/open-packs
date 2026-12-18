@@ -23,6 +23,9 @@ nodes:
 - urn: procedure:change-scope-tension-resolution
   kind: procedure
   label: Change-Scope Tension Resolution
+- urn: procedure:commission-by-reference
+  kind: procedure
+  label: Commission by Reference
 - urn: procedure:component-boundary-definition
   kind: procedure
   label: Component Boundary Definition
@@ -74,6 +77,9 @@ nodes:
 - urn: procedure:op-or-mission-lifecycle
   kind: procedure
   label: Op or Mission Lifecycle
+- urn: procedure:orient-on-entering-work
+  kind: procedure
+  label: Orient on Entering Work
 - urn: procedure:read-intent-before-high-risk-operation
   kind: procedure
   label: High-Risk Operation Intent Check
@@ -86,6 +92,9 @@ nodes:
 - urn: procedure:red-main-handling
   kind: procedure
   label: Red Main Handling
+- urn: procedure:rehydrate-an-undertaking
+  kind: procedure
+  label: Rehydrate an Undertaking
 - urn: procedure:small-explicit-code-shaping
   kind: procedure
   label: Small, Explicit Code Shaping
