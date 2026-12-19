@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 61a80b14b7a900fb4fec22fd881e391a5ebf453468386fe6f657547175868c71
+manifest_hash: f3d8454f49922b33a859ba2f7a94b08fa738ad41e19000ff4fbec36a343a38c9
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -212,7 +212,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_037
   path: directives/037-living-documentation-sync.directive.yaml
-  content_hash: 43d110a5512e60ab8a71cd93f0ab61484924aa267eaa423aec8468b7da77b631
+  content_hash: 8fdf8ee201120b21de00d6399d65f16a8850ace28fd3c59c5865ac18e8431063
 - kind: directive
   id: DIRECTIVE_039
   path: directives/039-lynn-cole-engineering-culture.directive.yaml
@@ -332,7 +332,7 @@ constituents:
 - kind: mission_type
   id: research
   path: missions/research/research.mission-type.yaml
-  content_hash: 93e8fb8ea8a2d3d02963c855167b650dd7915005f58a3dc47c32140a7bdb8f0e
+  content_hash: b1451e583724e773d2cb4abd6c7525e4d797c418fc56ce3ef1ba906a06348368
 - kind: template
   id: research/data-model-template.md
   path: missions/research/templates/data-model-template.md
@@ -360,7 +360,7 @@ constituents:
 - kind: template
   id: research/task-prompt-template.md
   path: missions/research/templates/task-prompt-template.md
-  content_hash: 2cb2dc23f93b231deec2a4ca1272967534d5466af50385f3a0e657c497a2e466
+  content_hash: 258d47aa94de6a2d4589ce1aaa9453ab7a8f47b12c810362a606e8f3d3c804ce
 - kind: template
   id: research/tasks-template.md
   path: missions/research/templates/tasks-template.md
@@ -372,19 +372,19 @@ constituents:
 - kind: template
   id: software-dev/plan-template.md
   path: missions/software-dev/templates/plan-template.md
-  content_hash: d80f6d3875710a78c0449f3f5e0953ac76f770661bdcbd9e925d2f2c41349740
+  content_hash: a800cf3d540a0073beffa3ab569d2a96626d4bedf00da07a49f2e6e2008c9ae0
 - kind: template
   id: software-dev/spec-template.md
   path: missions/software-dev/templates/spec-template.md
-  content_hash: dd964671526f96cf58e9382be279bbac6c6c228901c1caf67881717d6ecb959b
+  content_hash: 696eb1b33e937d5674937837ec3332a748946473d91ec30b46b5035d259e2ad8
 - kind: template
   id: software-dev/task-prompt-template.md
   path: missions/software-dev/templates/task-prompt-template.md
-  content_hash: bbf71c54f2f54ea0d751c5d4d78fffe46bd3fa9afaef75b0ef7f543e1d9ee8da
+  content_hash: f4314a93d1e489c3c391e53b1bf8128c9179c28611c429575b8b6f58b7b4427a
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md
-  content_hash: 6f97a6aba8f3c20d79a7152c0b8def0fa85669849b30d2e9190a8d934ce2247f
+  content_hash: fb68273c577251e117dfe68d1aa45ed16195dc6a798044171533c4fda3cef6f2
 - kind: paradigm
   id: tests-as-scaffold-not-friction
   path: paradigms/tests-as-scaffold-not-friction.paradigm.yaml
@@ -396,7 +396,7 @@ constituents:
 - kind: procedure
   id: adversarial-squad-deployment
   path: procedures/adversarial-squad-deployment.procedure.yaml
-  content_hash: 302c680cccf5133e409c3f41c58871bf5e9ba079bf35dfd7624e4d5e53e07af5
+  content_hash: 47068c47ad049a76c300d803ad6f5ccf379b050de16275066209dafe6e8051a4
 - kind: procedure
   id: agent-commit-signing
   path: procedures/agent-commit-signing.procedure.yaml
@@ -740,7 +740,7 @@ constituents:
 - kind: tactic
   id: ownership-map-leeway
   path: tactics/ownership-map-leeway.tactic.yaml
-  content_hash: 57ae266b765210b10ec30a1180c779cf799652cc15c1976b9dac6c6d374ad6e8
+  content_hash: 3e6d70f606f80b71fff54c2fded2fc75a56f01083318fa03a128069231b461c2
 - kind: tactic
   id: pr-agent-worktree-isolation
   path: tactics/pr-agent-worktree-isolation.tactic.yaml
