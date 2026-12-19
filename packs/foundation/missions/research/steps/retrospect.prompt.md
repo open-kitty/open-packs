@@ -5,7 +5,7 @@ description: Facilitate a structured retrospective of a finished research missio
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/retrospective.yaml`). Never refer to a folder by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`.
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -27,12 +27,12 @@ On demand, outside the step sequence: at mission terminus, or when the operator 
 
 - The mission's own artifacts: `spec.md`, `plan.md`, `research/source-register.csv`, `research/evidence-log.csv`, `findings.md` and `report.md`.
 - The mission's event log, `kitty-specs/<mission>/status.events.jsonl`: transitions, rejections, blocked steps and decisions.
-- The governance context the mission actually loaded (from your Charter; with Spec Kitty: `spec-kitty charter context --action retrospect --json`).
+- The governance context the mission actually loaded (from your Charter; with Spec Kitty, for example: `spec-kitty charter context --action retrospect --json`).
 
 ## What to Do
 
 1. **Confirm the mission is finished.** A retrospective of a running mission is premature; stop and say so.
-2. **Create or update the record.**
+2. **Create or update the record.** Write `kitty-specs/<mission>/retrospective.yaml`, or merge into the existing record rather than replacing it. With Spec Kitty, for example:
 
    ```bash
    spec-kitty retrospect create --mission <handle>          # first record
@@ -52,4 +52,4 @@ On demand, outside the step sequence: at mission terminus, or when the operator 
 
 ## Handoff
 
-Applying a proposal is a separate, human-approved step: `spec-kitty agent retrospect synthesize --mission <handle>` (a dry run by default; `--apply` mutates project state). This step never edits doctrine, the DRG or the glossary itself.
+Applying a proposal is a separate, human-approved step. With Spec Kitty, for example: `spec-kitty agent retrospect synthesize --mission <handle>` (a dry run by default; `--apply` mutates project state). This step never edits doctrine, the DRG or the glossary itself.

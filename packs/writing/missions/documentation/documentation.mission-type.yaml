@@ -84,7 +84,7 @@ steps:
     description: Write spec.md to kitty-specs/{mission_slug}/
     command: Write spec.md in kitty-specs/{mission_slug}/
   - id: commit-spec
-    description: Commit the documentation spec to main branch
+    description: Commit the documentation spec to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -125,7 +125,7 @@ steps:
     description: Write gap-analysis.md to kitty-specs/{mission_slug}/
     command: Write gap-analysis.md in kitty-specs/{mission_slug}/
   - id: commit-gap-analysis
-    description: Commit the documentation gap analysis to main branch
+    description: Commit the documentation gap analysis to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -176,7 +176,7 @@ steps:
     description: Write plan.md to kitty-specs/{mission_slug}/
     command: Write plan.md in kitty-specs/{mission_slug}/
   - id: commit-plan
-    description: Commit the documentation plan to main branch
+    description: Commit the documentation plan to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -222,7 +222,7 @@ steps:
     description: Write the pages to docs/**/*.md, in the sections plan.md names
     command: Write docs/**/*.md in the sections plan.md names
   - id: commit-docs
-    description: Commit the generated documentation artifacts to main branch
+    description: Commit the generated documentation artifacts to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -274,7 +274,7 @@ steps:
     description: Write audit-report.md to kitty-specs/{mission_slug}/
     command: Write audit-report.md in kitty-specs/{mission_slug}/
   - id: commit-audit-report
-    description: Commit the documentation audit report to main branch
+    description: Commit the documentation audit report to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -322,7 +322,7 @@ steps:
     description: Write release.md to kitty-specs/{mission_slug}/
     command: Write release.md in kitty-specs/{mission_slug}/
   - id: commit-release
-    description: Commit the documentation release notes to main branch
+    description: Commit the documentation release notes to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -364,7 +364,7 @@ steps:
       candidates:
       - foundation::requirements-validation-workflow
   - id: commit-acceptance
-    description: Commit acceptance evidence or blocker notes to main branch
+    description: Commit acceptance evidence or blocker notes to the mission's branch
     delegates_to:
       kind: directive
       candidates:

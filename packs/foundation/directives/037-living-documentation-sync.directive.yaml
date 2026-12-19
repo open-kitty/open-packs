@@ -11,7 +11,9 @@ integrity_rules:
 - Behavior-changing work must not leave example, acceptance, spec, user-doc, code-doc, architecture, or glossary assets in disagreement.
 - Example-to-requirement traceability must remain inspectable during review.
 - Domain terms introduced or redefined by a change must be reflected in the glossary before the change is accepted.
+- A behavior change sweeps the prose next to the code it touches, meaning the docstrings and comments of every symbol whose behavior it changes, and the documented contracts those symbols' callers rely on. Prose the change made false (a version or pin that moved, an exclusion or invariant that no longer holds, a guarantee the code does not make, a contract the callers no longer meet) is corrected or removed in the same change, not left for later.
 validation_criteria:
 - New or changed behavior is represented by at least one concrete example or an explicit no-example rationale approved in review.
 - Acceptance checks or recorded manual verification map back to the updated canonical examples.
 - Review evidence shows examples, specs, user docs, code-level docs, architecture records, and glossary entries remain aligned with observed behavior.
+- Review evidence shows that, for each symbol whose behavior changed, its docstrings and comments and its callers' documented contracts were checked before approval, and no prose the change made false was left uncorrected.

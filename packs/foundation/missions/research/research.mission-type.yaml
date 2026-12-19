@@ -85,7 +85,7 @@ steps:
     description: Write spec.md to kitty-specs/{mission_slug}/
     command: Write spec.md in kitty-specs/{mission_slug}/
   - id: commit-spec
-    description: Commit the research spec to main branch
+    description: Commit the research spec to the mission's branch
     delegates_to:
       kind: directive
       candidates:
@@ -134,7 +134,7 @@ steps:
     description: Write plan.md to kitty-specs/{mission_slug}/
     command: Write plan.md in kitty-specs/{mission_slug}/
   - id: commit-plan
-    description: Commit the methodology plan to main branch
+    description: Commit the methodology plan to the mission's branch
     delegates_to:
       kind: directive
       candidates:

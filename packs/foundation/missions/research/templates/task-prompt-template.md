@@ -28,13 +28,13 @@ history:
 
 ## ⚡ Do This First: Load Agent Profile
 
-Use the `/spk-charter-profile-load` skill to load an agent profile for the role below, and behave according to its guidance before parsing the rest of this prompt. If your host cannot run skills, do what the skill does: run `spec-kitty agent profile show <profile-id>` and apply the profile it prints.
+Load an agent profile for the role below and behave according to its guidance before parsing the rest of this prompt. With Spec Kitty, for example, use the `/spk-charter-profile-load` skill, or, if your host cannot run skills, run `spec-kitty agent profile show <profile-id>` and apply the profile it prints.
 
 - **Role**: `{{role}}`
 - **Profile override**: `{{agent_profile}}` (empty means: select from the role)
 - **Agent/tool**: `{{agent}}`
 
-If no profile override is set, use the profile the active preset activates for the role; otherwise run `spec-kitty agent profile list` and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches this work package's languages and `authoritative_surface`.
+If no profile override is set, use the profile the active preset activates for the role; otherwise load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches this work package's languages and `authoritative_surface` (with Spec Kitty, `spec-kitty agent profile list` lists them).
 
 ---
 
@@ -42,9 +42,9 @@ If no profile override is set, use the profile the active preset activates for t
 
 **Read this first if you are working on this research task!**
 
-- **Has review feedback?**: Check the `review_ref` field in the event log (via `spec-kitty agent tasks status`).
+- **Has review feedback?**: Check whether the work package's status records a review reference (with Spec Kitty, for example, the `review_ref` that `spec-kitty agent tasks status` shows).
 - **You must address all feedback** before your work is complete. Feedback items are your research TODO list.
-- **Report progress**: As you address each feedback item, record what you changed with `spec-kitty agent tasks add-history <WPID> --note "..."` (stored in the status event log).
+- **Report progress**: As you address each feedback item, record what you changed in the work package's history (with Spec Kitty, for example, `spec-kitty agent tasks add-history <WPID> --note "..."`, stored in the status event log).
 
 ---
 
@@ -69,7 +69,8 @@ Use language identifiers in code blocks: ````python`,````bash`
 ## Context & Methodology
 
 - Reference prerequisite work and related documents.
-- Link to supporting specs: `.kittify/charter/charter.md`, `kitty-specs/.../plan.md` (methodology), `kitty-specs/.../spec.md` (research question), `research.md`, `data-model.md`.
+- Link to supporting specs: `kitty-specs/.../plan.md` (methodology), `kitty-specs/.../spec.md` (research question), `research.md`, `data-model.md`.
+- Name the governance that applies, wherever it comes from: guidance rendered into the step, the project's Charter, or native guidance the harness loads.
 - Highlight methodological constraints or quality requirements.
 
 ## Evidence Tracking Requirements
@@ -84,7 +85,7 @@ Use language identifiers in code blocks: ````python`,````bash`
 - **Planning base branch**: {{planning_base_branch}}
 - **Merge target branch**: {{merge_target_branch}}
 
-> These fields are populated automatically by `spec-kitty agent mission finalize-tasks`.
+> These fields are set when the work packages are finalized (with Spec Kitty, by `spec-kitty agent mission finalize-tasks`).
 > Do NOT change them manually unless you are certain the branch topology has changed.
 
 ## Subtasks & Detailed Guidance
@@ -115,7 +116,7 @@ Use language identifiers in code blocks: ````python`,````bash`
 
 ## Review Guidance
 
-- Key acceptance checkpoints for `/spec-kitty.review`.
+- Key acceptance checkpoints for the review step.
 - Methodology adherence verification points.
 - Any context reviewers should consider.
 
@@ -125,14 +126,15 @@ Progress, history, and status all live in the status event log
 (`status.events.jsonl`) — never in this prompt file. Do **not** hand-edit a
 history section here.
 
+Record progress notes, change the work package's status and read its history through the
+executor's status surface, not by reading or editing status files directly. With Spec Kitty, for example:
+
 - **Record a progress note**: `spec-kitty agent tasks add-history <WPID> --note "<what you did>"`
 - **Change WP status**: `spec-kitty agent tasks move-task <WPID> --to <status>`
-- **View history and status**: `spec-kitty agent tasks status`
+- **View history and status**: `spec-kitty agent tasks status --mission <handle>`
 
-**Read status only through the CLI** (`spec-kitty agent tasks status --mission <handle>`),
-which reads the Mission's resolved status surface. Never read `status.events.jsonl` or
-`status.json` from the files of a lane worktree, a coordination worktree or any other
-checkout: only the CLI's read counts.
+Read status from the Mission's resolved status surface, never from `status.events.jsonl` or `status.json`
+in the files of a lane worktree, a coordination worktree or any other checkout: those copies can be stale.
 
 ### File Structure
 

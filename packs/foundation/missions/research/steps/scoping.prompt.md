@@ -7,7 +7,7 @@ description: Frame the research question, boundaries, and success criteria for a
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/spec.md`). Never refer to a file by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity — there is no silent fallback.
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ You **MUST** consider the user input before proceeding (if not empty). It is the
 
 ## Bootstrap
 
-Before drafting anything, load the action-scoped guidance from your Charter so the directives and tactics below are pulled with their current text, not this file's paraphrase. With Spec Kitty, for example:
+Before drafting anything, load the action-scoped guidance that governs this step (guidance rendered into the step, your Charter, or native guidance your harness loads) so the directives and tactics below are pulled with their current text, not this file's paraphrase. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action scoping --json
@@ -68,11 +68,11 @@ If a scoping deliverable starts specifying search strings, citation formats, or 
 ## What To Do
 
 1. Read the seed question in `$ARGUMENTS` and any prior mission context in `kitty-specs/<mission>/`.
-2. Resolve `research-spec-template.md` (via `spec-kitty specify --mission-type research`, already invoked by mission creation) and fill every bracketed placeholder in `kitty-specs/<mission>/spec.md` with real content — no placeholder survives to commit.
+2. Start `kitty-specs/<mission>/spec.md` from the research spec template (`research-spec-template.md`) and fill every bracketed placeholder with real content — no placeholder survives to commit. With Spec Kitty, for example, mission creation (`spec-kitty specify --mission-type research`) has already rendered the template into `spec.md`.
 3. Write the primary research question and sub-questions, the in/out-of-scope boundaries, the research type, expected outcomes, stakeholders, and constraints.
 4. Write measurable, methodology-agnostic, verifiable success criteria (see standards above).
-5. Record any scoping decision with a visible trade-off (e.g., "why this research type over an alternative") per the `003-decision-documentation-requirement` directive.
-6. Commit `spec.md` to the mission branch, per the `029-agent-commit-signing-policy` / `033-targeted-staging-policy` directives.
+5. Record any scoping decision with a visible trade-off (e.g., "why this research type over an alternative") per `DIRECTIVE_003` - Decision Documentation Requirement.
+6. Commit `spec.md` to the mission's branch, per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 

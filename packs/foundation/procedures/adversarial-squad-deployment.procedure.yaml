@@ -17,8 +17,8 @@ steps:
 - title: Dispatch in parallel, profile-LOADED
   description: |
     Dispatch the delegates concurrently. Each delegate works from its resolved profile (initialization, boundaries, directives, and tactics) and states which it applied. Loading the profile, not merely naming a persona, is the point. Load it by the first of these routes the harness supports:
-    1. Injected (preferred). The orchestrator resolves each lens once, with overlays, `specializes_from` lineage, and `enhances`/`overrides` applied (`spec-kitty agent profile show <id>` and `spec-kitty charter context --action <action> --json`), and puts the resolved profile and the compact action context in the delegate prompt. A lens that does not resolve fails at the orchestrator, which substitutes, activates, or aborts, and names any substitution in the synthesis; a delegate is never dispatched unprofiled. The delegate needs no shell to load it.
-    2. Self-loaded. A delegate that can run processes may instead FIRST run those two commands itself.
+    1. Injected (preferred). The orchestrator resolves each lens once, with overlays, `specializes_from` lineage, and `enhances`/`overrides` applied (with Spec Kitty, for example, `spec-kitty agent profile show <id>` and `spec-kitty charter context --action <action> --json`), and puts the resolved profile and the compact action context in the delegate prompt. A lens that does not resolve fails at the orchestrator, which substitutes, activates, or aborts, and names any substitution in the synthesis; a delegate is never dispatched unprofiled. The delegate needs no shell to load it.
+    2. Self-loaded. A delegate that can run processes may instead FIRST resolve its own profile and action context the same way (with Spec Kitty, the same two commands).
     3. On-disk fallback (degraded). Only when the orchestrator cannot resolve the profile and the delegate cannot run processes may the delegate read the profile file in the installed pack that ships it (`agent_profiles/<id>.agent.yaml` in that pack). That fallback can diverge because overlays, `specializes_from` lineage, and `enhances`/`overrides` semantics are not applied; the delegate states the limitation in its verdict.
     Read-only depends on the harness. In some harnesses a read-only delegate can run no process at all (for example, a Cursor subagent in Ask mode): no `spec-kitty` CLI, no `git`, no MCP tools, and no file edits. Before dispatch, the orchestrator checks what read-only means in its harness. Where it means no shell, the orchestrator either injects the profile (route 1) and the evidence below, or launches the delegate in a mode that can run processes, with an explicit instruction not to edit, stage, or commit.
     Pre-load the evidence. The orchestrator always names the review target's ref in the delegate prompt. When a delegate cannot run `git` (or an equivalent MCP tool), the orchestrator also puts the target's diff in the prompt: the diff of the PR head or branch under review, not the working tree, which may be another checkout such as `main`. A delegate that reads the working tree in place of the target raises false findings and misses real ones, and nothing reports the error.
@@ -45,7 +45,8 @@ notes: |
   skill is a harness alias that points here for the when, who, and how.
 
   Point-cuts (all OPTIONAL and charter- or memory-activated; none change the mission
-  type or its guards): pre-spec (before /spec-kitty.specify), post-spec, post-plan,
+  type or its guards): pre-spec (before the specification is written; with Spec Kitty,
+  before /spec-kitty.specify), post-spec, post-plan,
   post-tasks, pre-merge, ad-hoc decision. post-tasks is the highest-value point-cut:
   finding decomposition gaps before implementation avoids costly mid-WP scope
   expansions.
@@ -76,6 +77,12 @@ notes: |
   - post-spec: a reviewer and an analyst — are the acceptance criteria fakeable; does the spec duplicate an existing authority?
   - post-plan: an architect, a researcher and a refactoring specialist — split-brain, foldable issues, duplication the plan missed?
   - post-tasks: a reviewer, a planner and an implementer — fakeable DoDs, undersized or unrealistic work packages?
-  - pre-merge: a reviewer and an architect — correctness and boundary/overlap on the aggregate diff?
+  - pre-merge: a reviewer and an architect — correctness and boundary/overlap on the aggregate diff; did the change make prose next to it false?
   - escalation: a debugger and a design-patterns analyst — only when a defect class has recurred or ownership keeps leaking; each runs in its squad-delegate mode.
   Typical sizes: two lenses for a small fix, three to five for a governance, contract or API change. These are examples of squad types, not requirements.
+
+  When a squad reviews a behavior change, at any point-cut, one lens asks "did this change
+  invalidate prose next to it?" and checks the docstrings and comments of the symbols the change
+  touches and the documented contracts of their callers for a version or pin that moved, an
+  exclusion or invariant the change abolished, a guarantee the code does not make, or a contract the
+  callers no longer meet.
