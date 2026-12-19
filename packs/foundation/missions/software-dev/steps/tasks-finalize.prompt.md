@@ -3,20 +3,29 @@ description: Validate dependencies, finalize WP metadata, and commit all task ar
 ---
 # /spec-kitty.tasks-finalize - Finalize Tasks
 
-**Version**: 3.2.0
-
 ## Purpose
 
-Run the finalization command to parse dependencies from `tasks.md`, validate
-them, update WP frontmatter, and commit all task artifacts to the Mission's planning branch.
-The planning branch is the Mission topic branch when the Mission was created without
-`--topology`; otherwise it is the Mission's target branch.
+Validate the task artifacts, then finalize them once: take the work packages and
+their dependencies from the authoritative WP list, write the dependencies into the
+WP frontmatter, validate each WP's `requirement_refs` frontmatter (copied from the
+WP list; the two must agree), generate `tasks.md`, compute the execution lanes and
+commit all task artifacts to the Mission's planning branch. The authoritative WP
+list is `wps.yaml` when it exists (this step's input in the split flow) and
+`tasks.md` only for a mission without `wps.yaml`. With Spec Kitty, the planning branch is the
+Mission topic branch when the Mission was created without `--topology`, otherwise
+the Mission's target branch.
+
+Roles, and any pinned profile, are assigned before this step (`tasks-packages`
+Step 4a). Finalization commits the validated artifacts as final: nothing hand-edits the finalized task metadata (dependencies, owned files, requirement refs, lanes and branch fields) after the finalize commit; a later change to it is made and finalization run again. The implement/review hand-off of a WP's `role` and `agent_profile` is the one later frontmatter edit.
+Re-finalizing has a limit once work has started: with Spec Kitty, for example, it
+is refused with `LANE_MEMBERSHIP_FROZEN` when a started WP would change lane, and
+when execution began but `lanes.json` is absent.
 
 ---
 
 ## WORKING DIRECTORY: Stay in the repository root checkout
 
-**IMPORTANT**: This step works in the repository root checkout. NO worktrees created.
+**IMPORTANT**: This step works in the repository root checkout. It creates no worktrees.
 
 ## User Input
 
@@ -28,19 +37,19 @@ $ARGUMENTS
 
 ### 1. Run Validate-Only Preflight
 
-**CRITICAL**: Run this preflight command from repo root before any mutating
-finalization:
+**CRITICAL**: Validate before anything is written or committed. With Spec Kitty,
+for example, run this preflight from the repo root:
 
 ```bash
 spec-kitty agent mission finalize-tasks --validate-only --mission <mission-slug> --json
 ```
 
-This command will:
+The preflight must:
 
-- Parse dependencies from tasks.md
-- Parse `Requirement Refs` from tasks.md
+- Read dependencies from `wps.yaml` (from `tasks.md` when there is none) and requirement refs from WP frontmatter
 - Preview WP frontmatter updates without writing files
-- Validate dependencies (check for cycles, invalid references)
+- Validate dependencies (check for cycles and invalid references). Keep the list's and each WP frontmatter's `dependencies` identical; with Spec Kitty, an explicit `wps.yaml` `dependencies` key wins and differing non-empty frontmatter is refused, while without `wps.yaml` non-empty frontmatter is primary and a mismatch with `tasks.md` goes unnoticed
+- Validate ownership (see 1b)
 - Validate requirement mapping:
   - Every WP has at least one accepted requirement reference (a declared FR, NFR, C or SC; a `<mission-slug>#<ID>` citation does not count)
   - Every ref gets one verdict: `malformed` and `unknown_spec_id` fail; `foreign_qualified` (another mission's ID) never fails; valid refs always count
@@ -53,68 +62,69 @@ do **not** run finalization. Report the blocking fields
 (`missing_requirement_refs_wps`, `unknown_requirement_refs`,
 `unmapped_functional_requirements`, and `rejected_requirement_refs` with each
 ref's reason), compare them with `parsed_spec_ids` (the IDs finalize read from
-spec.md, grouped by kind), then fix mappings with
-`spec-kitty agent tasks map-requirements --mission <mission-slug> --json` or by
-updating WP `requirement_refs`.
+spec.md, grouped by kind), then fix the mappings in the authoritative WP list and
+the WP `requirement_refs` (with Spec Kitty, for example:
+`spec-kitty agent tasks map-requirements --mission <mission-slug> --json`).
 
 ### 1b. Ownership Overlap - domain-focused / refactor missions
 
-If validate-only fails with `"error": "Ownership validation failed"` and
-`ownership_errors` listing overlapping `owned_files`:
+The ownership rule: WPs that can run in parallel (no dependency path between them)
+must not share `owned_files`; WPs linked by a dependency path may share files,
+which places them in one execution lane. If validate-only fails with
+`"error": "Ownership validation failed"` and `ownership_errors` listing
+overlapping `owned_files`, WPs that can run in parallel claim the same files.
 
-**Ownership collisions are EXPECTED for domain-focused and refactor-oriented
+**Shared files are EXPECTED for domain-focused and refactor-oriented
 missions** (cross-cutting strangler work, repo-wide migrations, boundary
 enforcement) where many work packages legitimately edit the same files. This is
 not a defect in the slicing. Handle it as follows:
 
-1. **Linearize shared surfaces (execution safety).** Work packages that touch the
-   same files MUST be made dependent/linear (via `Depends on WPxx`) so they
-   execute sequentially in one execution lane (or, for `single_branch`, in
-   the write checkout). Limited parallelism is acceptable and expected for these
-   missions - do not force artificial parallelism. Note: linearization protects
-   the checkout from concurrent edits; it does **not** by itself satisfy
-   ownership validation (see step 3).
-2. **Declare cross-cutting WPs codebase-wide (the exemption).** A WP that is
-   expected to overlap broadly should carry `scope: codebase-wide` in its
-   frontmatter; the ownership validator exempts codebase-wide WPs from overlap
-   and authoritative-surface checks. Keep the genuinely-targeted WPs (single test
-   file, single module) narrow and mutually disjoint.
-3. **`codebase-wide` is the ONLY exemption.** Two *narrow* WPs that claim the same
-   files **always** fail ownership validation - regardless of whether they sit in
-   different lanes or are linked in a dependency hierarchy. Dependency/lane
-   structure never bypasses the overlap check. If WPs legitimately share a
-   surface, mark the broadly-overlapping one `scope: codebase-wide`; otherwise
-   re-slice so the narrow WPs are disjoint.
+1. **Link WPs that share files by a dependency path.** Make them dependent/linear
+   (`dependencies`) so they execute sequentially in one execution lane (or, for
+   `single_branch`, in the write checkout). That satisfies the ownership check
+   and protects the checkout from concurrent edits. Limited parallelism is
+   acceptable and expected for these missions - do not force artificial
+   parallelism.
+2. **Declare a broadly overlapping WP codebase-wide.** For overlap between WPs
+   that have no dependency path, a WP expected to overlap broadly carries
+   `scope: codebase-wide` in its frontmatter; the ownership validator exempts it
+   from overlap and authoritative-surface checks. Keep the genuinely-targeted
+   WPs (single test file, single module) narrow.
+3. Otherwise re-slice so WPs that can run in parallel own disjoint files.
 
 Do **not** fabricate disjoint `owned_files` that misrepresent which WP edits
-which files solely to pass validation - linearize and/or declare codebase-wide
+which files solely to pass validation - link the WPs and/or declare codebase-wide
 instead.
 
 ### 2. Run Finalization Command
 
-Only after validate-only exits successfully, run the mutating finalization
-command from repo root:
+Only after validation passes, finalize: write the WP frontmatter, generate
+`tasks.md` from `wps.yaml`, compute lanes, and commit all task artifacts to the
+Mission's planning branch. With Spec Kitty, for example, from the repo root:
 
 ```bash
 spec-kitty agent mission finalize-tasks --mission <mission-slug> --json
 ```
 
-This command will update WP frontmatter, compute lanes, and commit all tasks to
-the Mission's planning branch. Without an explicit `--topology` at create, `finalize-tasks` settles the topology by
-Mission size: at most 2 WPs, or one computed execution lane, gives `single_branch` (WPs run in
-the write checkout); larger Missions get `lanes_with_coord`: the Mission topic branch becomes the coordination branch
-and one lane branch is cut from it per execution lane (plain `lanes` and `coord` only when chosen explicitly). Lane worktrees are created only after that, by
-`spec-kitty agent action implement`. When the Mission settles to `lanes_with_coord`, the
-repository root checkout moves off the topic branch, so it no longer shows the planning
-artifacts. Resolve the Mission directory with
-`spec-kitty agent context resolve --action <action> --mission <handle> --json` (its `mission_dir`),
-or the absolute paths from `spec-kitty agent mission check-prerequisites --json --paths-only --mission <handle>`,
-and read artifacts from the returned path; never assume `kitty-specs/<mission>/` under the
-repository root checkout.
+With Spec Kitty, finalization also settles the topology when none was chosen at
+create, by Mission size: at most 2 WPs, or one computed execution lane, gives
+`single_branch` (WPs run in the write checkout); larger Missions get
+`lanes_with_coord`: the Mission topic branch becomes the coordination branch and
+one lane branch is cut from it per execution lane (plain `lanes` and `coord` only
+when chosen explicitly). Lane worktrees are created only after that, by
+`spec-kitty agent action implement`.
+
+After finalization the repository root checkout may no longer show the planning
+artifacts (with Spec Kitty, it moves off the topic branch when the Mission settles
+to `lanes_with_coord`). Read them from the mission directory the executor resolves,
+never from an assumed `kitty-specs/<mission>/` under the repository root checkout.
+With Spec Kitty, for example: the `mission_dir` from
+`spec-kitty agent context resolve --action <action> --mission <handle> --json`, or the
+absolute paths from `spec-kitty agent mission check-prerequisites --json --paths-only --mission <handle>`.
 
 ### 3. Check Output
 
-The JSON output includes:
+With Spec Kitty, the JSON output includes:
 
 - `"commit_created": true/false` - whether a commit was made
 - `"commit_hash"` - the commit hash if created
@@ -130,8 +140,11 @@ The JSON output includes:
 
 **CRITICAL - Ownership warnings require action before proceeding:**
 
-If `ownership_warnings` is non-empty, or if the command emits `ERROR: Ownership`
-lines to stderr, you MUST act on each issue before starting implementation:
+Ownership errors and warnings also appear in the validate-only preflight: settle
+them there, before the finalize commit. One found later is fixed by changing the
+artifact and finalizing again, never by a hand-committed edit. If
+`ownership_warnings` is non-empty, or the command emits `ERROR: Ownership` lines to
+stderr, act on each issue before starting implementation:
 
 - **Hard error** (`ownership_literal_path_errors` present, exit 1): A
   `owned_files` entry is a literal file path that does not exist in the
@@ -144,7 +157,7 @@ lines to stderr, you MUST act on each issue before starting implementation:
 
 - **Soft warning** (`ownership_warnings` non-empty, exit 0): A `owned_files`
   glob pattern matched zero files. This may indicate in-flight work. Verify the
-  pattern is correct and adjust if needed before starting implementation.
+  pattern is correct and adjust it if needed.
 
 Example `create_intent` frontmatter for a planned-new-file entry:
 
@@ -157,12 +170,12 @@ create_intent:
 
 ### 4. Verify
 
-**IMPORTANT - DO NOT COMMIT AGAIN AFTER THIS COMMAND**:
+**IMPORTANT - DO NOT COMMIT AGAIN AFTER FINALIZATION**:
 
-- `finalize-tasks` commits the files automatically
-- If `commit_created=true`, files are ALREADY committed - do not run `git commit` again
+- Finalization commits the files itself (with Spec Kitty, `commit_created` and `commit_hash` in the JSON)
+- If a commit was created, the files are ALREADY committed - do not run `git commit` again
 - Other dirty files shown by `git status` (templates, config) are UNRELATED
-- Verify using the `commit_hash` from JSON output, not by running `git add/commit` again
+- Verify using the reported commit hash, not by running `git add/commit` again
 
 ### 5. Report
 
@@ -171,27 +184,28 @@ Provide a concise outcome summary:
 - Path to `tasks.md`
 - Work package count and per-package subtask tallies
 - Parallelization highlights
-- MVP scope recommendation (reported here only: finalization generates `tasks.md`, so this step writes no MVP Scope note; analyze reports a missing note as LOW)
+- MVP scope recommendation (reported here only: finalization generates `tasks.md`, so this step writes no MVP Scope note; analyze may flag a missing note)
 - Finalization status (dependencies parsed, X WP files updated, committed to the planning branch)
 
-**Required next step - run `/spec-kitty.analyze` before `/spec-kitty.implement`.**
-`/spec-kitty.analyze` persists an `analysis-report.md` and reviews spec/plan/tasks
-consistency; `/spec-kitty.implement` refuses to claim a work package
-(`analysis_report_required`) until that report exists - analyze is not optional, it
-is the readiness gate implement enforces. The report is current only while the
-spec, plan, tasks and charter are unchanged: editing any of them after analyze
-makes the report stale, and implement refuses again until you re-run
-`/spec-kitty.analyze`. Editing any other planning artifact the report judged (research, data-model, contracts, quickstart, decisions, occurrence_map.yaml, meta.json or a WP prompt) also invalidates its findings: re-run it.
+**Required next step: a current analysis report before implementation.** The
+analyze step reviews spec/plan/tasks consistency and records an
+`analysis-report.md` (with Spec Kitty, `/spec-kitty.analyze`, then
+`/spec-kitty.implement`); no work package is claimed for implementation until that report
+exists (with Spec Kitty, implement refuses with `analysis_report_required`) -
+analyze is not optional, it is the readiness gate implement enforces. The report is current only while the
+spec, plan, tasks and governance are unchanged: editing any of them after analyze
+makes the report stale, and implement refuses again until analyze runs again. Editing any other planning artifact the report judged (research, data-model, contracts, quickstart, decisions, occurrence_map.yaml, meta.json or a WP prompt) also invalidates its findings: re-run it.
 
 ## Output
 
 After completing this step:
 
+- `tasks.md` is generated from `wps.yaml` (when present)
 - All WP files have `dependencies` field in frontmatter
 - All WP files have `requirement_refs` field in frontmatter
 - Dependencies are validated (no cycles, no invalid references)
 - Requirement references are validated against spec.md
 - Task artifacts are committed to the planning branch
 
-**Next step**: run `/spec-kitty.analyze` - the required pre-implementation gate -
-then `/spec-kitty.implement`.
+**Next step**: the analyze step - the required pre-implementation gate - then
+implementation (with Spec Kitty, `/spec-kitty.analyze`, then `/spec-kitty.implement`).

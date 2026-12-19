@@ -2,13 +2,13 @@ id: ownership-map-leeway
 schema_version: '1.0'
 name: Ownership Map Leeway
 purpose: |
-  Give implementers rationale-backed leeway to edit files adjacent to their declared owned_files surface. The hard constraint is no-overlap between work packages — not a strict prohibition on any cross-boundary edit. Strict prohibition causes workarounds (such as TODOs, deferred fixes, or duplicated logic) that are worse than the bounded out-of-map edit they prevent.
+  Give implementers rationale-backed leeway to edit files adjacent to their declared owned_files surface. The hard constraint is no shared files between work packages that can run in parallel — not a strict prohibition on any cross-boundary edit. Strict prohibition causes workarounds (such as TODOs, deferred fixes, or duplicated logic) that are worse than the bounded out-of-map edit they prevent.
 steps:
 - title: Confirm no other WP owns the adjacent file
   description: |
     Before editing a file outside your owned_files list, check the task decomposition (wps.yaml or the tasks/ directory) to confirm no other work package declares ownership of that file. If another WP owns it, stop — coordinate or defer the edit to the owning WP.
   examples:
-  - 'Run: spec-kitty agent mission finalize-tasks --validate-only --mission <slug> --json to inspect the ownership map.'
+  - 'With Spec Kitty, for example: spec-kitty agent mission finalize-tasks --validate-only --mission <slug> --json inspects the ownership map.'
 - title: Record a one-line rationale
   description: |
     When making a small, justified out-of-map edit, record a one-line rationale — in the commit message or in the WP activity log — stating what was changed and why it could not wait for the owning WP. This makes the out-of-map edit auditable and reviewable.
@@ -16,12 +16,12 @@ steps:
   - 'Commit message: ''fix(WP05): correct import in shared helper (no WP owns this file; rationale: unblocks WP05 tests)'''
 - title: Confirm the no-overlap invariant holds after the edit
   description: |
-    After the edit, verify the ownership map is still acyclic and non-overlapping. A non-overlapping map is the real guard against parallel-WP collisions — not a strict prohibition on any edit that touches a file outside the declared list.
+    After the edit, verify the ownership map is still acyclic and that no two WPs that can run in parallel share a file (WPs linked by a dependency path may). That rule is the real guard against parallel-WP collisions — not a strict prohibition on any edit that touches a file outside the declared list.
   examples:
-  - 'Run: spec-kitty agent mission finalize-tasks --validate-only --mission <slug> --json'
+  - 'With Spec Kitty, for example: spec-kitty agent mission finalize-tasks --validate-only --mission <slug> --json'
 failure_modes:
 - Editing a file that another WP declares in its owned_files — this is the actual guard violation, not the out-of-map edit itself.
 - Making an out-of-map edit without recording a rationale, leaving reviewers unable to distinguish intentional cross-boundary work from accidental scope creep.
 - Treating strict same-files-only prohibition as the invariant and working around it with TODOs, deferred fixes, or duplicated logic instead of a bounded, justified edit.
 notes: |
-  This tactic aligns with the "no-overlap is the real guard" language in the software-dev mission's tasks-packages and tasks step prompts (mission_type:software-dev): "Agents working on a WP should prefer to stay within their owned_files list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the no-overlap rule above is the real guard against parallel-WP collisions)." This tactic references that language as its authority — it does NOT restate or supersede the no-overlap rule with a different formulation.
+  This tactic aligns with the "ownership rule is the real guard" language in the software-dev mission's tasks-packages and tasks step prompts (mission_type:software-dev): "Agents working on a WP should prefer to stay within their owned_files list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the ownership rule above, no shared files between WPs that can run in parallel, is the real guard against parallel-WP collisions)." This tactic references that language as its authority — it does NOT restate or supersede the ownership rule with a different formulation.

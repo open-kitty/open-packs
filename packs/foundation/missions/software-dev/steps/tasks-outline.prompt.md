@@ -6,11 +6,12 @@ description: Create a work package manifest
 ## Purpose
 
 Create `wps.yaml` - the structured work package manifest that defines WP metadata,
-dependencies, and file ownership. `tasks.md` is generated automatically from this
-manifest by `finalize-tasks`.
+dependencies, and file ownership. When `wps.yaml` exists it is the authoritative
+WP list, and `tasks.md` is generated from it at finalization (`tasks.md` is
+authoritative only for a mission without `wps.yaml`).
 
-> DO NOT write `tasks.md`. The system generates it from `wps.yaml`. Writing
-> `tasks.md` manually will have it overwritten by `finalize-tasks`.
+> DO NOT write `tasks.md`. Finalization generates it from `wps.yaml` and
+> overwrites a hand-written one.
 
 ## CRITICAL: THIS IS THE MOST IMPORTANT PLANNING WORK
 
@@ -27,11 +28,9 @@ break work into clear pieces, and write detailed guidance.
 
 ## WORKING DIRECTORY: Stay in the repository root checkout
 
-**IMPORTANT**: This step works in the repository root checkout. NO worktrees created.
+**IMPORTANT**: This step works in the repository root checkout. It creates no worktrees and does not `cd` anywhere.
 
-**Do NOT cd anywhere**. Stay in the repository root checkout.
-
-**In repos with multiple missions, pass `--mission <handle>` to every command that accepts `--mission`.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
+**Name the mission explicitly in repos with more than one.** With Spec Kitty, pass `--mission <handle>` to every command that accepts it; the `<handle>` can be the `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle is refused with `MISSION_AMBIGUOUS_SELECTOR` - there is no silent fallback.
 
 ## User Input
 
@@ -43,23 +42,24 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Context Resolution
 
-Before proceeding, resolve canonical command context:
+Before proceeding, obtain the mission context from the executor and treat it as
+canonical for the mission slug, the absolute mission directory, the target branch
+and the available design documents. Do not probe git branch state yourself. With
+Spec Kitty, for example:
 
 ```bash
 spec-kitty agent context resolve --action tasks_outline --mission <mission-slug> --json
 ```
 
-Treat that JSON as canonical for mission slug, mission directory, and target branch.
-Do not probe git branch state manually inside the prompt.
+and then the exact `check_prerequisites` command it returns.
 
 ## Steps
 
 ### 1. Setup
 
-Run the exact `check_prerequisites` command returned by the resolver. Capture
-`mission_dir` plus `available_docs`. All paths must be absolute.
+Capture `mission_dir` plus `available_docs` from the mission context. All paths must be absolute.
 
-**CRITICAL**: The command returns JSON with `mission_dir` as an ABSOLUTE path. **YOU MUST USE THIS PATH** for ALL subsequent file operations.
+**CRITICAL**: **USE THE ABSOLUTE `mission_dir`** for ALL subsequent file operations.
 
 ### 2. Load Design Documents
 
@@ -103,16 +103,14 @@ addresses by populating `plan_concern_refs` in `wps.yaml`.
 - If the WP is cross-cutting infrastructure with no specific concern (e.g. a test
   harness setup WP), set `cross_cutting: true` and leave `plan_concern_refs` empty.
 
-A WP missing both `plan_concern_refs` and `cross_cutting: true` will trigger a
-warning from `finalize-tasks`. Every WP should cite at least one IC-## ref or
+A WP missing both `plan_concern_refs` and `cross_cutting: true` draws a
+warning at finalization. Every WP should cite at least one IC-## ref or
 declare itself cross-cutting.
 
 ### 5. Write `wps.yaml`
 
 Write to `mission_dir/wps.yaml` following the schema below. This is the **single
 authoritative source** for WP metadata in the planning pipeline.
-
-**Do NOT write `tasks.md` - it is generated automatically by `finalize-tasks` from `wps.yaml`.**
 
 **Schema**:
 
@@ -172,7 +170,7 @@ work_packages:
 - `id`: Work package identifier (`WP01`, `WP02`, ...)
 - `title`: Short human-readable name
 - `dependencies`: List of WP IDs this WP depends on. `[]` = explicitly no deps (authoritative); if the key is **absent**, `tasks-packages` may fill it based on analysis.
-- `owned_files`: Glob patterns for files this WP touches - no two WPs may overlap. A `code_change` WP must NOT list any `kitty-specs/` path here (see the staged ownership rule below).
+- `owned_files`: Glob patterns for files this WP touches. WPs that can run in parallel (no dependency path between them) must not share files; WPs linked by a dependency path may, which places them in one execution lane. A `code_change` WP must NOT list any `kitty-specs/` path here (see the staged ownership rule below).
 - `requirement_refs`: Requirement IDs declared in `spec.md` (kinds FR/NFR/C/SC, digits, an optional single lowercase letter suffix) addressed by this WP. Success criteria are tracked, not gating. A `<mission-slug>#<ID>` citation of another mission's ID is kept and reported as `foreign_qualified`, but never counts as this mission's coverage. Items are kept exactly as written.
 - `plan_concern_refs`: Implementation concern IDs from `plan.md` (IC-##) addressed by this WP. Use `cross_cutting: true` instead if the WP is shared infrastructure with no specific concern.
 - `cross_cutting`: Set to `true` for infrastructure WPs that span all concerns and have no specific IC-## ref.
@@ -182,8 +180,8 @@ work_packages:
 **IMPORTANT**: Leave `prompt_file` as `null` or omit it - `tasks-packages` fills this field.
 
 **Staged ownership rule**:
-- A `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` - `finalize-tasks --validate-only` rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`.
-- The only exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/`. A planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
+- A `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`).
+- The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/`. A planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
 - Per-WP design notes, plan-marker edits, and other `kitty-specs/` deliverables belong in their own separate confined `planning_artifact` WP. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
 
 ### 6. Analyze Dependencies
@@ -191,8 +189,8 @@ work_packages:
 Analyze the spec and plan for dependency relationships. Express them in `wps.yaml`
 `dependencies` fields.
 
-**Do NOT include a Dependency Graph section in prose - it is not needed and cannot
-be parsed by `finalize-tasks`.**
+**Do NOT include a Dependency Graph section in prose - finalization reads
+dependencies only from `wps.yaml`.**
 
 Rules:
 - A WP with no predecessors: `dependencies: []`
@@ -203,10 +201,11 @@ Rules:
 
 ### 7. Validate the outline
 
-Run `spec-kitty agent mission finalize-tasks --validate-only --mission <mission-slug> --json`.
-With no WP prompt files yet, this checks requirement refs and dependencies from
-`wps.yaml` and reports `validation_stage: tasks-outline`. Full WP prompt,
-ownership, and lane validation runs after `tasks-packages`.
+Check the outline before moving on: requirement refs name IDs declared in
+`spec.md`, and dependencies name existing WPs and form no cycle. Full WP prompt,
+ownership, and lane validation runs after `tasks-packages`. With Spec Kitty, for
+example, `spec-kitty agent mission finalize-tasks --validate-only --mission <mission-slug> --json`
+checks `wps.yaml` while no WP prompt files exist and reports `validation_stage: tasks-outline`.
 
 ## Output
 
@@ -216,7 +215,7 @@ After completing this step:
 - `prompt_file` fields are absent or `null` (filled by `tasks-packages`)
 - No WP prompt files have been created yet
 
-**Next step**: run `/spec-kitty.tasks-packages` to materialize the WP prompt files. These tasks sub-steps are stages of the top-level `tasks` action, not separate steps that `spec-kitty next` issues.
+**Next step**: `tasks-packages` (`/spec-kitty.tasks-packages`) materializes the WP prompt files. These tasks sub-steps are stages of the top-level `tasks` action, not separate steps that `spec-kitty next` issues.
 
 ## Work Package Sizing Guidelines
 

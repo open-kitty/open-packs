@@ -26,26 +26,13 @@ description: Translate implementation concerns into work packages
 
 ## WORKING DIRECTORY: Stay in the repository root checkout
 
-**IMPORTANT**: Tasks works in the repository root checkout. NO worktrees created.
+**IMPORTANT**: Tasks works in the repository root checkout (the same checkout as plan). It creates no worktrees and does not `cd` anywhere.
 
-```bash
-# Run from project root (same directory as /spec-kitty.plan):
-# You should already be here if you just ran /spec-kitty.plan
+It writes the task artifacts under the mission directory (`kitty-specs/<mission_slug>/tasks.md` and the flat `kitty-specs/<mission_slug>/tasks/WP*.md` files; an `NNN-` prefix in directory listings is display-only metadata), and finalization commits them once to the Mission's planning branch (with Spec Kitty: the Mission topic branch when the Mission was created without `--topology`, else the target branch).
 
-# Creates:
-# - kitty-specs/<mission_slug>/tasks/WP01-*.md -> In repository root checkout
-# - kitty-specs/<mission_slug>/tasks/WP02-*.md -> In repository root checkout
-#   (the NNN- prefix in directory listings is display-only metadata)
-# - Commits ALL to the Mission's planning branch (the Mission topic branch when the
-#   Mission was created without --topology, else the target branch)
-# - NO worktrees created
-```
+**Workspaces come later**: implementation workspaces are allocated after finalization, from the execution lanes finalization computes, and the analyze readiness gate runs before any WP is implemented. Never build a `.worktrees/` path yourself. With Spec Kitty, for example: `spec-kitty next --agent <agent> --mission <handle>` issues the analyze step first, then `spec-kitty agent action implement WP## --agent <name>` per WP; `finalize-tasks` settles the topology by Mission size when none was chosen at create (at most 2 WPs, or one computed execution lane, gives `single_branch` in the write checkout; larger Missions get `lanes_with_coord`, one lane branch per execution lane cut from the Mission topic branch), and lane worktrees are created by `spec-kitty agent action implement`.
 
-**Do NOT cd anywhere**. Stay in the repository root checkout.
-
-**Worktrees created later**: After tasks are finalized, `spec-kitty next --agent <agent> --mission <handle>` issues the analyze step first (the required `/spec-kitty.analyze` gate), then hands out `spec-kitty agent action implement WP## --agent <name>` for each WP. `finalize_tasks` computes the execution lanes. Without an explicit `--topology` at create, `finalize-tasks` settles the topology by Mission size: at most 2 WPs, or one computed execution lane, gives `single_branch` (WPs run in the write checkout); larger Missions get `lanes_with_coord`: the Mission topic branch becomes the coordination branch and one lane branch is cut from it per execution lane (plain `lanes` and `coord` only when chosen explicitly). Lane worktrees are created only after that, by `spec-kitty agent action implement`. Never build a `.worktrees/` path yourself.
-
-**In repos with multiple missions, pass `--mission <handle>` to every command that accepts `--mission`.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
+**Name the mission explicitly in repos with more than one.** With Spec Kitty, pass `--mission <handle>` to every command that accepts it; the `<handle>` can be the `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle is refused with `MISSION_AMBIGUOUS_SELECTOR` - there is no silent fallback.
 
 ## User Input
 
@@ -55,43 +42,23 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
-## Context Resolution (0.11.0+)
+## Context Resolution
 
-Before proceeding, resolve canonical command context:
+Before proceeding, obtain the mission context from the executor and treat it as canonical: the mission slug and absolute mission directory, the current, target, planning-base and merge-target branches, whether the checkout is on the planning branch, and the available design documents. Do not rediscover it by probing git or the filesystem yourself. With Spec Kitty, for example:
 
 ```bash
 spec-kitty agent context resolve --action tasks --mission <mission-slug> --json
 ```
 
-Treat the resolver JSON as canonical for:
-- `mission_slug`
-- `mission_dir`
-- `current_branch`
-- `target_branch`
-- `planning_base_branch`
-- `merge_target_branch`
-- `branch_matches_target`
-- exact follow-up commands (`check_prerequisites`, `finalize_tasks`)
-
-Prompts do not rediscover mission context. Commands do.
+and then the exact `check_prerequisites` command it returns (its JSON carries `mission_dir`, `artifact_files` / `artifact_dirs`, `available_docs`, the branch fields, `branch_matches_target` and `runtime_vars.now_utc_iso` for deterministic timestamp fields).
 
 ## Outline
 
-1. **Setup**: Run the exact `check_prerequisites` command returned by the resolver and capture:
-   - `mission_dir`
-   - `artifact_files` / `artifact_dirs` (if present)
-   - `available_docs`
-   - `current_branch`
-   - `target_branch` / `base_branch`
-   - `planning_base_branch` / `merge_target_branch`
-   - `branch_matches_target`
-   All paths must be absolute.
+1. **Setup**: Capture the mission context above. All paths must be absolute.
 
-   If `branch_matches_target` is false, stop and tell the user the checkout is on the wrong planning branch instead of probing git manually in the prompt.
+   If the checkout is not on the planning branch (with Spec Kitty: `branch_matches_target` is false), stop and tell the user the checkout is on the wrong planning branch instead of probing git manually.
 
-   **CRITICAL**: The command returns JSON with `mission_dir` as an ABSOLUTE path. It also returns `runtime_vars.now_utc_iso` (`NOW_UTC_ISO`) for deterministic timestamp fields.
-
-   **YOU MUST USE THIS PATH** for ALL subsequent file operations. Example:
+   **CRITICAL**: **USE THE ABSOLUTE `mission_dir`** for ALL subsequent file operations. Example:
    ```
    mission_dir = "/path/to/project/kitty-specs/a-simple-hello-01KQ7X2M"
    tasks.md location: mission_dir + "/tasks.md"
@@ -104,12 +71,12 @@ Prompts do not rediscover mission context. Commands do.
    - `mission_dir/tasks/planned/WP01-slug.md` (WRONG - no subdirectories!)
    - `WP01-slug.md` (wrong directory)
 
-3. **Load design documents** from `mission_dir` (only those present):
+2. **Load design documents** from `mission_dir` (only those present):
    - **Required**: plan.md (tech architecture, stack), spec.md (user stories & priorities)
    - **Optional**: data-model.md (entities), contracts/ (API schemas), research.md (decisions), quickstart.md (validation scenarios)
    - Scale your effort to the mission: simple UI tweaks deserve lighter coverage, multi-system releases require deeper decomposition.
 
-4. **Derive fine-grained subtasks** (IDs `T001`, `T002`, ...):
+3. **Derive fine-grained subtasks** (IDs `T001`, `T002`, ...):
    - Parse plan/spec to enumerate concrete implementation steps, the test or run-evidence subtask each spec requirement's Delivery label calls for (DIRECTIVE_034), plus any further tests the spec or user asks for, migrations, and operational work.
    - Capture prerequisites, dependencies, and parallelizability markers (`[P]` means safe to parallelize per file/concern).
    - Maintain the subtask list internally; it feeds the work-package roll-up and the prompts.
@@ -126,19 +93,17 @@ Prompts do not rediscover mission context. Commands do.
    T002 Another task (WP01)
    ```
 
-   Record completion with `spec-kitty agent tasks mark-status T001 T002 --status done`
-   (single or batch). `mark-status` writes the completion into the event log; it does
-   **not** flip a markdown checkbox. Do **not** use pipe-table format for tracking rows
-   in work-package sections.
+   Completion is recorded in the status event log keyed by the `Txxx` id, never by
+   editing a markdown row (with Spec Kitty, for example:
+   `spec-kitty agent tasks mark-status T001 T002 --status done`, single or batch).
+   Do **not** use pipe-table format for tracking rows in work-package sections.
 
    **Important distinction - Subtask Index vs. reference rows**:
    The top-level **Subtask Index** pipe-table (e.g. `| T001 | desc | WP | Parallel |`) is
    a **reference table** only - it is not a tracking surface. The `[P]` marker in its
-   "Parallel" column indicates parallelism, not task status. `mark-status` records
-   completion in the reduced event-log snapshot keyed by the `Txxx` id, never by
-   editing a markdown row.
+   "Parallel" column indicates parallelism, not task status.
 
-5. **Roll subtasks into work packages** (IDs `WP01`, `WP02`, ...):
+4. **Roll subtasks into work packages** (IDs `WP01`, `WP02`, ...):
 
    **IDEAL WORK PACKAGE SIZE** (most important guideline):
    - **Target: 3-7 subtasks per WP** (results in 200-500 line prompts)
@@ -163,99 +128,76 @@ Prompts do not rediscover mission context. Commands do.
    - Name with succinct goal (e.g., "User Story 1 - Real-time chat happy path")
    - Record metadata: priority, success criteria, risks, dependencies, included subtasks
 
-6. **Write `tasks.md`** following the canonical tasks template structure (`tasks-template.md`, resolved through the command's template resolver - write the content directly, do not emit instructions to read a template file):
-   - **Location**: Write to `mission_dir/tasks.md` (use the absolute mission_dir path from step 1)
+5. **Write the authoritative WP list.** One file is authoritative for the work-package list and its dependencies: `mission_dir/wps.yaml` when it exists (the tasks-outline flow), otherwise `tasks.md`. Each WP's requirement refs are copied into its `requirement_refs` frontmatter; finalization validates that frontmatter copy, so the list and the frontmatter must agree. When `wps.yaml` exists, `tasks.md` is generated from it at finalization: edit `wps.yaml`, never hand-write `tasks.md`. Otherwise write `tasks.md` here, following the canonical tasks template structure (`tasks-template.md`, resolved through the step's template resolution - write the content directly, do not emit instructions to read a template file):
+   - **Location**: `mission_dir/tasks.md` (use the absolute mission_dir path from step 1)
    - Populate the Work Package sections (setup, foundational, per-story, polish) with the `WPxx` entries
    - Under each work package include:
      - Summary (goal, priority, independent test)
-     - Included subtasks (reference list of `Txxx` ids, tracked via `mark-status`)
+     - Included subtasks (reference list of `Txxx` ids; completion is recorded in the event log)
      - Implementation sketch (high-level sequence)
      - Parallel opportunities, dependencies, and risks
-   - Keep the reference-list style; implementers record progress with `spec-kitty agent tasks mark-status`, not by ticking boxes
+   - Keep the reference-list style; implementers record progress in the event log, not by ticking boxes
 
-7. **Generate prompt files (one per work package)**:
-   - **CRITICAL PATH RULE**: All work package files MUST be created in a FLAT `mission_dir/tasks/` directory, NOT in subdirectories!
-   - Correct structure: `mission_dir/tasks/WPxx-slug.md` (flat, no subdirectories)
-   - WRONG (do not create): `mission_dir/tasks/planned/`, `mission_dir/tasks/doing/`, or ANY status subdirectories
-   - WRONG (do not create): `/tasks/`, `tasks/`, or any path not under mission_dir
-   - Use `artifact_dirs.tasks_dir` when available.
-   - Do **not** shell out with `mkdir -p`; `create` already creates `tasks/` in normal flow.
-   - If `tasks/` is missing unexpectedly, report the mismatch instead of improvising shell directory setup.
+6. **Generate prompt files (one per work package)**:
+   - **Directory contract**: every work package file lives directly in a FLAT `mission_dir/tasks/` directory as `mission_dir/tasks/WPxx-slug.md`. Never create phase or status subdirectories (`tasks/planned/`, `tasks/doing/`, ...) and never write outside `mission_dir/tasks/`.
+   - Use `artifact_dirs.tasks_dir` when the context provides it. `tasks/` already exists from mission creation; if it is missing, report the mismatch instead of improvising shell directory setup.
    - For each work package:
-     - Derive a kebab-case slug from the title; filename: `WPxx-slug.md`
-     - Full path example: `mission_dir/tasks/WP01-create-html-page.md` (use ABSOLUTE path from mission_dir variable)
-     - Follow the canonical WP prompt template structure (`task-prompt-template.md`, resolved through the command's template resolver - write the content directly, do not emit instructions to read a template file) to capture:
-     - Frontmatter with `work_package_id`, `subtasks` array, `dependencies`, `planning_base_branch`, `merge_target_branch`, `branch_strategy`, `owned_files`, `authoritative_surface`, `execution_mode`, `role`, `agent_profile` (optional override, normally empty), `agent`, `model` (optional), and history entry
-       - **`## Do This First: Load Agent Profile`** - REQUIRED, must be the first body section (before Objective). Instructs the implementing agent to load the assigned profile via the `/spk-charter-profile-load` skill before reading anything else. See `task-prompt-template.md` for the exact block.
-       - Objective, context, detailed guidance per subtask
-       - A Branch Strategy section that repeats the planning branch, final merge target, and explains that lane worktrees are allocated per execution lane by `spec-kitty agent action implement` (none for `single_branch`)
-       - Test strategy (only if requested)
-       - Definition of Done, risks, reviewer guidance
-     - Update `tasks.md` to reference the prompt filename
+     - Derive a kebab-case slug from the title; filename: `WPxx-slug.md` (for example `mission_dir/tasks/WP01-create-html-page.md`, absolute)
+     - Write the file in the structure of the canonical WP prompt template (`task-prompt-template.md`, resolved through the step's template resolution - write the content directly, do not emit instructions to read a template file). Use **every** frontmatter key and body section the template defines, in its order and with its key names, filled with this WP's values; do not restate a subset or rename keys. `## Do This First: Load Agent Profile` stays the first body section. Do not copy an existing mission's WP file as the model: older files have drifted from the template.
+     - Reference the prompt filename from the authoritative WP list (`prompt_file` in `wps.yaml`, or the WP's section in `tasks.md`)
    - **TARGET PROMPT SIZE**: 200-500 lines per WP (results from 3-7 subtasks)
    - **MAXIMUM PROMPT SIZE**: 700 lines per WP (10 subtasks max)
    - **If prompts are >700 lines**: Split the WP - it's too large
 
-   **IMPORTANT**: All WP files live in flat `tasks/` directory.
-
-   **OWNERSHIP METADATA (required by finalize-tasks)**:
-   Each WP MUST declare these fields in frontmatter. If omitted, the finalizer infers them (often incorrectly, causing validation failures):
+   **OWNERSHIP METADATA (required for finalization)**:
+   Each WP declares these frontmatter fields (the template carries them). If omitted, finalization infers them, often incorrectly, causing validation failures:
    - `execution_mode`: Either `"code_change"` (source code) or `"planning_artifact"` (deliverables confined to planning surfaces - every `owned_files` entry under `kitty-specs/` or `docs/`)
    - `owned_files`: List of glob patterns for files this WP touches. Example: `["src/myapp/auth/**", "tests/myapp/test_auth.py"]`. A `code_change` WP must never list a `kitty-specs/` path here (see Ownership rules below).
    - `authoritative_surface`: Path prefix that must be a prefix of at least one owned_files entry. Example: `"src/myapp/auth/"`
-   - `create_intent`: List of repo-root-relative literal paths this WP will create. Use this when an `owned_files` entry names a planned-new file that does not exist yet, so finalize-tasks treats the zero-match as an intentional planned-new-file instead of a validation failure. Example: `["tests/myapp/test_new_auth.py"]`. Keep a single `create_intent` key; if a stub `create_intent: []` already exists, replace it instead of adding a duplicate block.
+   - `create_intent`: List of repo-root-relative literal paths this WP will create. Use this when an `owned_files` entry names a planned-new file that does not exist yet, so finalization treats the zero-match as an intentional planned-new-file instead of a validation failure. Example: `["tests/myapp/test_new_auth.py"]`. Keep a single `create_intent` key; if a stub `create_intent: []` already exists, replace it instead of adding a duplicate block.
 
    **Ownership rules**:
-   - No two WPs may have overlapping `owned_files`.
+   - WPs that can run in parallel (no dependency path between them) must not share `owned_files`. WPs linked by a dependency path may share files, which places them in one execution lane; give coupled files to dependency-ordered WPs honestly rather than splitting them artificially. Mark a WP `scope: codebase-wide` only for broad overlap with WPs it has no dependency path to.
    - Use specific paths, not broad globs like `src/**`.
-   - **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` - `finalize-tasks --validate-only` rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`. The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/` - a planning WP that also owns a `src/`/`tests/` (or any other non-planning) path is not exempt and is rejected the same way.
+   - **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`). The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/` - a planning WP that also owns a `src/`/`tests/` (or any other non-planning) path is not exempt and is rejected the same way.
    - **Where per-WP design notes go**: design notes, plan-marker edits, and other `kitty-specs/` deliverables a work package must produce belong in their own confined `planning_artifact` WP (all `owned_files` under `kitty-specs/`/`docs/`) - never inside a code WP's `owned_files`. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
-   - Agents working on a WP should prefer to stay within their `owned_files` list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the no-overlap rule above is the real guard against parallel-WP collisions).
-   - Run `spec-kitty agent mission finalize-tasks --validate-only --mission <mission-slug> --json` to check ownership before committing.
+   - Agents working on a WP should prefer to stay within their `owned_files` list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the ownership rule above, no shared files between WPs that can run in parallel, is the real guard against parallel-WP collisions).
 
-8. **Finalize tasks with dependency parsing and commit**:
-   After generating all WP prompt files, run validate-only first to prove the
-   finalization requirements are met:
-   - Parse dependencies from tasks.md
-   - Preview WP frontmatter updates without writing files
-   - Validate dependencies (check for cycles, invalid references)
-   - Validate requirement coverage before any commit
+   **Roles before finalization**: assign each WP its `role` (and an `agent_profile` only when the operator pins one), `agent` and `model` now, while writing the files. Finalization commits the validated artifacts as final: nothing hand-edits the finalized task metadata (dependencies, owned files, requirement refs, lanes and branch fields) after the finalize commit; a later change to it is made and finalization run again. The implement/review hand-off of a WP's `role` and `agent_profile` is the one later frontmatter edit.
 
-   **CRITICAL**: Run this preflight command from repo root:
+7. **Validate, then finalize and commit once**:
+   After generating all WP prompt files, validate before anything is written or committed:
+   - Dependencies, taken from the authoritative WP list (`wps.yaml` when present, otherwise `tasks.md`), are identical to each WP's frontmatter `dependencies` and form no cycle or reference to an unknown WP
+   - Ownership follows the rules above
+   - Every WP maps to a declared requirement and every functional requirement is covered
+
+   With Spec Kitty, for example, run this preflight from the repo root (it previews the WP frontmatter updates without writing files):
    ```bash
    spec-kitty agent mission finalize-tasks --validate-only --mission <mission-slug> --json
    ```
 
-   If the JSON output contains `"error": "Requirement mapping validation failed"`,
-   do **not** run the mutating finalization command. Report
-   `missing_requirement_refs_wps`, `unknown_requirement_refs`,
+   If it reports `"error": "Requirement mapping validation failed"`, do **not**
+   finalize. Report `missing_requirement_refs_wps`, `unknown_requirement_refs`,
    `unmapped_functional_requirements`, and `rejected_requirement_refs` (each
-   ref's reason), checked against `parsed_spec_ids`, then fix mappings with
-   `spec-kitty agent tasks map-requirements --mission <mission-slug> --json` or
-   by updating WP `requirement_refs`.
+   ref's reason), checked against `parsed_spec_ids`, then fix the mappings (see
+   Requirement Reference Mapping below) or the WP `requirement_refs`.
 
-   Only after validate-only exits successfully, run the mutating command from
-   repo root:
+   Only after validation passes, finalize. Finalization writes dependencies and
+   branch metadata into every WP, validates and normalizes requirement refs,
+   computes the execution lanes (so each WP's workspace and branch can be
+   resolved), and commits the task artifacts to the Mission's planning branch.
+   Without it, implementation cannot start. With Spec Kitty, for example:
    ```bash
    spec-kitty agent mission finalize-tasks --mission <mission-slug> --json
    ```
 
-   This step is MANDATORY. Without it:
-   - Dependencies won't be in frontmatter
-   - Branching-strategy metadata won't be normalized into every WP prompt
-   - `lanes.json` won't be available to resolve the real workspace path/branch for each WP
-   - Requirement refs won't be validated/normalized
-   - Agents won't know which lane a WP belongs to or which workspace to enter
-   - Tasks won't be committed to the Mission's planning branch
-
-   **IMPORTANT - DO NOT COMMIT AGAIN AFTER THIS COMMAND**:
-   - finalize-tasks COMMITS the files automatically
-   - JSON output includes "commit_created": true/false and "commit_hash"
-   - If commit_created=true, files are ALREADY committed - do not run git commit again
+   **IMPORTANT - DO NOT COMMIT AGAIN AFTER FINALIZATION**:
+   - Finalization commits the files itself (with Spec Kitty, the JSON reports `"commit_created"` and `"commit_hash"`)
+   - If a commit was created, the files are ALREADY committed - do not run git commit again
    - Other dirty files shown by 'git status' (templates, config) are UNRELATED
-   - Verify using the commit_hash from JSON output, not by running git add/commit again
+   - Verify using the reported commit hash, not by running git add/commit again
 
-9. **Report**: Provide a concise outcome summary:
+8. **Report**: Provide a concise outcome summary:
    - Path to `tasks.md`
    - Work package count and per-package subtask tallies
    - **Average prompt size** (estimate lines per WP)
@@ -263,7 +205,7 @@ Prompts do not rediscover mission context. Commands do.
    - Parallelization highlights
    - MVP scope recommendation, recorded in tasks.md's MVP Scope note (analyze reads it)
    - Prompt generation stats (files written, directory structure, any skipped items with rationale)
-   - Finalization status (dependencies parsed, X WP files updated, committed to target branch)
+   - Finalization status (dependencies parsed, X WP files updated, committed to the planning branch)
    - Next required step: `/spec-kitty.analyze` - the readiness gate that must run before `/spec-kitty.implement`
    - **Implementation handoff offer** (see the Implementation Handoff section below)
 
@@ -271,61 +213,38 @@ Context for work-package planning: (refer to the User Input section above)
 
 The combination of `tasks.md` and the bundled prompt files must enable a new engineer to pick up any work package and deliver it end-to-end without further specification spelunking.
 
-## Dependency Detection (0.11.0+)
+## Dependency Detection
 
-**Parse dependencies from tasks.md structure**:
-
-The LLM should analyze tasks.md for dependency relationships:
+**Decide each WP's dependencies** from the spec, the plan and the breakdown:
 - Explicit phrases: "Depends on WP##", "Dependencies: WP##"
 - Phase grouping: Phase 2 WPs typically depend on Phase 1
 - Default to empty if unclear
 
-**Generate dependencies in WP frontmatter**:
-
-Each WP prompt file MUST include a `dependencies` field:
+Record them in the authoritative WP list (`wps.yaml` `dependencies` when present, otherwise the WP's Dependencies in `tasks.md`) and in each WP prompt's frontmatter `dependencies` field, and keep the two identical. With Spec Kitty, for example: an explicit `wps.yaml` `dependencies` key wins and non-empty frontmatter that differs from it is refused; without `wps.yaml`, non-empty frontmatter is primary and `tasks.md` is only a fallback, so a mismatch goes unnoticed there:
 ```yaml
 ---
 work_package_id: "WP02"
 title: "Build API"
-dependencies: ["WP01"]  # Generated from tasks.md
+dependencies: ["WP01"]
 subtasks: ["T001", "T002"]
 ---
 ```
 
-**Include the implementation command** in each WP prompt:
-
-```bash
-spec-kitty agent action implement <WP-id> --agent <name> --mission <mission-slug>
-```
-
-The command is the same whether or not the WP has dependencies - agents never
-choose a base branch manually (`finalize-tasks` computes lanes from the declared
-dependencies). Dependencies are a *claim gate*, not a different command: a WP
-whose `dependencies` are not all `approved` or `done` refuses to be claimed, so
-record the dependencies accurately in frontmatter rather than hand-picking a base.
+Agents never choose a base branch for a WP: finalization computes the lanes from the declared dependencies, and every WP is started the same way whether or not it has dependencies (the template's Branch Strategy section carries the start command). Dependencies are a *claim gate*: a WP whose `dependencies` are not all `approved` or `done` refuses to be claimed, so record them accurately rather than hand-picking a base.
 
 ## Requirement Reference Mapping (MANDATORY)
 
-After creating all WP sections and prompt files, register requirement mappings using the CLI.
-The CLI validates each ref against the requirement-ID grammar (FR, NFR, C or SC, digits, an optional lowercase letter suffix) and the IDs spec.md declares, and writes `requirement_refs` directly into each
-WP file's YAML frontmatter - no sidecar files needed.
+After creating all WP sections and prompt files, every WP maps to at least one requirement ID declared in spec.md, and every functional requirement is mapped to a WP. Refs follow the requirement-ID grammar (FR, NFR, C or SC, digits, an optional lowercase letter suffix) and live in each WP's `requirement_refs` frontmatter - no sidecar files. Cite another mission's ID as `<mission-slug>#<ID>`; it never blocks and never counts as coverage.
 
-**Batch mode (recommended)** - register all WP mappings at once:
+With Spec Kitty, for example, register the mappings in one batch (or per WP with `--wp WP01 --refs FR-001,FR-002`):
 ```bash
 spec-kitty agent tasks map-requirements --batch '{"WP01":["FR-001","FR-002"],"WP02":["FR-003","FR-004"]}' --mission <mission-slug> --json
 ```
 
-**Individual mode** - register one WP at a time:
-```bash
-spec-kitty agent tasks map-requirements --wp WP01 --refs FR-001,FR-002 --mission <mission-slug> --json
-```
-
-The response includes a coverage summary showing which FRs are still unmapped. Keep calling
-until `unmapped_functional` is empty. Default mode is append-only: existing items stay exactly
+The response includes a coverage summary; keep mapping until `unmapped_functional` is empty. Default mode is append-only: existing items stay exactly
 as written and in order, and new refs are appended in canonical form (kind uppercase, suffix
 lowercase). A refusal lists `parsed_spec_ids` and gives each rejected ref one reason
-(`malformed`, `unknown_spec_id` or `foreign_qualified`). Cite another mission's ID as
-`<mission-slug>#<ID>`; it never blocks and never counts as coverage. Use `--replace` to
+(`malformed`, `unknown_spec_id` or `foreign_qualified`). Use `--replace` to
 overwrite a WP's refs (e.g., to correct a bad mapping).
 
 ## Issue-Matrix Approval Heads-Up (non-gating)
@@ -361,7 +280,7 @@ Take each requirement's Delivery label from spec.md: a `[build]` or `[ratchet]` 
 
 3. **Prioritisation & dependencies**:
    - Sequence work packages: setup -> foundational -> story phases (priority order) -> polish.
-   - Call out inter-package dependencies explicitly in both `tasks.md` and the prompts.
+   - Call out inter-package dependencies explicitly in both the authoritative WP list and the prompts.
    - Front-load infrastructure/foundation WPs (enable parallelization)
 
 4. **Prompt composition**:
@@ -377,19 +296,19 @@ Take each requirement's Delivery label from spec.md: a `[build]` or `[ratchet]` 
    - If most WPs <200 lines: Consider merging related ones
    - Aim for consistency: Most WPs should be similar size (within 200-line range)
    - **Think like an implementer**: Can I complete this WP in one focused session? If not, it's too big.
+   - **Validate instructions by reading, not by building**: check the instructions you write by reading the code they touch and, where useful, running the existing tests. Do not prototype, simulate or dry-run the change itself (not in the repository, not in a scratch copy). That work happens in the implement step, and doing it here implements everything twice.
 
 6. **Think like a reviewer**: Any vague requirement should be tightened until a reviewer can objectively mark it done or not done.
 
 ## Implementation Handoff
 
-### Step 10: Implementation Handoff Offer
+### Step 9: Implementation Handoff Offer
 
-After reporting, ask the user directly:
+After reporting, ask the user directly whether to implement and review every WP until completion now: dispatch implementing and reviewing agents per WP, handle rejection cycles, and consolidate the Mission when every WP is approved. With Spec Kitty, for example, offer it as:
 
 > **Should I use the `/spec-kitty-implement-review` skill to fully implement all WPs until completion?**
-> This will dispatch implementing and reviewing agents for every WP, handle rejection cycles, and consolidate the Mission when every WP is approved.
 >
-> **Required pre-implementation gate:** `/spec-kitty.analyze` must run before any WP implementation. It persists an `analysis-report.md` and reviews spec/plan/task consistency; the implement gate refuses to start (`analysis_report_required`) until that report exists. This is not optional - it is the readiness gate `/spec-kitty.implement` enforces.
+> **Required pre-implementation gate:** `/spec-kitty.analyze` must run before any WP implementation. It persists an `analysis-report.md` and reviews spec/plan/task consistency; implementation does not start until that report exists (with Spec Kitty, the implement gate refuses with `analysis_report_required`). This is not optional.
 
 **Staleness rule:** the analysis report is current only while the spec, plan,
 tasks and charter are unchanged. Editing any of the spec, plan, tasks or charter
@@ -397,10 +316,10 @@ after `/spec-kitty.analyze` makes the report stale, and `/spec-kitty.implement`
 refuses again until you re-run `/spec-kitty.analyze`. Run analyze last, after the
 planning artifacts have settled. Editing any other planning artifact the report judged (research, data-model, contracts, quickstart, decisions, occurrence_map.yaml, meta.json or a WP prompt) also invalidates its findings: re-run it.
 
-- If the user says **yes**: first ensure `/spec-kitty.analyze` has been run for this mission (run it now if `analysis-report.md` is missing - implementation cannot claim a WP without it), then invoke the `spec-kitty-implement-review` skill with the mission slug. The user may also specify which agents to use for implementation and review (e.g., "yes, use sonnet for implementing and opus for reviewing").
+- If the user says **yes**: first ensure `/spec-kitty.analyze` has been run for this mission (run it now if `analysis-report.md` is missing - implementation cannot claim a WP without it), then start implementation and review for the mission (with Spec Kitty, for example: the `spec-kitty-implement-review` skill with the mission slug). The user may also specify which agents to use for implementation and review (e.g., "yes, use sonnet for implementing and opus for reviewing").
 - If the user says **no** or wants to do it manually: end here and let them run `/spec-kitty.implement` at their own pace - reminding them that `/spec-kitty.analyze` is a required prerequisite the implement gate enforces.
 - If the user wants to review consistency findings first: run `/spec-kitty.analyze --mission <mission-slug>` (also the required gate) and wait for the user's decision on whether to address findings before invoking implementation.
-- If the user asks for a subset (e.g., "just WP01 and WP02 for now"): invoke the skill with that scope.
+- If the user asks for a subset (e.g., "just WP01 and WP02 for now"): limit implementation to that scope.
 
 This handoff is the natural transition from planning to execution. Do NOT skip the question - always offer it explicitly so the user can choose their execution strategy.
 
