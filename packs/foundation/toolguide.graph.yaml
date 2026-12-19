@@ -20,6 +20,9 @@ nodes:
 - urn: toolguide:powershell-syntax
   kind: toolguide
   label: PowerShell Syntax Guide
+- urn: toolguide:spec-kitty-install
+  kind: toolguide
+  label: Install and Upgrade Spec Kitty
 edges:
 - source: toolguide:execution-lanes
   target: directive:DIRECTIVE_024
@@ -46,3 +49,7 @@ edges:
 - source: toolguide:git-worktree-pr-workflow
   target: tactic:pr-agent-worktree-isolation
   relation: suggests
+- source: toolguide:spec-kitty-install
+  target: tactic:supply-chain-install-safety
+  relation: suggests
+  when: Installing or upgrading the CLI through a route that merges the release index with PyPI.

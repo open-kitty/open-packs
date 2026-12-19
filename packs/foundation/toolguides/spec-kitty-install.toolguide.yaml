@@ -1,0 +1,38 @@
+id: spec-kitty-install
+schema_version: '1.0'
+tool: spec-kitty
+title: Install and Upgrade Spec Kitty
+guide_path: spec-kitty-install.guide.md
+summary: |
+  How to install the `spec-kitty` CLI from its release index, verify what was installed, upgrade it, and then migrate a project to the installed version. Keeps the two upgrades apart: the CLI (one install per machine or tool environment) and a project's `.kittify/` schema (one per checkout, committed). Carries the release-specific install route for the current release candidate as a dated exception.
+commands:
+- pipx install --pip-args="--pre --extra-index-url https://open-kitty.github.io/spec-kitty/simple/" spec-kitty-cli
+- uv tool install --prerelease=allow --index https://open-kitty.github.io/spec-kitty/simple/ spec-kitty-cli
+- python -m pip install --pre --extra-index-url https://open-kitty.github.io/spec-kitty/simple/ spec-kitty-cli
+- spec-kitty --version
+- spec-kitty upgrade --cli
+- spec-kitty upgrade --dry-run
+- spec-kitty upgrade --yes
+- spec-kitty doctor channel
+last_updated: '2026-12-19'
+considerations:
+  disadvantages:
+  - id: dis-index-merge
+    text: 'pip and pipx `--extra-index-url` merge the release index with PyPI, so a higher-versioned package of the same name on PyPI would win, `spec-kitty-cli` included'
+    basis: current
+    ref: spec-kitty-install.guide.md#Where Spec Kitty is published
+  - id: dis-silent-fallback
+    text: 'An unpinned uv install that cannot resolve the intended release can silently resolve a much older CLI instead of failing'
+    basis: current
+    ref: spec-kitty-install.guide.md#Verify what you installed
+  mitigations:
+  - text: Prefer uv's `--index` (first-index) route where it resolves; otherwise pin the exact CLI version
+    basis: current
+    ref: spec-kitty-install.guide.md#Where Spec Kitty is published
+    addresses:
+    - dis-index-merge
+  - text: Run `spec-kitty --version` after every install or upgrade and compare it with the version you intended
+    basis: current
+    ref: spec-kitty-install.guide.md#Verify what you installed
+    addresses:
+    - dis-silent-fallback
