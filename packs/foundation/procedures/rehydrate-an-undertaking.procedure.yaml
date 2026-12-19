@@ -1,0 +1,32 @@
+schema_version: '1.0'
+id: rehydrate-an-undertaking
+title: Rehydrate an Undertaking
+description: |
+  Resume work that already has a record. Recover its purpose, what was done and what remains from the records the undertaking keeps, and state what is assumed, before doing the next small piece of work.
+entry_condition: |
+  A contributor is asked to continue an undertaking that already has a record: a handover note, an open Op, a Mission in progress, a research record marked in progress, or a pull request under way.
+exit_condition: |
+  The contributor has stated the undertaking's purpose, what appears done, what remains open and what it assumes, and has traced each to the record it came from. It has done or proposed the next small piece of work.
+steps:
+- title: Find the records the undertaking keeps
+  description: |
+    Find the records this kind of undertaking actually keeps: Op records, Mission status, handover notes, the commission, the pull request and its review, and the research or decision records it produced. Which records exist depends on the unit of work; do not expect a log the undertaking never kept.
+- title: Recover the purpose
+  description: |
+    Recover what the undertaking is for from its commission and the decision records it cites, not only from its latest activity. Where the recorded purpose and the latest activity disagree, say so.
+- title: Recover the guidance it was commissioned under
+  description: |
+    Retrieve again, at its source, the reusable material the commission named (procedures, agent profiles, toolguides, styleguides). Separately, consult again the project governance that applies to the undertaking, through its charter where one is established. A charter governs the work only where its project is the work's context.
+- title: Establish what was done and what remains
+  description: |
+    Summarise what appears to have been done last and what is still open, and trace each point to its record. Prefer what the records show to what a summary or handover claims. Where only a claim exists, mark it as a claim.
+- title: State what is assumed
+  description: |
+    State the assumptions the resumption rests on, including anything that may have changed since the last record, such as the base branch, instrument versions or decisions taken elsewhere. Check the ones that matter, cheaply, before relying on them.
+- title: Do the next small piece of work
+  description: |
+    Do or propose the next small, coherent piece of work. Record its outcome where the undertaking keeps its records.
+notes: |
+  Rehydration is distinct from orienting on entering work (orient-on-entering-work). Rehydration recovers an existing undertaking from its records; orientation finds where a contributor stands before an undertaking is chosen. A resuming contributor may still check its instruments.
+
+  Provenance: recovered and adapted from the SDD agent-augmented development framework's rehydrate guideline (sddevelopment-be/quickstart_agent-augmented-development, doctrine/guidelines/rehydrate.md at 141d273c7e: look for recent context, refresh purpose, summarise done and open, state assumptions, do a small unit of work). The records the undertaking actually keeps replace that guideline's fixed `work/` progress log. Identified in Operation Front Door (open-kitty/wayfinder, docs/research/operation-front-door-2026-12/source-recovery.md).

@@ -1,0 +1,29 @@
+schema_version: '1.0'
+id: commission-by-reference
+title: Commission by Reference
+description: |
+  Commission the undertaking, not the operating manual. Tell the performer what the work is for, who decides what and where the authoritative material is, and ask it to retrieve and consult that material itself. Do not retype procedures, profiles, operational guidance or architectural descriptions into the commission.
+entry_condition: |
+  Someone is about to delegate an undertaking to another contributor or agent.
+exit_condition: |
+  The commission states the objective and intended outcome, the relevant context and constraints, the decision authority, the applicable source references with directions for retrieving them, and the contextual decisions and authorised deviations. It points to established guidance instead of reproducing it. It states briefly, with its source, any obligation that must not be missed.
+steps:
+- title: State the undertaking
+  description: |
+    State the objective and the intended outcome, the relevant context and constraints, the contextual decisions already taken, and the deviations authorised.
+- title: State the decision authority
+  description: |
+    State what the performer may decide, what it must ask for, and who decides it.
+- title: Point to the sources
+  description: |
+    Name the reusable material to retrieve, by kind (procedures, agent profiles, toolguides, styleguides, architectural records), and say where and how to retrieve it. Separately, say which project governance applies, if any, and that the performer consults it through that project's charter rather than inferring it. Ask the performer to retrieve and consult both itself; do not reproduce them as substitutes for their sources.
+- title: State what must not be missed
+  description: |
+    Where an obligation must not be missed, or the performer may be unable to retrieve its source, state the obligation itself briefly, with its source. Point to the procedure that carries it rather than retyping the procedure.
+- title: Leave the consultation to the performer
+  description: |
+    Leave the retrieval, understanding and proportionate application of the material to the performer. Do not ask it to prove that it consulted what it was pointed to; read the outcome instead.
+notes: |
+  Why: retyped rules drift in the relay and go stale where they were copied. A commission that substitutes for its sources also keeps the performer from discovering guidance it was never told about. Pointing is intended to preserve the performer's agency, reduce information distortion and avoid stale duplicated guidance and operator intervention.
+
+  Provenance: the commissioning disposition of K4::Navigator and the Captain, 17 December 2026. It was motivated by a landing session whose commission had retyped the rules, and which did not use the existing landing guidance until told to (evidence kept in open-kitty/wayfinder, docs/research/operation-front-door-2026-12/evidence/source-commissioning-disposition.md and consumer-evidence-undertaking-i.md). Wayfinder's handbook page Delegating to specialists carries the same practice as a Candidate habit for dispatchers. This procedure is proposed as the canonical home, with the handbook pointing to it once it is published.

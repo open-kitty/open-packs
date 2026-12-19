@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **Three foundation procedures for entering, resuming and commissioning work** (Operation Front Door).
+  `orient-on-entering-work` helps a contributor establish its undertaking, instruments, location, authoritative
+  material, guidance by artefact kind and decision boundaries before choosing how to proceed.
+  `rehydrate-an-undertaking` resumes recorded work from the records the undertaking keeps.
+  `commission-by-reference` commissions the undertaking, not the operating manual. They are recovered from the SDD
+  agent-augmented development framework and Wayfinder's Front Door research; no directive, and each asks for no
+  record of being followed.
 - **The pack validation now refuses a consumer pack that cites a Spec Kitty source file, and a relative link that leaves its pack** (#413).
   A pack is installed into projects that have neither the Spec Kitty source tree nor the rest of this repository, so a
   path such as `src/specify_cli/...` or a link such as `../../docs/guides/compose-packs.md` sends the reader to a file
