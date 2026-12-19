@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-19T16:30:00+00:00",
+  "friendly_name": "Step-prompt content defects",
+  "mid8": "01MA7GTJ",
+  "mission_id": "01MA7GTJW9HHX68HTGXNT3PNM5",
+  "mission_slug": "step-prompt-content-defects-01MA7GTJ",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_tldr": "Fix the content defects in the foundation mission step prompts named by #146, #158, #161, #176, #220, #222 (review leg), #226, #230, #359 and #360, under the Operator's F2 ruling.",
+  "purpose_context": "Clear Bearings continuation, commissioned by the Root Dispatcher and approved by the Operator on 2026-12-19. Released RC9 refuses this repository (project at 3.2.5), so the Mission runs by hand under open-packs' own rules: these artifacts are authored directly, WPs are implemented by delegated implementers on disjoint owned files, and each WP is reviewed by an independent reviewer subagent.",
+  "slug": "step-prompt-content-defects-01MA7GTJ",
+  "target_branch": "claude/step-prompt-content-defects",
+  "vcs": "git"
+}
