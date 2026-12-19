@@ -1,6 +1,6 @@
 # Plan Action - Governance Guidelines
 
-These guidelines govern the quality and correctness standards for implementation planning work in the software-dev mission. They were extracted from the command template and are injected at runtime via the charter context bootstrap.
+These guidelines govern the quality and correctness standards for implementation planning work in the software-dev mission. They were extracted from the step prompt and reach the step as governance guidance: rendered into the step, found by consulting your Charter directly, or loaded natively by the harness.
 
 ---
 
@@ -14,8 +14,8 @@ These guidelines govern the quality and correctness standards for implementation
 
 ## Charter Compliance
 
-- If a charter exists, fill the Charter Check section from it and challenge any conflicts directly with the user.
-- If no charter exists, mark the Charter Check section as skipped.
+- Fill the Charter Check section from the governance that applies to the step (guidance rendered into the step, direct Charter consultation, native guidance the harness loads) and challenge any conflicts directly with the user.
+- If no governance applies, mark the Charter Check section as skipped and say so.
 - Re-evaluate Charter Check after Phase 1 design and resolve new gaps before reporting completion.
 
 ---
@@ -24,7 +24,7 @@ These guidelines govern the quality and correctness standards for implementation
 
 - Phase 0 must fully resolve all `NEEDS CLARIFICATION` items before Phase 1 begins.
 - Phase 1 design artifacts (data-model.md, contracts/, quickstart.md) must derive from confirmed planning answers - not from raw user input.
-- This command ends after Phase 1. Do NOT proceed to task generation.
+- This step ends after Phase 1. Do NOT proceed to task generation.
 - Ask whether the mission has a cross-owner spine (work packages where one owner's output is another's input). If it does, name the spine and its first composed path in the plan (tactic vertical-skeleton-first in the planning-analysis pack, where active).
 
 ---

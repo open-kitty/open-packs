@@ -1,6 +1,6 @@
 # Specify Action - Governance Guidelines
 
-These guidelines govern the quality and authorship standards for mission specification work in the software-dev mission. They were extracted from the command template and are injected at runtime via the charter context bootstrap.
+These guidelines govern the quality and authorship standards for mission specification work in the software-dev mission. They were extracted from the step prompt and reach the step as governance guidance: rendered into the step, found by consulting your Charter directly, or loaded natively by the harness.
 
 ---
 
@@ -9,7 +9,7 @@ These guidelines govern the quality and authorship standards for mission specifi
 - Focus on **WHAT** users need and **WHY**.
 - Avoid HOW to implement (no tech stack, APIs, code structure).
 - Write for business stakeholders, not developers.
-- Do NOT create checklists embedded in the spec itself - that is handled by a separate command.
+- Do NOT create checklists embedded in the spec itself - the quality checklist is a separate file.
 
 ---
 
@@ -24,7 +24,7 @@ These guidelines govern the quality and authorship standards for mission specifi
 ## Requirement Writing Standards
 
 - Do not mix functional, non-functional, and constraint requirements in one list.
-- Do not emit requirements without stable IDs (`FR-###`, `NFR-###`, `C-###`, `SC-###`, with an optional single lowercase letter suffix such as `FR-###a`). Cite another mission's ID as `<mission-slug>#<ID>`; `setup-plan` refuses a malformed declared ID with `SPEC_REQUIREMENT_IDS_INVALID`.
+- Do not emit requirements without stable IDs (`FR-###`, `NFR-###`, `C-###`, `SC-###`, with an optional single lowercase letter suffix such as `FR-###a`). Cite another mission's ID as `<mission-slug>#<ID>`; a malformed declared ID is refused at plan setup (with Spec Kitty, `setup-plan` reports `SPEC_REQUIREMENT_IDS_INVALID`).
 - Do not leave requirement status fields empty.
 - Do not write non-functional requirements without measurable thresholds.
 - Do not proceed to planning with unresolved requirement quality checklist failures.
