@@ -2,11 +2,14 @@
 work_package_id: "WPxx"
 subtasks:
   - "Txxx"
+dependencies: []      # WP ids this WP depends on, copied from the authoritative WP list (wps.yaml, else tasks.md)
+requirement_refs: []  # Requirement ids from spec.md (FR/NFR/C/SC), copied from the WP list; must agree with it
+# scope: codebase-wide  # Only for broad owned_files overlap with WPs that have no dependency path to this one
 title: "Replace with work package title"
 task_type: "implement"  # implement | review | plan | specify | research - drives the role suggestion
 phase: "Phase N - Replace with phase name"
 execution_mode: "code_change"  # code_change | planning_artifact - code_change WPs may never own kitty-specs/ paths; planning_artifact WPs must confine every owned_files entry to kitty-specs/ or docs/
-owned_files:  # Repo-root-relative paths/globs this WP owns (e.g. src/..., tests/...) - never host-absolute or worktree-prefixed; a code_change WP must never list a kitty-specs/ path (finalize-tasks rejects it with INVALID_WP_OWNED_FILES_KITTY_SPECS); per-WP design notes / kitty-specs deliverables go in a separate planning_artifact WP confined to kitty-specs/ or docs/
+owned_files:  # Repo-root-relative paths/globs this WP owns (e.g. src/..., tests/...) - never host-absolute or worktree-prefixed; a code_change WP must never list a kitty-specs/ path (finalization rejects it); per-WP design notes / kitty-specs deliverables go in a separate planning_artifact WP confined to kitty-specs/ or docs/
   - "src/replace/with/owned/surface.py"
   - "tests/replace/with/owned/test_surface.py"
 authoritative_surface: "src/replace/with/primary/surface/"  # Repo-root-relative prefix; must prefix at least one owned_files entry
@@ -28,13 +31,13 @@ history:
 
 ## Do This First: Load Agent Profile
 
-Use the `/spk-charter-profile-load` skill to load an agent profile for the role below, and behave according to its guidance before parsing the rest of this prompt. If your host cannot run skills, do what the skill does: run `spec-kitty agent profile show <profile-id>` and apply the profile it prints.
+Load an agent profile for the role below and behave according to its guidance before parsing the rest of this prompt. With Spec Kitty, for example: the `/spk-charter-profile-load` skill, or, if your host cannot run skills, `spec-kitty agent profile show <profile-id>` and apply the profile it prints.
 
 - **Role**: `{{role}}`
 - **Profile override**: `{{agent_profile}}` (empty means: select from the role)
 - **Agent/tool**: `{{agent}}`
 
-If no profile override is set, use the profile the active preset activates for the role; otherwise run `spec-kitty agent profile list` and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches this work package's languages and `authoritative_surface`.
+If no profile override is set, use the profile the active preset activates for the role; otherwise choose from the available profiles (with Spec Kitty: `spec-kitty agent profile list`) one whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches this work package's languages and `authoritative_surface`.
 
 ---
 
@@ -42,9 +45,9 @@ If no profile override is set, use the profile the active preset activates for t
 
 **Read this first if you are implementing this task!**
 
-- **Has review feedback?**: Check the `review_ref` field in the event log (via `spec-kitty agent tasks status`).
+- **Has review feedback?**: Check the WP's status for a review reference (with Spec Kitty: the `review_ref` field shown by `spec-kitty agent tasks status`).
 - **You must address all feedback** before your work is complete. Feedback items are your implementation TODO list.
-- **Report progress**: As you address each feedback item, record what you changed with `spec-kitty agent tasks add-history <WPID> --note "..."` (stored in the status event log).
+- **Report progress**: As you address each feedback item, record what you changed in the status event log (with Spec Kitty: `spec-kitty agent tasks add-history <WPID> --note "..."`).
 
 ---
 
@@ -69,7 +72,9 @@ Use language identifiers in code blocks: ````python`,````bash`
 ## Context & Constraints
 
 - Reference prerequisite work and related documents.
-- Link to supporting specs: `.kittify/charter/charter.md`, `kitty-specs/.../plan.md`, `kitty-specs/.../tasks.md`, data model, contracts, research, quickstart.
+- Link to supporting specs: `kitty-specs/.../spec.md`, `kitty-specs/.../plan.md`, `kitty-specs/.../tasks.md`, data model, contracts, research, quickstart.
+- Name the governance that applies, wherever it comes from: guidance rendered into the step, direct Charter consultation, or native guidance your harness loads (skills, packs).
+- **Contracts that pin closed sets**: if an in-scope contract (`contracts/`, the spec, a schema) pins a closed set of values (event or payload discriminators, enum members, status, reason or diagnostic codes, branch or lane names), name those contracts here so the implementer loads them.
 - Highlight architectural decisions, constraints, or trade-offs to honor.
 
 ## Branch Strategy
@@ -78,8 +83,12 @@ Use language identifiers in code blocks: ````python`,````bash`
 - **Planning base branch**: {{planning_base_branch}}
 - **Merge target branch**: {{merge_target_branch}}
 
-> These fields are populated automatically by `spec-kitty agent mission finalize-tasks`.
-> Do NOT change them manually unless you are certain the branch topology has changed.
+> These fields are filled at finalization (with Spec Kitty: `spec-kitty agent mission finalize-tasks`).
+> Do NOT change them by hand: nothing hand-edits the finalized task metadata (dependencies, owned files, requirement refs, lanes and branch fields) after the finalize commit; a later change to it is made and finalization run again. The implement/review hand-off of a WP's `role` and `agent_profile` is the one later frontmatter edit.
+
+Start this work package through the executor's implement action, which allocates
+its workspace from the computed lanes (none for `single_branch`). With Spec Kitty,
+for example: `spec-kitty agent action implement {{work_package_id}} --agent <name> --mission <mission-slug>`.
 
 ## Subtasks & Detailed Guidance
 
@@ -89,6 +98,7 @@ Use language identifiers in code blocks: ````python`,````bash`
 - **Steps**: Detailed, actionable instructions.
 - **Files**: Canonical paths to update or create.
 - **Parallel?**: Note if this can run alongside others.
+- **Validation**: How to verify the subtask is done (tests to run, output to check).
 - **Notes**: Edge cases, dependencies, or data requirements.
 
 ### Subtask TYYY - Replace with summary
@@ -101,6 +111,13 @@ Use language identifiers in code blocks: ````python`,````bash`
 - If the WP owes neither a test nor run evidence, say so and give the reason (for example, docs-only).
 - Provide commands or scripts to run.
 - Describe fixtures or data seeding expectations.
+- A committed, repository-testable proof must not depend on a gitignored or
+  otherwise uncommitted input (it is absent from lane worktrees and CI): name the
+  committed artefact that is the proof's authority.
+- If an in-scope contract pins a closed set of values, load the contract and add
+  at least one test that compares the implementation's exact values with the
+  contract or a single source-of-truth constant; a behaviour test alone does not
+  catch a near-miss value.
 - If this WP owns typed sources (including tests), include the project's
   configured compiler/typecheck command, matching CI. A passing test runner
   does not replace compiler diagnostics; a failed compiler check fails the gate.
@@ -116,22 +133,20 @@ Use language identifiers in code blocks: ````python`,````bash`
 - Any context reviewers should revisit before approving.
 - If typed sources changed, confirm the implementer ran the configured compiler
   check in addition to the test runner and that compiler diagnostics passed.
+- If an in-scope contract pins a closed set of values, check every value is
+  accepted and emitted verbatim.
 
 ## Progress & Status
 
-Progress, history, and status all live in the status event log
-(`status.events.jsonl`) - never in this prompt file. Do **not** hand-edit a
-history section here.
+Progress, history, and status all live in the status event log - never in this
+prompt file. Do **not** hand-edit a history section here. With Spec Kitty, for
+example (the log is `status.events.jsonl`):
 
 - **Record a progress note**: `spec-kitty agent tasks add-history <WPID> --note "<what you did>"`
 - **Change WP status**: `spec-kitty agent tasks move-task <WPID> --to <status>`
-- **View history and status**: `spec-kitty agent tasks status`
+- **View history and status**: `spec-kitty agent tasks status --mission <handle>`
 
-**Read status only through the CLI** (`spec-kitty agent tasks status --mission <handle>`),
-which reads the Mission's resolved status surface. Never read `status.events.jsonl` or
-`status.json` from the files of a lane worktree, a coordination worktree or any other
-checkout: only the CLI's read counts.
-
-### Optional Phase Subdirectories
-
-For large missions, organize prompts under `tasks/` to keep bundles grouped while maintaining lexical ordering.
+Read status from the Mission's resolved status surface, never from status files
+in a lane worktree, a coordination worktree or any other checkout. With Spec
+Kitty, read it only through `spec-kitty agent tasks status`, never from a
+checkout's `status.events.jsonl` or `status.json`.
