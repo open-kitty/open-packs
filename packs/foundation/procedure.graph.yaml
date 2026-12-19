@@ -318,17 +318,9 @@ edges:
   relation: rejects
   reason: the procedure example-mapping-workshop names this anti-pattern
 - source: procedure:orient-on-entering-work
-  target: tactic:op-or-mission-selection
-  relation: suggests
-  reason: Where the work is to be governed by Spec Kitty and the brief leaves the unit of work open, orientation ends in that choice.
-- source: procedure:orient-on-entering-work
   target: procedure:rehydrate-an-undertaking
   relation: suggests
   reason: A contributor that finds it is resuming recorded work rather than entering new work hands off to rehydration.
-- source: procedure:rehydrate-an-undertaking
-  target: procedure:orient-on-entering-work
-  relation: suggests
-  reason: A resuming contributor may still need to establish its instruments and location before relying on them.
 - source: procedure:commission-by-reference
   target: procedure:canonical-source-discipline
   relation: suggests
