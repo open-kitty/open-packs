@@ -15,17 +15,18 @@ compliance with any applicable guardrails (e.g., bulk edit occurrence maps).
 
 ## Working Directory
 
-**IMPORTANT**: Work in the checkout `spec-kitty agent action review WPxx --agent <name>`
-prints: a lane worktree, or the write checkout for `single_branch`. Prefer to stay within
+**IMPORTANT**: Work in the checkout assigned to this review: a lane worktree, or the write
+checkout for `single_branch` (with Spec Kitty, for example, the checkout
+`spec-kitty agent action review WPxx --agent <name>` prints). Prefer to stay within
 your `owned_files` boundaries; any out-of-map change must be small, justified, and carry a
 one-line rationale in the commit message.
 
 **One writer per checkout.** Do not edit files in a checkout another actor is implementing in; on
-`single_branch` the repository root checkout has one writer at a time, and `agent action review`
-warns, naming them, when another actor works there. Review from your own checkout (a lane worktree,
-or a harness isolation worktree) instead.
+`single_branch` the repository root checkout has one writer at a time (with Spec Kitty,
+`agent action review` warns, naming them, when another actor works there). Review from your own
+checkout (a lane worktree, or a harness isolation worktree) instead.
 
-**In repos with multiple missions, pass `--mission <handle>` to every command that accepts `--mission`.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
+**In repos with multiple missions, name this mission explicitly in every command that selects one.** With Spec Kitty, for example: pass `--mission <handle>` to every command that accepts `--mission`. The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
 
 ## User Input
 
@@ -35,54 +36,40 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
-## Governance Payload Contract
+## Governance
 
-The prompt produced by `spec-kitty agent action review` is guaranteed to carry
-the following surfaces. Trust the prompt; do not consult external governance
-sources unless explicitly cited by a fetch command + when-doing rule in the
-prompt.
+Governance for this step can come from three complementary sources; use each
+one that is available to you:
 
-**Guaranteed bodies** (verbatim in the prompt when under the token budget; the
-resolver substitutes a `spec-kitty charter context --include section:<slug>`
-fetch + when-doing stanza only when the budget would otherwise be exceeded):
+- **Guidance rendered into this step** by the executor that issued it.
+- **Direct consultation of your Charter**, for a directive, tactic or section
+  the review needs and was not given.
+- **Native guidance** your harness loads itself (for example skills and packs).
 
-- **Terminology Canon** - from `.kittify/charter/charter.md` - governs the
-  identifiers and term usage you assess in the diff.
-- **Code Review Checklist** - from `.kittify/charter/charter.md` - your
-  primary gate set when judging the WP.
-- **Regression Vigilance** - from `.kittify/charter/charter.md` - the
-  project's explicit drift guard; apply when the diff renames or introduces
-  identifier-bearing terms.
-- Any additional action-critical sections the mission declares are appended
-  automatically.
+What to look for, where your governance defines it (a project's Charter may
+define none of these, or name them differently; do not assume a section exists):
 
-**Guaranteed citations** (catalog IDs always present in the prompt once a
-reviewer profile is loaded for the WP's `reviewer` role):
+- The project's terminology rules, which govern the identifiers and term usage
+  you assess in the diff.
+- The project's code review checklist, your primary gate set when judging the WP.
+- The project's guard against terminology and structural drift; apply it when
+  the diff renames or introduces identifier-bearing terms.
+- The directives and tactics of the reviewer profile loaded for the WP's
+  `reviewer` role, cited by id (for example, `reviewer-renata` cites
+  `DIRECTIVE_032` - Conceptual Alignment, and the `language-driven-design`
+  tactic).
+- Authority paths the governance names, each with when to consult it (for
+  example a canonical-terminology directory, consulted when the diff introduces
+  or renames a domain term; or architecture decision records, consulted when
+  the diff changes a structural boundary such as package layout, public API
+  surface or dependency edges).
 
-- Every `DIRECTIVE_NNN` declared in the loaded reviewer profile's
-  `directive-references` list (for example, `reviewer-renata` cites
-  `DIRECTIVE_032` - Conceptual Alignment).
-- Every tactic-id declared in the loaded reviewer profile's
-  `tactic-references` list (for example, `reviewer-renata` cites the
-  `language-driven-design` tactic).
+When you assess a WP that renames identifiers or terms, apply DIRECTIVE_032
+(Conceptual Alignment), from the guidance you were given or from your Charter.
 
-When you assess a WP that renames identifiers or terms, the prompt cites
-DIRECTIVE_032 (Conceptual Alignment) by ID; consult its rule body inline or
-via the paired fetch command and apply.
-
-**Guaranteed authority pointers** (path + when-doing conditional):
-
-- `docs/context/` - canonical terminology. Consult when the diff
-  introduces or renames a domain term.
-- `docs/adr/` - architectural intent, filed by era (for example
-  `docs/adr/4.x/`). Consult when the diff changes a structural boundary
-  (package layout, public API surface, dependency edges).
-- Any additional paths declared in the charter's `authority_paths:` block are
-  emitted alongside these defaults.
-
-**Fetch commands** (shown in Spec Kitty's form; another Charter consumer has its own. The prompt may substitute these for bodies that exceed the
-token budget; whenever a fetch command appears, the accompanying
-"When you <verb>, run this and apply" line specifies the trigger):
+Where guidance arrives as a pointer instead of a body (an id plus a "when you
+<verb>" trigger), fetch the body when the trigger applies. With Spec Kitty, for
+example:
 
 - `spec-kitty charter context --include directive:DIRECTIVE_NNN`
 - `spec-kitty charter context --include tactic:<id>`
@@ -92,22 +79,24 @@ token budget; whenever a fetch command appears, the accompanying
 
 ### 1. Setup
 
-Run:
+Resolve the mission directory and this WP's review context, with absolute
+paths, and confirm the mission's prerequisites hold. With Spec Kitty, for
+example:
 
 ```bash
 spec-kitty agent context resolve --action review --mission <handle> --json
 ```
 
-Then execute the returned `check_prerequisites` command and capture
-`mission_dir`. All paths must be absolute.
+then execute the returned `check_prerequisites` command and capture
+`mission_dir`.
 
-The output of `spec-kitty agent action review ...` is the authoritative work
-package prompt and review context. The `bootstrap` substep already loaded
-charter context for the review action; do **not** load it again for the same
-action. Targeted fetches of single artifacts from your Charter (with Spec Kitty, `spec-kitty charter context --include ...`) stay
-allowed. Do not go hunting for alternate prompt files unless the command
-output tells you to. The **Governance Payload Contract** section above
-documents what the prompt is guaranteed to carry.
+The work package prompt and review context the executor gives you are
+authoritative (with Spec Kitty, the output of `spec-kitty agent action review ...`).
+If governance for the review action was already rendered into this step, do
+**not** load it again for the same action; targeted fetches of single artifacts
+from your Charter stay allowed. Do not go hunting for alternate prompt files
+unless the executor's output tells you to. The **Governance** section above
+says where governance can come from.
 
 ### 2. Load Work Package Prompt
 
@@ -121,15 +110,15 @@ Parse frontmatter for:
 
 ### 2a. Load Agent Profile
 
-Before proceeding with the review, load a reviewer profile with the
-`/spk-charter-profile-load` skill and apply its reviewer guidance and self-review gates
-for the rest of this review session.
-If your host cannot run skills, do what the skill does: run
-`spec-kitty agent profile show <profile-id>` and apply the profile it prints.
+Before proceeding with the review, load a reviewer profile and apply its
+reviewer guidance and self-review gates for the rest of this review session.
+With Spec Kitty, for example: the `/spk-charter-profile-load` skill, or, if
+your host cannot run skills, `spec-kitty agent profile show <profile-id>`,
+applying the profile it prints.
 
 The implementing agent should have set `role: "reviewer"` in the WP frontmatter before
 it moved the WP to `for_review`. If the frontmatter sets `agent_profile`, load that
-profile. Otherwise: Select the profile from the WP's `role`: use the profile the active preset activates for that role if there is one; otherwise run `spec-kitty agent profile list` and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
+profile. Otherwise: Select the profile from the WP's `role`: use the profile the active preset activates for that role if there is one; otherwise list the available profiles (with Spec Kitty, `spec-kitty agent profile list`) and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
 If `role` still says `implementer`, review under the reviewer role anyway and note the
 oversight in your review comments.
 
@@ -148,8 +137,22 @@ For each subtask:
 If the diff adds, upgrades, or removes a dependency (any ecosystem), verify the implementer's evidence trail against `DIRECTIVE_051` and the `supply-chain-install-safety` tactic - this mirrors the `supply-chain-security-review` substep of the `review` step:
 
 - A result for every control DIRECTIVE_051 names is documented, not assumed or waved through.
-- Any adversarial-squad or reviewer challenge to a supply-chain finding has an explicit disposition, per the `adversarial-squad-deployment` procedure's findings-disposition contract (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include procedure:adversarial-squad-deployment`), traceable to an evidence location. Do not approve a WP that silently drops a contested finding.
+- Any adversarial-squad or reviewer challenge to a supply-chain finding has an explicit disposition, per the `adversarial-squad-deployment` procedure's findings-disposition contract (load it from your Charter; with Spec Kitty, for example: `spec-kitty charter context --include procedure:adversarial-squad-deployment`), traceable to an evidence location. Do not approve a WP that silently drops a contested finding.
 - Missing or unexamined evidence for a dependency change is a review gap to call out, not something to wave through.
+
+### 3b. Workflow Change Evidence Check
+
+Does this WP's diff add or change any path under `.github/workflows/`? For
+example: `git diff --name-only <base>..HEAD -- .github/workflows/`.
+
+If yes, approve only when `kitty-specs/<mission>/workflow-evidence.md` records,
+for each added or changed workflow, a successful real-runner run of this
+change's version of it: the run ID or Actions URL and its outcome (the implement step's "GitHub
+Actions Workflow Changes" section says how it gets there). This holds whether or
+not any spec row in this WP's `requirement_refs` is labelled
+`[evidenced-by-run]`; a run of other workflows on the same change does not
+count. If the record is missing, or names no successful run of the changed
+workflow, request changes. State PASS / FAIL / N/A in your verdict.
 
 ### 4. Check Quality
 
@@ -194,20 +197,22 @@ item blocks approval.
    names and passes 4b item 4; it needs no test (DIRECTIVE_034).
 5. **Frozen surface**: no commit in this WP modifies a file the spec,
    contract, or WP prompt marks as frozen or untouchable. For each frozen file,
-   `git log --oneline <base>..HEAD -- <frozen-file>` must be empty.
+   the WP's commit range holds no change to it (for example,
+   `git log --oneline <base>..HEAD -- <frozen-file>` is empty).
 6. **Locked decision**: no new code path contradicts a `MUST NOT` clause in
    `spec.md`, `plan.md`, or `contracts/`. Grep the diff for forbidden patterns
    named by those clauses.
 7. **Shared-file ownership**: any file modified by this WP that is also
-   modified by another WP, visible in `lanes.json`, shared lane metadata, or
-   the same consolidation, has an explicit coordination note in the move-task
-   reason or review feedback.
+   modified by another WP, visible in the lane assignment (with Spec Kitty,
+   `lanes.json`), shared lane metadata, or the same consolidation, has an
+   explicit coordination note in the state-transition note (with Spec Kitty, the
+   move-task reason) or review feedback.
 8. **Production fragility**: any new `raise` in a production code path has a
    documented fail-loud rationale. A bare `raise` in a request handler, worker,
    or CLI path that can fire on a transient race is a fragility risk.
 9. **Mock boundary**: no test double in this WP's tests sits on code the system
    under test owns; every double is on an allow-listed seam of DIRECTIVE_054
-   (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include directive:DIRECTIVE_054`).
+   (load it from your Charter; with Spec Kitty, for example: `spec-kitty charter context --include directive:DIRECTIVE_054`).
    A call-count or call-argument assertion on an owned collaborator is a FAIL
    (a spy on an allow-listed seam may assert what crossed that seam, DIRECTIVE_054).
 10. **Change detector**: no new test in this WP only restates configuration or
@@ -220,10 +225,27 @@ item blocks approval.
     encodes security or permission policy is exempt; it takes a test that fails on a violating variant or a
     repository-wide policy check with a recorded red (DIRECTIVE_034; item 5 of
     4b below).
+11. **Contract closed-set round trip**: for every closed string set an in-scope
+    contract pins (the mission's `contracts/`, `spec.md`, `plan.md` or the WP
+    prompt: event or payload discriminators, enum members, status or reason
+    codes, diagnostic codes, branch or lane names), the implementation accepts
+    and emits each value verbatim, and at least one test compares the
+    implementation's values with the contract or with a single source-of-truth
+    constant checked against it. A value spelled differently from the contract
+    (for example `CLOSED` where the contract says `ACCOUNT_CLOSED`) is a FAIL.
+    Such a comparison test is not a change detector (item 10): it compares two
+    sources. N/A when no in-scope contract pins a closed set.
+12. **Adjacent prose (DIRECTIVE_037)**: for each symbol whose behaviour the diff
+    changes, its docstring and comments, the documented contracts its callers
+    rely on, and the nearby documentation that describes it still tell the
+    truth after the change. Check for four shapes: a pinned version that has
+    since moved; an exclusion or invariant the change abolished; a guarantee
+    the code does not make; a stated contract its callers do not honour. Prose
+    the diff made untrue, left in place, is a FAIL.
 
 ### 4b. Criterion Non-Vacuity Check
 
-Load tactic `acceptance-criteria-non-vacuity` from your Charter (with Spec Kitty: `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`)
+Load tactic `acceptance-criteria-non-vacuity` from your Charter (with Spec Kitty, for example: `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`)
 and apply its three rules plus the evidence check below. State PASS / FAIL / N/A
 for each:
 
@@ -247,7 +269,8 @@ for each:
    configuration or glue work. An `[evidenced-by-run]` row whose FR adds
    product logic, a script that gates or classifies, an invariant, or security
    or permission policy is a FAIL (the lasting-regression-risk classes are
-   owned by DIRECTIVE_034).
+   owned by DIRECTIVE_034). A changed workflow needs its run recorded even
+   without such a row (3b).
 5. **Policy check covers the change**: for each security or permission
    configuration row in this WP's `requirement_refs` that takes a policy check
    instead of a test that fails on a violating variant (labelled `[build]` for a new check or
@@ -263,7 +286,7 @@ passable? yes* names a control that exists in the diff.
 
 ## Bulk Edit Compliance (if applicable)
 
-If this mission has `change_mode: bulk_edit` in `meta.json`:
+If this mission is a bulk edit (with Spec Kitty, `change_mode: bulk_edit` in the mission's `meta.json`):
 
 1. **Verify occurrence map exists**: `occurrence_map.yaml` must be present in the mission directory
 2. **Reference during review**: The occurrence map is the governing artifact for this bulk edit
@@ -274,9 +297,9 @@ If this mission has `change_mode: bulk_edit` in `meta.json`:
 4. **Check exceptions**: Verify exception files/patterns were not modified
 5. **If occurrence map is missing**: Reject the review - bulk edit missions require classification
 
-The system enforces map existence automatically, but as a reviewer you should verify
-that the *substance* of the changes aligns with the classification, not just that the
-file exists.
+Whether or not your executor checks that the map exists, as a reviewer you
+verify that the *substance* of the changes aligns with the classification, not
+just that the file exists.
 
 ---
 
@@ -289,7 +312,7 @@ After completing review:
 
 ### On Approval
 
-Move the WP forward:
+Move the WP to `approved` with a note that the review passed. With Spec Kitty, for example:
 ```bash
 spec-kitty agent tasks move-task WPxx --to approved --actor <name> --mission <handle> --note "Review passed"
 ```
@@ -311,15 +334,14 @@ implementation cycle selects an implementer profile again:
    context matches).
 
 3. Write your review feedback to a file, then commit the updated frontmatter together
-   with your review notes **before** running:
+   with your review notes **before** moving the WP back to `in_progress` with that
+   feedback attached as the rejection's rationale. With Spec Kitty, for example:
    ```bash
    spec-kitty agent tasks move-task WPxx --to in_progress --actor <name> --mission <handle> \
      --review-feedback-file <feedback.md>
    ```
-   A rejection should carry its rationale (`--review-feedback-file`); record it
-   before moving the WP back (see `move-task --help`).
 
-The implementing agent will then load the correct profile via `/spk-charter-profile-load`
-and resume work with the proper agent profile and self-review gates.
+The implementing agent will then load an implementer profile and resume work
+with its self-review gates.
 
-**Next step**: `spec-kitty next --agent <name> --mission <handle>` will advance to the next phase.
+**Next step**: the next phase of the mission. With Spec Kitty, for example: `spec-kitty next --agent <name> --mission <handle>` will advance to the next phase.

@@ -18,18 +18,20 @@ file ownership boundaries, and apply safety guardrails for bulk operations.
 
 ## Working Directory
 
-**IMPORTANT**: Work in the checkout `spec-kitty agent action implement WPxx --agent <name>`
-prints: a lane worktree for lane topologies, or, for a `single_branch` mission, the write checkout
-(the repository root checkout, which must be on the mission's write branch and clean; only one WP
-may be in progress at a time). A harness isolation worktree is yours for reading or scratch work,
-but WP deliverables are committed in the printed checkout. Read status through
-`spec-kitty agent tasks status --mission <handle>`, never from a checkout's status files. If a
-command reports `DESTROYED_LANE` or `LANE_WORK_TIP_UNKNOWN`, follow the `lane-recovery` tactic.
+**IMPORTANT**: Work in the checkout assigned to this work package: a lane worktree for lane
+topologies, or, for a `single_branch` mission, the write checkout (the repository root checkout,
+which must be on the mission's write branch and clean; only one WP may be in progress at a time).
+A harness isolation worktree is yours for reading or scratch work, but WP deliverables are committed
+in the assigned checkout. Read WP status from the mission's resolved status, never from a
+checkout's status files. With Spec Kitty, for example: `spec-kitty agent action implement WPxx --agent <name>`
+prints the assigned checkout, `spec-kitty agent tasks status --mission <handle>` reads the status,
+and a `DESTROYED_LANE` or `LANE_WORK_TIP_UNKNOWN` report means you follow the `lane-recovery` tactic.
 
 **One writer per checkout.** Concurrent implementers and reviewers each work in their own checkout
 (a lane worktree, or a harness isolation worktree). On `single_branch` the repository root checkout has
-one writer at a time: `implement` refuses a second claim there (`WRITE_CHECKOUT_OCCUPIED`) while
-`agent action implement` and `agent action review` warn when another actor is working in it.
+one writer at a time. With Spec Kitty, for example: `implement` refuses a second claim there
+(`WRITE_CHECKOUT_OCCUPIED`), while `agent action implement` and `agent action review` warn when another
+actor is working in it.
 
 Prefer to stay within
 your `owned_files` boundaries. If a small, well-justified change to a file outside the map is
@@ -39,7 +41,7 @@ that is better than a convoluted in-bounds workaround or a duplicated local re-i
 The finalize ownership-overlap gate remains the guard against *parallel* WPs colliding on the
 same file.
 
-**In repos with multiple missions, pass `--mission <handle>` to every command that accepts `--mission`.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
+**In repos with multiple missions, name this mission explicitly in every command that selects one.** With Spec Kitty, for example: pass `--mission <handle>` to every command that accepts `--mission`. The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`. The resolver disambiguates by `mission_id` and returns a structured `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
 
 ## User Input
 
@@ -49,47 +51,34 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
-## Governance Payload Contract
+## Governance
 
-The prompt produced by `spec-kitty agent action implement` is guaranteed to
-carry the following surfaces. Trust the prompt; do not consult external
-governance sources unless explicitly cited by a fetch command + when-doing
-rule in the prompt.
+Governance for this step can come from three complementary sources; use each
+one that is available to you:
 
-**Guaranteed bodies** (verbatim in the prompt when under the token budget; the
-resolver substitutes a `spec-kitty charter context --include section:<slug>`
-fetch + when-doing stanza only when the budget would otherwise be exceeded):
+- **Guidance rendered into this step** by the executor that issued it.
+- **Direct consultation of your Charter**, for a directive, tactic or section
+  the step needs and was not given.
+- **Native guidance** your harness loads itself (for example skills and packs).
 
-- **Terminology Canon** - from `.kittify/charter/charter.md` - governs every
-  identifier rename or new term you introduce.
-- **Code Review Checklist** - from `.kittify/charter/charter.md` - enumerates
-  the gates the reviewer will measure your diff against.
-- **Regression Vigilance** - from `.kittify/charter/charter.md` - the project's
-  explicit guard against terminology and structural drift.
-- Any additional action-critical sections the mission declares are appended
-  automatically.
+What to look for, where your governance defines it (a project's Charter may
+define none of these, or name them differently; do not assume a section exists):
 
-**Guaranteed citations** (catalog IDs always present in the prompt once a
-profile is loaded for the WP's `role`):
+- The project's terminology rules, which govern every identifier rename or new
+  term you introduce.
+- The project's code review checklist, which names the gates the reviewer will
+  measure your diff against.
+- The project's guard against terminology and structural drift.
+- The directives and tactics of the agent profile loaded for the WP's `role`,
+  cited by id (for example, `implementer-ivan` cites `DIRECTIVE_010` -
+  Specification Fidelity Requirement, `DIRECTIVE_043` - Close Defect Classes by
+  Construction, `DIRECTIVE_051` - Supply-Chain Install Safety).
+- Authority paths the governance names (for example canonical-terminology or
+  architectural-intent directories), each with when to consult it.
 
-- Every `DIRECTIVE_NNN` declared in the loaded agent profile's
-  `directive-references` list (for example, `implementer-ivan` cites
-  `DIRECTIVE_010` - Specification Fidelity Requirement, `DIRECTIVE_043` -
-  Close Defect Classes by Construction, `DIRECTIVE_051` - Supply-Chain Install
-  Safety).
-- Every tactic-id declared in the loaded agent profile's `tactic-references`
-  list.
-
-**Guaranteed authority pointers** (path + when-doing conditional):
-
-- Any paths declared in the charter's `authority_paths:` block are emitted,
-  each with a when-doing conditional describing when to consult it (for
-  example canonical-terminology or architectural-intent directories the
-  project configures).
-
-**Fetch commands** (shown in Spec Kitty's form; another Charter consumer has its own. The prompt may substitute these for bodies that exceed the
-token budget; whenever a fetch command appears, the accompanying
-"When you <verb>, run this and apply" line specifies the trigger):
+Where guidance arrives as a pointer instead of a body (an id plus a "when you
+<verb>" trigger), fetch the body when the trigger applies. With Spec Kitty, for
+example:
 
 - `spec-kitty charter context --include directive:DIRECTIVE_NNN`
 - `spec-kitty charter context --include tactic:<id>`
@@ -97,32 +86,34 @@ token budget; whenever a fetch command appears, the accompanying
 
 ## Execution Steps
 
-> **Analysis-report gate (software-dev).** `spec-kitty agent action implement`
-> refuses to claim a work package until a
-> current analysis report exists - it fails with `analysis_report_required`
-> otherwise. Run `/spec-kitty.analyze` and record the report first; if the
-> spec, plan, tasks or charter changed after the recorded `analysis-report.md`
-> it is stale and must be re-run. `spec-kitty next` issues the analyze step
-> before implement for exactly this reason.
+> **Analysis-report gate (software-dev).** Implementation starts only after a
+> current analysis report exists for the mission: one recorded after the latest
+> change to the spec, plan, tasks or governance. If it is missing or stale, run
+> the analyze step and record its report first. With Spec Kitty, for example:
+> `spec-kitty agent action implement` refuses to claim a work package without
+> one (`analysis_report_required`), and `spec-kitty next` issues the analyze
+> step before implement for exactly this reason.
 
 ### 1. Setup
 
-Run:
+Resolve the mission directory and this WP's execution context, with absolute
+paths, and confirm the mission's prerequisites hold. With Spec Kitty, for
+example:
 
 ```bash
 spec-kitty agent context resolve --action implement --mission <handle> --json
 ```
 
-Then execute the returned `check_prerequisites` command and capture
-`mission_dir`. All paths must be absolute.
+then execute the returned `check_prerequisites` command and capture
+`mission_dir`.
 
-The output of `spec-kitty agent action implement ...` is the authoritative work
-package prompt and execution context. The `bootstrap` substep already loaded
-charter context for the implement action; do **not** load it again for the
-same action. Targeted fetches of single artifacts from your Charter (with Spec Kitty, `spec-kitty charter context --include ...`) stay
-allowed. Do not rummage through unrelated files looking for a "newer" prompt
-unless the command output tells you to. The **Governance Payload Contract**
-section above documents what the prompt is guaranteed to carry.
+The work package prompt and execution context the executor gives you are
+authoritative (with Spec Kitty, the output of `spec-kitty agent action implement ...`).
+If governance for the implement action was already rendered into this step, do
+**not** load it again for the same action; targeted fetches of single artifacts
+from your Charter stay allowed. Do not rummage through unrelated files looking
+for a "newer" prompt unless the executor's output tells you to. The
+**Governance** section above says where governance can come from.
 
 ### 2. Load Work Package Prompt
 
@@ -140,16 +131,17 @@ Parse frontmatter for:
 
 ### 2a. Load Agent Profile
 
-Before proceeding, load an agent profile with the `/spk-charter-profile-load` skill and apply its guidance for the rest of this implementation session. If your host cannot run skills, do what the skill does: run `spec-kitty agent profile show <profile-id>` and apply the profile it prints.
+Before proceeding, load an agent profile and apply its guidance for the rest of this implementation session. With Spec Kitty, for example: the `/spk-charter-profile-load` skill, or, if your host cannot run skills, `spec-kitty agent profile show <profile-id>`, applying the profile it prints.
 
 If the frontmatter sets `agent_profile`, load that profile. Otherwise:
-Select the profile from the WP's `role`: use the profile the active preset activates for that role if there is one; otherwise run `spec-kitty agent profile list` and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
+Select the profile from the WP's `role`: use the profile the active preset activates for that role if there is one; otherwise list the available profiles (with Spec Kitty, `spec-kitty agent profile list`) and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
 
 ### 3. Verify Dependencies
 
-Confirm all dependency WPs are `approved` or `done` with
-`spec-kitty agent tasks status --mission <handle>` before proceeding. Do not read the event
-log from your checkout; the CLI reads the resolved status surface.
+Confirm all dependency WPs are `approved` or `done` in the mission's resolved
+status before proceeding (with Spec Kitty, for example:
+`spec-kitty agent tasks status --mission <handle>`). Do not read the event
+log from your checkout.
 If any are not approved or done, stop and report which dependencies are blocking.
 
 ### 4. Implement Subtasks
@@ -180,12 +172,34 @@ If this WP adds, upgrades, or removes a dependency (any ecosystem - npm/yarn/pnp
 
 Skipping the checklist for a dependency change is a gap the reviewer will flag, not a neutral outcome.
 
+### 4b. Contract Closed-Set Values
+
+If an in-scope contract (the mission's `contracts/`, `spec.md`, `plan.md` or
+the WP prompt) pins a closed set of string values - event or payload
+discriminators, enum members, status or reason codes, diagnostic codes,
+branch or lane names - load it before writing the code that accepts or emits
+those values. Add at least one test that compares the implementation's exact
+values with the contract, or with a single source-of-truth constant that is
+itself checked against the contract. A near-miss such as `CLOSED` where the
+contract says `ACCOUNT_CLOSED` passes ordinary behaviour tests; only an
+exact-value comparison catches it. Such a test compares two sources, so it is
+not a change detector (DIRECTIVE_034).
+
 ### 5. Self-Check
 
 After all subtasks are complete:
 - All tests pass
 - Any files modified outside `owned_files` are small, justified, and have a one-line rationale in the commit message
 - Code follows project conventions (run linter if configured)
+- Every closed-set value an in-scope contract pins is accepted and emitted
+  verbatim, and a test compares it with the contract (step 4b)
+- **Adjacent prose still true (DIRECTIVE_037)**: for each symbol whose
+  behaviour this WP changed, reread its docstring and comments, the documented
+  contracts its callers rely on, and the nearby documentation that describes
+  it. Correct any the change made untrue, in this WP. Check for four shapes:
+  a pinned version that has since moved; an exclusion or invariant the change
+  abolished; a guarantee the code does not make; a stated contract its callers
+  do not honour. Name what you swept in your handoff note.
 - **Diff-scoped lint/format sweep (MANDATORY before moving to `for_review`)** -
   catches lint regressions before they reach the cycle-1 reviewer. Run the
   project's own lint and format commands over the changed files only, using the
@@ -204,21 +218,23 @@ After all subtasks are complete:
   - Paste the final commands, their exit codes, and any findings into your
     handoff note (e.g. `"diff-scoped lint: 0 issues"`).
   - On cycle-N re-implementation, diff against the WP's planning base - the
-    mission's target branch from the setup JSON - instead of `HEAD`, so earlier
+    mission's target branch - instead of `HEAD`, so earlier
     cycle changes are included:
     `git diff --name-only "$(git merge-base HEAD "$TARGET_BRANCH")"`, where
-    `$TARGET_BRANCH` is the mission's `target_branch`/`merge_target_branch`.
+    `$TARGET_BRANCH` is the mission's target branch (with Spec Kitty, the
+    `target_branch`/`merge_target_branch` of the setup JSON).
 
 ---
 
 ## Bulk Edit Occurrence Classification
 
-If this mission has `change_mode: bulk_edit` in its `meta.json`, an occurrence
-classification artifact is required before implementation can begin.
+If this mission is a bulk edit (with Spec Kitty, `"change_mode": "bulk_edit"`
+in the mission's `meta.json`), an occurrence classification artifact is
+required before implementation can begin.
 
 **What to check**:
-1. Read `meta.json` in the mission directory - look for `"change_mode": "bulk_edit"`
-2. If present, verify `occurrence_map.yaml` exists in the same directory
+1. Confirm whether the mission is a bulk edit (with Spec Kitty, read `meta.json` in the mission directory)
+2. If it is, verify `occurrence_map.yaml` exists in the mission directory
 3. The occurrence map names the `target` (term, replacement, operation) and gives
    each category an action: `rename`, `manual_review`, `do_not_change` or
    `rename_if_user_visible`
@@ -230,18 +246,21 @@ classification artifact is required before implementation can begin.
 - For `rename_if_user_visible`, only change user-facing text (docs, UI, error messages)
 - Check the `exceptions` section for files/patterns with overriding rules
 
-**If the gate blocks you**:
-The system will refuse to start implementation if the occurrence map is missing or
-incomplete. Create `occurrence_map.yaml` with `target`, `categories` and optionally
-`exceptions`. `categories` must classify all eight standard categories:
+**If the map is missing or incomplete**:
+Create `occurrence_map.yaml` with `target`, `categories` and optionally
+`exceptions` before implementing. `categories` must classify all eight standard categories:
 `code_symbols`, `import_paths`, `filesystem_paths`, `serialized_keys`,
 `cli_commands`, `user_facing_strings`, `tests_fixtures` and `logs_telemetry`.
 The `occurrence-classification-workflow` tactic and the `spk-practice-bulk-edit`
-skill walk through it. Re-run the implement command.
+skill walk through it. With Spec Kitty, for example: the implement command
+refuses to start while the map is missing or incomplete; re-run it once the map
+is in place.
 
 **If an inference warning fires**:
-The system may warn that spec content looks like a bulk edit even without `change_mode` set.
-Either set `change_mode: "bulk_edit"` in meta.json, or re-run with `--acknowledge-not-bulk-edit`.
+The executor may warn that spec content looks like a bulk edit even though the
+mission is not marked as one. Either mark the mission as a bulk edit, or
+acknowledge that it is not. With Spec Kitty, for example: set
+`change_mode: "bulk_edit"` in `meta.json`, or re-run with `--acknowledge-not-bulk-edit`.
 
 ---
 
@@ -255,7 +274,7 @@ involve bulk text replacement, skip this section.
 
 Before performing bulk renames or term replacements:
 
-1. **Search** the codebase for ALL occurrences of the target term:
+1. **Search** the codebase for ALL occurrences of the target term, for example:
    ```bash
    grep -rn "target_term" src/ tests/ docs/ --include="*.py" --include="*.md" --include="*.yaml" --include="*.json"
    ```
@@ -263,7 +282,7 @@ Before performing bulk renames or term replacements:
 2. **Classify** each occurrence by the category it falls in, using the
    categories and actions in `occurrence_map.yaml`. When the mission has no
    map yet, write one with the `occurrence-classification-workflow` tactic
-   (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:occurrence-classification-workflow`)
+   (load it from your Charter; with Spec Kitty, for example: `spec-kitty charter context --include tactic:occurrence-classification-workflow`)
    or the `spk-practice-bulk-edit` skill. Put per-file overrides in the map's
    `exceptions` list, each with a `path`, an `action` and a `reason`.
 
@@ -278,7 +297,7 @@ Before performing bulk renames or term replacements:
 
 After completing bulk renames:
 
-1. **Search for remaining occurrences** of the old term:
+1. **Search for remaining occurrences** of the old term, for example:
    ```bash
    grep -rn "old_term" src/ tests/ docs/ --include="*.py" --include="*.md" --include="*.yaml" --include="*.json"
    ```
@@ -289,16 +308,16 @@ After completing bulk renames:
    - **New occurrence**: Introduced by parallel work -- rename if appropriate
 
 3. **Search the project's own template sources** explicitly: the templates,
-   scaffolds and project pack files (for example under `.kittify/charter-packs/`)
-   that this project authors itself. Edit those SOURCE files, never a generated
-   copy.
+   scaffolds and project pack files that this project authors itself (with
+   Spec Kitty, for example, project packs kept under `.kittify/charter-packs/`).
+   Edit those SOURCE files, never a generated copy.
 
 4. **Search the project-authored agent files** explicitly: the agent instruction
    files this project writes itself (for example `AGENTS.md` or `CLAUDE.md`) and
-   any custom command or skill it added. Skip the commands and skills Spec Kitty
-   installs into the agent directories (`spec-kitty agent config list` names
-   them): they are regenerated, so an old term in them is not this WP's to fix.
-   For example:
+   any custom command or skill it added. Skip the commands and skills the
+   executor installs into the agent directories (with Spec Kitty,
+   `spec-kitty agent config list` names them): they are regenerated, so an old
+   term in them is not this WP's to fix. For example:
    ```bash
    grep -rn "old_term" AGENTS.md CLAUDE.md
    ```
@@ -329,9 +348,10 @@ choice.
 2. Leave `agent_profile` empty unless the operator asked for a specific reviewer
    profile on this WP.
 
-3. Commit the updated frontmatter together with your implementation changes with
-   `spec-kitty safe-commit <files> -m "<msg>" --to-branch <lane branch>` **before**
-   running `spec-kitty agent tasks move-task WPxx --to for_review`.
+3. Commit the updated frontmatter together with your implementation changes to
+   the WP's branch **before** moving the WP to `for_review`. With Spec Kitty, for
+   example: `spec-kitty safe-commit <files> -m "<msg>" --to-branch <lane branch>`,
+   then `spec-kitty agent tasks move-task WPxx --to for_review`.
 
 ### GitHub Actions Workflow Changes
 
@@ -340,12 +360,14 @@ exercised on a real GitHub Actions runner before review hand-off. Per
 `DIRECTIVE_045`, the WP agent pushes and reports; the orchestrator opens the
 draft PR:
 
-1. Commit with `spec-kitty safe-commit <files> -m "<msg>" --to-branch <lane branch>`,
+1. Commit the change to the WP's branch (with Spec Kitty, for example:
+   `spec-kitty safe-commit <files> -m "<msg>" --to-branch <lane branch>`),
    then push the WP branch.
 2. Report to the orchestrator that this WP needs a draft PR to exercise the
    changed workflow on a real runner.
 3. The orchestrator opens the draft PR and iterates until the changed workflow
-   has a successful run, then records the successful run ID or Actions URL in
+   has a successful run, then records, for each changed workflow, the successful
+   run's ID or Actions URL and its outcome in
    `kitty-specs/<mission>/workflow-evidence.md`.
 4. Only after the orchestrator confirms the recorded evidence does the WP move
    to `for_review`.
@@ -353,9 +375,10 @@ draft PR:
 The recorded run in `workflow-evidence.md` is the `[evidenced-by-run]` evidence
 for the workflow's shape; do not add tests that restate the workflow YAML. Logic
 the workflow calls (scripts, routers, gates) still gets tests shown to detect its failure (DIRECTIVE_034).
+The reviewer checks for this record whenever the diff touches `.github/workflows/`,
+whether or not a spec row is labelled `[evidenced-by-run]`.
 
-The reviewer will then use `/spk-charter-profile-load` with the reviewer profile and apply
-its self-review gates automatically.
+The reviewer will then load a reviewer profile and apply its self-review gates.
 
 ---
 
@@ -366,4 +389,4 @@ After completing implementation:
 - Bulk edit classification and verification reports (if applicable)
 - Commit changes with a descriptive message
 
-**Next step**: `spec-kitty next --agent <name> --mission <handle>` will advance to review.
+**Next step**: review of this WP. With Spec Kitty, for example: `spec-kitty next --agent <name> --mission <handle>` will advance to review.
