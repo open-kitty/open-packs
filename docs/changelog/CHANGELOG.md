@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-19'
 kind: Changelog
 ---
 # Changelog
@@ -51,6 +51,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rather than "the PyPI wheel". The `python` and `internal` digests are restamped.
 
 ### 🐛 Fixed
+
+- **The foundation mission step prompts no longer contradict each other or the executor, and they state outcomes
+  first** (#146, #158, #161, #176, #220, #222, #226, #230, #359, #360; the Operator's F2 ruling on #164).
+  - The software-dev tasks prompts now give one flat `tasks/WP*.md` layout and one order: roles are assigned before
+    finalization, and a later change to the finalized metadata is followed by another finalization. `wps.yaml` is authoritative when present.
+    The WP structure and frontmatter defer to `task-prompt-template.md` (#230).
+  - WPs linked by a dependency path may share `owned_files`, as the validator and `analyze` already said; the
+    `ownership-map-leeway` tactic says the same (#360).
+  - Specify, plan and tasks validate instructions by reading code and running existing tests, never by prototyping
+    the change (#176).
+  - A committed proof may not depend on a gitignored input (#146).
+  - Implement, review and the WP template check an in-scope contract's closed-set values verbatim (#158).
+  - Review and accept ask whether the diff adds or changes `.github/workflows/` and want a recorded green run in
+    `workflow-evidence.md` (#222).
+  - DIRECTIVE_037, implement, review and the adversarial-squad procedure ask whether a change made the prose next to
+    it false (#226).
+  - The software-dev spec template gains optional Clarifications, Out of Scope, Provenance and Sizing sections (#220).
+  - The research prompts cite `DIRECTIVE_NNN` ids (#161).
+  - Nine research and documentation step descriptions commit to the mission's branch, not `main` (#359).
+  - Every edited step file states the outcome it needs, with Spec Kitty commands as examples, and names governance
+    by source (guidance rendered into the step, the project's Charter, native guidance) instead of reading the
+    retired `.kittify/charter/charter.md`. `tests/ci/test_step_prompt_content.py` guards the contradictions.
 
 - **Install and repository references point at GitHub and the `open-kitty` organisation.** The
   `cloud-session-dispatch` fallback install, `uv tool install --prerelease allow spec-kitty-cli`, resolved from PyPI,
