@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 16d9f2f54dd1f5dd32316f60f5995b33763918f628fb3a979a8a207c1bb9d14f
+manifest_hash: 16cdf910efea20e6d0fa0e4a339622c4044551c7956331d5636d078032a98a84
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -324,7 +324,7 @@ constituents:
 - kind: procedure
   id: landing-contributor-prs
   path: procedures/landing-contributor-prs.procedure.yaml
-  content_hash: 3563fbcf4a6751610557ae1a7205087c545516f33604793affc9583e0d27b652
+  content_hash: fe347caacea5e6b435f446ef4d439e4f2eda36ba57aaa0f4bf28fc276cf27ef2
 - kind: procedure
   id: memory-curation-and-escalation
   path: procedures/memory-curation-and-escalation.procedure.yaml
@@ -336,7 +336,7 @@ constituents:
 - kind: procedure
   id: mission-wrap-up-sequence
   path: procedures/mission-wrap-up-sequence.procedure.yaml
-  content_hash: 4c695478285478e784a6f16e7ed07c74ee34d06400c34f8bcb48dcb44859f106
+  content_hash: f1cfab1aa1659558f4d32601afe553618bdb194c98a81e64a6a75c7dbf24e161
 - kind: procedure
   id: operator-signal-emission
   path: procedures/operator-signal-emission.procedure.yaml
