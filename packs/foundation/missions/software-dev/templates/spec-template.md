@@ -1,5 +1,5 @@
 # Mission Specification: [MISSION NAME]
-<!-- Replace [MISSION NAME] with the confirmed friendly title generated during /spec-kitty.specify. -->
+<!-- Replace [MISSION NAME] with the confirmed friendly title generated during the specify step. -->
 
 **Mission Branch**: `[###-mission-name]`  
 **Created**: [DATE]  
@@ -86,8 +86,9 @@
      lowercase letter for a sub-requirement (FR-###a). Digit width is part of
      the ID. To cite an ID that another mission owns, write
      <mission-slug>#<ID>; it is never counted as this mission's own.
-     setup-plan refuses a malformed ID in a declared position (first table
-     cell, heading, list-item lead or bold lead).
+     A malformed ID in a declared position (first table cell, heading,
+     list-item lead or bold lead) is refused at plan setup (with Spec Kitty,
+     by setup-plan).
   3) Keep Status populated for every row
   4) Non-functional requirements must include measurable thresholds
   5) Delivery label + no-op mark on every FR row and success criterion (summary of
@@ -105,7 +106,7 @@
 
   Filled example (summary of tactic acceptance-criteria-non-vacuity; `FR-EXAMPLE`
   does not match the requirement-ID grammar, so it declares no requirement
-  id; it stays inside this comment because setup-plan refuses a malformed
+  id; it stays inside this comment because plan setup refuses a malformed
   declared ID):
 
   | FR-EXAMPLE | Refuses malformed input | As an operator, I want malformed input rejected so that downstream state stays consistent. | High | Open | [ratchet] | yes - paired with the well-formed-input row on the same fixture |
@@ -146,9 +147,10 @@
   ACTION REQUIRED: Define measurable success criteria.
   These must be technology-agnostic and measurable.
   Give each one an SC-### ID in the bold-lead bullet shape below. Success
-  criteria are tracked, not gating: finalize-tasks reports which work
-  packages reference each one, but an unreferenced success criterion never
-  fails it. A work package may list SC-### IDs in its requirement_refs.
+  criteria are tracked, not gating: task finalization (with Spec Kitty,
+  finalize-tasks) reports which work packages reference each one, but an
+  unreferenced success criterion never fails it. A work package may list
+  SC-### IDs in its requirement_refs.
 -->
 
 ### Measurable Outcomes
@@ -160,3 +162,43 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"] - [build/ratchet/folded/evidenced-by-run] | no-op passable: [yes/no/n-a]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"] - [build/ratchet/folded/evidenced-by-run] | no-op passable: [yes/no/n-a]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"] - [build/ratchet/folded/evidenced-by-run] | no-op passable: [yes/no/n-a]
+
+## Clarifications *(optional - delete if unused)*
+
+<!--
+  A dated log of questions asked during discovery and the answers given, so a
+  later reader can see why the spec says what it says. One entry per question.
+  Delete this section if no question was asked.
+-->
+
+- [DATE] Q: [Question asked] / A: [Answer given, and who gave it]
+
+## Out of Scope / Non-Goals *(optional - delete if unused)*
+
+<!--
+  What this mission deliberately does not do, and why, so planning and review
+  do not pull it back in. Delete this section if the scope needs no boundary
+  beyond the requirements above.
+-->
+
+- [Excluded capability or change] - [Reason, or where it is handled instead]
+
+## Provenance *(optional - delete if unused)*
+
+<!--
+  Where this mission came from: the source tickets, briefs, plan documents or
+  decisions it was specified from. Delete this section if the user's request
+  above is the only source.
+-->
+
+- [Source ticket, brief or document] - [What it contributed]
+
+## Sizing *(optional - delete if unused)*
+
+<!--
+  The expected size of the delivery, so the tasks step and reviewers can spot
+  drift early. Delete this section if no estimate is useful.
+-->
+
+- **Expected work packages**: [Number, or a range]
+- **Expected pull requests**: [Number, or a range]

@@ -3,7 +3,7 @@
 **Branch**: `[###-mission-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Mission specification from `kitty-specs/[mission-slug]/spec.md`
 
-**Note**: This template is filled in by the `/spec-kitty.plan` command. See the software-dev mission's `plan` step prompt for the execution workflow.
+**Note**: This template is filled in by the software-dev mission's `plan` step (with Spec Kitty, `/spec-kitty.plan`). See that step's prompt for the execution workflow.
 
 The planner will not begin until all planning questions have been answered - capture those answers in this document before progressing to later phases.
 
@@ -37,7 +37,7 @@ The planner will not begin until all planning questions have been answered - cap
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on charter file]
+[Gates derived from the governance that applies to this mission: guidance rendered into the step, direct Charter consultation, native guidance]
 
 ## Project Structure
 
@@ -45,12 +45,12 @@ The planner will not begin until all planning questions have been answered - cap
 
 ```
 kitty-specs/[###-mission]/
-|-- plan.md              # This file (/spec-kitty.plan command output)
-|-- research.md          # Phase 0 output (/spec-kitty.plan command)
-|-- data-model.md        # Phase 1 output (/spec-kitty.plan command)
-|-- quickstart.md        # Phase 1 output (/spec-kitty.plan command)
-|-- contracts/           # Phase 1 output (/spec-kitty.plan command)
-`-- tasks.md             # Phase 2 output (/spec-kitty.tasks command - NOT created by /spec-kitty.plan)
+|-- plan.md              # This file (plan step output)
+|-- research.md          # Phase 0 output (plan step)
+|-- data-model.md        # Phase 1 output (plan step)
+|-- quickstart.md        # Phase 1 output (plan step)
+|-- contracts/           # Phase 1 output (plan step)
+`-- tasks.md             # Phase 2 output (tasks step - NOT created by the plan step)
 ```
 
 ### Source Code (repository root)
@@ -114,7 +114,7 @@ directories captured above]
 *Include this section when the mission has multiple distinct architectural areas that inform how tasks are decomposed.*
 
 > **Note**: Implementation concerns are NOT work packages and are NOT executable units.
-> `/spec-kitty.tasks` translates these into executable WPs - one concern may become
+> The tasks step translates these into executable WPs - one concern may become
 > multiple WPs; multiple small concerns may merge into one WP. Do not label concerns
 > with WP-style IDs or sequencing language.
 

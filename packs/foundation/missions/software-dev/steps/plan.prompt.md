@@ -1,26 +1,32 @@
 ---
 description: Create an implementation plan
 ---
-# /spec-kitty.plan - Create Implementation Plan
+# Plan - Create the Implementation Plan
 
 **Version**: 0.11.0+
+
+This step turns a committed, substantive `spec.md` into a committed `plan.md`
+with a real Technical Context, plus the Phase 0 and Phase 1 design artifacts.
+Spec Kitty runs it as `/spec-kitty.plan`. Commands named below show one way to
+reach each outcome with Spec Kitty; they are examples, not the required
+mechanism.
 
 <!-- spdd:reasons-block:start -->
 <!-- spdd:reasons-block:end -->
 
-## WORKING DIRECTORY: Stay in the repository root checkout
+## Working Directory: the repository root checkout
 
-**IMPORTANT**: Plan works in the repository root checkout. NO worktrees created.
+Plan works in the repository root checkout and creates no worktree.
 
 ```bash
-# Run from project root (same directory as /spec-kitty.specify):
-# You should already be here if you just ran /spec-kitty.specify
+# Run from project root (same directory as specify):
+# You should already be here if you just ran specify
 
 # Creates:
 # - kitty-specs/<mission_slug>/plan.md -> In repository root checkout
 #   (the NNN- prefix in the directory listing is display-only metadata)
-# - Commits to the Mission's planning branch (the Mission topic branch when the
-#   Mission was created without --topology, else the target branch)
+# - Commits to the Mission's planning branch (with Spec Kitty, the Mission topic
+#   branch when the Mission was created without --topology, else the target branch)
 # - NO worktrees created
 ```
 
@@ -28,8 +34,9 @@ description: Create an implementation plan
 
 ## Mission Handle Rule
 
-`/spec-kitty.plan` operates on an existing mission, so use `--mission <handle>`
-when the CLI needs a mission selector.
+Plan operates on an existing Mission, so every command that acts on it names
+the Mission explicitly. With Spec Kitty, for example, pass
+`--mission <handle>` when the CLI needs a mission selector:
 
 - `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of
   the ULID), or `mission_slug`.
@@ -48,20 +55,20 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Commit Boundary (issue #846)
 
-`/spec-kitty.plan` will refuse to advance the plan phase unless **two**
-gates pass:
+The plan phase advances only when **two** conditions hold:
 
-1. **Entry gate.** `spec.md` must already be both **committed** (tracked +
-   present at HEAD) and **substantive** (at least one populated `FR-###`
-   row - not just template placeholders). If either check fails, the CLI
-   returns `phase_complete=false` with a `blocked_reason` naming "committed
-   AND substantive" and does **not** create or commit `plan.md`.
+1. **Entry condition.** `spec.md` is both **committed** (tracked and present at
+   HEAD) and **substantive** (at least one populated `FR-###` row - not just
+   template placeholders). Otherwise do not create or commit `plan.md`; go back
+   to specify. With Spec Kitty, `setup-plan` returns `phase_complete=false`
+   with a `blocked_reason` naming "committed AND substantive" in that case.
 
-2. **Exit gate.** `plan.md` is only auto-committed when its Technical Context
+2. **Exit condition.** `plan.md` is committed only once its Technical Context
    section contains a real `Language/Version` value (and at least one peer
    field) - not the `[e.g., ...]` / `[NEEDS CLARIFICATION ...]` placeholders.
 
-   - The FIRST `setup-plan` call after the entry gate passes scaffolds
+   With Spec Kitty, for example:
+   - The FIRST `setup-plan` call after the entry condition holds scaffolds
      `plan.md` from the template. This is a **non-error** state: the CLI
      returns `result: "success"` with `scaffold_only: true` and
      `phase_complete: false` - it means "plan.md is ready for you to
@@ -77,9 +84,10 @@ Section presence is the only signal - adding arbitrary prose without the
 required structural rows does **not** count as substantive (no byte-length
 escape hatch).
 
-To advance: populate the Technical Context with real values, then re-run
-`spec-kitty agent mission setup-plan --mission <mission-slug> --json`. The substantive plan will be
-auto-committed and `phase_complete` will report `true`.
+To advance: populate the Technical Context with real values, then have the
+plan committed. With Spec Kitty, re-run
+`spec-kitty agent mission setup-plan --mission <mission-slug> --json`; the
+substantive plan is auto-committed and `phase_complete` reports `true`.
 
 ## Issue-Matrix Approval Heads-Up (non-gating, #3469)
 
@@ -88,8 +96,7 @@ reference will later require an issue-matrix row before its owning work package 
 approved. A context-only citation (e.g. `Follow-up:`, `see #`, `parent`, `epic`) or a
 PR/commit reference (`PR #NNNN`, a `/pull/NNNN` URL) is non-gating and needs no row; if
 an issue genuinely owes the mission no work, it can later be recorded with the
-`not-applicable` verdict. This is informational only - it does not gate
-`/spec-kitty.plan`.
+`not-applicable` verdict. This is informational only - it does not gate plan.
 
 ## Branch Strategy Confirmation (MANDATORY)
 
@@ -97,20 +104,25 @@ Before asking planning questions or generating artifacts, you must make the bran
 
 - Never describe the landing branch vaguely. Always name the actual branch value.
 - If the user says the mission should land somewhere else, stop and resolve that before writing `plan.md`.
-- You must repeat the branch contract twice during this command:
-  1. immediately after parsing `setup-plan --json`
-  2. again in the final report before suggesting `/spec-kitty.tasks`
+- You must repeat the branch contract twice during this step:
+  1. immediately after the plan setup resolves it (with Spec Kitty, after parsing `setup-plan --json`)
+  2. again in the final report before suggesting the tasks step
 
-## Charter Context Bootstrap (required)
+## Governance Context (before interrogation)
 
-Before planning interrogation, load the guidance for this action from your Charter. With Spec Kitty, for example:
+Before planning interrogation, take in the governance that applies to this
+step. It can come from three sources, and any of them may be absent: guidance
+rendered into this step, direct consultation of your Charter, and native
+guidance (skills and packs your harness loads itself). To consult your Charter
+directly with Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action plan --json
 ```
 
-- If JSON `mode` is `bootstrap`, apply JSON `text` as first-run governance context and follow referenced docs as needed.
-- If JSON `mode` is `compact`, continue with condensed governance context.
+With that command, a JSON `mode` of `bootstrap` means JSON `text` is first-run
+governance context (follow the documents it references as needed), and
+`compact` means a condensed context.
 
 ## Visual Communication (recommended)
 
@@ -125,25 +137,28 @@ authoritative; do not generate speculative diagrams.
 
 ## Location Check (0.11.0+)
 
-This command runs in the **repository root checkout**, not in a worktree.
+This step runs in the **repository root checkout**, not in a worktree.
 
-- Resolve branch context from deterministic JSON output, not from `meta.json` inspection:
+- Take the branch context from the executor's deterministic plan setup, not
+  from inspecting Mission metadata yourself, and do not probe branch state
+  manually inside the prompt. With Spec Kitty, for example:
   - Run `spec-kitty agent mission setup-plan --mission <mission-slug> --json`
   - Use `current_branch`, `target_branch` / `base_branch`, and `planning_base_branch` / `merge_target_branch` (plus uppercase aliases) from that payload
-  - Use `branch_matches_target` from that payload to detect branch mismatch; do not probe branch state manually inside the prompt
+  - Use `branch_matches_target` from that payload to detect branch mismatch
 - Planning artifacts live in `kitty-specs/<mission_slug>/` (the `NNN-` prefix is display-only metadata)
-- The plan template is committed to the Mission's planning branch after generation. Without an explicit `--topology` at create, planning artifacts (spec, plan, tasks, `meta.json`) are committed to the Mission topic branch, not the target branch; consolidation lands them on the target.
+- The plan is committed to the Mission's planning branch after generation. With Spec Kitty, without an explicit `--topology` at create, planning artifacts (spec, plan, tasks, `meta.json`) are committed to the Mission topic branch, not the target branch; consolidation lands them on the target.
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/tasks/`). Never refer to a folder by name alone.
 
 ## Agent Context Files (do not mutate)
 
-This command does **not** update agent-specific context files.
+This step does **not** update agent-specific context files.
 
 - Do **not** search for or mutate `CLAUDE.md`, `AGENTS.md`, or similar
-  agent-specific files as part of `/spec-kitty.plan`.
-- Do **not** hunt for updater scripts or imaginary `spec-kitty agent context update`
-  commands. No supported context-update command exists in this release.
+  agent-specific files as part of plan.
+- Do **not** hunt for updater scripts or context-update commands (for
+  example, an imaginary `spec-kitty agent context update`); none is part of
+  this step.
 - Planning outputs are the mission planning artifacts only:
   - `plan.md`
   - `research.md`
@@ -154,9 +169,12 @@ This command does **not** update agent-specific context files.
 
 ## Decision Moment Protocol
 
-Before asking **any** clarifying question during plan elaboration, you MUST:
+Every clarifying question during plan elaboration is recorded as a Decision
+Moment: opened before you ask it, and closed (resolved, deferred, or
+cancelled) once the user answers, so each answer and each postponed decision is
+traceable. With Spec Kitty, for example:
 
-1. Run `spec-kitty agent decision open` to mint a decision_id:
+1. Mint a `decision_id` before asking:
    ```
    spec-kitty agent decision open \
      --mission <mission-slug> \
@@ -170,7 +188,7 @@ Before asking **any** clarifying question during plan elaboration, you MUST:
 
 2. Ask the question to the user in chat.
 
-3. After the user answers, run **exactly one** of:
+3. After the user answers, record **exactly one** of:
    - Resolved:
      `spec-kitty agent decision resolve <decision_id> --mission <slug> --final-answer "<answer>"`
    - Deferred:
@@ -183,12 +201,13 @@ Before asking **any** clarifying question during plan elaboration, you MUST:
    [NEEDS CLARIFICATION: <brief description>] <!-- decision_id: <decision_id> -->
    ```
 
-5. Before finishing this command, run:
+5. Before finishing this step, check that every deferred decision has its
+   marker and every marker has its decision:
    `spec-kitty agent decision verify --mission <slug>`
    Resolve all findings (`DEFERRED_WITHOUT_MARKER`, `MARKER_WITHOUT_DECISION`,
    `STALE_MARKER`) before proceeding.
 
-**Important constraints:**
+**Notes on the Spec Kitty form:**
 - `--slot-key` format: `plan.<section>.<question-slug>` (e.g.,
   `plan.architecture.db-choice`).
 - `--input-key` is the snake_case programmatic key (e.g., `db_choice`).
@@ -202,7 +221,7 @@ Before asking **any** clarifying question during plan elaboration, you MUST:
 
 ## Planning Interrogation (mandatory)
 
-Before executing any scripts or generating artifacts you must interrogate the specification and stakeholders.
+Before setting up the plan or generating artifacts you must interrogate the specification and stakeholders.
 
 - **Scope proportionality (CRITICAL)**: FIRST, assess the request's complexity from the spec:
   - **Trivial/Test Features** (hello world, simple static pages, basic demos): Ask 1-2 questions maximum about tech stack preference, then proceed with sensible defaults
@@ -236,17 +255,27 @@ Planning requirements (scale to complexity):
 3. When you have sufficient context for the scope, summarize into an **Engineering Alignment** note and confirm. Include invariant, state-transition, or event assumptions when they materially affect the design.
 4. If user explicitly asks to skip questions or use defaults, acknowledge and proceed with best practices for that kind of work.
 
+## Validate by Reading, Not by Building
+
+Validate what you write by reading the code it touches and, where useful,
+running the existing tests. Do not prototype, simulate or dry-run the change
+itself (not in the repository, not in a scratch copy). That work happens in
+the implement step, and doing it here implements everything twice. This holds
+for research and design work in Phase 0 and Phase 1 too, including any research
+agents you dispatch.
+
 ## Bulk-Edit Check (if applicable)
 
-If this mission is marked `change_mode: bulk_edit` in `meta.json` - or if the
-spec describes renaming the same string (identifier, path, key, label, term)
-across many files - load the `spk-practice-bulk-edit` skill and
-follow it. You will produce `kitty-specs/<mission>/occurrence_map.yaml`
-alongside the other planning artifacts. Every one of the 8 standard categories
-(code_symbols, import_paths, filesystem_paths, serialized_keys, cli_commands,
-user_facing_strings, tests_fixtures, logs_telemetry) must have an explicit
-action. Without that artifact, the `implement` command will refuse to start
-the first WP.
+If this mission is marked as a bulk edit (with Spec Kitty, `change_mode:
+bulk_edit` in `meta.json`) - or if the spec describes renaming the same string
+(identifier, path, key, label, term) across many files - load the
+`spk-practice-bulk-edit` skill and follow it. You will produce
+`kitty-specs/<mission>/occurrence_map.yaml` alongside the other planning
+artifacts. Every one of the 8 standard categories (code_symbols, import_paths,
+filesystem_paths, serialized_keys, cli_commands, user_facing_strings,
+tests_fixtures, logs_telemetry) must have an explicit action. Implementation
+depends on that artifact (with Spec Kitty, the implement action refuses to
+start the first WP without it).
 
 If the mission is not a bulk edit, skip this step.
 
@@ -256,21 +285,23 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
 
 - **Security checks**: Reference `DIRECTIVE_051` and the `supply-chain-install-safety` tactic. Planning output (Technical Context and/or `research.md`) must surface a result for every control the directive names for any dependency decision - this mirrors the `supply-chain-security-check` substep of the `plan` step. Use the matching ecosystem toolguide for the exact commands.
 - **Evidence**: an unexamined default is a gap in the plan, not a pass. Silence is not compliance.
-- **Adversarial evidence (mandatory for plan/research)**: When a security-impacting dependency decision is made, run (or explicitly document deferral of) an adversarial-squad challenge pass before claiming plan readiness, per the `adversarial-squad-deployment` procedure. Record each contested finding's disposition in `research.md` per that procedure's findings-disposition contract (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include procedure:adversarial-squad-deployment`). No contested finding may be silently dropped.
+- **Adversarial evidence (plan/research)**: When a security-impacting dependency decision is made, run (or explicitly document deferral of) an adversarial-squad challenge pass before claiming plan readiness, per the `adversarial-squad-deployment` procedure. Record each contested finding's disposition in `research.md` per that procedure's findings-disposition contract (load it from your Charter; with Spec Kitty: `spec-kitty charter context --include procedure:adversarial-squad-deployment`). No contested finding may be silently dropped.
 
 ## Outline
 
 1. **Check planning discovery status**:
-   - If any planning questions remain unanswered or the user has not confirmed the **Engineering Alignment** summary, stay in the one-question cadence, capture the user's response, update your internal table, and end with `WAITING_FOR_PLANNING_INPUT`. Do **not** surface the table. Do **not** run the setup command yet.
+   - If any planning questions remain unanswered or the user has not confirmed the **Engineering Alignment** summary, stay in the one-question cadence, capture the user's response, update your internal table, and end with `WAITING_FOR_PLANNING_INPUT`. Do **not** surface the table. Do **not** set up the plan yet.
    - Once every planning question has a concrete answer and the alignment summary is confirmed by the user, continue.
 
-2. **Resolve mission context deterministically** (CRITICAL - prevents wrong mission selection):
-   - Prefer an explicit mission slug from user direction or from the current directory path (`kitty-specs/<mission-slug>/...`)
-   - The resolver requires `--mission` - always pass an explicit handle. Running `setup-plan` without `--mission` returns `PLAN_CONTEXT_UNRESOLVED` even when exactly one mission is present.
-   - Resolve the handle first: `spec-kitty agent context resolve --action plan --mission <handle> --json`, then pass the resolved slug to `setup-plan`
-   - If the context resolve call returns an ambiguity error with `available_missions`, stop and pick one explicit mission slug before continuing
+2. **Resolve the Mission deterministically** (CRITICAL - prevents wrong mission selection):
+   - Prefer an explicit mission handle from user direction or from the current directory path (`kitty-specs/<mission-slug>/...`)
+   - Resolve the handle through the executor, never by guessing from the directory listing. With Spec Kitty, for example: the resolver requires `--mission` - always pass an explicit handle (running `setup-plan` without `--mission` returns `PLAN_CONTEXT_UNRESOLVED` even when exactly one mission is present); resolve the handle first with `spec-kitty agent context resolve --action plan --mission <handle> --json`, then pass the resolved slug to `setup-plan`
+   - If resolution reports an ambiguity (with Spec Kitty, an error with `available_missions`), stop and pick one explicit mission before continuing
 
-3. **Setup**: Run `spec-kitty agent mission setup-plan --mission <mission-slug> --json` from the repository root and parse JSON for:
+3. **Setup**: Have the plan scaffolded for the resolved Mission and read back the
+   resolved paths and branch contract. With Spec Kitty, for example, run
+   `spec-kitty agent mission setup-plan --mission <mission-slug> --json` from
+   the repository root and parse JSON for:
    - `result`: "success" or error message
    - `scaffold_only`: `true` only on the first happy-path scaffold write (plan.md freshly copied from the template, untouched). This is `result: "success"` and NOT an error - populate the Technical Context and re-run `setup-plan` to commit. `phase_complete` stays `false` until then.
    - `mission_slug`: Resolved mission slug
@@ -286,7 +317,7 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    - Current branch at plan start
    - Intended planning/base branch
    - Final merge target for completed changes
-   - Whether `branch_matches_target` says the current branch matches that intended target
+   - Whether the current branch matches that intended target (with Spec Kitty, `branch_matches_target`)
 
    **Example**:
    ```bash
@@ -298,21 +329,21 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    spec-kitty agent mission setup-plan --mission <handle> --json
    ```
 
-   **Error handling**: If the command fails with "Cannot detect mission", "Multiple missions found", or `MISSION_AMBIGUOUS_SELECTOR`, pass an unambiguous handle - the `mission_id` or its 8-char prefix `mid8` always disambiguates.
+   **Error handling**: If setup cannot tell which Mission you mean (with Spec Kitty: "Cannot detect mission", "Multiple missions found", or `MISSION_AMBIGUOUS_SELECTOR`), pass an unambiguous handle - the `mission_id` or its 8-char prefix `mid8` always disambiguates.
 
-4. **Load context**: Read `spec_file` from setup-plan JSON output and `.kittify/charter/charter.md` if it exists. If the charter file is missing, skip Charter Check and note that it is absent. Load IMPL_PLAN template (already copied).
+4. **Load context**: Read the spec (with Spec Kitty, `spec_file` from the setup-plan output), the governance that applies to this step (see "Governance Context" above), and the scaffolded plan template.
 
-5. **Execute plan workflow**: Follow the structure in IMPL_PLAN template, using the validated planning answers as ground truth:
-   - Update Technical Context with explicit statements from the user or discovery research; mark `[NEEDS CLARIFICATION: ...] <!-- decision_id: <id> -->` only when the user deliberately postpones a decision (call `decision defer` before writing each such marker)
-   - If a charter exists, fill Charter Check section from it and challenge any conflicts directly with the user. If no charter exists, mark the section as skipped.
-   - Evaluate gates (ERROR if violations unjustified or questions remain unanswered)
+5. **Execute plan workflow**: Follow the structure in the plan template, using the validated planning answers as ground truth:
+   - Update Technical Context with explicit statements from the user or discovery research; mark `[NEEDS CLARIFICATION: ...] <!-- decision_id: <id> -->` only when the user deliberately postpones a decision (defer the Decision Moment before writing each such marker)
+   - Fill the Charter Check section from the governance that applies to this step and challenge any conflicts directly with the user. How a conflict is weighed comes from that governance, not from this prompt. If no governance applies, mark the section as skipped and say so.
+   - Evaluate gates: stop on an unjustified violation or an unanswered question; do not proceed past it
    - Phase 0: Generate research.md - extend it if the discovery step already created one; do not replace existing content (commission research to resolve every outstanding clarification, prioritizing unresolved domain rules, lifecycle questions, and event/integration behavior before generic tech comparisons)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md based on confirmed intent; when applicable, capture entities/value objects, invariants, state transitions, and externally visible events in the design artifacts
    - Re-evaluate Charter Check post-design, asking the user to resolve new gaps before proceeding
 
-6. **STOP and report**: This command ends after Phase 1 planning. Report branch, IMPL_PLAN path, and generated artifacts (including the Implementation Concern Map if present).
+6. **STOP and report**: This step ends after Phase 1 planning. Report branch, plan path, and generated artifacts (including the Implementation Concern Map if present).
 
-   **CRITICAL: DO NOT proceed to task generation!** The user must explicitly run `/spec-kitty.tasks` to translate implementation concerns from `plan.md` into executable work packages. Your job is COMPLETE after reporting the planning artifacts.
+   **CRITICAL: DO NOT proceed to task generation!** The user must explicitly start the tasks step (with Spec Kitty, `/spec-kitty.tasks`) to translate implementation concerns from `plan.md` into executable work packages. Your job is COMPLETE after reporting the planning artifacts.
 
 ## Phases
 
@@ -324,7 +355,7 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    - For each dependency -> best practices task
    - For each integration -> patterns task
 
-2. **Generate and dispatch research agents**:
+2. **Generate and dispatch research agents** (they read code and documentation and may run existing tests; they do not prototype the change):
    ```
    For each unknown in Technical Context:
      Task: "Research {unknown} for {mission context}"
@@ -357,23 +388,25 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    - Use standard REST/GraphQL patterns
    - Output OpenAPI/GraphQL schema to `/contracts/`
    - If the Mission defines no interfaces (test remediation, refactor), do not
-     create an empty `contracts/`. Instead add `"contracts": "none"` and a
-     non-empty `"contracts_rationale"` to the Mission's `meta.json`, so strict
-     `spec-kitty accept` waives the `contracts/` requirement.
+     create an empty `contracts/`. Instead record that the Mission has no
+     contracts, with a reason, in the Mission metadata, so acceptance waives the
+     `contracts/` requirement. With Spec Kitty, add `"contracts": "none"` and a
+     non-empty `"contracts_rationale"` to the Mission's `meta.json`, and strict
+     `spec-kitty accept` waives it.
 
 **Output**: data-model.md, /contracts/*, quickstart.md
 
 ## Key rules
 
 - Use absolute paths
-- ERROR on gate failures or unresolved clarifications
+- Stop on a failed gate or an unresolved clarification; do not proceed past it
 - History is rewritten at close-out, so a commit SHA written now will not resolve later: cite changes and code as the writing pack's `research-citation-discipline` styleguide (when installed) says.
 
 ---
 
 ## MANDATORY STOP POINT
 
-**This command is COMPLETE after generating planning artifacts.**
+**This step is COMPLETE after generating planning artifacts.**
 
 After reporting:
 - `plan.md` path
@@ -389,6 +422,6 @@ Do NOT:
 - Create `tasks/` subdirectories
 - Proceed to implementation
 
-`/spec-kitty.tasks` translates implementation concerns from `plan.md` into executable work packages. The user will run it when they are ready.
+The tasks step translates implementation concerns from `plan.md` into executable work packages. The user will start it when they are ready.
 
-**Next suggested command**: `/spec-kitty.tasks` (user must invoke this explicitly)
+**Next suggested step**: tasks (with Spec Kitty, `/spec-kitty.tasks`; the user must invoke it explicitly)

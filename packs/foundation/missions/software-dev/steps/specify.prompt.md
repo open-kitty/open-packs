@@ -1,50 +1,59 @@
 ---
 description: Create a mission specification
 ---
-# /spec-kitty.specify - Create Mission Specification
+# Specify - Create the Mission Specification
 
 **Version**: 0.11.0+
+
+This step produces a committed, substantive `kitty-specs/<mission>/spec.md` that
+answers "What are we building?" from confirmed intent. Spec Kitty runs it as
+`/spec-kitty.specify`. Commands named below show one way to reach each outcome
+with Spec Kitty; they are examples, not the required mechanism.
 
 <!-- spdd:reasons-block:start -->
 <!-- spdd:reasons-block:end -->
 
-## WORKING DIRECTORY: Stay in the repository root checkout
+## Working Directory: the repository root checkout
 
-**IMPORTANT**: Specify works in the repository root checkout. NO worktrees are created.
+Specify works in the repository root checkout and creates no worktree. Planning
+artifacts are written in the project root and committed to the Mission's
+planning branch:
 
 ```bash
 # Run from the repository root checkout:
 cd /path/to/project/root  # Your repository root checkout
 
-# All planning artifacts are created in the project root and committed:
+# Planning artifacts are created in the project root and committed:
 # - kitty-specs/<mission_slug>/spec.md -> Created in project root
-#   (use the mission_slug returned by `mission create`; the numeric NNN- prefix
-#    is display-only and is assigned at consolidation)
-# - Committed to the Mission's planning branch: the Mission topic branch for a Mission
-#   created without --topology (consolidation lands it on the target), else the
-#   target branch (from create JSON: target_branch/base_branch)
+#   (with Spec Kitty, use the mission_slug returned by mission creation; the
+#    numeric NNN- prefix is display-only and is assigned at consolidation)
+# - Committed to the Mission's planning branch: with Spec Kitty, the Mission topic
+#   branch for a Mission created without --topology (consolidation lands it on
+#   the target), else the target branch (create JSON: target_branch/base_branch)
 # - NO worktrees created
 ```
 
-**Worktrees are created later** during `/spec-kitty.implement`, after task finalization computes execution lanes.
+Worktrees, where the executor uses them, come later, during implementation,
+after task finalization computes execution lanes.
 
 ## Mission Handle Rule
 
-Create the Mission scaffold before asking any discovery or brief-intake question.
-The initial invocation text is enough to derive a provisional identity; it is
-not the final specification. Mission creation establishes the handle and empty
-scaffold only: it does not authorize writing substantive spec content or
-committing it.
+The Mission exists, with a stable handle and an empty scaffold, before any
+discovery or brief-intake question is asked, so each question can be recorded
+against it. The initial invocation text is enough to derive a provisional
+identity; it is not the final specification. Creating the Mission establishes
+the handle and empty scaffold only: it does not authorize writing substantive
+spec content or committing it.
 
-- Do **not** pass `--mission` to `spec-kitty agent mission branch-context` or
-  to the initial `spec-kitty agent mission create` command.
 - Derive a concise provisional title and kebab-case slug from the initial user
-  input, resolve branch intent, then run `mission create` before interview.
-- After `create` succeeds, use the returned `mission_slug` or `mission_id` as
-  `<handle>` for every Decision Moment and command that operates on the Mission.
-- `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of
-  the ULID), or `mission_slug`.
-- The resolver disambiguates by `mission_id` and returns a structured
+  input, resolve branch intent, then create the Mission before the interview.
+- After creation, use the returned Mission handle for every Decision Moment and
+  every later command that operates on the Mission.
+- With Spec Kitty, for example: do not pass `--mission` to
+  `spec-kitty agent mission branch-context` or to the initial
+  `spec-kitty agent mission create`; afterwards `<handle>` can be the mission's
+  `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`.
+  The resolver disambiguates by `mission_id` and returns a structured
   `MISSION_AMBIGUOUS_SELECTOR` error on ambiguity - there is no silent fallback.
 
 ## User Input
@@ -57,12 +66,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Mission Type and Creation Metadata Bootstrap (before create)
 
-Mission creation emits the canonical `MissionCreated` lifecycle event and
-selects the type-specific spec scaffold. Resolve and freeze the activated
-Mission type before `mission create`. Mission type cannot be changed after
-creation.
+Mission creation records the Mission's initial identity and selects the
+type-specific spec scaffold, and the Mission type cannot be changed after it.
+So resolve and freeze the activated Mission type before creating the Mission.
 
-1. List the Mission types activated for this project:
+1. Find the Mission types activated for this project. With Spec Kitty, for
+   example:
 
    ```bash
    spec-kitty mission list --json
@@ -71,53 +80,57 @@ creation.
 2. Infer the type from the initial invocation text, an available brief, or an
    explicit user selection. Building or changing software normally selects
    `software-dev`; investigation or analysis may select `research`. Never
-   select a type that is absent from the activation-filtered list.
+   select a type that is not activated for the project.
 3. If the type is genuinely ambiguous, ask one short Mission-type selection
-   question before `create`. This is immutable lifecycle bootstrap and
+   question before creation. This is immutable lifecycle bootstrap and
    operational preflight, not a discovery interview; do not open a Decision
    Moment for it. If the user supplied an explicit type, do not ask again.
 4. Derive and freeze a truthful creation snapshot: `friendly_name`,
    `purpose_tldr`, and `purpose_context`. These values describe the initial
-   Mission purpose recorded by `MissionCreated`; the later confirmed Intent
-   Summary governs `spec.md` and may be more precise.
+   Mission purpose recorded at creation (with Spec Kitty, the `MissionCreated`
+   lifecycle event); the later confirmed Intent Summary governs `spec.md` and
+   may be more precise.
 
 This prompt owns only the `software-dev` specification contract. It may
 bootstrap another activated Mission type so the Mission exists before its
 agent-host interaction, but after create/resume it must hand off immediately to
-that type's runtime action as described below. Never apply this prompt's
-FR/NFR/C schema, software quality checklist, `spec-commit`, or `setup-plan`
-steps to a non-`software-dev` Mission.
+that type's own first step as described below. Never apply this prompt's
+FR/NFR/C schema, software quality checklist, spec commit, or plan setup steps
+to a non-`software-dev` Mission.
 
 Do not rewrite `friendly_name`, `purpose_tldr`, `purpose_context`, or
-`mission_type` during specify. There is no metadata-update lifecycle event in
-this flow, so mutating those fields after creation would make `meta.json`
-disagree with canonical event history.
+`mission_type` during specify. No metadata-update lifecycle event exists in
+this flow, so mutating those fields after creation would make the Mission's
+metadata (with Spec Kitty, `meta.json`) disagree with its recorded history.
 
 ## Execution Order Contract
 
-Follow these transitions in order; do not advance by merely finding similarly
+Reach these outcomes in order; do not advance by merely finding similarly
 named headings elsewhere in this prompt:
 
-1. Load charter/brief context, resolve branch strategy, freeze the Mission type
-   and creation metadata, then perform the resume probe.
-2. If no matching scaffold exists, run `spec-kitty agent mission create`
-   exactly once with the frozen type and metadata. If a matching incomplete
-   scaffold exists, reuse it and do not create another Mission.
-3. After creation or verified resume succeeds, branch on the frozen type:
-   - For `software-dev`, run `spec-kitty agent decision open` for the first
-     interview Decision Moment.
-   - For any other type, first query its runtime state with
-     `spec-kitty next --agent <agent> --mission <handle> --json`. Only when
-     that query reports `kind: "query"` and `mission_state: "not_started"`
-     may you issue the first runtime action with `--result success`. If the
-     query reports an existing run or outstanding step, never report success
-     for work you did not execute; stop this prompt and resume or recover that
-     type-specific action explicitly.
-4. For `software-dev`, ask the discovery question. Resolve, defer, or cancel that Decision
-   Moment before opening the next one.
+1. Load governance and any intake brief, resolve the branch strategy, freeze
+   the Mission type and creation metadata, then check for an interrupted
+   earlier attempt (the resume probe).
+2. If no matching scaffold exists, create the Mission exactly once with the
+   frozen type and metadata (with Spec Kitty: `spec-kitty agent mission
+   create`). If a matching incomplete scaffold exists, reuse it and do not
+   create another Mission.
+3. After creation or verified resume, branch on the frozen type:
+   - For `software-dev`, open the first interview Decision Moment (with Spec
+     Kitty: `spec-kitty agent decision open`).
+   - For any other type, first read that type's runtime state, and start its
+     first step only when the Mission has not started yet. Never report
+     success for work you did not execute; if a run or step is already
+     outstanding, stop this prompt and resume or recover that type-specific
+     step explicitly. With Spec Kitty, for example: query with
+     `spec-kitty next --agent <agent> --mission <handle> --json`, and only when
+     it reports `kind: "query"` and `mission_state: "not_started"` issue the
+     first action with `--result success`.
+4. For `software-dev`, ask the discovery question. Resolve, defer, or cancel
+   that Decision Moment before opening the next one.
 5. Only after the user confirms the Intent Summary, write substantive
-   requirements and run `spec-kitty spec-commit` with both `spec.md` and
-   `meta.json`.
+   requirements and commit `spec.md` together with the Mission metadata (with
+   Spec Kitty: `spec-kitty spec-commit` with both `spec.md` and `meta.json`).
 
 ## Primary Invariant: What Are We Building?
 
@@ -144,14 +157,15 @@ it does not weaken this confirmed-intent gate.
 ## Branch Strategy Confirmation (MANDATORY)
 
 Branch target and strategy confirmation is operational preflight, not a
-discovery interview. It may require a user response before `create`, but do
+discovery interview. It may require a user response before creation, but do
 not open a Decision Moment for it. Do not ask a product, requirements, or
-implementation question before `create` succeeds. For an empty invocation,
-one bootstrap identity prompt is permitted before `create` solely to obtain a
-working Mission name; it is not a discovery question. The Decision Moment
-Protocol begins only after `create` succeeds.
+implementation question before the Mission is created. For an empty
+invocation, one bootstrap identity prompt is permitted before creation solely
+to obtain a working Mission name; it is not a discovery question. The Decision
+Moment Protocol begins only after creation succeeds.
 
-Before discovery, resolve branch intent through the Python helper, not by probing git directly:
+Before discovery, establish the branch contract from the executor's own branch
+resolution rather than by probing git yourself. With Spec Kitty, for example:
 
 ```bash
 spec-kitty agent mission branch-context --json
@@ -163,29 +177,36 @@ If the user already told you the intended landing branch, pass it explicitly:
 spec-kitty agent mission branch-context --json --target-branch <intended-branch>
 ```
 
-Parse the JSON and, in your next reply, explicitly tell the user:
+In your next reply, explicitly tell the user (with Spec Kitty, the JSON fields
+are named in brackets):
 
-- Current branch at workflow start: `current_branch`
-- Default planning/base branch if you create the mission right now: `planning_base_branch`
-- Final merge target for completed changes: `merge_target_branch`
-- Whether `branch_matches_target` is true or false
-- If that is not the intended landing branch, stop and ask which branch should receive this mission before you run `create`
+- Current branch at workflow start (`current_branch`)
+- Default planning/base branch if you create the mission right now (`planning_base_branch`)
+- Final merge target for completed changes (`merge_target_branch`)
+- Whether the current branch matches that target (`branch_matches_target`)
+- If that is not the intended landing branch, stop and ask which branch should receive this mission before you create it
 
-Never talk generically about `main` or "the default branch". Name the actual branch values from the helper JSON. Do not shell out to git to *resolve* branch state for this prompt - the helper is the source of truth.
+Never talk generically about `main` or "the default branch". Name the actual
+branch values the resolution returned. Do not shell out to git to *resolve*
+branch state for this prompt - the executor's resolution is the source of truth.
 
 ### Primary-branch recommendation (issue #765)
 
-The helper JSON also returns a primary-branch recommendation payload:
+The branch resolution also tells you whether you are standing on the
+repository's primary branch and which strategy it recommends. With Spec Kitty,
+the helper JSON carries:
 
 - `primary_branch` - the repository's primary branch (e.g. `main`)
 - `current_is_primary` - `true` when you are standing on that primary branch
 - `recommended_strategy` - `feature-branch` (start a dedicated branch) or `stay`
 - `reason` - a human-readable explanation you should relay to the user
 
-When `current_is_primary` is `true`, you **must** have an explicit branching-strategy conversation **before** calling `create` and create on a dedicated PR branch:
+When you are standing on the primary branch, you **must** have an explicit
+branching-strategy conversation **before** creating the Mission, and create it
+on a dedicated PR branch:
 
-1. Relay the `reason` to the user and ask whether they expect to open a pull request for this work later (the default assumption for mission work is yes).
-2. **If they expect a PR (recommended path):** recommend starting on a dedicated PR branch now, and propose a name derived from the provisional slug - e.g. `feat/<slug>` (use `fix/<slug>` for a bug-fix mission). Pass that branch to `create` with `--start-branch` so the CLI creates/switches to it before writing any mission artifacts:
+1. Relay the reason to the user and ask whether they expect to open a pull request for this work later (the default assumption for mission work is yes).
+2. **If they expect a PR (recommended path):** recommend starting on a dedicated PR branch now, and propose a name derived from the provisional slug - e.g. `feat/<slug>` (use `fix/<slug>` for a bug-fix mission). Have the executor create or switch to that branch before it writes any mission artifacts. With Spec Kitty, for example, pass it to `create` with `--start-branch`:
 
    ```bash
    spec-kitty agent mission create "<slug>" \
@@ -199,21 +220,21 @@ When `current_is_primary` is `true`, you **must** have an explicit branching-str
      --start-branch feat/<slug>
    ```
 
-   Use the full `create` command in the Outline section below; the example here only shows the required branch flags. Do not run a separate raw `git switch` for this flow.
+   The full `create` example is in the Outline section below; this one only shows the branch flags. Do not run a separate raw `git switch` for this flow.
 3. **If they do not expect a PR:** a dedicated non-protected topic (PR) branch
-   is still required for specify. Planning artifacts do not fall back to the coordination branch,
-   and `spec-commit` refuses a protected primary ref. Explain that invariant,
-   propose a non-protected `feat/<slug>` or `fix/<slug>` branch, and use
-   `--start-branch`. If the user declines, stop before `create` rather than
-   beginning a Mission that cannot complete specify safely.
+   is still required for specify. Planning artifacts do not fall back to the
+   coordination branch, and the spec commit is refused on a protected primary
+   ref. Explain that invariant, propose a non-protected `feat/<slug>` or
+   `fix/<slug>` branch, and start the Mission on it. If the user declines, stop
+   before creation rather than beginning a Mission that cannot complete
+   specify safely.
 
-When `current_is_primary` is `false`, you are already on a non-primary branch - no branch switch is needed; proceed normally.
+When you are already on a non-primary branch, no branch switch is needed; proceed normally.
 
 ## Commit Boundary (issue #846)
 
-`spec-kitty agent mission create` no longer auto-commits `spec.md`. The empty
-template is written to disk untracked at create time; **you** are responsible
-for committing it after writing substantive content.
+Creating the Mission does not commit `spec.md`: the empty template is written
+to disk untracked, and **you** commit it after writing substantive content.
 
 "Substantive content" for `spec.md` means **at least one Functional
 Requirements row** (`FR-###`) whose description is real (not a template
@@ -223,32 +244,41 @@ prose without an FR row does **not** count as substantive.
 
 Workflow:
 
-1. Run `spec-kitty agent mission create ...`. Note that `spec.md` is left
-   untracked.
+1. Create the Mission (see the Outline). `spec.md` is left untracked.
 2. Populate `spec.md` with real Functional / Non-Functional / Constraint rows.
-3. Commit `spec.md` yourself using the mission-aware entrypoint. To capture
-   post-create fields such as `pr_bound`, pending-origin binding, or an optional
-   `source_description`, always commit `spec.md` and `meta.json` together:
+3. Commit `spec.md` yourself, together with the Mission metadata, so post-create
+   fields (such as `pr_bound`, the pending-origin binding, or an optional
+   `source_description`) are captured with it. Use the executor's mission-aware
+   commit so the commit lands on the planning branch. With Spec Kitty, for
+   example:
    ```bash
    spec-kitty spec-commit --mission <slug> --message "Add spec for mission <slug>" \
      <mission_dir>/spec.md <mission_dir>/meta.json
    ```
    Planning/spec artifacts stay in the primary partition and never transit the
    coordination worktree. On the dedicated non-protected topic (PR) branch this
-   commit is direct. If routing reports a protected-ref refusal, stop and repair
-   branch placement; do not retry against the protected ref or claim that the
-   coordination branch is a fallback.
-4. Only then will `spec-kitty agent mission setup-plan` accept the spec phase
-   as complete; otherwise it returns `phase_complete=false` with a
-   `blocked_reason` mentioning "committed AND substantive".
+   commit is direct. If the commit is refused because the ref is protected,
+   stop and repair branch placement; do not retry against the protected ref or
+   claim that the coordination branch is a fallback.
+4. Only then is the spec phase complete for planning. With Spec Kitty,
+   `spec-kitty agent mission setup-plan` otherwise returns
+   `phase_complete=false` with a `blocked_reason` mentioning "committed AND
+   substantive".
 
 ## DO NOT
 
 - Do not mix functional, non-functional, and constraint requirements in one list.
-- Do not emit requirements without stable IDs (`FR-###`, `NFR-###`, `C-###`, `SC-###`, with an optional single lowercase letter suffix such as `FR-###a`). Cite another mission's ID as `<mission-slug>#<ID>`; `setup-plan` refuses a malformed declared ID with `SPEC_REQUIREMENT_IDS_INVALID`.
+- Do not emit requirements without stable IDs (`FR-###`, `NFR-###`, `C-###`, `SC-###`, with an optional single lowercase letter suffix such as `FR-###a`). Cite another mission's ID as `<mission-slug>#<ID>`; with Spec Kitty, `setup-plan` refuses a malformed declared ID with `SPEC_REQUIREMENT_IDS_INVALID`.
 - Do not leave requirement status fields empty.
 - Do not write non-functional requirements without measurable thresholds.
 - Do not proceed to planning with unresolved requirement quality checklist failures.
+
+## Validate by Reading, Not by Building
+
+Validate what you write by reading the code it touches and, where useful,
+running the existing tests. Do not prototype, simulate or dry-run the change
+itself (not in the repository, not in a scratch copy). That work happens in
+the implement step, and doing it here implements everything twice.
 
 ## Issue-Matrix Approval Heads-Up (non-gating, #3469)
 
@@ -257,20 +287,24 @@ require an issue-matrix row before its owning work package can be approved. A
 context-only citation (e.g. `Follow-up:`, `see #`, `parent`, `epic`) or a PR/commit
 reference (`PR #NNNN`, a `/pull/NNNN` URL) is non-gating and needs no row; if an issue
 genuinely owes the mission no work, it can later be recorded with the `not-applicable`
-verdict. This is informational only - it does not gate `/spec-kitty.specify`.
+verdict. This is informational only - it does not gate specify.
 
-## Charter Context Bootstrap (required)
+## Governance Context (before discovery)
 
-Before discovery questions, load the guidance for this action from your Charter. With Spec Kitty, for example:
+Before discovery questions, take in the governance that applies to this step.
+It can come from three sources, and any of them may be absent: guidance
+rendered into this step, direct consultation of your Charter, and native
+guidance (skills and packs your harness loads itself). To consult your Charter
+directly with Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action specify --json
 ```
 
-- If JSON `mode` is `bootstrap`, treat JSON `text` as the initial governance context and consult referenced docs as needed.
-- If JSON `mode` is `compact`, proceed with concise governance context.
-- If no charter exists yet, note that and continue. Missing charter is not a
-  blocker for `/spec-kitty.specify`.
+With that command, a JSON `mode` of `bootstrap` means JSON `text` is the
+initial governance context (consult the documents it references as needed),
+and `compact` means a condensed context. If no governance is available, note
+that and continue: missing governance does not block specify.
 
 ## Visual Communication (recommended)
 
@@ -284,28 +318,37 @@ trivial content needs no diagram.
 
 ## Brief Context Detection (check before discovery)
 
-Before starting discovery, check for a pre-existing mission brief:
+Before starting discovery, check whether the Mission already has an intake
+brief: a plan document handed over for intake, or the context of a tracker
+ticket the Mission was created from. Use it if one exists, in that priority
+order (a general plan brief first, then ticket context). Read each artifact
+that exists: the brief, its provenance, and the ticket context. With Spec
+Kitty, for example, they are three separate files:
 
-```bash
-ls .kittify/mission-brief.md 2>/dev/null && echo "MISSION_BRIEF_FOUND"
-ls .kittify/ticket-context.md 2>/dev/null && echo "TICKET_CONTEXT_FOUND"
-```
+- The brief, written by `spec-kitty intake`: `.kittify/mission-brief.md`.
+  `spec-kitty intake --show` confirms one exists and prints its source, ingest
+  time and hash (it exits 1 with "No brief found" when there is none); read the
+  file itself for the brief's content.
+- The brief's full provenance, including `packet_version` and
+  `requirement_ids` for a handoff packet: `.kittify/brief-source.yaml`.
+  `--show` prints only part of it, so read the file.
+- The ticket context, written by `mission create --from-ticket`:
+  `.kittify/ticket-context.md`. `--show` does not read it, so check for the
+  file directly.
 
-Check in priority order:
-1. `.kittify/mission-brief.md` - general plan intake (written by `spec-kitty intake`)
-2. `.kittify/ticket-context.md` - tracker ticket (written by `mission create --from-ticket`)
+### If a brief is found -> Enter Brief-Intake Mode
 
-### If a brief file is found -> Enter Brief-Intake Mode
-
-**BRIEF DETECTED: `.kittify/<filename>` (source: `<source_file>`)**
+**BRIEF DETECTED: `<brief>` (source: `<source_file>`)**
 
 1. **Read the full brief.** Do not skim.
 
 1b. **If the brief is a structured handoff packet, adopt its IDs verbatim.**
     A structured packet is a Markdown file whose YAML frontmatter declares
-    `handoff_packet: 1` (contract: `docs/contracts/handoff-packet-v1.md`).
-    Also inspect `.kittify/brief-source.yaml` for `packet_version` /
-    `requirement_ids` written by `spec-kitty intake`.
+    `handoff_packet: 1` (Spec Kitty's handoff-packet v1 contract). The brief's
+    provenance may also record a `packet_version` and `requirement_ids` (with
+    Spec Kitty, `spec-kitty intake` writes them to
+    `.kittify/brief-source.yaml`; read that file, since `intake --show` does
+    not print them).
 
     When a v1 packet is present:
     - Use each `requirements[].id` as the `FR-###` id. Do **not** renumber.
@@ -331,7 +374,7 @@ Check in priority order:
    - Objective -> Functional Requirements
    - Constraints and non-goals -> Non-Functional Requirements and Constraints
    - Acceptance criteria -> FR status and Definition of Done markers
-   - Risks and open questions -> Assumptions or `[NEEDS CLARIFICATION: <text>] <!-- decision_id: <id> -->` markers (max 3; use `decision defer` before writing each marker)
+   - Risks and open questions -> Assumptions or `[NEEDS CLARIFICATION: <text>] <!-- decision_id: <id> -->` markers (max 3; defer the Decision Moment before writing each marker)
 
 4. **Ask gap-filling questions only.** Scale to brief quality:
 
@@ -346,12 +389,11 @@ Check in priority order:
 
 6. **Write spec.md normally.** Apply the same quality checklist and readiness gate as standard specify. Brief-intake mode does NOT lower the quality bar - spec.md must still pass all validation items.
 
-7. **After spec.md is committed, delete all brief files** (each only if present):
+7. **After spec.md is committed, clear the intake brief** (the brief, its
+   provenance, the ticket context and any pending-origin record), so a later
+   Mission does not pick it up. With Spec Kitty, for example:
    ```bash
-   rm -f .kittify/mission-brief.md
-   rm -f .kittify/brief-source.yaml
-   rm -f .kittify/ticket-context.md
-   rm -f .kittify/pending-origin.yaml
+   spec-kitty intake --clear
    ```
 
 **What brief-intake mode does NOT do:**
@@ -361,15 +403,18 @@ Check in priority order:
 - Does not require the brief to be in any particular format - Markdown prose is fine
 - Does not renumber `FR-###` / `AC-###` ids when a v1 handoff packet supplied them
 
-### If no brief file is found -> Proceed with normal Discovery Gate
+### If no brief is found -> Proceed with normal Discovery Gate
 
 No change to current behaviour. Continue to the Discovery Gate section below.
 
 ## Decision Moment Protocol
 
-Before asking **any** interview question during this command, you MUST:
+Every interview question during this step is recorded as a Decision Moment:
+opened before you ask it, and closed (resolved, deferred, or cancelled) once
+the user answers, so each answer and each postponed decision is traceable.
+With Spec Kitty, for example:
 
-1. Run `spec-kitty agent decision open` to mint a decision_id:
+1. Mint a `decision_id` before asking:
    ```
    spec-kitty agent decision open \
      --mission <mission-slug> \
@@ -383,7 +428,7 @@ Before asking **any** interview question during this command, you MUST:
 
 2. Ask the question to the user in chat.
 
-3. After the user answers, run **exactly one** of:
+3. After the user answers, record **exactly one** of:
    - Resolved answer:
      `spec-kitty agent decision resolve <decision_id> --mission <slug> --final-answer "<answer>" [--other-answer]`
    - Deferred / skip:
@@ -397,12 +442,13 @@ Before asking **any** interview question during this command, you MUST:
    [NEEDS CLARIFICATION: <brief description of what needs answering>] <!-- decision_id: <decision_id> -->
    ```
 
-5. Before declaring the interview phase complete, run:
+5. Before declaring the interview phase complete, check that every deferred
+   decision has its marker and every marker has its decision:
    `spec-kitty agent decision verify --mission <slug>`
    Address any findings (`DEFERRED_WITHOUT_MARKER`, `MARKER_WITHOUT_DECISION`,
    `STALE_MARKER`) before proceeding.
 
-**Important constraints:**
+**Notes on the Spec Kitty form:**
 - `--slot-key` format: `specify.<section>.<question-slug>` (e.g.,
   `specify.auth.strategy`).
 - `--input-key` is the snake_case programmatic key (e.g., `auth_strategy`).
@@ -414,9 +460,10 @@ Before asking **any** interview question during this command, you MUST:
 
 ## Discovery Gate (mandatory)
 
-Only after `create` succeeds, begin brief intake or the Discovery Gate. Before
-writing substantive `spec.md` content, committing it, or otherwise advancing
-planning, you **must** conduct or verify a structured discovery interview.
+Only after the Mission is created, begin brief intake or the Discovery Gate.
+Before writing substantive `spec.md` content, committing it, or otherwise
+advancing planning, you **must** conduct or verify a structured discovery
+interview.
 
 - **Scope proportionality (CRITICAL)**: FIRST, gauge the inherent complexity of the request:
   - **Trivial/Test Features** (hello world, simple pages, proof-of-concept): Ask 1-2 questions maximum, then proceed. Examples: "a simple hello world page", "tic-tac-toe game", "basic contact form"
@@ -467,9 +514,10 @@ Typical shapes: "rename X to Y", "the Blue feature is now the Red feature",
 ACME with GlobalCorp everywhere in docs and UI".
 
 **If yes or uncertain**: load the `spk-practice-bulk-edit` skill
-and follow it. You will set `change_mode: bulk_edit` in `meta.json` after
-`mission create` and produce an `occurrence_map.yaml` during plan. The user
-does not need to know these field names - the skill teaches you the workflow.
+and follow it. The Mission is then marked as a bulk edit (with Spec Kitty,
+`change_mode: bulk_edit` in `meta.json` after creation) and an occurrence map
+(`occurrence_map.yaml`) is produced during plan. The user does not need to know
+these field names - the skill teaches you the workflow.
 
 **If clearly no** (a new feature with new identifiers, a bug fix that doesn't
 rename anything, a refactor inside one file): proceed normally.
@@ -480,19 +528,32 @@ breakage that DIRECTIVE_035 exists to prevent.
 
 ## Workflow (0.11.0+)
 
-**Planning happens in the repository root checkout - NO worktree created!**
+**Planning happens in the repository root checkout - no worktree is created.**
 
-1. Creates `kitty-specs/<mission_slug>/spec.md` directly in project root (the optional `NNN-` prefix is display-only metadata assigned at consolidation)
-2. Commits creation metadata; `spec.md` remains untracked until it is substantive and explicitly committed
-3. No worktree created during specify
+1. `kitty-specs/<mission_slug>/spec.md` is created directly in the project root (the optional `NNN-` prefix is display-only metadata assigned at consolidation)
+2. Creation metadata is committed; `spec.md` remains untracked until it is substantive and explicitly committed
+3. No worktree is created during specify
 
-**Worktrees created later**: After `/spec-kitty.tasks` finishes, run: `spec-kitty next --agent <agent> --mission <handle>`. The `--mission` handle can be the mission's `mission_id` (ULID), `mid8` (first 8 chars), or `mission_slug`; the resolver disambiguates by `mission_id` and returns a structured error on ambiguity (no silent fallback). On a software-dev mission `next` issues the `/spec-kitty.analyze` step first (the required analysis gate), and only once the analysis report is current does it hand out `spec-kitty agent action implement WP## --agent <name>` for each WP. Without an explicit `--topology` at create, `finalize-tasks` settles the topology by Mission size: at most 2 WPs, or one computed execution lane, gives `single_branch` (WPs run in the write checkout); larger Missions get `lanes_with_coord`: the Mission topic branch becomes the coordination branch and one lane branch is cut from it per execution lane (plain `lanes` and `coord` only when chosen explicitly). Lane worktrees are created only after that, by `spec-kitty agent action implement`. Never build a `.worktrees/` path yourself.
+**After specify**: plan and tasks follow, and the work packages are implemented
+after task finalization. With Spec Kitty, for example: after `/spec-kitty.tasks`
+finishes, run `spec-kitty next --agent <agent> --mission <handle>`. On a
+software-dev mission `next` issues the `/spec-kitty.analyze` step first (the
+analysis gate), and only once the analysis report is current does it hand out
+`spec-kitty agent action implement WP## --agent <name>` for each WP. Without an
+explicit `--topology` at create, `finalize-tasks` settles the topology by
+Mission size: at most 2 WPs, or one computed execution lane, gives
+`single_branch` (WPs run in the write checkout); larger Missions get
+`lanes_with_coord`: the Mission topic branch becomes the coordination branch
+and one lane branch is cut from it per execution lane (plain `lanes` and
+`coord` only when chosen explicitly). Lane worktrees are created only after
+that, by `spec-kitty agent action implement`. Never build a `.worktrees/` path
+yourself.
 
 ## Location
 
 - Work in: **Repository root checkout** (not a worktree)
 - Creates: `kitty-specs/<mission_slug>/spec.md` (the `NNN-` prefix is display-only and assigned at consolidation)
-- Commits to: the Mission topic branch for a Mission created without `--topology`, else the target branch (from `create --json` -> `target_branch`)
+- Commits to: the Mission's planning branch (with Spec Kitty, the Mission topic branch for a Mission created without `--topology`, else the target branch from `create --json` -> `target_branch`)
 
 ## Outline
 
@@ -508,20 +569,22 @@ breakage that DIRECTIVE_035 exists to prevent.
 - Before creating, freeze the activated Mission type and the creation metadata
   snapshot as described above. Do not defer type selection until discovery.
 
-The text the user typed after `/spec-kitty.specify` in the triggering message **is** the initial mission description. Capture it verbatim, but treat it only as a starting point for discovery - not the final truth. Your job is to interrogate the request, surface gaps, and co-create a complete specification with the user.
+The text the user typed with the specify invocation in the triggering message **is** the initial mission description. Capture it verbatim, but treat it only as a starting point for discovery - not the final truth. Your job is to interrogate the request, surface gaps, and co-create a complete specification with the user.
 
 Given that mission description, do this:
 
-- **Generation Mode (arguments provided)**: Use the provided text as a starting point, validate it through discovery, and fill gaps with explicit questions or clearly documented assumptions (limit `[NEEDS CLARIFICATION: ...] <!-- decision_id: <id> -->` to at most three critical decisions the user has postponed; call `decision defer` before writing each such marker).
+- **Generation Mode (arguments provided)**: Use the provided text as a starting point, validate it through discovery, and fill gaps with explicit questions or clearly documented assumptions (limit `[NEEDS CLARIFICATION: ...] <!-- decision_id: <id> -->` to at most three critical decisions the user has postponed; defer the Decision Moment before writing each such marker).
 - **Interactive Interview Mode (no arguments)**: Ask the single bootstrap identity prompt, create the scaffold, then use the discovery interview to elicit all necessary context and confirm it before writing substantive `spec.md` content.
 
 1. **Resume safely or create the Mission before interview**:
    - From the initial request, derive a provisional title, purpose summary, and
-     kebab-case slug. Resolve branch intent as required above, then call the
-     creation command now. This must happen before the first discovery or
-     brief-intake question so each question can open a Decision Moment against
-     the created Mission.
-   - Before `create`, probe for an interrupted earlier attempt:
+     kebab-case slug. Resolve branch intent as required above, then create the
+     Mission now. This must happen before the first discovery or brief-intake
+     question so each question can open a Decision Moment against the created
+     Mission.
+   - Before creating, check for an interrupted earlier attempt, and route only
+     on the executor's structured answer, never on error prose. With Spec
+     Kitty, for example:
 
      ```bash
      spec-kitty agent mission check-prerequisites --mission <provisional-slug> \
@@ -536,7 +599,7 @@ Given that mission description, do this:
        `mission_id` or exact `mission_slug` for every later command. If specify
        is already complete, branch intent changed, or metadata differs, stop and
        report the existing Mission.
-     - `not_found`: this is the only state that authorizes a new `create`.
+     - `not_found`: this is the only state that authorizes a new creation.
      - `existing`: stop and report the valid merged Mission. Preserve it; never
        repair, remove, or reuse it as an interrupted specify scaffold.
      - `ambiguous`: stop and ask the user to select one returned candidate.
@@ -557,7 +620,9 @@ Given that mission description, do this:
      Do not write substantive spec content while the description is missing or
      provisional.
 
-2. Run the creation command from repo root before the interview:
+2. Create the Mission from the repository root, before the interview, with the
+   frozen type, the creation snapshot and the confirmed branch contract. With
+   Spec Kitty, for example:
 
    ```bash
    spec-kitty agent mission create "<slug>" \
@@ -571,11 +636,11 @@ Given that mission description, do this:
    Where `<slug>` is a kebab-case version of the provisional title (e.g.,
    "Checkout Upsell Flow" -> "checkout-upsell-flow").
 
-   If the user expects a pull request for this work, add `--pr-bound --branch-strategy already-confirmed`. When `current_is_primary` is true and they accept the recommended `feature-branch` strategy, also add `--start-branch <branch>` so no mission artifacts are written on the primary branch.
+   With that command: if the user expects a pull request for this work, add `--pr-bound --branch-strategy already-confirmed`; when you stand on the primary branch and the user accepts the recommended `feature-branch` strategy, also add `--start-branch <branch>` so no mission artifacts are written on the primary branch.
 
-   If this mission must preserve its lane branches and/or worktrees after `spec-kitty consolidate` (e.g. for post-consolidation inspection or a PR review window), declare that up front with `--retain-branches` and/or `--retain-worktrees` - this mints a machine-readable retention policy into `meta.json` so consolidate honors it automatically, rather than relying on a prose note nothing reads.
+   If this mission must preserve its lane branches and/or worktrees after consolidation (e.g. for post-consolidation inspection or a PR review window), declare that at creation, so the retention policy is machine-readable rather than a prose note nothing reads. With Spec Kitty, `--retain-branches` and/or `--retain-worktrees` mint it into `meta.json` and `spec-kitty consolidate` honors it.
 
-   The command returns JSON with:
+   With Spec Kitty, the command returns JSON with:
    - `result`: "success" or error message
    - `mission_id`: Canonical ULID machine identity (e.g., `01J6XW9KQT7M0YB3N4R5CQZ2EX`). Immutable.
    - `mission_slug`: Human-readable mission slug (e.g., `checkout-upsell-flow`)
@@ -593,18 +658,20 @@ Given that mission description, do this:
 
    Parse these values for use in subsequent steps. All file paths are absolute.
 
-   **IMPORTANT**: Run this command at most once for a new Mission. The JSON is
-   provided in terminal output; preserve it to get the actual paths. Retry
-   `create` only after a confirmed non-zero failure, and repeat the resume probe
-   before retrying because a failed caller may still have observed a completed
-   write. Never retry after lost, truncated, or merely unparsed success output.
-   Immediately restate the branch contract to the user after parsing the JSON:
+   **IMPORTANT**: Create a new Mission at most once. Preserve the creation
+   output to get the actual paths. Retry creation only after a confirmed
+   failure, and repeat the resume probe before retrying because a failed caller
+   may still have observed a completed write. Never retry after lost,
+   truncated, or merely unparsed success output.
+   Immediately restate the branch contract to the user after parsing the output:
    - Current branch at start
    - Intended planning/base branch
    - Final merge target for later changes
    - Whether that matches the user's intended landing branch
 
-   If the frozen `<mission-type>` is not `software-dev`, query before handoff:
+   If the frozen `<mission-type>` is not `software-dev`, read that type's runtime
+   state before handing off, and start its first step only if the Mission has
+   not started. With Spec Kitty, for example:
 
    ```bash
    spec-kitty next --agent <agent> --mission <handle> --json
@@ -629,21 +696,20 @@ Given that mission description, do this:
 
    Then stop executing this prompt. Do not open software-dev specify Decision
    Moments, write FR/NFR/C rows, create the software-dev requirements checklist,
-   run `spec-kitty spec-commit`, or run `spec-kitty agent mission setup-plan`
-   for that Mission.
+   commit the spec, or set up the plan for that Mission.
 3. **Stay in the repository root checkout**: No worktree is created during specify.
 
-4. Read the files created by `create`:
+4. Read the files the Mission creation produced:
    - `<mission_dir>/spec.md` (already created, may be empty/template-filled)
    - `<mission_dir>/meta.json` (already created with mission identity metadata)
 
-   **Do NOT try to read a template file.** The spec structure is defined in this prompt (see sections below). The `create` command scaffolds an initial `spec.md` - read it, then update it following the structure in this prompt.
+   **Do NOT go looking for a template file.** The spec structure is defined in this prompt (see sections below). Mission creation scaffolds an initial `spec.md` - read it, then update it following the structure in this prompt.
 
 5. Update `<mission_dir>/meta.json` only when needed:
-   - **Never** modify identity fields from `create` (`mission_id`, `slug`, `mission_slug`, `created_at`, `target_branch`). `mission_id` is the canonical ULID and is immutable. `mission_number` is display-only and is `null` pre-merge - do not set it by hand.
-   - Keep `target_branch` aligned to the value from `create --json` output. Never hardcode `main`.
+   - **Never** modify identity fields set at creation (`mission_id`, `slug`, `mission_slug`, `created_at`, `target_branch`). `mission_id` is the canonical ULID and is immutable. `mission_number` is display-only and is `null` pre-merge - do not set it by hand.
+   - Keep `target_branch` aligned to the value creation returned. Never hardcode `main`.
    - Preserve `friendly_name`, `purpose_tldr`, `purpose_context`, and
-     `mission_type` exactly as emitted by `create`; confirmed intent belongs in
+     `mission_type` exactly as set at creation; confirmed intent belongs in
      `spec.md`, not an unrecorded rewrite of lifecycle metadata.
    - Optionally add/update `source_description`.
    - Ensure `vcs` exists (`"git"` default).
@@ -686,11 +752,13 @@ Given that mission description, do this:
     - Generate separated requirement tables: Functional (`FR-###`), Non-Functional (`NFR-###`), and Constraints (`C-###`)
     - Label every Functional Requirement row with a trailing `Delivery` value and a trailing `No-op passable?` mark (summary of tactic `acceptance-criteria-non-vacuity`: `[build]` new behavior / `[ratchet]` pins existing behavior / `[folded]` satisfied by another row / `[evidenced-by-run]` no test, a real run or existing gate is the evidence, named in the row (no-op mark `n-a`); `yes`/`no` - `yes` means a do-nothing change would pass the row's check, so reword it or name a same-fixture positive control). Place both as trailing columns only - never inside or before the ID cell, never inline on an FR bullet/heading. Full label definitions and the non-vacuity rules live in tactic `acceptance-criteria-non-vacuity` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:acceptance-criteria-non-vacuity`) - do not redefine them here.
     - Ensure each requirement entry has a status value and testable wording
-    - Write every requirement to the requirement-quality bar of tactic `requirement-quality-ears` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:requirement-quality-ears`): testable, solution-free, unambiguous, consistent and complete. For behaviour, prefer the EARS shapes ("When <trigger>, the <system> shall <response>", and the state-driven, unwanted-behaviour, optional-feature and ubiquitous forms) and state a response an actor or a test can observe. EARS is a lens, not a mandatory template. `/spec-kitty.analyze` checks the same bar, so a requirement that misses it comes back as a finding.
+    - Write every requirement to the requirement-quality bar of tactic `requirement-quality-ears` (fetch it from your Charter; with Spec Kitty: `spec-kitty charter context --include tactic:requirement-quality-ears`): testable, solution-free, unambiguous, consistent and complete. For behaviour, prefer the EARS shapes ("When <trigger>, the <system> shall <response>", and the state-driven, unwanted-behaviour, optional-feature and ubiquitous forms) and state a response an actor or a test can observe. EARS is a lens, not a mandatory template. The analyze step checks the same bar, so a requirement that misses it comes back as a finding.
     - Capture rules or invariants that shape acceptance scenarios, edge cases, permissions, or lifecycle boundaries
     - History is rewritten at close-out, so a commit SHA written now will not resolve later: cite changes and code as the writing pack's `research-citation-discipline` styleguide (when installed) says.
     - Define Success Criteria (measurable, technology-agnostic outcomes)
     - Identify Key Entities (if data involved)
+    - Use the scaffolded `spec.md`'s optional sections (Clarifications, Out of Scope / Non-Goals, Provenance, Sizing) when they carry real content; delete each one that does not
+    - Check what you write against the code it touches by reading it (see "Validate by Reading, Not by Building" above)
 
 7. Update the existing `<mission_dir>/spec.md` using the template structure, replacing placeholders with concrete details derived from the mission description while preserving section order and headings.
 
@@ -738,7 +806,7 @@ Given that mission description, do this:
 
       ## Notes
 
-      - Items marked incomplete require spec updates before `/spec-kitty.plan`
+      - Items marked incomplete require spec updates before planning
       ```
 
    b. **Run Validation Check**: Review the spec against each checklist item:
@@ -747,7 +815,7 @@ Given that mission description, do this:
 
    c. **Handle Validation Results**:
 
-      - **If all items pass**: Mark checklist complete and proceed to step 6
+      - **If all items pass**: Mark checklist complete and proceed to step 9
 
       - **If items fail (excluding [NEEDS CLARIFICATION])**:
         1. List the failing items and specific issues
@@ -772,13 +840,11 @@ Given that mission description, do this:
         5. Present all questions together before waiting for responses
         6. Wait for user to respond with their choices for all questions (e.g., "Q1: A, Q2: Custom - [details], Q3: B")
         7. Update the spec by replacing each [NEEDS CLARIFICATION] marker with the user's selected or provided answer
-        9. Re-run validation after all clarifications are resolved
+        8. Re-run validation after all clarifications are resolved
 
    d. **Update Checklist**: After each validation iteration, update the checklist file with current pass/fail status
 
-9. Report completion with mission directory, spec file path, checklist results, and readiness for the next phase (`/spec-kitty.plan`).
-
-**NOTE:** The script creates and checks out the new branch and initializes the spec file before writing.
+9. Report completion with mission directory, spec file path, checklist results, and readiness for the next phase (plan; with Spec Kitty, `/spec-kitty.plan`).
 
 ## General Guidelines
 
@@ -787,7 +853,7 @@ Given that mission description, do this:
 - Focus on **WHAT** users need and **WHY**.
 - Avoid HOW to implement (no tech stack, APIs, code structure).
 - Written for business stakeholders, not developers.
-- DO NOT create any checklists that are embedded in the spec. That will be a separate command.
+- DO NOT create any checklists that are embedded in the spec. The quality checklist is a separate file (step 8).
 
 ### Section Requirements
 
