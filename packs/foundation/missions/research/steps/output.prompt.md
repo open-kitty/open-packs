@@ -7,7 +7,7 @@ description: Publish a peer-review-ready report that stays faithful to findings 
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/report.md`). Never refer to a file by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.**
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ Use `$ARGUMENTS` to focus formatting or audience concerns; it does not license i
 
 ## Bootstrap
 
-Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+Load the action-scoped guidance that governs this step before starting: guidance rendered into the step, your Charter, or native guidance your harness loads. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action output --json
@@ -48,7 +48,7 @@ spec-kitty charter context --action output --json
 - Inclusion and exclusion criteria, search strategy, and quality assessment approach appear in the report or a clearly-linked appendix.
 - Limitations and threats to validity from `findings.md` are carried forward into the report — suppressing them here is a fidelity violation, not an editorial polish.
 
-## Specification Fidelity (010-specification-fidelity-requirement)
+## Specification Fidelity (DIRECTIVE_010)
 
 - The output must be **faithful** to `findings.md` and the underlying evidence. Do not introduce findings that are not supported by `research/evidence-log.csv`.
 - Do not soften limitations or drop alternative interpretations to make the narrative read more cleanly.
@@ -72,7 +72,7 @@ If preparing the output reveals that synthesis is incomplete or unfaithful to th
 3. Confirm every claim traces to a `research/source-register.csv` row and every source is cited (citation completeness).
 4. Assess clarity, methodology disclosure, and risk of misinterpretation for peer review.
 5. Once the readiness checks above pass, record the `publication_approved` gate event through your harness's review mechanism — this is what unblocks `output -> accept`, not the file write alone.
-6. Commit `report.md` with co-author attribution per the `029-agent-commit-signing-policy` / `033-targeted-staging-policy` directives.
+6. Commit `report.md` with co-author attribution per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 

@@ -7,7 +7,7 @@ description: Register sources and extract evidence into an auditable, citation-c
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/research/source-register.csv`). Never refer to a file by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.**
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ Treat `$ARGUMENTS` as candidate leads (a source, a database, a search hint), not
 
 ## Bootstrap
 
-Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+Load the action-scoped guidance that governs this step before starting: guidance rendered into the step, your Charter, or native guidance your harness loads. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action gathering --json
@@ -81,7 +81,7 @@ Notes that begin to weave findings together belong in synthesis, not in the sour
 2. For each candidate source: assess against inclusion/exclusion criteria, register it in `research/source-register.csv` (kept or excluded, with reason), and — if kept — extract the key finding into `research/evidence-log.csv` with a confidence level.
 3. Emit (or let your harness emit) a `source_documented` event for each accepted source; do not rely on the CSV row alone.
 4. Continue until the plan's target source count is met and the `event_count("source_documented", 3)` floor is cleared.
-5. Commit `research/source-register.csv` and `research/evidence-log.csv` per the `029-agent-commit-signing-policy` / `033-targeted-staging-policy` directives.
+5. Commit `research/source-register.csv` and `research/evidence-log.csv` per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 

@@ -7,7 +7,7 @@ description: Accept the published research report as the mission's final, tracea
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/report.md`). Never refer to a folder by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.** The `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`.
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Bootstrap
 
-Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+Load the action-scoped guidance that governs this step before starting: guidance rendered into the step, your Charter, or native guidance your harness loads. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action accept --json
@@ -27,7 +27,7 @@ spec-kitty charter context --action accept --json
 
 ## Location Pre-flight Check
 
-**BEFORE PROCEEDING:** Verify you are working in the repository root checkout.
+**BEFORE PROCEEDING:** Confirm you are working in the repository root checkout, on the mission's branch. For example:
 
 ```bash
 pwd

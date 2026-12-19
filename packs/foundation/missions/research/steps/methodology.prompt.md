@@ -7,7 +7,7 @@ description: Design and document a reproducible research methodology from the lo
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/plan.md`). Never refer to a file by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.** The `<handle>` can be `mission_id`, `mid8`, or `mission_slug`; ambiguity returns `MISSION_AMBIGUOUS_SELECTOR` rather than silently guessing.
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ Consider any refinement in `$ARGUMENTS`, but treat it as secondary to `kitty-spe
 
 ## Bootstrap
 
-Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+Load the action-scoped guidance that governs this step before starting: guidance rendered into the step, your Charter, or native guidance your harness loads. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action methodology --json
@@ -37,7 +37,7 @@ spec-kitty charter context --action methodology --json
 ## Core Authorship Focus
 
 - Choose a **research approach** explicitly: Systematic Literature Review, Survey, Experiment, Case Study, Mixed Methods, or Review-of-Reviews. Name the framework you are following — do not invent an unnamed ad-hoc procedure.
-- Document methodology decisions as **ADR-shaped artifacts** (`003-decision-documentation-requirement`): the choice, the rationale, the alternatives considered, the trade-offs accepted.
+- Document methodology decisions as **ADR-shaped artifacts** (`DIRECTIVE_003` - Decision Documentation Requirement): the choice, the rationale, the alternatives considered, the trade-offs accepted.
 - Write for **reproducibility and peer review** — a reader who has not done this research must be able to redo it from `plan.md` alone.
 
 ## Methodology Components to Lock Down
@@ -72,7 +72,7 @@ A methodology document that already cites specific findings is a leaked synthesi
 2. Fill `kitty-specs/<mission>/plan.md` (from `research-plan-template.md`): research approach, phases and timeline, primary/secondary data sources, search strategy (keywords, inclusion criteria, exclusion criteria), analysis framework, and quality criteria.
 3. Record each non-obvious methodology choice as a decision entry — the alternative considered and why it was rejected.
 4. Cross-check the minimum-source floor the `gathering` step will be held to (the runtime guard `event_count("source_documented", 3)`) and set a real target above that floor in the plan, driven by the scoping success criteria — three is a machine-enforced floor, not a target.
-5. Commit `plan.md` per the `029-agent-commit-signing-policy` / `033-targeted-staging-policy` directives.
+5. Commit `plan.md` per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 

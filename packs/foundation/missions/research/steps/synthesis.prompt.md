@@ -7,7 +7,7 @@ description: Interpret gathered evidence into traceable findings, naming limitat
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/findings.md`). Never refer to a file by name alone.
 
-**In repos with multiple missions, always pass `--mission <handle>` to every spec-kitty command.**
+**Act on this mission only.** In a repository with more than one mission, make sure each command that acts on a mission acts on this one. With Spec Kitty, for example, pass `--mission <handle>` to each `spec-kitty` command; the `<handle>` can be the mission's `mission_id` (ULID), `mid8` (first 8 chars of the ULID), or `mission_slug`, and an ambiguous handle returns a structured `MISSION_AMBIGUOUS_SELECTOR` error rather than a silent guess.
 
 ## User Input
 
@@ -19,7 +19,7 @@ Use `$ARGUMENTS` to focus which findings to prioritize, but every claim must sti
 
 ## Bootstrap
 
-Load the action-scoped guidance from your Charter before starting. With Spec Kitty, for example:
+Load the action-scoped guidance that governs this step before starting: guidance rendered into the step, your Charter, or native guidance your harness loads. With Spec Kitty, for example:
 
 ```bash
 spec-kitty charter context --action synthesis --json
@@ -75,8 +75,8 @@ If synthesis discovers the evidence base is inadequate to answer the research qu
 3. For each candidate finding: state it as evidence-plus-interpretation, cite the supporting row IDs, and — for load-bearing claims — run the dialectic-research check above.
 4. Write `kitty-specs/<mission>/findings.md`: findings with citations, limitations, threats to validity, and at least one alternative interpretation per major finding.
 5. If evidence is insufficient for a conclusion the spec requires, invoke the `gather_more` transition back to `gathering` rather than weakening the finding to fit.
-6. Record synthesis decisions (excluded evidence, resolved contradictions) per `003-decision-documentation-requirement`.
-7. Commit `findings.md` per the `029-agent-commit-signing-policy` / `033-targeted-staging-policy` directives.
+6. Record synthesis decisions (excluded evidence, resolved contradictions) per `DIRECTIVE_003` - Decision Documentation Requirement.
+7. Commit `findings.md` per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 
