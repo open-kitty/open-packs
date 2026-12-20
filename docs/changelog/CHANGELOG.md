@@ -30,6 +30,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Two Operator practices are written into the internal procedures** (#428; Operator, 2026-12-19, relayed;
+  Wayfinder Operation Living Blueprint, direction 3). `mission-wrap-up-sequence` keeps functional changes and
+  bookkeeping commits apart and squashes the bookkeeping commits together, without reordering commits: where they
+  interleave, it builds the functional slices with the bookkeeping paths at base and ends on one bookkeeping commit.
+  When an agent runs a landing through a maintainer's account, `landing-contributor-prs` has the claim comment and
+  every later comment keep three things apart: who authorised the landing and where, which agent executes it (by
+  role or session), and that GitHub records the agent's comments and any merge under that account.
+
 - **The packs are back on a charter release pin, `service-v0.1.0-rc.6`, off the charter `main` pin** (#429; pin
   policy, operator ruling 2026-11-18). `charter.lock.yaml` moves from charter `main` `68ec4a5f` (#394) to
   `service-v0.1.0-rc.6`, commit `956ec7184b01d8a7f8870b68bd0c58df82a4d906` (also `contract-charter-v0.2.0-rc.6`),
