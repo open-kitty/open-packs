@@ -15,3 +15,9 @@ Two usage patterns:
   After finishing the work, close the Op with the command printed in the capsule
   (`spec-kitty profile-invocation complete --invocation-id <id> --outcome <done|failed|abandoned>`).
 <!-- /spec-kitty:orientation -->
+
+## Entering work
+
+On entering new work here, orient by this repository's foundation procedure
+[`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml),
+in proportion to the risk of the work. It is available guidance, not a gate.
