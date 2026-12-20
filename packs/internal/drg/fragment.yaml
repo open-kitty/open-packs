@@ -588,6 +588,14 @@ edges:
   target: foundation::procedure:adversarial-squad-deployment
   relation: suggests
   reason: How a reproduced squad's delegates load their profiles and get their evidence.
+- source: procedure:cloud-session-dispatch
+  target: foundation::procedure:commission-by-reference
+  relation: suggests
+  reason: The general rule for commissioning by reference, which the dispatch prompt applies and extends.
+- source: procedure:semi-auto-delivery
+  target: foundation::procedure:orient-on-entering-work
+  relation: suggests
+  reason: The orientation gate applies the general orientation a contributor does on entering work.
 - source: procedure:semi-auto-delivery
   target: directive:NO_FULL_HEAVY_SUITES_IN_MISSION
   relation: requires

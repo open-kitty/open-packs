@@ -332,4 +332,20 @@ edges:
 - source: procedure:adversarial-squad-deployment
   target: procedure:commission-by-reference
   relation: suggests
-  reason: Delegates are briefed with the objective, authority and sources, and load their profiles and guidance themselves.
+  reason: Delegates are briefed with the objective, authority and sources; their profiles and guidance are resolved from source, not retyped.
+- source: procedure:orient-on-entering-work
+  target: directive:DIRECTIVE_053
+  relation: suggests
+  reason: When the work is to be governed and the brief leaves the unit open, the directive sets out the choice of a unit of work.
+- source: procedure:orient-on-entering-work
+  target: procedure:commission-by-reference
+  relation: suggests
+  reason: A brief that already names the undertaking, authority and sources needs little orientation.
+- source: procedure:orient-on-entering-work
+  target: procedure:version-freshness-check
+  relation: suggests
+  reason: Confirm the version of any guidance or instrument documentation relied on.
+- source: procedure:orient-on-entering-work
+  target: directive:DIRECTIVE_056
+  relation: suggests
+  reason: Orientation is proportionate and asks for no proof of having been followed.

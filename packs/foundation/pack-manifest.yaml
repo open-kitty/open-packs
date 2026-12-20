@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 111f629f4d26e66b19970afe662210771db34a407b3a4c3c424fb4889747f4ba
+manifest_hash: e9aea20fddb035181ef42d9e0e5286d34235c032d7b93fb2b6fdf03393fd6929
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -428,7 +428,7 @@ constituents:
 - kind: procedure
   id: commission-by-reference
   path: procedures/commission-by-reference.procedure.yaml
-  content_hash: ef10ac960508704c94baa2939c1b464f4ce18c6b98b3a20d84e40c88c47a1083
+  content_hash: 3d7f19256109dac5e8b147e4cee275a97585ab5738307fe9ac22fb05312d743c
 - kind: procedure
   id: component-boundary-definition
   path: procedures/component-boundary-definition.procedure.yaml
@@ -500,7 +500,7 @@ constituents:
 - kind: procedure
   id: orient-on-entering-work
   path: procedures/orient-on-entering-work.procedure.yaml
-  content_hash: 634d9b278f40133258b50382e6a92f80d2ffd1c1b28021f6ec460cdbaddfcfa6
+  content_hash: 6584d09b7be902e822e9162f47e24e5e807a3deb86efd2c711e8a887fa31715a
 - kind: procedure
   id: post-merge-arch-gate-adjudication
   path: procedures/post-merge-arch-gate-adjudication.procedure.yaml
@@ -524,7 +524,7 @@ constituents:
 - kind: procedure
   id: rehydrate-an-undertaking
   path: procedures/rehydrate-an-undertaking.procedure.yaml
-  content_hash: 3af8ff1ad075ebf0973ba7b1e772b8566aed12f68eef802c0a6a6336cb08ae72
+  content_hash: 3c7d00359036352386988e0c16644cf6cb8cab39dfd7bf0ed5d08adca0df09e1
 - kind: procedure
   id: small-explicit-code-shaping
   path: procedures/small-explicit-code-shaping.procedure.yaml

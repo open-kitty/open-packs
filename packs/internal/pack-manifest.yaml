@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 60cbb662a960ee775e100248b1f5e5dbe5ee49a74ca23917ceebaf7dbf3b92e1
+manifest_hash: 07e104ad42c17d497714630f91a2244de84674f8839fe37a7d436d83f6983e63
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -308,7 +308,7 @@ constituents:
 - kind: procedure
   id: cloud-session-dispatch
   path: procedures/cloud-session-dispatch.procedure.yaml
-  content_hash: 8d8bd2322d140b0a10c32a9b467bd354f1ea9d6fc414d435b88be191b1756dd3
+  content_hash: a2270700506cecb5336041d2545c1ef52b041adf695c5d335efcd861d78b609b
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml

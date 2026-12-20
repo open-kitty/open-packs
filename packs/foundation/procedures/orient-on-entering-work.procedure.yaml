@@ -4,7 +4,7 @@ title: Orient on Entering Work
 description: |
   Before choosing how to proceed, a contributor entering work finds out where it stands: its undertaking, the instruments present, its location, the authoritative material, where applicable guidance can be consulted, and who decides what. How much to orient depends on the risk of the work and on how much the brief already settles. A low-risk task with a clear brief needs little; a consequential one needs more. Orientation decides nothing, installs nothing and starts nothing. It ends in a choice the contributor makes and can explain.
 entry_condition: |
-  A contributor is starting a new piece of work, not resuming one that already has a record. It is not yet sure which repository, instrument, authority, guidance or unit of work applies.
+  A contributor is starting a new piece of work, not resuming one that already has a record. It is not yet sure which repository, instrument, authority, guidance or unit of work applies. It may be starting outside any repository, or be unsure whether anything here governs its work.
 exit_condition: |
   For its undertaking, instruments, location, authoritative material, guidance and decision boundaries, the contributor has established whether each is present, absent, unavailable or undetermined. It knows what it did not check, and it has chosen how to proceed or asked the person who decides.
 steps:
@@ -16,19 +16,19 @@ steps:
     Read what is asked, by whom and with what authority. Note what the brief names and what it leaves open, including the unit of work. If the work is to be governed by Spec Kitty and the brief leaves the unit open, DIRECTIVE_053 and the op-or-mission-selection tactic set out the choice and its options. Read them there, make the choice after orienting, and say why.
 - title: Establish the instruments
   description: |
-    Check which instruments are present and whether they are the ones intended: presence, version, and whether something else shadows them. Absence is ordinary: say so and carry on without them. An instrument's toolguide or product documentation, read at its source, covers how to acquire, install or upgrade it. Do not install or repair anything to make orientation succeed.
+    Check which instruments are present and whether they are the ones intended: presence, version, and whether something else shadows them. Absence is ordinary: say so and carry on without them. An instrument's toolguide or product documentation, read at its source (where such sources disagree, say so and check them against the instrument itself), covers how to acquire, install or upgrade it. Do not install or repair anything to make orientation succeed.
 - title: Establish the location
   description: |
-    Run one cheap command to establish whether the working directory is inside a repository, whether that repository is governed, and whether the instrument accepts it. Do not rely on a health or version string for this. List the other checkouts available. Report a refusal as unavailability, not as absence.
+    Run one cheap command to establish whether the working directory is inside a repository, whether that repository is governed, and whether the instrument accepts it. Do not rely on a health or version string for this. List the other checkouts available. Where the instrument refuses the repository, quote the refusal and report it as unavailability, not absence. Governed units of work are not available there, so work under the repository's own practice and say so.
 - title: Find the authoritative material
   description: |
-    Find where intended architecture and decision authority are recorded, and note each source's standing (draft, decided, accepted). Where a Charter is established, consult it for what applies rather than inferring it. Treat offered material, such as packs and catalogues, as available, not in force. Do not infer intended architecture from the incumbent implementation.
+    Find where intended architecture and decision authority are recorded, and note each source's standing (draft, decided, accepted). Where a Charter is established, consult it for what applies rather than inferring it. Treat offered material, such as packs and catalogues, as available, not in force. Do not infer intended architecture from the incumbent implementation. If an established Charter cannot be resolved, treat what it would require as undetermined, not as nothing applying. If the record of intended architecture cannot be reached or is refused, say that intent was not consulted and who can supply it.
 - title: Find applicable guidance by its kind
   description: |
-    Look for existing guidance for the kind of task in hand before building your own: toolguides for instruments and tools, procedures for activities, agent profiles for specialist expertise, styleguides for well-formed output, directives and tactics for rules and approaches. Where an established Charter and a working instrument are present, consult through them and note whose charter answered. Otherwise, read the guidance at its source, by repository and revision, as advice without force, and say so. A project's charter governs work only where that project is the work's context, not merely because its checkout hosts the instrument.
+    Look for existing guidance for the kind of task in hand before building your own: toolguides for instruments and tools, procedures for activities, agent profiles for specialist expertise, styleguides for well-formed output, directives and tactics for rules and approaches. Where an established Charter and a working instrument are present, consult through them and note whose charter answered. Otherwise, read the guidance at its source, by repository and revision, as plain files (they need neither the instrument nor a Charter) and as advice without force, and say so. A project's charter governs work only where that project is the work's context, not merely because its checkout hosts the instrument.
 - title: Find the decision boundaries
   description: |
-    Find what the environment and the repository each say about who decides what, including what they say about outward actions and about relayed or second-hand instructions, and follow it. Note which decisions are the contributor's own and which it must ask for.
+    Find what the environment and the repository each say (for example in its agent instructions file) about who decides what, including what they say about outward actions and about relayed or second-hand instructions, and follow it. Note which decisions are the contributor's own and which it must ask for.
 - title: Choose, or ask
   description: |
     Choose how to proceed and say why, or ask the person who decides. Report what is missing or unavailable and who provisions or decides it; do not substitute for it or install it. A working note of what was established can help. It is the contributor's own aid, not a deliverable or proof of orientation.
@@ -37,7 +37,8 @@ notes: |
 
   Do none of these as a side effect of orienting:
   - install, upgrade, attach or configure anything;
-  - create project governance. Some instruments create it on first use, so where governance is not established, check the instrument's documentation before running such a command;
+  - open a unit of work, or choose one or commission work on another's behalf; coordinating is a separate activity;
+  - create project governance. Some instruments create it on first use, including commands that open a unit of work, so where governance is not established, check the instrument's documentation before running such a command;
   - treat "nothing established here" as "nothing applies".
 
-  Provenance: recovered and adapted from the SDD agent-augmented development framework's bootstrap guideline and runtime sheet (sddevelopment-be/quickstart_agent-augmented-development, doctrine/guidelines/bootstrap.md and runtime_sheet.md at 141d273c7e: start without context, prefer references to pasted guidance, consult in proportion to risk). It leaves out that framework's fixed precedence order, mode aliases, universal progress log and minimal/full switch. Shaped by Operation Front Door (open-kitty/wayfinder, docs/research/operation-front-door-2026-12/, design sections 1 to 4 and 11).
+  Provenance: recovered and adapted from the SDD agent-augmented development framework's bootstrap guideline and runtime sheet (sddevelopment-be/quickstart_agent-augmented-development@141d273c7e5aa7284b18753270b67c8b4a1f2bde doctrine/guidelines/bootstrap.md and doctrine/guidelines/runtime_sheet.md: start without context, prefer references to pasted guidance, consult in proportion to risk). It leaves out that framework's fixed precedence order, mode aliases, universal progress log and minimal/full switch. Shaped by Operation Front Door (open-kitty/wayfinder@01ab24c602769af3f690865d78bd255d62bdf16a docs/research/operation-front-door-2026-12/design.md, sections 1 to 4 and 11).
