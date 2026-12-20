@@ -10,7 +10,8 @@ the current clean tree passes** (NFR-003):
 
 1. ``index_completeness`` — a non-index page in a **curated-complete**
    section (config-declared; initially ``architecture/`` only) is absent from
-   that section's ``index.md``. Every other section index is a landing page
+   that section's index page (``section_index_basename``, ``index.md`` unless
+   the config names another). Every other section index is a landing page
    and is exempt.
 2. ``point_in_time_placement`` — a file that is dated (basename pattern) or
    self-declares point-in-time/closeout (frontmatter marker) lives outside
@@ -210,6 +211,12 @@ class LintConfig:
     non_content_dirs: tuple[str, ...] = ()
     root_allowlist: tuple[str, ...] = ()
     one_index_per_dir: bool = False
+    # The basename of a directory's canonical index page. Optional in the config
+    # (a project's own policy predating it keeps working): ``index.md`` is base
+    # Common Docs; a convention indexing sections with ``README.md`` (the Kitty
+    # Variation) names it, or index_completeness would read a file it lacks and
+    # pass without checking anything.
+    section_index_basename: str = "index.md"
 
 
 class ConfigError(Exception):
@@ -326,7 +333,18 @@ def _build_config(block: Mapping[str, Any], source: Path) -> LintConfig:
         non_content_dirs=values["non_content_dirs"],
         root_allowlist=values["root_allowlist"],
         one_index_per_dir=_require_bool(block, "one_index_per_dir", source),
+        section_index_basename=_optional_basename(block, "section_index_basename", "index.md", source),
     )
+
+
+def _optional_basename(block: Mapping[str, Any], key: str, default: str, source: Path) -> str:
+    """An optional file basename: absent means ``default``; present must be a bare ``*.md`` name."""
+    if key not in block:
+        return default
+    raw = block[key]
+    if not isinstance(raw, str) or not raw.endswith(".md") or "/" in raw or "\\" in raw or raw.startswith("."):
+        raise ConfigError(f"{source}: '{_CONFIG_KEY}.{key}' must be a bare markdown file name such as index.md")
+    return raw
 
 
 def _require_str_list(block: Mapping[str, Any], key: str, source: Path) -> tuple[str, ...]:
@@ -457,23 +475,25 @@ def _linked_targets(index_path: Path) -> set[Path]:
 def check_index_completeness(
     docs_root: Path, repo_root: Path, config: LintConfig
 ) -> list[Violation]:
-    """Flag pages in a curated-complete section absent from its ``index.md``.
+    """Flag pages in a curated-complete section absent from its index page.
 
     Recurses into the section's subdirectories (a page under
     ``architecture/assessments/...`` must be enumerated in
     ``architecture/index.md`` too). Sections not in
     ``config.curated_complete_sections`` are never walked — their indexes are
-    landing pages, exempt by design.
+    landing pages, exempt by design. The index page is
+    ``config.section_index_basename`` (``index.md`` by default).
     """
     violations: list[Violation] = []
+    index_name = config.section_index_basename
     for section in config.curated_complete_sections:
         section_dir = docs_root / section
-        index_path = section_dir / "index.md"
+        index_path = section_dir / index_name
         if not section_dir.is_dir() or not index_path.is_file():
             continue
         linked = _linked_targets(index_path)
         for page in sorted(section_dir.rglob("*.md")):
-            if page.name == "index.md" or page.resolve() in linked:
+            if page.name == index_name or page.resolve() in linked:
                 continue
             page_rel = _repo_relative(page, repo_root)
             violations.append(
@@ -641,14 +661,15 @@ _INDEX_LANDING_BASENAMES: Final[tuple[str, ...]] = ("index.md", "README.md")
 def _is_exempt_landing(
     md_path: Path, docs_root: Path, curated: set[str], config: LintConfig
 ) -> bool:
-    """True when a landing page does not COMPETE with a dir's canonical index.md.
+    """True when a landing page does not COMPETE with a dir's canonical index page.
 
-    ``index.md`` is always the canonical keeper (never exempted away). A
-    ``README.md`` is exempt when it is a redirect stub (old-path placeholder) or
-    it sits in a curated-complete section (prose intro alongside the enumerating
-    index). See :func:`check_one_index_per_dir` for the rationale.
+    The canonical index (``config.section_index_basename``, ``index.md`` by
+    default) is always the keeper (never exempted away). Another landing page is
+    exempt when it is a redirect stub (old-path placeholder) or it sits in a
+    curated-complete section (prose intro alongside the enumerating index). See
+    :func:`check_one_index_per_dir` for the rationale.
     """
-    if md_path.name == "index.md":
+    if md_path.name == config.section_index_basename:
         return False
     if _is_redirect_stub(md_path, config):
         return True
@@ -665,7 +686,8 @@ def check_one_index_per_dir(
 
     Config-gated: a no-op unless ``config.one_index_per_dir`` is true. When a
     directory holds both an ``index.md`` and a ``README.md`` the directory has
-    two landing pages; the surviving landing is ``index.md`` and the rest are
+    two landing pages; the surviving landing is the canonical index
+    (``config.section_index_basename``, ``index.md`` by default) and the rest are
     reported — with two principled exemptions so the terminal-verification flip
     (OB-2) is green without deleting intentional pages:
 
@@ -683,8 +705,9 @@ def check_one_index_per_dir(
         return []
     curated = set(config.curated_complete_sections)
     by_dir: dict[Path, list[Path]] = {}
+    landing_names = {*_INDEX_LANDING_BASENAMES, config.section_index_basename}
     for md_path in md_files:
-        if md_path.name in _INDEX_LANDING_BASENAMES:
+        if md_path.name in landing_names:
             by_dir.setdefault(md_path.parent, []).append(md_path)
     violations: list[Violation] = []
     for directory, all_landings in sorted(by_dir.items()):
@@ -695,8 +718,9 @@ def check_one_index_per_dir(
         ]
         if len(landings) < 2:
             continue
-        # Prefer index.md as the surviving landing; flag the rest.
-        ordered = sorted(landings, key=lambda p: (p.name != "index.md", p.name))
+        # Prefer the canonical index as the surviving landing; flag the rest.
+        keeper = config.section_index_basename
+        ordered = sorted(landings, key=lambda p: (p.name != keeper, p.name))
         for extra in ordered[1:]:
             extra_rel = _repo_relative(extra, repo_root)
             keeper_rel = _repo_relative(ordered[0], repo_root)

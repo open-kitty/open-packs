@@ -40,6 +40,10 @@ The shipped file is a repository-agnostic default. If your project needs other s
 other required frontmatter fields or other allowlists, copy the block into a file of your own
 and point the lint at that file. Do not edit the shipped copy.
 
+A tree that follows the Kitty Variation uses the second shipped policy, the asset
+`kitty-variation-structural-lint-config`. It sanctions `presentations/`, leaves `log.md`
+frontmatter-free and names `README.md` as each section's index page (`section_index_basename`).
+
 ## Run it
 
 ```bash
@@ -61,12 +65,12 @@ Every violation names its check id.
 
 | Check id | When it runs | What it flags |
 |---|---|---|
-| `index_completeness` | always | A page in a curated-complete section (`architecture/` by default) that the section's `index.md` does not link. Only runs when that `index.md` exists. |
+| `index_completeness` | always | A page in a curated-complete section (`architecture/` by default) that the section's index page does not link. The index page is `section_index_basename` (`index.md` unless the policy names another, such as `README.md` in the Kitty Variation policy). Only runs when that index page exists. |
 | `point_in_time_placement` | always | A dated file, or one whose `doc_status` is `point_in_time` or `closeout`, outside the allowlist (`adr/**`, `plans/**` by default). |
 | `shadow_tree_basename` | always | The same content file name in two different top-level sections. `index.md`, `README.md`, `toc.yml` and redirect stubs are exempt. |
 | `frontmatter_contract` | always | An in-scope page that lacks a field in `frontmatter_required_fields` (`doc_status` and `updated` by default). `README.md` pages and `adr/**` are out of scope. |
 | `sanctioned_section_membership` | `--extended` | A page whose top-level section is not in `sanctioned_content_sections` or `non_content_dirs`. |
-| `one_index_per_dir` | `--extended` | A directory with both an `index.md` and a competing `README.md`. |
+| `one_index_per_dir` | `--extended` | A directory with both an `index.md` and a `README.md` that compete. The page named by `section_index_basename` is kept and the other is reported. |
 
 The lint does not check `description` length, `related:` or `audience:` values, kebab-case
 names or the Divio `type:`. Those are review items.

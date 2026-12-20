@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
 - **Declared version:** `3.14.0`
-- **Content checksum (sha256):** `b677c4442a76c0d0048a2dc5eeb40a78dbf2b48872e70006e341a877d4767660`
+- **Content checksum (sha256):** `7fe148e7c60da3a4e149dec957ee6f10601298719d8957f73e12c9ae15c5c9e9`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -47,11 +47,11 @@ assets.
 | `procedures` | 12 |
 | `anti_patterns` | 43 |
 | `agent_profiles` | 7 |
-| `assets` | 16 |
+| `assets` | 17 |
 | `glossaries` | 1 |
 | `missions` | 29 |
 | `templates` | 4 |
-| **Total files** | **161** |
+| **Total files** | **162** |
 
 ### Full listing
 
@@ -194,9 +194,10 @@ assets.
 </details>
 
 <details>
-<summary><code>assets</code> (16)</summary>
+<summary><code>assets</code> (17)</summary>
 
 - `README.md`
+- `__pycache__/docs_structural_lint.cpython-313.pyc`
 - `audiences/README.md`
 - `audiences/automation_agent.md`
 - `audiences/automation_agent.md.asset.yaml`

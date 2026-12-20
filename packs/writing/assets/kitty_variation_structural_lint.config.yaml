@@ -60,3 +60,4 @@ structural_lint_config:
     - SECURITY.md
     - AGENTS.md
   one_index_per_dir: true
+  section_index_basename: README.md
