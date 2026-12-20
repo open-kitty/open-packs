@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   development framework and Wayfinder's Front Door research; no directive, and none asks for a record of being
   followed. The internal `cloud-session-dispatch` and `semi-auto-delivery` procedures now point to them. The
   foundation restamp these additions owe is a **minor** one (three ids added), left to the next batch restamp.
+  `AGENTS.md` and `GEMINI.md` now point a contributor entering work in this repository to `orient-on-entering-work`,
+  as available guidance and not a gate (#437).
 - **The pack validation now refuses a consumer pack that cites a Spec Kitty source file, and a relative link that leaves its pack** (#413).
   A pack is installed into projects that have neither the Spec Kitty source tree nor the rest of this repository, so a
   path such as `src/specify_cli/...` or a link such as `../../docs/guides/compose-packs.md` sends the reader to a file
