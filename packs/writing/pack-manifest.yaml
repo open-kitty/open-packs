@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: c0576f2a654e4c856ce3fad133e1363781cdc8e7cd3c34c93ca2e4419979563f
+manifest_hash: fa2185539013b63a323848cdc88c1f913c6e9ce25256916d36d553fd565170f9
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -74,6 +74,10 @@ constituents:
   path: anti_patterns/duplicated-fact-with-no-canonical-home.anti-pattern.yaml
   content_hash: faf1412e367ba4ca0414a7f109d02d092c2c49b61bfd8b780ac83aed3e53d776
 - kind: anti_pattern
+  id: editing-generated-output
+  path: anti_patterns/editing-generated-output.anti-pattern.yaml
+  content_hash: a53eb63db53246d9b585fafb495ec7c7ea5dc787049258c332ea98a34543ef90
+- kind: anti_pattern
   id: em-dash-sprawl-and-buzzword-fog
   path: anti_patterns/em-dash-sprawl-and-buzzword-fog.anti-pattern.yaml
   content_hash: 7a370a0e1b9596a0dad0b30a756cd816cb35445571e234605d9427c5af46b6e0
@@ -89,6 +93,10 @@ constituents:
   id: freshness-date-bumped-without-re-verifying-content
   path: anti_patterns/freshness-date-bumped-without-re-verifying-content.anti-pattern.yaml
   content_hash: 514ab7de838fd7c74c3d7d34a8b4d2904d1162cc01b38b7110c98c0749bd3d48
+- kind: anti_pattern
+  id: frontmatter-free-index
+  path: anti_patterns/frontmatter-free-index.anti-pattern.yaml
+  content_hash: 26845c488b89e580c2098256a7823033240140456093c01a9b2d9f9642569494
 - kind: anti_pattern
   id: hand-patching-a-generated-page-to-look-current
   path: anti_patterns/hand-patching-a-generated-page-to-look-current.anti-pattern.yaml
@@ -158,6 +166,10 @@ constituents:
   path: anti_patterns/skipped-or-size-driven-heading-levels.anti-pattern.yaml
   content_hash: 2ebe758917737a1ca9a84d2ac6f9a7d062445e0add29118a1136262c889e3517
 - kind: anti_pattern
+  id: status-in-the-wrong-field
+  path: anti_patterns/status-in-the-wrong-field.anti-pattern.yaml
+  content_hash: 3611cabb7bb673312170c2cec690ebf0d3ac1760d351d9f62da636a5e5245c0a
+- kind: anti_pattern
   id: transcript-level-detail-in-notes
   path: anti_patterns/transcript-level-detail-in-notes.anti-pattern.yaml
   content_hash: dd537d112272fd68f001d64963e3daeed1d3d8662c5f14f5e382787a2e334eb6
@@ -173,6 +185,10 @@ constituents:
   id: tutorial-that-branches-on-reader-choices
   path: anti_patterns/tutorial-that-branches-on-reader-choices.anti-pattern.yaml
   content_hash: b77ad7670660dcf9ce1bdfb452e2355c405013f7399f79bb36454fe245fe8b4f
+- kind: anti_pattern
+  id: two-index-files-in-one-folder
+  path: anti_patterns/two-index-files-in-one-folder.anti-pattern.yaml
+  content_hash: 7241fb0f10ca46d4fa1564d498b41b3743f16d0f31434992e623e89aac2a040a
 - kind: anti_pattern
   id: unattributed-action-items
   path: anti_patterns/unattributed-action-items.anti-pattern.yaml
@@ -209,6 +225,10 @@ constituents:
   id: common-docs-structural-lint
   path: assets/docs_structural_lint.py.asset.yaml
   content_hash: 4e296b6339ccf94528331048fa4e73698e4eb4a30b7eb9cb149f8119d28e323c
+- kind: asset
+  id: kitty-variation-structural-lint-config
+  path: assets/kitty_variation_structural_lint.config.yaml.asset.yaml
+  content_hash: f969bd007c9e17e03b66fb422f7cb7a698358e473c597c2c74cf3780bfe2d5bb
 - kind: directive
   id: DIRECTIVE_042
   path: directives/042-common-docs.directive.yaml
@@ -225,6 +245,10 @@ constituents:
   id: MINUTES_STAND_ALONE
   path: directives/minutes-stand-alone.directive.yaml
   content_hash: 861dbdd9682f6c1781386393e72c82311be43745ffd53c19f3daae03ff73494a
+- kind: glossary
+  id: kitty-variation
+  path: glossaries/kitty-variation.glossary.yaml
+  content_hash: a8e8fc6309a1463871fe80bd6c21a9abfa851eaa4ae26671b93597c950167a1e
 - kind: mission_type
   id: documentation
   path: missions/documentation/documentation.mission-type.yaml
@@ -290,6 +314,22 @@ constituents:
   path: procedures/glossary-maintenance-workflow.procedure.yaml
   content_hash: 6060121389f3a87fbbbbee0195862484e5c985d38dbdfdc62be1f33b87880d90
 - kind: procedure
+  id: kitty-variation-convert
+  path: procedures/kitty-variation-convert.procedure.yaml
+  content_hash: 6226304ca0a608d1191f5fb50cc31b2f09fca60237bc386cf82595a8f9dfd725
+- kind: procedure
+  id: kitty-variation-find
+  path: procedures/kitty-variation-find.procedure.yaml
+  content_hash: d6462ef8227a86bea6d16e2f469dba1bb3d40805315be69f12f81911703d0489
+- kind: procedure
+  id: kitty-variation-scaffold
+  path: procedures/kitty-variation-scaffold.procedure.yaml
+  content_hash: 01e8e3a1b77e5f5b5a7ba678942d0747a70b4f4cd1d12acf8a1fbe90d5fb4c25
+- kind: procedure
+  id: kitty-variation-write
+  path: procedures/kitty-variation-write.procedure.yaml
+  content_hash: a4a412f92002a2de585c516ac08f3078a829b7219aea78cb7f4a6942259129df
+- kind: procedure
   id: meeting-minutes-pipeline
   path: procedures/meeting-minutes-pipeline.procedure.yaml
   content_hash: 2cae23b2c81932b3220d21176b6aa97bfaf5b788e09c908f5874f33f32528dd5
@@ -317,6 +357,10 @@ constituents:
   id: docs-freshness-sla
   path: styleguides/docs-freshness-sla.styleguide.yaml
   content_hash: c69d97a2e12a148d6c01a6ae4e30500138b988d05c705be3d1add26067e44819
+- kind: styleguide
+  id: kitty-variation
+  path: styleguides/kitty-variation.styleguide.yaml
+  content_hash: 375b589a9a94382343ac21f6b7c896e8e7b7ed0a6ea8461d881d29931ff6d9c5
 - kind: styleguide
   id: meeting-minutes-format
   path: styleguides/meeting-minutes-format.styleguide.yaml

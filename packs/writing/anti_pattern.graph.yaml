@@ -35,6 +35,9 @@ nodes:
 - urn: anti_pattern:duplicated-fact-with-no-canonical-home
   kind: anti_pattern
   label: Duplicated fact with no canonical home
+- urn: anti_pattern:editing-generated-output
+  kind: anti_pattern
+  label: Editing generated output
 - urn: anti_pattern:em-dash-sprawl-and-buzzword-fog
   kind: anti_pattern
   label: Em-dash sprawl and buzzword fog
@@ -47,6 +50,9 @@ nodes:
 - urn: anti_pattern:freshness-date-bumped-without-re-verifying-content
   kind: anti_pattern
   label: Freshness date bumped without re-verifying content
+- urn: anti_pattern:frontmatter-free-index
+  kind: anti_pattern
+  label: A frontmatter-free index
 - urn: anti_pattern:hand-patching-a-generated-page-to-look-current
   kind: anti_pattern
   label: Hand-patching a generated page to look current
@@ -98,6 +104,9 @@ nodes:
 - urn: anti_pattern:skipped-or-size-driven-heading-levels
   kind: anti_pattern
   label: Skipped or size-driven heading levels
+- urn: anti_pattern:status-in-the-wrong-field
+  kind: anti_pattern
+  label: Status in the wrong field
 - urn: anti_pattern:transcript-level-detail-in-notes
   kind: anti_pattern
   label: Transcript-level detail in notes
@@ -110,6 +119,9 @@ nodes:
 - urn: anti_pattern:tutorial-that-branches-on-reader-choices
   kind: anti_pattern
   label: Tutorial that branches on reader choices
+- urn: anti_pattern:two-index-files-in-one-folder
+  kind: anti_pattern
+  label: Two index files in one folder
 - urn: anti_pattern:unattributed-action-items
   kind: anti_pattern
   label: Unattributed action items

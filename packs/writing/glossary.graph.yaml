@@ -1,0 +1,8 @@
+schema_version: '1.0'
+generated_at: STATIC
+generated_by: drg-migration-v1
+nodes:
+- urn: glossary_context:kitty-variation
+  kind: glossary_context
+  label: Kitty Variation
+edges: []

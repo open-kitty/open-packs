@@ -20,6 +20,9 @@ nodes:
 - urn: styleguide:kitty-glossary-writing
   kind: styleguide
   label: Kitty Glossary Writing Styleguide
+- urn: styleguide:kitty-variation
+  kind: styleguide
+  label: Kitty Variation Documentation Convention
 - urn: styleguide:meeting-minutes-format
   kind: styleguide
   label: Meeting minutes format
@@ -241,3 +244,32 @@ edges:
   target: anti_pattern:unsourced-assertion
   relation: rejects
   reason: the styleguide research-citation-discipline names this anti-pattern
+- source: styleguide:kitty-variation
+  target: styleguide:common-docs
+  relation: refines
+  reason: The Kitty Variation states only what it adds to or changes in base Common Docs. Where both are in force, its rules replace the base ones on section indexes (README.md, not index.md), the extra presentations/ section and the frontmatter-free log.md.
+- source: styleguide:kitty-variation
+  target: glossary_context:kitty-variation
+  relation: vocabulary
+  reason: The styleguide uses the Kitty Variation terms (doc_status, Hub, kind, type, section registry, generated page) minted in its glossary.
+- source: styleguide:kitty-variation
+  target: anti_pattern:editing-generated-output
+  relation: rejects
+  reason: the Kitty Variation convention forbids this anti-pattern
+- source: styleguide:kitty-variation
+  target: anti_pattern:frontmatter-free-index
+  relation: rejects
+  reason: the Kitty Variation convention forbids this anti-pattern
+- source: styleguide:kitty-variation
+  target: anti_pattern:status-in-the-wrong-field
+  relation: rejects
+  reason: the Kitty Variation convention forbids this anti-pattern
+- source: styleguide:kitty-variation
+  target: anti_pattern:two-index-files-in-one-folder
+  relation: rejects
+  reason: the Kitty Variation convention forbids this anti-pattern
+- source: styleguide:kitty-variation
+  target: asset:kitty-variation-structural-lint-config
+  relation: suggests
+  when: checking a Kitty Variation tree with the common-docs structural lint
+  reason: The base lint policy fails a conforming Kitty Variation tree (log.md, presentations/); this policy, passed with --styleguide, states the Kitty Variation's sections and frontmatter.
