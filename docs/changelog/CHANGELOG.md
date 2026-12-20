@@ -18,6 +18,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **The Kitty Variation documentation convention, in the `writing` pack** (#368; folded into `writing` by operator
+  ruling, 2026-12-19). Staged and inert until an opt-in route exists. Copied from doc-kitty v0.8.4
+  (`open-kitty/doc-kitty@ff28f40` `doctrine/kitty-variation/`, open-kitty/doc-kitty#505):
+  the `kitty-variation` styleguide and glossary, four procedures (`kitty-variation-find`, `-scaffold`, `-write`,
+  `-convert`), four anti-patterns and a structural-lint policy, `kitty_variation_structural_lint.config.yaml`, which
+  `docs_structural_lint.py` loads with `--styleguide`. Every file is unchanged except one line of that policy (below).
+  The styleguide refines `common-docs`, and three procedures refine
+  their `common-docs-*` tactics, with each edge's reason naming where the Kitty Variation replaces the base rule
+  (`README.md` indexes, `presentations/`, a frontmatter-free `log.md`). No action or mission type reaches these
+  artefacts: base Common Docs adopters are unaffected, and an opt-in route for convention variants is
+  open-kitty/spec-kitty-charter#809. `editing-generated-output` is `hand-patching-a-generated-page-to-look-current`
+  narrowed to a Kitty page; the contract has no edge between anti-patterns, so its description carries that.
+  The structural lint gains an optional `section_index_basename` (default `index.md`), and the Kitty policy names
+  `README.md`: the one line that differs from doc-kitty's generated policy until open-kitty/doc-kitty#507 generates it.
+  `one_index_per_dir` keeps the named page and reports a competing one; once a Kitty project curates a section,
+  `index_completeness` reads that section's `README.md` (the shipped Kitty policy curates none). Policies without the
+  key behave as before.
+  The lockstep packs move to **3.14.0** and `built-in` to **5.14.0** (a minor bump: ids added), with `built-in`'s exact
+  pins. This is also the minor foundation restamp #425 left to the next batch. `internal` moves to **5.0.1** (patch:
+  wording changes since 5.0.0).
+
 - **Three foundation procedures for entering, resuming and commissioning work** (#425; Operation Front Door,
   open-kitty/wayfinder#72; placement in `foundation` by operator ruling, 2026-12-20). `orient-on-entering-work` helps
   a contributor, inside or outside a repository, establish its undertaking, instruments, location, authoritative
