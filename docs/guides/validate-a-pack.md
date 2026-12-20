@@ -2,7 +2,7 @@
 title: Validate a pack
 description: Validate a Charter Pack against the charter pack schemas, pack-doctor and the charter service, read the findings, and understand the CI gate run on every pull request.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-20'
 kind: How-To
 related:
 - guides/author-a-charter-pack
@@ -225,7 +225,7 @@ valid through the service, at a pinned charter version). The job:
    - **The jar.** [`charter_pack_doctor_jar.sh`](../../scripts/ci/charter_pack_doctor_jar.sh) gets the jar of
      the pin. On a release pin, it checks that the tag points at the lock's `commit`, downloads
      `pack-doctor-<version>.jar` from the pinned release, and refuses any digest but `pack_doctor_sha256`. On a
-     `main` pin, the pin today, it fetches `commit` and builds the jar with `./gradlew :pack-doctor:packDoctorJar`
+     `main` pin, it fetches `commit` and builds the jar with `./gradlew :pack-doctor:packDoctorJar`
      (Java 25). Both release jars, this one and the service jar, pass the same two checks
      ([`charter_release_asset.sh`](../../scripts/ci/charter_release_asset.sh)): the tag must point at `commit`,
      and the download goes to `<jar>.part`, which takes the jar's name only once its digest matches. A failed,
@@ -482,13 +482,13 @@ judged by the validator:
 
 [`charter.lock.yaml`](../../charter.lock.yaml) is the one pin of the charter. The schema validator and
 the service job both read it, so the schemas, the service and pack-doctor always come from the same charter.
-Today it is a `main` pin:
+Today it is a release pin:
 
 ```yaml
-commit: acb4b140b0a69172556ad168fe66f54be82297d5   # 40 lowercase hex characters; never a branch or a tag
-release_tag:          # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
-jar_sha256:           # the service jar's SHA-256; required with release_tag
-pack_doctor_sha256:   # the pack-doctor jar's SHA-256; required with release_tag
+commit: 956ec7184b01d8a7f8870b68bd0c58df82a4d906   # 40 lowercase hex characters; never a branch or a tag
+release_tag: service-v0.1.0-rc.6   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
+jar_sha256: 05cb0003120bcc15d450b9e838b9f0f3378fcfba558ef6bbffd06cce8f474b59           # the service jar's SHA-256; required with release_tag
+pack_doctor_sha256: 2468d794e2db79ebb56190abe2a5367ed38b6217ef4cd3cddd3b798795acfdd9   # the pack-doctor jar's SHA-256; required with release_tag
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
@@ -504,11 +504,11 @@ reviewer of the bump pull request, who confirms both digests against the release
 commit, with the three release keys empty, only on demand: the job then builds the service and pack-doctor
 from `commit`.
 
-The pin is on charter `main` at `acb4b140` on demand (operator ruling, 2026-11-25; #345; this commit by
-decision `01M8M3N7MQJD7118YGNTF0W5M2`). At this commit pack-doctor adds the `RELATIONS` check. No `service-v*`
-release carries pack-doctor yet: the charter cuts none before the work that brings it lands (charter ruling R-w),
-and a release without a pack-doctor jar cannot be pinned. Move to the first release that carries it by hand
-(see below): the release track never replaces a `main` pin.
+The pin is on charter release `service-v0.1.0-rc.6` (#429). From 2026-11-25 to 2026-12-20 it was a `main` pin
+taken on demand, because no `service-v*` release carried pack-doctor yet (operator ruling, 2026-11-25; #345): first
+`acb4b140`, where pack-doctor adds the `RELATIONS` check (#358), then `68ec4a5f`, which carries charter I-1 (#394).
+rc.6 descends from both, so it keeps those checks. Because the lock now names a release, the release track below
+proposes each newer release itself; a `main` pin, which that track never replaces, is again taken only on demand.
 
 The easiest way to move the pin is `scripts/ci/charter_pin.py apply`, which also re-derives everything the
 pin decides: every pack restamped by that pin's `pack-doctor remediate`, every digest and the pack pages. Move
