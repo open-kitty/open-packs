@@ -10,7 +10,7 @@ exit_condition: |
 steps:
 - title: Find the records the undertaking keeps
   description: |
-    Find the records this kind of undertaking actually keeps: Op records, Mission status, handover notes, the commission, the pull request and its review, and the research or decision records it produced. Which records exist depends on the unit of work; do not expect a log the undertaking never kept.
+    Find the records this kind of undertaking actually keeps: Op records, Mission status, handover notes, the commission, the pull request and its review, and the research or decision records it produced. Which records exist depends on the unit of work; do not expect a log the undertaking never kept. Where a record exists but cannot be reached, say so and treat what rests on it as undetermined. Records show only what was written down; where work may be under way elsewhere, say so.
 - title: Recover the purpose
   description: |
     Recover what the undertaking is for from its commission and the decision records it cites, not only from its latest activity. Where the recorded purpose and the latest activity disagree, say so.
@@ -29,4 +29,4 @@ steps:
 notes: |
   Rehydration is distinct from orienting on entering work (orient-on-entering-work). Rehydration recovers an existing undertaking from its records; orientation finds where a contributor stands before an undertaking is chosen. A resuming contributor may still check its instruments.
 
-  Provenance: recovered and adapted from the SDD agent-augmented development framework's rehydrate guideline (sddevelopment-be/quickstart_agent-augmented-development, doctrine/guidelines/rehydrate.md at 141d273c7e: look for recent context, refresh purpose, summarise done and open, state assumptions, do a small unit of work). The records the undertaking actually keeps replace that guideline's fixed `work/` progress log. Identified in Operation Front Door (open-kitty/wayfinder, docs/research/operation-front-door-2026-12/source-recovery.md).
+  Provenance: recovered and adapted from the SDD agent-augmented development framework's rehydrate guideline (sddevelopment-be/quickstart_agent-augmented-development@141d273c7e5aa7284b18753270b67c8b4a1f2bde doctrine/guidelines/rehydrate.md: look for recent context, refresh purpose, summarise done and open, state assumptions, do a small unit of work). The records the undertaking actually keeps replace that guideline's fixed `work/` progress log. Identified in Operation Front Door (open-kitty/wayfinder@01ab24c602769af3f690865d78bd255d62bdf16a docs/research/operation-front-door-2026-12/source-recovery.md).
