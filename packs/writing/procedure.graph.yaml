@@ -20,6 +20,18 @@ nodes:
 - urn: procedure:glossary-maintenance-workflow
   kind: procedure
   label: Glossary Maintenance Workflow
+- urn: procedure:kitty-variation-convert
+  kind: procedure
+  label: Convert a docs tree to the Kitty Variation
+- urn: procedure:kitty-variation-find
+  kind: procedure
+  label: Find a Kitty Variation page
+- urn: procedure:kitty-variation-scaffold
+  kind: procedure
+  label: Scaffold a Kitty Variation docs tree
+- urn: procedure:kitty-variation-write
+  kind: procedure
+  label: Write a Kitty Variation page
 - urn: procedure:meeting-minutes-pipeline
   kind: procedure
   label: Meeting Minutes Pipeline
@@ -100,3 +112,39 @@ edges:
   target: anti_pattern:treating-truncation-silently
   relation: rejects
   reason: the procedure meeting-minutes-pipeline names this anti-pattern
+- source: procedure:kitty-variation-find
+  target: tactic:common-docs-find
+  relation: refines
+  reason: Same job; the Kitty Variation starts from a section's README.md, the section registry and the agent index, not index.md.
+- source: procedure:kitty-variation-scaffold
+  target: tactic:common-docs-scaffold
+  relation: refines
+  reason: The Kitty Variation scaffolds a whole tree, not one page and its section index, and its default sections include presentations/, which the base tactic's thirteen sections do not.
+- source: procedure:kitty-variation-write
+  target: tactic:common-docs-write
+  relation: refines
+  reason: Same job; the base tactic still supplies the description band, related slugs and audience, which the Kitty Variation does not restate.
+- source: procedure:kitty-variation-convert
+  target: styleguide:kitty-variation
+  relation: requires
+  reason: Converting means assigning each page a section and type, which only the convention defines.
+- source: procedure:kitty-variation-find
+  target: styleguide:kitty-variation
+  relation: requires
+  reason: Finding a page relies on the convention's section registry and README.md indexes.
+- source: procedure:kitty-variation-scaffold
+  target: styleguide:kitty-variation
+  relation: requires
+  reason: The scaffold uses the convention's section-to-type map and index rules.
+- source: procedure:kitty-variation-write
+  target: styleguide:kitty-variation
+  relation: requires
+  reason: Writing a page uses the convention's kind and type vocabulary and frontmatter rules.
+- source: procedure:kitty-variation-write
+  target: procedure:kitty-variation-find
+  relation: suggests
+  when: the page's location is not known
+- source: procedure:kitty-variation-convert
+  target: procedure:kitty-variation-scaffold
+  relation: suggests
+  when: the converted tree lacks sections the convention expects

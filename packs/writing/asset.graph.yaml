@@ -8,6 +8,9 @@ nodes:
 - urn: asset:common-docs-structural-lint-config
   kind: asset
   label: Common Docs structural lint default policy (the structural_lint_config block docs_structural_lint.py loads with --styleguide)
+- urn: asset:kitty-variation-structural-lint-config
+  kind: asset
+  label: Kitty Variation structural lint policy (the structural_lint_config block docs_structural_lint.py loads with --styleguide)
 - urn: asset:writing-audience-automation-agent
   kind: asset
   label: 'Writing-audience persona: Automation Agent'
