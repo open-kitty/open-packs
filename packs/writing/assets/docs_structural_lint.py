@@ -342,7 +342,14 @@ def _optional_basename(block: Mapping[str, Any], key: str, default: str, source:
     if key not in block:
         return default
     raw = block[key]
-    if not isinstance(raw, str) or not raw.endswith(".md") or "/" in raw or "\\" in raw or raw.startswith("."):
+    if (
+        not isinstance(raw, str)
+        or not raw.endswith(".md")
+        or "/" in raw
+        or "\\" in raw
+        or raw.startswith(".")
+        or any(ch.isspace() for ch in raw)
+    ):
         raise ConfigError(f"{source}: '{_CONFIG_KEY}.{key}' must be a bare markdown file name such as index.md")
     return raw
 
@@ -665,14 +672,19 @@ def _is_exempt_landing(
 
     The canonical index (``config.section_index_basename``, ``index.md`` by
     default) is always the keeper (never exempted away). Another landing page is
-    exempt when it is a redirect stub (old-path placeholder) or it sits in a
-    curated-complete section (prose intro alongside the enumerating index). See
-    :func:`check_one_index_per_dir` for the rationale.
+    exempt when it is a redirect stub (old-path placeholder), or when it is a
+    ``README.md`` prose intro alongside an enumerating ``index.md`` in a
+    curated-complete section. That second exemption holds only while ``index.md``
+    is the keeper: when the policy names ``README.md`` as the index, a competing
+    ``index.md`` is never exempt. See :func:`check_one_index_per_dir` for the
+    rationale.
     """
     if md_path.name == config.section_index_basename:
         return False
     if _is_redirect_stub(md_path, config):
         return True
+    if config.section_index_basename != "index.md":
+        return False
     return _top_level_section(md_path, docs_root) in curated
 
 

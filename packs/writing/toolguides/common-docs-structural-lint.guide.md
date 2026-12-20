@@ -40,10 +40,6 @@ The shipped file is a repository-agnostic default. If your project needs other s
 other required frontmatter fields or other allowlists, copy the block into a file of your own
 and point the lint at that file. Do not edit the shipped copy.
 
-A tree that follows the Kitty Variation uses the second shipped policy, the asset
-`kitty-variation-structural-lint-config`. It sanctions `presentations/`, leaves `log.md`
-frontmatter-free and names `README.md` as each section's index page (`section_index_basename`).
-
 ## Run it
 
 ```bash
