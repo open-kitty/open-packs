@@ -18,9 +18,9 @@ Two usage patterns:
 
 ## Entering work
 
-For entering new work here, this repository's foundation procedure
+On entering new work here, use this repository's foundation procedure
 [`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml)
-is available guidance, not a gate; use it in proportion to the risk of the work.
+in proportion to the risk of the work; it is available guidance, not a gate.
 
 ## Alignment
 
