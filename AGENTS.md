@@ -18,10 +18,9 @@ Two usage patterns:
 
 ## Entering work
 
-On entering new work here, orient by Open Packs' procedure
+On entering new work here, orient by this repository's foundation procedure
 [`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml),
-in proportion to the risk of the work. It is available guidance, not a gate,
-and it hands work that already has a record to `rehydrate-an-undertaking`. The rules in this file still apply.
+in proportion to the risk of the work. It is available guidance, not a gate.
 
 ## Alignment
 
