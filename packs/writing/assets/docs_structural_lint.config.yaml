@@ -116,3 +116,7 @@ structural_lint_config:
     - AGENTS.md
   # When true, a directory carries at most one index/landing page (index.md).
   one_index_per_dir: true
+  # The basename of a directory's canonical index page: the page
+  # index_completeness reads and one_index_per_dir keeps. Optional; index.md
+  # when absent. A convention indexing sections with README.md names it here.
+  section_index_basename: index.md
