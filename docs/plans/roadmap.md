@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-12-17'
+updated: '2026-12-20'
 kind: Planning
 related:
 - plans
@@ -73,12 +73,10 @@ builds on the charter commit this repository pins; moving that pin first keeps l
 - The decisions behind the pin policy and the ownership split are recorded as ADRs
   ([ADR 2026-11-19-3](../architecture/adr/2026-11-19-3-pin-charter-releases-and-charter-owns-pack-logic.md)).
 
-**Waits on:** the first charter `service-v*` release that carries pack-doctor. The charter cuts no
-release before the work that brings pack-doctor lands (charter ruling R-w), so the packs are pinned to
-charter `main` on demand until then (operator ruling, 2026-11-25). Pinning that release, the first exit
-criterion, waits on it, and so does the gate's release path for pack-doctor: downloading
-`pack-doctor-<version>.jar` and checking it against `pack_doctor_sha256` (#345). The tracker records which
-issues remain open until then.
+**Waits on:** nothing for the first exit criterion. The packs were pinned to charter `main` on demand
+(operator ruling, 2026-11-25) until a `service-v*` release carried pack-doctor; `charter.lock.yaml` now pins
+`service-v0.1.0-rc.6`, and the gate downloads `pack-doctor-<version>.jar` and checks it against
+`pack_doctor_sha256` (#345, #429). The tracker records which issues of the epic remain open.
 
 ## Pack content quality
 
