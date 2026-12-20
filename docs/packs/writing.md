@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
-- **Declared version:** `3.13.0`
-- **Content checksum (sha256):** `2d6423095bf737dc9e1cd282a9daaea5dbeea34d275c0cf42397e943dd761249`
+- **Declared version:** `3.14.0`
+- **Content checksum (sha256):** `b677c4442a76c0d0048a2dc5eeb40a78dbf2b48872e70006e341a877d4767660`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -34,7 +34,7 @@ documentation styleguides, the diagram and docs structural-lint toolguides, the
 glossary-stewardship tactics and templates, the docs structural lint and the writing-audience
 assets.
 
-**Depends on:** [`foundation`](foundation.md) `==3.13.0`
+**Depends on:** [`foundation`](foundation.md) `==3.14.0`
 
 ## Artifact inventory
 
@@ -42,15 +42,16 @@ assets.
 | --- | --- |
 | `directives` | 4 |
 | `tactics` | 9 |
-| `styleguides` | 12 |
+| `styleguides` | 13 |
 | `toolguides` | 8 |
-| `procedures` | 8 |
-| `anti_patterns` | 39 |
+| `procedures` | 12 |
+| `anti_patterns` | 43 |
 | `agent_profiles` | 7 |
-| `assets` | 14 |
+| `assets` | 16 |
+| `glossaries` | 1 |
 | `missions` | 29 |
 | `templates` | 4 |
-| **Total files** | **148** |
+| **Total files** | **161** |
 
 ### Full listing
 
@@ -80,13 +81,14 @@ assets.
 </details>
 
 <details>
-<summary><code>styleguides</code> (12)</summary>
+<summary><code>styleguides</code> (13)</summary>
 
 - `ai-writing-tells.styleguide.yaml`
 - `common-docs.styleguide.yaml`
 - `divio-type-discipline.styleguide.yaml`
 - `docs-accessibility.styleguide.yaml`
 - `docs-freshness-sla.styleguide.yaml`
+- `kitty-variation.styleguide.yaml`
 - `meeting-minutes-format.styleguide.yaml`
 - `plain-language.styleguide.yaml`
 - `professional-communications.styleguide.yaml`
@@ -112,7 +114,7 @@ assets.
 </details>
 
 <details>
-<summary><code>procedures</code> (8)</summary>
+<summary><code>procedures</code> (12)</summary>
 
 - `action-item-attribution-gate.procedure.yaml`
 - `audience-oriented-drafting.procedure.yaml`
@@ -120,13 +122,17 @@ assets.
 - `declare-page-audience.procedure.yaml`
 - `documentation-gap-prioritization.procedure.yaml`
 - `glossary-maintenance-workflow.procedure.yaml`
+- `kitty-variation-convert.procedure.yaml`
+- `kitty-variation-find.procedure.yaml`
+- `kitty-variation-scaffold.procedure.yaml`
+- `kitty-variation-write.procedure.yaml`
 - `meeting-minutes-pipeline.procedure.yaml`
 - `minutes-self-sufficiency-check.procedure.yaml`
 
 </details>
 
 <details>
-<summary><code>anti_patterns</code> (39)</summary>
+<summary><code>anti_patterns</code> (43)</summary>
 
 - `aspirational-documentation-ahead-of-the-code.anti-pattern.yaml`
 - `assuming-reader-knowledge.anti-pattern.yaml`
@@ -139,10 +145,12 @@ assets.
 - `confidence-inflation.anti-pattern.yaml`
 - `drifting-line-citation.anti-pattern.yaml`
 - `duplicated-fact-with-no-canonical-home.anti-pattern.yaml`
+- `editing-generated-output.anti-pattern.yaml`
 - `em-dash-sprawl-and-buzzword-fog.anti-pattern.yaml`
 - `empty-or-ownerless-action-items-in-discussion-notes.anti-pattern.yaml`
 - `forcing-a-discussion-meeting-into-the-decision-table.anti-pattern.yaml`
 - `freshness-date-bumped-without-re-verifying-content.anti-pattern.yaml`
+- `frontmatter-free-index.anti-pattern.yaml`
 - `hand-patching-a-generated-page-to-look-current.anti-pattern.yaml`
 - `implementation-leaking-into-definition.anti-pattern.yaml`
 - `jargon-aimed-at-the-wrong-audience.anti-pattern.yaml`
@@ -160,10 +168,12 @@ assets.
 - `sidecar-metadata-ssot.anti-pattern.yaml`
 - `silent-fact-drift.anti-pattern.yaml`
 - `skipped-or-size-driven-heading-levels.anti-pattern.yaml`
+- `status-in-the-wrong-field.anti-pattern.yaml`
 - `transcript-level-detail-in-notes.anti-pattern.yaml`
 - `treating-json-or-wiki-publish-as-mandatory-delivery.anti-pattern.yaml`
 - `treating-truncation-silently.anti-pattern.yaml`
 - `tutorial-that-branches-on-reader-choices.anti-pattern.yaml`
+- `two-index-files-in-one-folder.anti-pattern.yaml`
 - `unattributed-action-items.anti-pattern.yaml`
 - `undefined-audience.anti-pattern.yaml`
 - `unsourced-assertion.anti-pattern.yaml`
@@ -184,7 +194,7 @@ assets.
 </details>
 
 <details>
-<summary><code>assets</code> (14)</summary>
+<summary><code>assets</code> (16)</summary>
 
 - `README.md`
 - `audiences/README.md`
@@ -200,6 +210,15 @@ assets.
 - `docs_structural_lint.config.yaml.asset.yaml`
 - `docs_structural_lint.py`
 - `docs_structural_lint.py.asset.yaml`
+- `kitty_variation_structural_lint.config.yaml`
+- `kitty_variation_structural_lint.config.yaml.asset.yaml`
+
+</details>
+
+<details>
+<summary><code>glossaries</code> (1)</summary>
+
+- `kitty-variation.glossary.yaml`
 
 </details>
 
