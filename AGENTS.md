@@ -16,6 +16,13 @@ Two usage patterns:
   (`spec-kitty profile-invocation complete --invocation-id <id> --outcome <done|failed|abandoned>`).
 <!-- /spec-kitty:orientation -->
 
+## Entering work
+
+On entering new work here, orient by Open Packs' procedure
+[`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml),
+in proportion to the risk of the work. It is available guidance, not a gate,
+and it hands work that already has a record to `rehydrate-an-undertaking`. The rules in this file still apply.
+
 ## Alignment
 
 This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core will align on the charter service later.
