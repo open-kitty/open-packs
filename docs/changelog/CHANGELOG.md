@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-19'
+updated: '2026-12-20'
 kind: Changelog
 ---
 # Changelog
@@ -29,6 +29,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   listed.
 
 ### 🔄 Changed
+
+- **The packs are back on a charter release pin, `service-v0.1.0-rc.6`, off the charter `main` pin** (#429; pin
+  policy, operator ruling 2026-11-18). `charter.lock.yaml` moves from charter `main` `68ec4a5f` (#394) to
+  `service-v0.1.0-rc.6`, commit `956ec7184b01d8a7f8870b68bd0c58df82a4d906` (also `contract-charter-v0.2.0-rc.6`),
+  and the digests its service and pack-doctor `.sha256` assets state. The release descends from both earlier main
+  pins, so its pack-doctor keeps the relations check (#358) and charter I-1 (#394). The pin is what pack validation
+  consumes: the schema pass reads the pack contract at the commit, and the gate runs the release's pack-doctor and
+  charter service over every pack. `charter_pin.py apply` re-derived every pack manifest, digest and pack page at the
+  new pin and changed none of them. With a `release_tag` in the lock, the charter track proposes newer releases
+  again. *Validate a pack* and the roadmap now describe the release pin.
 
 - **The landing procedure's remediation summary describes the review actually performed** (Architect's ruling,
   2026-12-13, which named the landing procedure). `landing-contributor-prs` no longer asks for "the verdicts of the
