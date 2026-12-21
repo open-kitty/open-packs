@@ -312,6 +312,10 @@ class CharterServiceJob(unittest.TestCase):
         self.assertLess(check["run"].index("charter_pack_doctor_jar.sh"), check["run"].index("charter_pack_doctor.py --jar"))
         self.assertIn("tests.ci.test_charter_pack_doctor.RealPackDoctor", check["run"])
         self.assertIn('PACK_DOCTOR_JAR="$jar"', check["run"])
+        # #362: the real-jar proofs run through the runner that fails on a skip, never plain unittest.
+        self.assertIn('PACK_DOCTOR_JAR="$jar" python3 scripts/ci/run_unskipped_tests.py '
+                      'tests.ci.test_charter_pack_doctor.RealPackDoctor', check["run"])
+        self.assertNotIn("python3 -m unittest tests.ci.test_charter_pack_doctor.RealPackDoctor", check["run"])
         upload = next(step for step in steps if str(step.get("uses", "")).startswith("actions/upload-artifact@"))
         self.assertGreater(steps.index(upload), steps.index(check))
         self.assertIn("always()", upload["if"])

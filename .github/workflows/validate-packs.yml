@@ -232,8 +232,9 @@ jobs:
           set -euo pipefail
           jar="$(scripts/ci/charter_pack_doctor_jar.sh "$RUNNER_TEMP/charter-service")"
           python3 scripts/ci/charter_pack_doctor.py --jar "$jar" --report-dir "$REPORT_DIR"
-          # The invalid fixtures and this checkout's packs, against the real jar of the pin.
-          PACK_DOCTOR_JAR="$jar" python3 -m unittest tests.ci.test_charter_pack_doctor.RealPackDoctor
+          # The invalid fixtures and this checkout's packs, against the real jar of the pin. A skipped proof fails the
+          # gate (#362): RealPackDoctor skips without PACK_DOCTOR_JAR, which must never pass here.
+          PACK_DOCTOR_JAR="$jar" python3 scripts/ci/run_unskipped_tests.py tests.ci.test_charter_pack_doctor.RealPackDoctor
       - name: Upload the pack-doctor report
         if: ${{ always() && steps.pack_doctor.outcome != 'skipped' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
