@@ -89,8 +89,8 @@ jobs:
           DK_DIAGRAM_BUILD_RENDER: client
         run: npm run build
       - name: Check links in the built site (advisory)
-        # Non-blocking: the dist-level checker reports 18 pre-existing failures
-        # (2026-12, doc-toolkit 0.8.0): links from four pages to repository files
+        # Non-blocking: the dist-level checker reports 20 pre-existing failures
+        # (2026-12, doc-toolkit 0.9.0, unchanged from 0.8.2): links from four pages to repository files
         # that are not published pages.
         # TODO(follow-up): fix those links, then gate.
         continue-on-error: true
