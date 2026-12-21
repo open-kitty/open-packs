@@ -33,5 +33,12 @@ export default defineConfig({
     // The single source of index basenames (the loader and the dockitty-* CLI
     // read it from here). The docs tree uses index.md as the section landing page.
     indexBasename: ['index', 'README'],
+    // A `source` link on each page to its file on GitHub. siteDir makes the
+    // ../docs paths resolve to docs/… in the repository (doc-kitty >= 0.9.0).
+    repository: { provider: 'github', repo: 'open-kitty/open-packs', branch: 'main', siteDir: 'site' },
+    starlight: {
+      // Ends in the site folder: a page's ../docs/… path then leads to docs/….
+      editLink: { baseUrl: 'https://github.com/open-kitty/open-packs/edit/main/site/' },
+    },
   }),
 });
