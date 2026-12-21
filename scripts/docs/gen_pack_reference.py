@@ -31,6 +31,12 @@ Run it from the repository root::
 
 ``pack.yaml`` is read with ``pyyaml``; nothing else is needed, and nothing is
 fetched.
+
+Only git-tracked files count (#440), listed the way ``scripts/ci/pack_digest.py``
+lists them (``git ls-files``): an untracked or ignored file (a ``__pycache__``
+``.pyc``, an editor backup) never reaches a page, so a local run and CI generate
+the same pages. A new file counts once it is ``git add``-ed; a tracked file
+deleted on disk is left out, as it will be once the deletion is committed.
 """
 
 from __future__ import annotations
@@ -43,6 +49,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+from pack_digest import tracked_files  # noqa: E402  (one definition of "the pack's files", shared with the digest)
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -160,7 +169,8 @@ def discover_packs(repo_root: Path) -> list[tuple[str, Path]]:
         for child in sorted(packs_root.iterdir(), key=lambda p: p.name):
             if child.is_dir() and child != built_in:
                 packs.append((child.name, child))
-    return packs
+    # A directory holding no tracked file is not a pack of this repository (#440).
+    return [(slug, directory) for slug, directory in packs if _pack_files(directory)]
 
 
 # ---------------------------------------------------------------------------
@@ -291,10 +301,13 @@ def read_pack_document(directory: Path) -> PackDocument | None:
 
 
 def _pack_files(directory: Path) -> list[Path]:
-    """All regular files under ``directory``, sorted by POSIX relative path."""
+    """The git-tracked regular files under ``directory``, sorted by POSIX relative path (#440).
 
-    files = [p for p in directory.rglob("*") if p.is_file()]
-    return sorted(files, key=lambda p: p.relative_to(directory).as_posix())
+    Untracked and ignored files never count; a tracked file deleted on disk is left out.
+    """
+
+    files = [directory / posix for posix in tracked_files(directory)]
+    return sorted((p for p in files if p.is_file()), key=lambda p: p.relative_to(directory).as_posix())
 
 
 def compute_checksum(directory: Path) -> str:
@@ -321,31 +334,29 @@ def build_inventory(
 ) -> tuple[list[tuple[str, int]], list[tuple[str, list[str]]], int]:
     """Return per-kind counts, per-kind file listings, and total file count.
 
-    Kinds are the immediate subdirectories of the pack; canonical kinds come
-    first in doctrine order, any extra subdirectories follow sorted. Counts are
-    recursive so nested artifact assets are included.
+    Kinds are the immediate subdirectories of the pack that hold a tracked file;
+    canonical kinds come first in doctrine order, any extra subdirectories follow
+    sorted. Counts are recursive so nested artifact assets are included. Only
+    tracked files count (#440).
     """
 
-    subdirs = {
-        child.name: child for child in directory.iterdir() if child.is_dir()
-    }
-    ordered = [k for k in CANONICAL_KINDS if k in subdirs]
-    ordered += sorted(name for name in subdirs if name not in CANONICAL_KINDS)
+    paths = [p.relative_to(directory).as_posix() for p in _pack_files(directory)]
+    members_of: dict[str, list[str]] = {}
+    for path in paths:
+        kind, nested, member = path.partition("/")
+        if nested:
+            members_of.setdefault(kind, []).append(member)
+    ordered = [k for k in CANONICAL_KINDS if k in members_of]
+    ordered += sorted(name for name in members_of if name not in CANONICAL_KINDS)
 
     counts: list[tuple[str, int]] = []
     inventory: list[tuple[str, list[str]]] = []
     for kind in ordered:
-        kind_dir = subdirs[kind]
-        members = sorted(
-            p.relative_to(kind_dir).as_posix()
-            for p in kind_dir.rglob("*")
-            if p.is_file()
-        )
+        members = sorted(members_of[kind])
         counts.append((kind, len(members)))
         inventory.append((kind, members))
 
-    total = sum(1 for p in directory.rglob("*") if p.is_file())
-    return counts, inventory, total
+    return counts, inventory, len(paths)
 
 
 # ---------------------------------------------------------------------------

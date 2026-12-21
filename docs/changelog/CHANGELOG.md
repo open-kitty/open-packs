@@ -115,6 +115,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The pack reference pages read git-tracked files only** (#440). `scripts/docs/gen_pack_reference.py` walked the
+  file system, so a local `__pycache__` `.pyc` reached the generated `writing` page and failed the drift gate (found
+  while landing #439). The generator now lists a pack's files through `pack_digest.py`'s `tracked_files`
+  (`git ls-files`), like the digest: untracked and ignored files never count, a new file counts once it is added, a
+  tracked file deleted on disk is left out, and a directory under `packs/` with no tracked file gets no page.
+  Committed pages are unchanged.
+
 - **The foundation mission step prompts no longer contradict each other or the executor, and they state outcomes
   first** (#146, #158, #161, #176, #220, #222, #226, #230, #359, #360; the Operator's F2 ruling on #164).
   - The software-dev tasks prompts now give one flat `tasks/WP*.md` layout and one order: roles are assigned before
