@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **`llms.txt` opens with a short version stance** (#457; doc-kitty 0.9.0's `preamble`, open-kitty/doc-kitty#265). After the summary it says the
+  site documents `main`, where releases and their ghcr.io artifacts are, that the packs follow the charter contracts
+  in `charter.lock.yaml`, and links the changelog. The ghcr.io artifacts are dated from v0.3.0. The text is `site/src/llms-preamble.md`.
+
 - **Releases also publish every pack to GitHub Packages, as OCI artifacts on ghcr.io** (#455). After a release is
   published, `release.yml`'s new `packages` job pushes each pack archive and its `.source.yaml` to
   `ghcr.io/open-kitty/open-packs/<pack>:X.Y.Z`, and the registration index to `…/registration-index:X.Y.Z`, with
@@ -26,6 +30,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so a failed push cannot change the release. It is idempotent and never overwrites a version. A
   `workflow_dispatch` with a `tag` input pushes an already-published release without re-tagging, for backfilling
   `v0.3.0`. `scripts/release/publish_packages.py` does the push; the README shows the pull command.
+
+- **The docs site advertises the doc-kitty MCP server** (#457; doc-kitty 0.9.0 publishes
+  `@open-kitty/doc-kitty-mcp`, open-kitty/doc-kitty#408). `api/index.json` carries `_links.mcp` and `llms.txt` a line with the launch command for this site, and
+  [Contributing](../guides/contributing.md#reading-the-docs-from-an-assistant) says how to point an MCP client at it.
+  The server is not a dependency of this repository.
+
+### 🔄 Changed
+
+- **The docs site builds on doc-kitty 0.9.0** (#457; `@open-kitty/doc-toolkit`, from 0.8.2). 0.9.0 raises its `astro` peer
+  floor to 7.4.13 (open-kitty/doc-kitty#506, to keep Vite out of a dev-server advisory), so `site/package.json` now asks for
+  `astro` `^7.4.13`; the lockfile already held 7.5.1, and only the toolkit's own entry changes. The built pages are
+  byte-identical to 0.8.2's; only the agent API's `buildId` differs. The build no longer prints the toolkit's
+  `bibliography` and `tools` collection warnings or one of its two `Entry docs → 404` warnings (open-kitty/doc-kitty#479).
+  Frontmatter validation, the source link check and the built-link report give the same results as before.
+  **What to do:** run `npm ci` in `site/` again.
+
+- **Each docs page links to its file on GitHub** (#457; doc-kitty 0.9.0's source-link fix for a `docs/` tree outside
+  the site folder, open-kitty/doc-kitty#266). `site/astro.config.mjs` sets `repository` (with `siteDir: 'site'`) and Starlight's `editLink`, so an
+  authored page shows a source link and an "Edit page" link to `docs/…` on `main`. The generated pack pages under
+  `docs/packs/` keep the source link only: `scripts/docs/gen_pack_reference.py` now writes `editUrl: false`, because
+  a hand edit there fails the drift gate, and the 19 pages are regenerated.
 
 ## [0.3.0] - 2026-12-21
 
