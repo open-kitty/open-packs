@@ -3,6 +3,16 @@ mission_type_activations:
 - documentation
 - research
 - plan
+activated_paradigms:
+- behaviour-driven-development
+- brownfield-onboarding
+- c4-incremental-detail-modeling
+- deep-module-design
+- domain-driven-design
+- semantic-compression
+- specification-by-example
+- structured-prompt-driven-development
+- trunk-based
 activated_directives:
 - 001-architectural-integrity-standard
 - 003-decision-documentation-requirement

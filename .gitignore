@@ -143,3 +143,5 @@ site/dist/
 .github/prompts/spec-kitty.*
 # <<< Spec Kitty agent files <<<
 .kittify/.migration-backup/
+# Per-clone migration ledger (spec-kitty ledger.py: clone-local effects do not travel).
+.kittify/migrations/

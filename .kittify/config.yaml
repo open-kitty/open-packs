@@ -33,9 +33,10 @@ charter_packs:
     # skills land-pr, issue-triage, mission-from-issue, report-debrief, semi-auto
     # and the maintainer procedures) are its required floor in the charter
     # service. Core does not apply must_have yet, and without org-charter.yaml's
-    # skill_namespace it cannot render the kitty-* skills: do not run
-    # `spec-kitty upgrade` here until core aligns, or it retires the committed
-    # kitty-* skill directories (see packs/internal/README.md, "Pack skills").
+    # skill_namespace it cannot render the kitty-* skills. The upgrade to 4.0.0rc9
+    # (#460) kept the committed kitty-* skill directories tracked by hand: a later
+    # `spec-kitty upgrade` may retire them again, so check them after upgrading
+    # (see packs/internal/README.md, "Pack skills").
     - name: internal
       local_path: packs/internal
     # spec-kitty-qa (org tier): the QA / promise-traceability doctrine pack that
