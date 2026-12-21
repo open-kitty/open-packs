@@ -138,6 +138,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     tasks, tasks-outline, tasks-packages and the WP template.
   - Specify no longer promises that `--start-branch` switches branches before any Mission artifact is written, and
     the `branch-strategy-gate` and `start-branch` glossary terms drop the same promise.
+- **The Charter service validation job fails when a real-jar proof is skipped** (#362). `RealPackDoctor` skips
+  unless `PACK_DOCTOR_JAR` names a jar, so a renamed variable would have turned every real-jar proof into a pass.
+  The job now runs the class through `scripts/ci/run_unskipped_tests.py`. That runner fails when any test is
+  skipped, when no test runs, or on an expected failure, and it names each skip and its reason. The plain
+  "Pack validator tests" job still runs `tests/ci` without a jar, as designed. A missing pack-doctor or service jar
+  already failed the job: each is obtained under `set -e` and refused unless it is an existing `.jar`.
 
 - **The foundation mission step prompts no longer contradict each other or the executor, and they state outcomes
   first** (#146, #158, #161, #176, #220, #222, #226, #230, #359, #360; the Operator's F2 ruling on #164).
