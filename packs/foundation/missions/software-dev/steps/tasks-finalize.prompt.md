@@ -25,7 +25,7 @@ when execution began but `lanes.json` is absent.
 
 ## WORKING DIRECTORY: Stay in the repository root checkout
 
-**IMPORTANT**: This step works in the repository root checkout. It creates no worktrees.
+**IMPORTANT**: This step starts in the repository root checkout. Do not create a worktree yourself.
 
 ## User Input
 

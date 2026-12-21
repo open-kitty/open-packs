@@ -26,9 +26,9 @@ description: Translate implementation concerns into work packages
 
 ## WORKING DIRECTORY: Stay in the repository root checkout
 
-**IMPORTANT**: Tasks works in the repository root checkout (the same checkout as plan). It creates no worktrees and does not `cd` anywhere.
+**IMPORTANT**: Tasks starts in the repository root checkout (the same checkout as plan). Do not create a worktree or `cd` anywhere yourself.
 
-It writes the task artifacts under the mission directory (`kitty-specs/<mission_slug>/tasks.md` and the flat `kitty-specs/<mission_slug>/tasks/WP*.md` files; an `NNN-` prefix in directory listings is display-only metadata), and finalization commits them once to the Mission's planning branch (with Spec Kitty: the Mission topic branch when the Mission was created without `--topology`, else the target branch).
+It writes the task artifacts under the mission directory (`kitty-specs/<mission_slug>/tasks.md` and the flat `kitty-specs/<mission_slug>/tasks/WP*.md` files; an `NNN-` prefix in directory listings is display-only metadata), and finalization commits them to the Mission's planning branch (with Spec Kitty: the Mission topic branch when the Mission was created without `--topology`, else the target branch).
 
 **Workspaces come later**: implementation workspaces are allocated after finalization, from the execution lanes finalization computes, and the analyze readiness gate runs before any WP is implemented. Never build a `.worktrees/` path yourself. With Spec Kitty, for example: `spec-kitty next --agent <agent> --mission <handle>` issues the analyze step first, then `spec-kitty agent action implement WP## --agent <name>` per WP; `finalize-tasks` settles the topology by Mission size when none was chosen at create (at most 2 WPs, or one computed execution lane, gives `single_branch` in the write checkout; larger Missions get `lanes_with_coord`, one lane branch per execution lane cut from the Mission topic branch), and lane worktrees are created by `spec-kitty agent action implement`.
 
@@ -151,7 +151,7 @@ and then the exact `check_prerequisites` command it returns (its JSON carries `m
 
    **OWNERSHIP METADATA (required for finalization)**:
    Each WP declares these frontmatter fields (the template carries them). If omitted, finalization infers them, often incorrectly, causing validation failures:
-   - `execution_mode`: Either `"code_change"` (source code) or `"planning_artifact"` (deliverables confined to planning surfaces - every `owned_files` entry under `kitty-specs/` or `docs/`)
+   - `execution_mode`: Either `"code_change"` (source code) or `"planning_artifact"` (deliverables confined to planning surfaces - every `owned_files` entry under `kitty-specs/`)
    - `owned_files`: List of glob patterns for files this WP touches. Example: `["src/myapp/auth/**", "tests/myapp/test_auth.py"]`. A `code_change` WP must never list a `kitty-specs/` path here (see Ownership rules below).
    - `authoritative_surface`: Path prefix that must be a prefix of at least one owned_files entry. Example: `"src/myapp/auth/"`
    - `create_intent`: List of repo-root-relative literal paths this WP will create. Use this when an `owned_files` entry names a planned-new file that does not exist yet, so finalization treats the zero-match as an intentional planned-new-file instead of a validation failure. Example: `["tests/myapp/test_new_auth.py"]`. Keep a single `create_intent` key; if a stub `create_intent: []` already exists, replace it instead of adding a duplicate block.
@@ -159,13 +159,13 @@ and then the exact `check_prerequisites` command it returns (its JSON carries `m
    **Ownership rules**:
    - WPs that can run in parallel (no dependency path between them) must not share `owned_files`. WPs linked by a dependency path may share files, which places them in one execution lane; give coupled files to dependency-ordered WPs honestly rather than splitting them artificially. Mark a WP `scope: codebase-wide` only for broad overlap with WPs it has no dependency path to.
    - Use specific paths, not broad globs like `src/**`.
-   - **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`). The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/` - a planning WP that also owns a `src/`/`tests/` (or any other non-planning) path is not exempt and is rejected the same way.
-   - **Where per-WP design notes go**: design notes, plan-marker edits, and other `kitty-specs/` deliverables a work package must produce belong in their own confined `planning_artifact` WP (all `owned_files` under `kitty-specs/`/`docs/`) - never inside a code WP's `owned_files`. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
+   - **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`). The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` - a planning WP that also owns a `src/`/`tests/` (or any other non-planning) path is not exempt and is rejected the same way.
+   - **Where per-WP design notes go**: design notes, plan-marker edits, and other `kitty-specs/` deliverables a work package must produce belong in their own confined `planning_artifact` WP (all `owned_files` under `kitty-specs/`) - never inside a code WP's `owned_files`. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
    - Agents working on a WP should prefer to stay within their `owned_files` list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the ownership rule above, no shared files between WPs that can run in parallel, is the real guard against parallel-WP collisions).
 
    **Roles before finalization**: assign each WP its `role` (and an `agent_profile` only when the operator pins one), `agent` and `model` now, while writing the files. Finalization commits the validated artifacts as final: nothing hand-edits the finalized task metadata (dependencies, owned files, requirement refs, lanes and branch fields) after the finalize commit; a later change to it is made and finalization run again. The implement/review hand-off of a WP's `role` and `agent_profile` is the one later frontmatter edit.
 
-7. **Validate, then finalize and commit once**:
+7. **Validate, then finalize**:
    After generating all WP prompt files, validate before anything is written or committed:
    - Dependencies, taken from the authoritative WP list (`wps.yaml` when present, otherwise `tasks.md`), are identical to each WP's frontmatter `dependencies` and form no cycle or reference to an unknown WP
    - Ownership follows the rules above

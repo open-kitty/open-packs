@@ -181,7 +181,7 @@ work_packages:
 
 **Staged ownership rule**:
 - A `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`).
-- The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/`. A planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
+- The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/`. A planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
 - Per-WP design notes, plan-marker edits, and other `kitty-specs/` deliverables belong in their own separate confined `planning_artifact` WP. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
 
 ### 6. Analyze Dependencies

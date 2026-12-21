@@ -96,7 +96,7 @@ frontmatter.
 - title: `{title}`
 - dependencies: `{dependencies}`
 - owned_files: `{owned_files}`
-- execution_mode: derive from `owned_files` (`planning_artifact` only when every entry is confined to `kitty-specs/` or `docs/`, otherwise `code_change`; see Ownership rules below)
+- execution_mode: derive from `owned_files` (`planning_artifact` only when every entry is confined to `kitty-specs/`, otherwise `code_change`; see Ownership rules below)
 - requirement_refs: `{requirement_refs}`
 - subtasks: `{subtasks}`
 
@@ -187,8 +187,8 @@ Agents never choose a base branch manually.
 - `owned_files`: List of glob patterns for files this WP touches. WPs that can run in parallel (no dependency path between them) must not share files; WPs linked by a dependency path may, which places them in one execution lane. Use `scope: codebase-wide` only for broad overlap with WPs that have no dependency path to this one.
 - `authoritative_surface`: Path prefix that must be a prefix of at least one `owned_files` entry.
 - `execution_mode`: `"code_change"` for source code changes, `"planning_artifact"` only for work confined to planning surfaces.
-- **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`). The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` or `docs/` - a planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
-- **Where per-WP design notes go**: design notes, plan-marker edits, and other `kitty-specs/` deliverables belong in their own separate confined `planning_artifact` WP, with every `owned_files` entry under `kitty-specs/` or `docs/`. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
+- **kitty-specs ownership ban**: a `code_change` WP must NOT list any `kitty-specs/` path in `owned_files` (Spec Kitty's validation rejects it with `INVALID_WP_OWNED_FILES_KITTY_SPECS`). The exemption is a `planning_artifact` WP whose **every** `owned_files` entry is confined to `kitty-specs/` - a planning WP that also owns a `src/`, `tests/`, or any other non-planning path is not exempt and is rejected the same way.
+- **Where per-WP design notes go**: design notes, plan-marker edits, and other `kitty-specs/` deliverables belong in their own separate confined `planning_artifact` WP, with every `owned_files` entry under `kitty-specs/`. Split a mixed WP into a planning WP plus a code WP rather than mixing the two ownership kinds.
 - Agents working on a WP should prefer to stay within their `owned_files` list; a small, well-justified out-of-map edit is acceptable when recorded with a one-line rationale (the ownership rule above, no shared files between WPs that can run in parallel, is the real guard against parallel-WP collisions).
 
 ### 4a. Assign Roles

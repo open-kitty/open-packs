@@ -35,7 +35,7 @@ terms:
   status: active
 - id: branch-strategy-gate
   name: branch strategy gate
-  definition: The mission-create guard for PR-bound missions that requires an explicit operator or agent decision before planning artifacts are written on a primary branch. Interactive callers may confirm at the prompt; non-interactive callers record the already-made decision with --branch-strategy already-confirmed. When the recommended topic-branch path is chosen, pass --start-branch so the CLI switches before scaffold writes.
+  definition: The mission-create guard for PR-bound missions that requires an explicit operator or agent decision before planning artifacts are written on a primary branch. Interactive callers may confirm at the prompt; non-interactive callers record the already-made decision with --branch-strategy already-confirmed. When the recommended topic-branch path is chosen, pass the topic branch with --start-branch.
   status: active
 - id: build
   name: build
@@ -468,7 +468,7 @@ terms:
   status: active
 - id: start-branch
   name: start branch
-  definition: The branch passed to mission create with --start-branch. The CLI creates or switches to this branch before writing mission scaffolding, and it must match --target-branch when both options are supplied so mission metadata and the checked-out branch describe the same planning branch.
+  definition: The branch passed to mission create with --start-branch. It must match --target-branch when both options are supplied so mission metadata and the checked-out branch describe the same planning branch.
   status: active
 - id: structural-debt
   name: structural debt
