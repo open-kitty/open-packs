@@ -100,6 +100,18 @@ spec-kitty charter activate directive QA_001
 
 Full walkthrough: [Getting started](https://open-kitty.github.io/open-packs/guides/getting-started/).
 
+### Pull a pack as a package
+
+Each release from `v0.3.0` on also publishes every pack as an OCI artifact on ghcr.io, with the same bytes as the
+release asset (#455). The archive layer's digest is the sha256 in the release's `.sha256`:
+
+```bash
+oras pull ghcr.io/open-kitty/open-packs/qa:0.3.0 -o qa/     # qa-v0.3.0.tar.gz and qa-v0.3.0.source.yaml
+oras pull ghcr.io/open-kitty/open-packs/registration-index:0.3.0
+```
+
+A pushed version is never overwritten. Pin by digest (`…/qa@sha256:<digest>`) as you would pin a tag and commit.
+
 ## For organisations
 
 Packs are layered **built-in → org → project**. An org pack can make artefacts mandatory for

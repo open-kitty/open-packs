@@ -6,22 +6,36 @@ name: Release
 # each pack's declared name, asset digest, dependencies and an order to register them in.
 # Core pins {tag, commit, archive_sha256}, so a release tag is never moved or
 # deleted: a bad release is superseded by a new version (see CONTRIBUTING.md).
+#
+# Once the release is published, the packages job pushes the same archives to ghcr.io as OCI artifacts
+# (#455): ghcr.io/<owner>/<repo>/<pack>:<X.Y.Z> and .../registration-index:<X.Y.Z>. The release stays the
+# source of truth; the packages job holds no contents: write, so its failure cannot touch the release. A
+# dispatch with a tag runs the packages job alone against that already-published release (a backfill), and
+# never re-tags or re-publishes it.
 
 on:
   push:
     # Prereleases (vX.Y.Z-rc1) are not released; the tag job rejects anything else.
     tags: ["v*.*.*", "!v*-*"]
+  # Backfill: push an already-published release's assets to ghcr.io; nothing else runs.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The published vX.Y.Z release whose packs to push to ghcr.io"
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   tag:
     name: Tag is vX.Y.Z
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -44,6 +58,7 @@ jobs:
   release:
     name: Publish release assets
     needs: [validate]
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -100,3 +115,68 @@ jobs:
             exit 1
           fi
           gh release edit "$TAG" --draft=false
+
+  # The same archives as OCI artifacts on ghcr.io (#455). After a published release on a tag push, or alone on a
+  # dispatch (backfill). No contents: write: a failed push leaves the published release as it is.
+  packages:
+    name: Publish packages to ghcr.io
+    needs: [release]
+    if: >-
+      ${{ always() && (needs.release.result == 'success'
+      || github.event_name == 'workflow_dispatch' && needs.release.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      # oras, pinned by version and by the SHA-256 its release's checksums file states for the linux_amd64 archive.
+      ORAS_VERSION: "1.3.1"
+      ORAS_SHA256: d52c4af76ce6a3ceb8579e51fb751a43ac051cca67f965f973a0b0e897a2bb86
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: The tag is a published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::$TAG is not a vX.Y.Z release tag"
+            exit 1
+          fi
+          if [[ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" != "false" ]]; then
+            echo "::error::$TAG is not a published release; packages are pushed only from a published one"
+            exit 1
+          fi
+          revision="$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" -q .sha)"
+          echo "REVISION=$revision" >> "$GITHUB_ENV"
+          echo "NAMESPACE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/assets"
+      - name: Install oras, digest-checked
+        run: |
+          set -euo pipefail
+          archive="oras_${ORAS_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/$archive"
+          echo "$ORAS_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/oras"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/oras" oras
+          echo "$RUNNER_TEMP/oras" >> "$GITHUB_PATH"
+      - name: Log in to ghcr.io
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GH_TOKEN" | oras login ghcr.io --username "$ACTOR" --password-stdin
+      - name: Push every pack and the registration index
+        run: >-
+          python3 scripts/release/publish_packages.py "$TAG" --assets "$RUNNER_TEMP/assets"
+          --namespace "$NAMESPACE" --source "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --revision "$REVISION"
+      - name: Log out of ghcr.io
+        if: ${{ always() }}
+        run: oras logout ghcr.io || true
