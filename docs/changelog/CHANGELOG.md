@@ -126,6 +126,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   read it as a repository-root path. It now lists `evidence.contracts` (`artifact_class: evidence`, `path_pattern:
   contracts/`) in `expected_output_artifacts`. The entry has no `blocking` key: the packs contract accepts only
   `blocking: true` and reads an absent key as not blocking, which is the issue's intended `blocking: false`.
+- **The software-dev step prompts no longer make four claims the 4.0.0rc9 CLI contradicts** (#444, reported by
+  kentonium3). Each claim is removed, not replaced by a new description of the CLI, so the prompts state the outcome
+  and leave the mechanics to the executor:
+  - Tasks and tasks-finalize no longer say that the step "creates no worktrees". Finalization can move the Mission
+    into a coordination worktree. The prompt now tells the agent only to create no worktree and to `cd` nowhere itself.
+  - Finalization is no longer said to commit the task artifacts "once". `map-requirements` commits the WP files
+    first. Step 7 of tasks is now "Validate, then finalize".
+  - A `planning_artifact` WP is one whose every `owned_files` entry is under `kitty-specs/`. A WP that owns only
+    `docs/` paths is no longer described as planning, because the CLI normalises it to `code_change`. This covers
+    tasks, tasks-outline, tasks-packages and the WP template.
+  - Specify no longer promises that `--start-branch` switches branches before any Mission artifact is written, and
+    the `branch-strategy-gate` and `start-branch` glossary terms drop the same promise.
 
 - **The foundation mission step prompts no longer contradict each other or the executor, and they state outcomes
   first** (#146, #158, #161, #176, #220, #222, #226, #230, #359, #360; the Operator's F2 ruling on #164).

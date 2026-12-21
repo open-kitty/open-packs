@@ -206,7 +206,7 @@ branching-strategy conversation **before** creating the Mission, and create it
 on a dedicated PR branch:
 
 1. Relay the reason to the user and ask whether they expect to open a pull request for this work later (the default assumption for mission work is yes).
-2. **If they expect a PR (recommended path):** recommend starting on a dedicated PR branch now, and propose a name derived from the provisional slug - e.g. `feat/<slug>` (use `fix/<slug>` for a bug-fix mission). Have the executor create or switch to that branch before it writes any mission artifacts. With Spec Kitty, for example, pass it to `create` with `--start-branch`:
+2. **If they expect a PR (recommended path):** recommend starting on a dedicated PR branch now, and propose a name derived from the provisional slug - e.g. `feat/<slug>` (use `fix/<slug>` for a bug-fix mission). Give that branch to the executor when it creates the Mission. With Spec Kitty, for example, pass it to `create` with `--start-branch`:
 
    ```bash
    spec-kitty agent mission create "<slug>" \
