@@ -15,10 +15,13 @@ content checksum is sensitive to both file bytes and file paths.
 from __future__ import annotations
 
 import importlib.util
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _GENERATOR_PATH = (
     Path(__file__).resolve().parents[2] / "scripts" / "docs" / "gen_pack_reference.py"
@@ -60,7 +63,26 @@ def _make_pack(root: Path) -> Path:
     return pack
 
 
+def _every_file_on_disk(root: Path) -> list[str]:
+    """Stand-in for ``git ls-files`` over a fixture tree in which every file is tracked."""
+
+    return [p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
+
+
+def _git(root: Path, *args: str) -> None:
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+    subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
+
+
 class GeneratorDeterminismTest(unittest.TestCase):
+    """The generator's own properties, on a fixture tree whose every file counts as tracked."""
+
+    def setUp(self) -> None:
+        patcher = mock.patch.object(gen, "tracked_files", _every_file_on_disk)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_regeneration_is_byte_identical(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -280,6 +302,51 @@ class GeneratorDeterminismTest(unittest.TestCase):
             # field the closed descriptor schema forbids.
             self.assertNotIn("in this pack's `pack.yaml`", page)
             self.assertNotIn("schema has no such field", page)
+
+
+class TrackedFilesOnlyTest(unittest.TestCase):
+    """#440: only git-tracked files reach a page; a local build artefact never does."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.pack = _make_pack(self.root)
+        _git(self.root, "init", "-q")
+        _git(self.root, "add", "-A")
+
+    def _page(self) -> str:
+        return gen.render_page(gen.build_reference(self.root, "built-in", self.pack))
+
+    def test_untracked_and_ignored_files_leave_the_page_unchanged(self) -> None:
+        before = self._page()
+        (self.pack / "__pycache__").mkdir()
+        (self.pack / "__pycache__" / "x.cpython-313.pyc").write_bytes(b"\x00junk")
+        (self.pack / "directives" / "draft.directive.yaml").write_text("id: D_002\n", encoding="utf-8")
+        (self.root / ".gitignore").write_text("*.bak\n", encoding="utf-8")
+        (self.pack / "tactics" / "t-001.tactic.yaml.bak").write_text("backup\n", encoding="utf-8")
+        self.assertEqual(before, self._page())
+        counts, _, total = gen.build_inventory(self.pack)
+        self.assertEqual(dict(counts), {"directives": 1, "tactics": 1})
+        self.assertEqual(total, 4)
+
+    def test_a_file_counts_once_it_is_added(self) -> None:
+        before = gen.compute_checksum(self.pack)
+        (self.pack / "directives" / "d-002.directive.yaml").write_text("id: D_002\n", encoding="utf-8")
+        self.assertEqual(before, gen.compute_checksum(self.pack))
+        _git(self.root, "add", "-A")
+        self.assertNotEqual(before, gen.compute_checksum(self.pack))
+
+    def test_a_tracked_file_deleted_on_disk_is_left_out(self) -> None:
+        (self.pack / "tactics" / "t-001.tactic.yaml").unlink()
+        counts, _, total = gen.build_inventory(self.pack)
+        self.assertEqual(dict(counts), {"directives": 1})
+        self.assertEqual(total, 3)
+
+    def test_a_pack_directory_with_no_tracked_file_is_not_discovered(self) -> None:
+        (self.root / "packs" / "local-only" / "directives").mkdir(parents=True)
+        (self.root / "packs" / "local-only" / "directives" / "d.directive.yaml").write_text("id: D_9\n", encoding="utf-8")
+        self.assertEqual([slug for slug, _ in gen.discover_packs(self.root)], ["built-in"])
 
 
 if __name__ == "__main__":
