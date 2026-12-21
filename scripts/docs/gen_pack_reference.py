@@ -421,6 +421,10 @@ def render_frontmatter(ref: PackReference) -> list[str]:
         "generated:",
         f"  by: {GENERATOR_REL}",
         f"  at: '{GENERATED_PAGE_DATE}'",
+        # No "Edit page" link: this file is regenerated, and a hand edit fails the
+        # drift gate. doc-kitty treats only its own producers as generated, so the
+        # page opts out of Starlight's edit link itself.
+        "editUrl: false",
         "---",
     ]
     # NOTE: `updated`/`generated.at` use a fixed generation-baseline constant,
