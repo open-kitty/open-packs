@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 869152aa98ad6ac48cecfa09276a5f2db4ac58a4ebaeb4c49130eb051cded283
+manifest_hash: 9657d88cefe517d3be768eede04b1202d14a69566b2042c7d5a6fb39e8546cc9
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -292,7 +292,7 @@ constituents:
 - kind: glossary
   id: spec-kitty-core
   path: glossaries/spec-kitty-core.glossary.yaml
-  content_hash: d262ddca8d8cb6aea19ed9e4bb445cec18c21377d718ef994fe958e9bd16beb1
+  content_hash: 735ddc1a1da1ddb2626b932024ee60db1c856dfa353c2ec96cac4cb54d683b5a
 - kind: guard
   id: dependency-ready
   path: guards/dependency-ready.guard.yaml
@@ -332,7 +332,7 @@ constituents:
 - kind: mission_type
   id: research
   path: missions/research/research.mission-type.yaml
-  content_hash: b1451e583724e773d2cb4abd6c7525e4d797c418fc56ce3ef1ba906a06348368
+  content_hash: 0404f0da80951941a0808ced4669958427200e9e8b351c0535115caa84fc7397
 - kind: template
   id: research/data-model-template.md
   path: missions/research/templates/data-model-template.md
@@ -368,7 +368,7 @@ constituents:
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
-  content_hash: d381e18fcc367dd9435721d4a8a193b3d24bfcc99ecc5fc11773d9a76ae71de0
+  content_hash: 6edcdceb1438687ec688141406012c41e148baf43dc361dd06d2fe6843ad2490
 - kind: template
   id: software-dev/plan-template.md
   path: missions/software-dev/templates/plan-template.md

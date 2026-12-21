@@ -18,6 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **Mission types declare their requirement kinds** (#443; charter ADR-0092, packs contract `0.1.0-rc.4`, served
+  from charter service `0.1.0-rc.7`). Each kind has a prefix, a glossary term and a coverage: `gated` means every ID
+  maps to planned work, `reported` means its coverage is reported but never blocks, and `untracked` means the ID is
+  citable only. Absent means none.
+
+  | Mission Type (pack) | Declares |
+  |---|---|
+  | `software-dev` (foundation) | FR gated, NFR untracked, C untracked, SC reported |
+  | `research` (foundation) | DR, AR and QR, all gated |
+  | `plan` (foundation) | nothing |
+  | `cave-dev` (cave-kitty) | the same as `software-dev`. Its specify and analyze steps name FR, NFR, C and SC, and it runs software-dev's tasks |
+  | `qa` (qa) | FR gated. Its templates cite FR only, and its tasks step requires `map-requirements` to report no orphan |
+  | `documentation` (writing) | FR and SC, both untracked. Its spec template declares them, but it has no tasks step, so there is no planned work to gate or report coverage against |
+
+  The `spec-kitty-core` glossary gains six defining terms: `functional-requirement`, `non-functional-requirement`,
+  `constraint`, `data-collection-requirement`, `analysis-requirement` and `quality-requirement`. Packs other than
+  foundation cite them as `foundation::term:…`. `requirement-id` becomes generic: it now says what an ID is for, and
+  defers its kinds to the Mission Type and its form to the packs contract. Core keeps its own interim kinds until it
+  adopts the declaration; the declaration does not change Core's behaviour before then.
+
 - **The Kitty Variation documentation convention, in the `writing` pack** (#368; folded into `writing` by operator
   ruling, 2026-12-19). Staged and inert until an opt-in route exists. Copied from doc-kitty v0.8.4
   (`open-kitty/doc-kitty@ff28f40` `doctrine/kitty-variation/`, open-kitty/doc-kitty#505):
