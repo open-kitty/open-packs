@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: e8246501fd8d4a41cda9d37d656bb5ca16a9149d930d0db404a58a7ecdabf990
+manifest_hash: 88f875b4a797a21f8537722b1249c25e17127cc613524d5df6388fc4caf926d7
 constituents:
 - kind: agent_profile
   id: qa-defect-triager-dmitri
@@ -80,7 +80,7 @@ constituents:
 - kind: mission_type
   id: qa
   path: missions/qa/qa.mission-type.yaml
-  content_hash: aa4ef6040d6459355b05e84b0e45c9fd62f02bc39ac2db027bdd8fa3f8bd9405
+  content_hash: 5d051c4201e26b3c7388e4ec6d1420d8e6219ef434ddda8d5e7419cee1948ae5
 - kind: template
   id: qa/defect-log-template.md
   path: missions/qa/templates/defect-log-template.md

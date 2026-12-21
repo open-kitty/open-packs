@@ -572,8 +572,44 @@ terms:
   status: active
 - id: requirement-id
   name: requirement id
-  definition: A stable identifier for one spec requirement -- a kind (FR, NFR, C, or SC), a digit string whose width is significant, an optional single lowercase letter suffix, and an optional mission-slug qualifier; canonical form is kind uppercase, digits verbatim, suffix lowercase. Not to be confused with an implementation-concern ID (a separate plan-level grammar) or a work package ID.
+  definition: A stable identifier for one requirement a Mission's specification declares, so that planned work, reviews and reports can cite that requirement and its coverage can be judged. Its kinds are the ones the Mission's Mission Type declares; a Mission Type that declares none has no requirement ids. Not to be confused with an implementation-concern ID (a separate plan-level grammar) or a work package ID.
   status: active
+- id: functional-requirement
+  name: functional requirement
+  definition: A behaviour the delivered system must exhibit, declared in a specification so that planned work traces to it and its coverage can be checked. Not to be confused with a non-functional requirement, which sets how well a behaviour is delivered, or a success criterion, which measures the outcome.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
+- id: non-functional-requirement
+  name: non-functional requirement
+  definition: A quality the delivered system must have, such as performance, security, reliability or accessibility, declared in a specification so that it can be cited and verified. It sets how well a behaviour is delivered, not which behaviour. Not to be confused with a functional requirement or a constraint.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
+- id: constraint
+  name: constraint
+  definition: A limit the work must respect that is neither a behaviour nor a quality of the result, such as a mandated technology, interface, compatibility boundary or deadline, declared in a specification so that it can be cited. Not to be confused with a non-functional requirement.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
+- id: data-collection-requirement
+  name: data collection requirement
+  definition: What a research Mission must gather and record before its analysis can rest on it, such as the sources to consult, how they are registered and how they are cited. Not to be confused with an analysis requirement.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
+- id: analysis-requirement
+  name: analysis requirement
+  definition: What a research Mission must make of the gathered evidence, such as the synthesis it produces, a methodology others can reproduce and the limitations it states. Not to be confused with a data collection requirement or a quality requirement.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
+- id: quality-requirement
+  name: quality requirement
+  definition: A standard a research Mission's findings must meet to be trusted, such as every claim resting on cited evidence, a stated confidence for each finding and alternative interpretations considered. Not to be confused with a non-functional requirement of a delivered system.
+  status: active
+  see_also:
+  - term:spec-kitty-core/requirement-id
 - id: success-criterion
   name: success criterion
   definition: A measurable outcome a spec declares with the SC kind; it is a requirement id that is tracked (reported in finalize-tasks' informational success-criteria coverage) but not gating -- an undeclared SC ref cited on a work package still fails as unknown_spec_id. Not to be confused with a user story's acceptance scenario or a functional requirement, whose mapping is coverage-gated.

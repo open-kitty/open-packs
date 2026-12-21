@@ -27,6 +27,13 @@ content: |-
   - Audit existing docs to identify missing Divio types
   - Build coverage matrix showing what exists vs what's needed
   - Prioritize gaps by user impact
+requirement_kinds:
+- prefix: FR
+  term: foundation::term:spec-kitty-core/functional-requirement
+  coverage: untracked
+- prefix: SC
+  term: foundation::term:spec-kitty-core/success-criterion
+  coverage: untracked
 path_conventions:
   workspace: docs/
   deliverables: docs/

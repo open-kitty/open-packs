@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 23fc4a4ff5db32de657c9fec3bdbf0dc701a46e1636c6747bd49c1418409c859
+manifest_hash: 11ec9180f1a7d2799e91809dfdf4161f44b09020883404f7770e6e7b590e0931
 constituents:
 - kind: directive
   id: CAVE_001
@@ -8,7 +8,7 @@ constituents:
 - kind: mission_type
   id: cave-dev
   path: missions/cave-dev/cave-dev.mission-type.yaml
-  content_hash: 72f3c7cc50e684a938d5175a16abeaf3cce3a6c0273deb1f0cc03479828dd03b
+  content_hash: e08c2514a28698a5f120ab912961dd240b63e33f173f8ec12dcf5218bc9c2bdd
 - kind: styleguide
   id: cave-sty-001-communication
   path: styleguides/cave-sty-001-communication.styleguide.yaml

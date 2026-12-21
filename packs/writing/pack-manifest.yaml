@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5617a762e5de35055f7a1b19094023623d8af8b8f3d6ba5801c7434b60f331f1
+manifest_hash: babe9cf08ad31166e55f0597adff14569142f746ba3840f61f04b47bb0db5d30
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -252,7 +252,7 @@ constituents:
 - kind: mission_type
   id: documentation
   path: missions/documentation/documentation.mission-type.yaml
-  content_hash: 549df03d49f2a429f4583a5d4f8b61a124f68d9ad050d58d149715a1e0492b9a
+  content_hash: ca00f0e579afe483c7c4a4d15cba9386cf282b9a9cf84abd9479c07b5b018206
 - kind: template
   id: documentation/divio/explanation-template.md
   path: missions/documentation/templates/divio/explanation-template.md
