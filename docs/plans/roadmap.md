@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-12-20'
+updated: '2026-12-21'
 kind: Planning
 related:
 - plans
@@ -75,8 +75,8 @@ builds on the charter commit this repository pins; moving that pin first keeps l
 
 **Waits on:** nothing for the first exit criterion. The packs were pinned to charter `main` on demand
 (operator ruling, 2026-11-25) until a `service-v*` release carried pack-doctor; `charter.lock.yaml` now pins
-`service-v0.1.0-rc.6`, and the gate downloads `pack-doctor-<version>.jar` and checks it against
-`pack_doctor_sha256` (#345, #429). The tracker records which issues of the epic remain open.
+`service-v0.1.0-rc.7`, and the gate downloads `pack-doctor-<version>.jar` and checks it against
+`pack_doctor_sha256` (#345, #429, the rc.7 alignment). The tracker records which issues of the epic remain open.
 
 ## Pack content quality
 
