@@ -92,6 +92,15 @@ The trailer waives moving the date, not the date itself: a page still needs a va
 commit that moved the page counts as touching it, so after a move in the same pull request, an
 opted-out edit is judged against the move's date.
 
+### Reading the docs from an assistant
+
+The published site is also readable through the generic doc-kitty MCP server, `@open-kitty/doc-kitty-mcp`
+on GitHub Packages, so an assistant working in another repository can look up a pack or guide here. It needs the
+same `read:packages` token as the site build. Point your MCP client at
+`doc-kitty-mcp --site https://open-kitty.github.io/open-packs`, or at a local build with
+`doc-kitty-mcp --dir site/dist`; the [MCP server quickstart](https://github.com/open-kitty/doc-kitty/blob/main/docs/guides/mcp-server-quickstart.md)
+has the client configuration. In this repository's own checkout, the Markdown under `docs/` is the same content.
+
 ## Required checks
 
 `main` requires one check before a pull request merges
