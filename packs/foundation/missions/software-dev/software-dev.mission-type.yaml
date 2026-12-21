@@ -32,6 +32,9 @@ expected_output_artifacts:
 - artifact_key: evidence.data-model
   artifact_class: evidence
   path_pattern: data-model.md
+- artifact_key: evidence.contracts
+  artifact_class: evidence
+  path_pattern: contracts/
 - artifact_key: runtime.charter-lint.decay
   artifact_class: runtime
   path_pattern: lint-report.json

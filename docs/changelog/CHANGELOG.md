@@ -121,6 +121,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`git ls-files`), like the digest: untracked and ignored files never count, a new file counts once it is added, a
   tracked file deleted on disk is left out, and a directory under `packs/` with no tracked file gets no page.
   Committed pages are unchanged.
+- **`software-dev` declares `contracts/` as an artifact, so strict accept no longer refuses a Mission without contracts**
+  (#436). The Mission Type names `contracts/` in `path_conventions.deliverables` but had no artifact for it, so Core
+  read it as a repository-root path. It now lists `evidence.contracts` (`artifact_class: evidence`, `path_pattern:
+  contracts/`) in `expected_output_artifacts`. The entry has no `blocking` key: the packs contract accepts only
+  `blocking: true` and reads an absent key as not blocking, which is the issue's intended `blocking: false`.
 
 - **The foundation mission step prompts no longer contradict each other or the executor, and they state outcomes
   first** (#146, #158, #161, #176, #220, #222, #226, #230, #359, #360; the Operator's F2 ruling on #164).
