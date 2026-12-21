@@ -303,6 +303,14 @@ class GeneratorDeterminismTest(unittest.TestCase):
             self.assertNotIn("in this pack's `pack.yaml`", page)
             self.assertNotIn("schema has no such field", page)
 
+    def test_the_page_opts_out_of_the_edit_link(self) -> None:
+        # A hand edit of a generated page fails the drift gate, so the page offers no "Edit page" link.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = gen.render_page(gen.build_reference(root, "built-in", _make_pack(root)))
+            frontmatter = page.split("---\n", 2)[1]
+            self.assertIn("\neditUrl: false\n", "\n" + frontmatter)
+
 
 class TrackedFilesOnlyTest(unittest.TestCase):
     """#440: only git-tracked files reach a page; a local build artefact never does."""
