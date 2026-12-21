@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+The release aligned with Charter rc.7. The packs are proven against charter service `0.1.0-rc.7` and packs contract
+`0.1.0-rc.4` (commit `40c66b7e1f1e`), through its schema pass, pack-doctor and the service itself. The mission types
+declare their requirement kinds (charter ADR-0092). Core reads the declaration once it adopts it; until then, Core
+keeps its own kinds. The entries below cover everything since `0.2.1`.
+
 ### ✨ Added
 
 - **Mission types declare their requirement kinds** (#443; charter ADR-0092, packs contract `0.1.0-rc.4`, served
