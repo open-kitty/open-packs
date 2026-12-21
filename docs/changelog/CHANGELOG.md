@@ -218,6 +218,12 @@ the `0.2.0` section.
 
 ## [0.2.0] - 2026-12-16
 
+> **Tagged, never published.** The `v0.2.0` tag (4042b7c) stays as history, because a release tag is never moved.
+> Its release run stopped at the publish step: GitHub refused the release because its notes, this whole section,
+> were over the 125,000-character limit for a release body. No GitHub Release exists for `v0.2.0`, not even a
+> draft, and none of its assets were published. `0.2.1`, above, supersedes it with the same packs
+> (#411, #414, #419).
+
 The first published release: one archive per pack, with its `.sha256`, its `.source.yaml` and a
 registration index. The `v0.1.0` tag (2026-10-17) was cut before the release workflow existed and
 has no published release. It stays as it is, because a release tag is never moved, so this release
