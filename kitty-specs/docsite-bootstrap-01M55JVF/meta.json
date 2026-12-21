@@ -25,6 +25,7 @@
   "purpose_context": "This mission advances Docsite bootstrap (doc-kitty/Astro) on mission/docsite-bootstrap so stakeholders can track the work from mission creation onward.",
   "purpose_tldr": "Stand up the open-packs documentation site with doc-kitty/Astro, a packs hub, and pack-usage guides.",
   "slug": "docsite-bootstrap-01M55JVF",
+  "status_phase": "1",
   "target_branch": "mission/docsite-bootstrap",
   "topology": "coord"
 }

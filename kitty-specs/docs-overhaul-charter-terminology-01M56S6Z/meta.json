@@ -18,6 +18,7 @@
   "purpose_context": "This mission advances Docsite & README overhaul (Brain Kitty, Charter terminology) on claude/jolly-carson-sg0zu2 so stakeholders can track the work from mission creation onward.",
   "purpose_tldr": "Rewrite the open-packs README and restructure the docsite around Charter terminology, Brain Kitty positioning, contracts, architecture, artefact structures and org multi-tier support.",
   "slug": "docs-overhaul-charter-terminology-01M56S6Z",
+  "status_phase": "1",
   "target_branch": "claude/jolly-carson-sg0zu2",
   "topology": "single_branch"
 }

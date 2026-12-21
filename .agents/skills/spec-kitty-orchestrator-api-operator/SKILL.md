@@ -1,1 +1,0 @@
-/home/stijn/.agents/skills/spec-kitty-orchestrator-api-operator/SKILL.md

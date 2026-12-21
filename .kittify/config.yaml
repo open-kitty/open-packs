@@ -23,11 +23,6 @@ agents:
   - codex
   auto_commit: true
   lint_on_edit: false
-mission_type_activations:
-- software-dev
-- documentation
-- research
-- plan
 charter_packs:
   org:
     packs:
@@ -57,3 +52,4 @@ charter: .kittify/charter/charter.yaml
 # that mission changes. Governance context still loads; charter freshness is not checked.
 preflight:
   enabled: false
+env_file: ${SPEC_KITTY_HOME}/.kitty.env

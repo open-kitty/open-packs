@@ -1,1 +1,0 @@
-/home/stijn/.agents/skills/spk-gate-retrospective/SKILL.md

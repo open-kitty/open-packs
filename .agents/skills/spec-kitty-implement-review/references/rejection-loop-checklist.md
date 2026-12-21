@@ -1,1 +1,0 @@
-/home/stijn/.agents/skills/spec-kitty-implement-review/references/rejection-loop-checklist.md

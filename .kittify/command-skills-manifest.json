@@ -31,10 +31,10 @@
       "agents": [
         "codex"
       ],
-      "content_hash": "380b6abead8db46cb8be4868f31a4f858a9fd863a3c8e3ec5170c243c9d46c63",
-      "installed_at": "2026-10-19T04:52:36.362257+00:00",
-      "path": ".agents/skills/spec-kitty.consolidate/SKILL.md",
-      "spec_kitty_version": "4.0.0rc8"
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed_at": "2026-12-21T18:16:13.570375+00:00",
+      "path": ".agents/skills/spec-kitty.dashboard/SKILL.md",
+      "spec_kitty_version": "unknown"
     },
     {
       "agents": [
@@ -44,6 +44,15 @@
       "installed_at": "2026-07-12T11:46:19.271724+00:00",
       "path": ".agents/skills/spec-kitty.implement/SKILL.md",
       "spec_kitty_version": "4.0.0rc8"
+    },
+    {
+      "agents": [
+        "codex"
+      ],
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed_at": "2026-12-21T18:16:13.570424+00:00",
+      "path": ".agents/skills/spec-kitty.merge/SKILL.md",
+      "spec_kitty_version": "unknown"
     },
     {
       "agents": [

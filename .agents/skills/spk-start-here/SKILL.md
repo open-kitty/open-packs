@@ -1,1 +1,0 @@
-/home/stijn/.agents/skills/spk-start-here/SKILL.md
