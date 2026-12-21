@@ -11,6 +11,7 @@
   "purpose_context": "This mission advances Content audit P2: prompts, docs family, documentation and qa missions, internal flows on fix/content-audit-p2-266-270 so stakeholders can track the work from mission creation onward.",
   "purpose_tldr": "Fix the P2 content-audit findings #266-#270 so pack guidance is consistent, consumer-neutral and true to the rc9 CLI.",
   "slug": "content-audit-p2-prompts-01M7SS5R",
+  "status_phase": "1",
   "target_branch": "fix/content-audit-p2-266-270",
   "topology": "single_branch",
   "topology_source": "explicit"

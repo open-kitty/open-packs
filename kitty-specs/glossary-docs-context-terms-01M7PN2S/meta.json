@@ -11,6 +11,7 @@
   "purpose_context": "Issues #221 and #234 (epic #288): the canonical consumer-facing terms in core's docs/context bounded-context pages are missing from the shipped glossary context, the central term of DIRECTIVE_053 (Op) is undefined, and the foundation glossary still describes itself as migrated from a retired seed. The pack yaml becomes the authoring source.",
   "purpose_tldr": "Author core's docs/context terminology as glossary-context content: consumer terms in foundation, house terms in internal, plus the Op term and a fixed source header.",
   "slug": "glossary-docs-context-terms-01M7PN2S",
+  "status_phase": "1",
   "target_branch": "issue-221-234-glossary-content",
   "topology": "single_branch",
   "topology_source": "explicit"

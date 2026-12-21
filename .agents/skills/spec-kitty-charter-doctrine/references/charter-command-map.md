@@ -1,1 +1,0 @@
-/home/stijn/.agents/skills/spec-kitty-charter-doctrine/references/charter-command-map.md

@@ -1616,29 +1616,20 @@ activated_agent_profiles:
 - scribe-sally
 - synthesizer-sam
 activated_procedures:
-- adversarial-squad-deployment
 - bdd-scenario-lifecycle
-- development-assist-test-cleanup
 - disciplined-defect-diagnosis
 - documentation-gap-prioritization
 - domain-aware-decision-interview
 - drill-down-documentation
 - event-storming-discovery
 - example-mapping-workshop
-- glossary-maintenance-workflow
-- git-flow
 - issue-triage-state-machine
 - legacy-codebase-triage
-- meeting-minutes-pipeline
 - migrate-project-guidance-to-spec-kitty-charter
-- mission-tracer-files
-- mission-wrap-up-sequence
-- onboard-external-agent-to-pack
-- post-merge-arch-gate-adjudication
 - refactoring
 - situational-assessment
-- spike-timebox-policy
 - test-first-bug-fixing
+- meeting-minutes-pipeline
 activated_styleguides:
 - aggregate-design-rules
 - boring-code-review
@@ -1663,15 +1654,14 @@ activated_styleguides:
 - testing-principles
 - tiered-standards
 activated_paradigms:
+- atomic-design
 - behaviour-driven-development
 - brownfield-onboarding
 - c4-incremental-detail-modeling
 - deep-module-design
 - domain-driven-design
-- semantic-compression
 - specification-by-example
 - structured-prompt-driven-development
-- trunk-based
 activated_directives:
 - 001-architectural-integrity-standard
 - 003-decision-documentation-requirement
@@ -1692,26 +1682,12 @@ activated_directives:
 - 038-structured-prompt-boundary
 - 039-lynn-cole-engineering-culture
 - 040-recurring-bug-structural-intervention
-- 041-tests-as-scaffold-not-friction
 - 042-common-docs
-- 043-close-defect-class-by-construction
 - 044-canonical-sources-and-unification
-- 045-prs-only-and-read-intent
-- 046-readable-consistent-prs
 - 047-audience-oriented-writing
-- 048-version-governance
-- 049-agent-declaration-and-self-introduction
-- 050-credential-handling-discipline
-- 051-supply-chain-install-safety
-- 052-prefer-durable-fixes
-- 053-choose-op-or-mission-before-starting
-- action-item-attribution
-- disciplined-refactoring
-- minutes-stand-alone
-- reconcile-change-scope-tensions
-- red-main-release-discipline
-- use-c4-model-techniques
-- use-mutation-testing-to-validate-test-quality
+- 046-readable-consistent-prs
+- 045-prs-only-and-read-intent
+- 041-tests-as-scaffold-not-friction
 activated_tactics:
 - acceptance-criteria-non-vacuity
 - acceptance-test-first
@@ -1854,3 +1830,5 @@ activated_toolguides:
 - python-supply-chain
 - sonar
 - typescript-mutation-tools
+activated_mission_step_contracts: []
+activated_glossary_packs: []
