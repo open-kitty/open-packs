@@ -16,6 +16,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Releases also publish every pack to GitHub Packages, as OCI artifacts on ghcr.io** (#455). After a release is
+  published, `release.yml`'s new `packages` job pushes each pack archive and its `.source.yaml` to
+  `ghcr.io/open-kitty/open-packs/<pack>:X.Y.Z`, and the registration index to `…/registration-index:X.Y.Z`, with
+  [oras](https://oras.land) pinned by version and SHA-256. It pushes the same bytes as the release: the archive
+  layer's digest is the sha256 in the release's `.sha256`. The job holds only `contents: read` and `packages: write`,
+  so a failed push cannot change the release. It is idempotent and never overwrites a version. A
+  `workflow_dispatch` with a `tag` input pushes an already-published release without re-tagging, for backfilling
+  `v0.3.0`. `scripts/release/publish_packages.py` does the push; the README shows the pull command.
+
 ## [0.3.0] - 2026-12-21
 
 The release aligned with Charter rc.7. The packs are proven against charter service `0.1.0-rc.7` and packs contract

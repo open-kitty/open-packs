@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-21'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -185,6 +185,14 @@ the index with `scripts/release/registration_index.py vX.Y.Z --rev HEAD --assets
 A pack may hold only regular files; a symlink or submodule fails the release. Prerelease tags
 (`vX.Y.Z-rc1`) are not released. Assets are uploaded to a draft that is published only once
 every archive is present, so a failed run never leaves a half-published release.
+
+Once the release is published, the `packages` job pushes the same assets to ghcr.io as OCI artifacts
+(#455): `ghcr.io/open-kitty/open-packs/<pack>:X.Y.Z`, with the archive and its `.source.yaml` as layers, and
+`ghcr.io/open-kitty/open-packs/registration-index:X.Y.Z`. It holds only `contents: read` and `packages: write`,
+so a failed push cannot change the release. It verifies each archive against its `.sha256` first, skips a version
+already pushed with the same digest, and refuses one pushed with other bytes. To push an already-published
+release, for example after a failed push or for a release cut before this job existed, run the workflow by hand:
+`gh workflow run release.yml -f tag=vX.Y.Z`. That runs only the `packages` job and never re-tags or re-publishes.
 
 **Tag policy: a release tag is never moved or deleted**, and a published release's assets are
 never replaced. Consumers, Spec Kitty core among them, pin a tag together with its commit and

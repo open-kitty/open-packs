@@ -1534,6 +1534,73 @@ class ReleaseChecksDigestsBeforeBuilding(unittest.TestCase):
         self.assertLess(check, build)
 
 
+class ReleasePushesPackages(unittest.TestCase):
+    """#455: after a published release, the packs go to ghcr.io; a failure there never touches the release."""
+
+    def setUp(self) -> None:
+        self.workflow = load("release.yml")
+        self.jobs = self.workflow["jobs"]
+        self.packages = self.jobs["packages"]
+
+    def runs(self, condition: Any, github: dict[str, Any], needs: dict[str, str]) -> bool:
+        failed = any(result == "failure" for result in needs.values())
+        return gh_expr.evaluate_if(condition, contexts(github, needs),
+                                   status={"success": not failed, "failure": failed, "cancelled": False})
+
+    def test_only_the_packages_job_may_write_packages_and_it_cannot_write_the_release(self) -> None:
+        self.assertEqual(self.packages["permissions"], {"contents": "read", "packages": "write"})
+        self.assertEqual(self.workflow["permissions"], {"contents": "read"})
+        for job_id, job in self.jobs.items():
+            if job_id != "packages":
+                with self.subTest(job=job_id):
+                    self.assertNotIn("packages", job.get("permissions") or {})
+        runs = "\n".join(str(step.get("run", "")) for step in self.packages["steps"])
+        for verb in ("release create", "release edit", "release delete", "release upload"):
+            self.assertNotIn(f"gh {verb}", runs)
+
+    def test_it_follows_a_published_release_and_runs_alone_on_a_dispatch(self) -> None:
+        condition = self.packages["if"]
+        tag_push = push_event("refs/tags/v1.2.3")
+        self.assertEqual(self.packages["needs"], ["release"])
+        self.assertTrue(self.runs(condition, tag_push, {"release": "success"}))
+        self.assertFalse(self.runs(condition, tag_push, {"release": "failure"}))
+        self.assertFalse(self.runs(condition, tag_push, {"release": "skipped"}))
+        self.assertTrue(self.runs(condition, dispatch_event(), {"release": "skipped"}))
+        for job_id in ("tag", "release"):  # a dispatch never re-tags, re-validates or re-publishes
+            with self.subTest(job=job_id):
+                self.assertFalse(self.runs(self.jobs[job_id]["if"], dispatch_event(), {}))
+                self.assertTrue(self.runs(self.jobs[job_id]["if"], tag_push, {}))
+        self.assertEqual(self.jobs["validate"]["needs"], ["tag"])
+
+    def test_the_dispatch_names_the_release_to_backfill(self) -> None:
+        tag = triggers(self.workflow)["workflow_dispatch"]["inputs"]["tag"]
+        self.assertTrue(tag["required"])
+        self.assertEqual(tag["type"], "string")
+        self.assertIn("inputs.tag", self.packages["env"]["TAG"])
+        self.assertIn("inputs.tag", self.workflow["concurrency"]["group"])
+
+    def test_oras_is_pinned_and_digest_checked_before_it_is_used(self) -> None:
+        env = self.packages["env"]
+        self.assertRegex(env["ORAS_VERSION"], r"^\d+\.\d+\.\d+$")
+        self.assertRegex(env["ORAS_SHA256"], r"^[0-9a-f]{64}$")
+        steps = [str(step.get("run", "")) for step in self.packages["steps"]]
+        install = next(i for i, run in enumerate(steps) if "oras-project/oras/releases/download" in run)
+        self.assertIn('sha256sum --check --strict', steps[install])
+        self.assertLess(steps[install].index("sha256sum --check"), steps[install].index("GITHUB_PATH"))
+        first_use = next(i for i, run in enumerate(steps) if "oras login" in run)
+        self.assertLess(install, first_use)
+
+    def test_it_pushes_only_from_a_published_release_and_through_the_checked_script(self) -> None:
+        steps = [str(step.get("run", "")) for step in self.packages["steps"]]
+        published = next(i for i, run in enumerate(steps) if "isDraft" in run)
+        download = next(i for i, run in enumerate(steps) if "gh release download" in run)
+        push = next(i for i, run in enumerate(steps) if "publish_packages.py" in run)
+        self.assertLess(published, download)
+        self.assertLess(download, push)
+        self.assertIn('"$TAG"', steps[push])
+        self.assertIn("--revision", steps[push])
+
+
 class ActionsArePinned(unittest.TestCase):
     def test_every_external_action_is_pinned_to_a_full_commit_sha(self) -> None:
         # A tag can be moved to other code; a full commit SHA cannot.
