@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5639445823322d616411baa530af35e664ad0aff16285541a10a19367a4594da
+manifest_hash: 0b86be07e37023dfc9afdd46d7ed9e26f3d107ff3ea4029caa5023ce628b7110
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -632,7 +632,7 @@ constituents:
 - kind: tactic
   id: architectural-gate-non-vacuity
   path: tactics/architectural-gate-non-vacuity.tactic.yaml
-  content_hash: 820a333a4519a8081b4fc379b4abe4b4e09e4e3e5cc80665b11a05eb42056077
+  content_hash: f8f837cf3a834302f852e8c718139d39e09f3dfb6c1a4dcbb3c9b3f5fa956b47
 - kind: tactic
   id: deepening-opportunity-assessment
   path: tactics/architecture/deepening-opportunity-assessment.tactic.yaml
@@ -656,7 +656,7 @@ constituents:
 - kind: tactic
   id: autonomous-operation-protocol
   path: tactics/autonomous-operation-protocol.tactic.yaml
-  content_hash: b745a6c045eeb069f27eaa2cd9a795e8201fb4133bf808b3c17387f93cc4c26b
+  content_hash: dab085a5fcc478549c4a06ec7707e5abedb82f1aa2e027cbf0ede78b11492ce9
 - kind: tactic
   id: avoid-gold-plating
   path: tactics/avoid-gold-plating.tactic.yaml
