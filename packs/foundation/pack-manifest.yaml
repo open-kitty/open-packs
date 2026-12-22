@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: c981ef7e2ffc22fae0e2fc3e91c84af0311ff05d08355a0d9bf7bda0db5a912b
+manifest_hash: 5639445823322d616411baa530af35e664ad0aff16285541a10a19367a4594da
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -332,7 +332,7 @@ constituents:
 - kind: mission_type
   id: research
   path: missions/research/research.mission-type.yaml
-  content_hash: 0404f0da80951941a0808ced4669958427200e9e8b351c0535115caa84fc7397
+  content_hash: 4dc757d9ddd6b498b5038709b5b258a15c4a47f8457d422197a312806eb8b842
 - kind: template
   id: research/data-model-template.md
   path: missions/research/templates/data-model-template.md

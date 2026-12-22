@@ -292,7 +292,7 @@ steps:
       candidates:
       - quality-gate-verification
       - stopping-conditions
-    guidance: The `publication_approved` gate is emitted by the run engine, not by this substep; this step exists so reviewers know which gate must pass for the output -> done transition guarded by the runtime.
+    guidance: The runtime guard only checks for the `publication_approved` gate event; it does not create it. The performer, or its harness, records the event once the operator has approved publication. This substep records nothing itself; it exists so reviewers know which gate must pass for the output -> done transition guarded by the runtime.
   - id: commit-report
     description: Commit the published report with co-author attribution
     delegates_to:

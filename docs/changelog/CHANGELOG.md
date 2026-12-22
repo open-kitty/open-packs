@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The research Mission no longer says the run engine records the `publication_approved` gate event** (Operation
+  Ancestral Debt; open-kitty/spec-kitty#4221, #8454). The runtime guard checks for the event but never creates it:
+  no Core revision did. The `output` step and the `gate-publication-approved` substep now say that the performer, or
+  its harness, records it once the operator has approved publication.
+
 - **A gate names the guarantee it protects; foundation no longer asks for count floors** (Operator ruling of 22 Dec;
   Operation Ancestral Debt). These now follow DIRECTIVE_056 (purpose before proxy): a gate names its guarantee and who
   relies on it, it is shown red-first to fail on a violation, and a stale allowlist entry never fails a gate.
