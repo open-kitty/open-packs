@@ -9,7 +9,7 @@ steps:
     State, in the gate itself, the guarantee it protects and who relies on it (DIRECTIVE_056, purpose before proxy). That statement is what the gate means; the rest of this recipe makes sure the gate actually holds it. A gate that passes because the codebase happens to contain no relevant calls is not vacuous when its guarantee still holds: the absence of a violation is the guarantee kept. What makes a gate vacuous is that it could not fail on a violation, which the self-mutation step below proves it can. Do not add a minimum count of compliant call sites as a stand-in for that proof.
   examples:
   - '# Guarantee: no code outside the git adapter writes to a protected branch; the release process relies on it.'
-  - 'A docstring on the gate test naming the guarantee and the people or process that rely on it'
+  - A docstring on the gate test naming the guarantee and the people or process that rely on it
 - title: Write the self-mutation test
   description: |
     Verify that the gate can detect a violation introduced in the gate module itself. The scan scope should include every file that could receive a disallowed construct, including the gate module if it lives in a scanned path. Confirm the self-mutation check holds red-first: introduce a synthetic violation, observe that the gate fails, then revert.

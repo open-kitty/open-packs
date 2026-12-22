@@ -38,6 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Decisions are put to a human problem-first** (#490; the Operator's guidance of 22 Dec). The escalation step of
+  the foundation `autonomous-operation-protocol` tactic now asks the agent to explain the problem, its significance,
+  the evidence and the consequences of each option before any implementation detail, to name the judgement or
+  authority it needs, and to match the depth to the decision. It is guidance, not a template: no gate, workflow or
+  artefact kind is added. The decision-boundary step adds that a choice the agent has the information and authority
+  to make is made and reported, not escalated. Open Packs' AGENTS.md points to it.
 - **The research Mission no longer says the run engine records the `publication_approved` gate event** (Operation
   Ancestral Debt; open-kitty/spec-kitty#4221, #8454). The runtime guard checks for the event but never creates it:
   no Core revision did. The `output` step and the `gate-publication-approved` substep now say that the performer, or
