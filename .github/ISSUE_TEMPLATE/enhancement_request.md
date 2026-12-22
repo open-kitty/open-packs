@@ -2,7 +2,8 @@
 name: 💡 Enhancement / idea
 about: Improve an existing pack, guide, or the repository itself (not a whole new pack).
 title: "idea: <short summary>"
-labels: ["enhancement"]
+type: Feature
+labels: ["status:triage"]
 assignees: []
 ---
 
