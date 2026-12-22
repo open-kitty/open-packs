@@ -244,7 +244,7 @@ spec-kitty agent tasks map-requirements --batch '{"WP01":["FR-001","FR-002"],"WP
 The response includes a coverage summary; keep mapping until every requirement of a gated kind (for software-dev, every functional requirement) is mapped. Default mode is append-only: existing items stay exactly
 as written and in order, and new refs are appended in canonical form (kind uppercase, suffix
 lowercase). A refusal lists `parsed_spec_ids` and gives each rejected ref one reason
-(`malformed`, `unknown_spec_id` or `foreign_qualified`). Use `--replace` to
+(`malformed`, `unknown_spec_id`, `foreign_qualified` or, on Core releases that act on declared kinds, `undeclared_kind`). Use `--replace` to
 overwrite a WP's refs (e.g., to correct a bad mapping).
 
 ## Issue-Matrix Approval Heads-Up (non-gating)
