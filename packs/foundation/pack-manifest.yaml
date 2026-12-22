@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9657d88cefe517d3be768eede04b1202d14a69566b2042c7d5a6fb39e8546cc9
+manifest_hash: 619c007d48d951b9b69fbf9b832592f9657560bbd54039ca4a662996d2fcecee
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -364,7 +364,7 @@ constituents:
 - kind: template
   id: research/tasks-template.md
   path: missions/research/templates/tasks-template.md
-  content_hash: 7801e17a68ac7bddf00f51664ee9a44a59609e13c8e74ab2afa9db6e28b0d2f1
+  content_hash: b8b07defbd863025e5c0052a6faace3f47b10192afab3f5c0c0f488f5f0a248f
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
@@ -384,7 +384,7 @@ constituents:
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md
-  content_hash: fb68273c577251e117dfe68d1aa45ed16195dc6a798044171533c4fda3cef6f2
+  content_hash: 63ed6b4491601d10bf4fcf8e8dc2814e1c60aff9e6c60d265ec000c17f49ebcd
 - kind: paradigm
   id: tests-as-scaffold-not-friction
   path: paradigms/tests-as-scaffold-not-friction.paradigm.yaml
@@ -452,7 +452,7 @@ constituents:
 - kind: procedure
   id: doctrine-version-change
   path: procedures/doctrine-version-change.procedure.yaml
-  content_hash: ba3f09d5fbf6310443ee4d078e70366e7c4062d0030d4733df9aa755c1f3face
+  content_hash: aa54f2bdfe4fd00a0b78ea17a137c6b16c71dd6ce469594670a080d17c8e6f70
 - kind: procedure
   id: durable-fix-investigation
   path: procedures/durable-fix-investigation.procedure.yaml
