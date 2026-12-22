@@ -2,7 +2,8 @@
 name: 📦 Pack proposal
 about: Propose a new Charter Pack (or a compound pack) for the open-packs catalog.
 title: "pack: <pack-name>"
-labels: ["pack", "doctrine"]
+type: Feature
+labels: ["domain:pack", "domain:doctrine", "status:triage"]
 assignees: []
 ---
 

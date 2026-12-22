@@ -2,7 +2,8 @@
 name: 🐛 Bug report
 about: A pack, guide, or scaffolding problem in spec-kitty-open-packs.
 title: "bug: <short summary>"
-labels: ["bug"]
+type: Bug
+labels: ["status:triage"]
 assignees: []
 ---
 
