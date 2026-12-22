@@ -1,0 +1,3 @@
+{"event": "started", "invocation_id": "01MAFBN1NJD1A1VX8ST2HVDZ03", "profile_id": "curator-carla", "action": "classify", "request_text": "D1: write the release versioning and cadence policy (open-packs #458); supersede ADR 2026-07-18-3", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "31fd4455a64414fb", "governance_context_available": true, "started_at": "2026-12-22T17:09:16.129877+00:00"}
+{"event": "completed", "invocation_id": "01MAFBN1NJD1A1VX8ST2HVDZ03", "completed_at": "2026-12-22T17:11:32.563668+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "commit_link", "invocation_id": "01MAFBN1NJD1A1VX8ST2HVDZ03", "at": "2026-12-22T17:11:32.566019+00:00", "sha": "acf9709"}
