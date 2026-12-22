@@ -38,6 +38,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **A gate names the guarantee it protects; foundation no longer asks for count floors** (Operator ruling of 22 Dec;
+  Operation Ancestral Debt). These now follow DIRECTIVE_056 (purpose before proxy): a gate names its guarantee and who
+  relies on it, it is shown red-first to fail on a violation, and a stale allowlist entry never fails a gate.
+  - DIRECTIVE_043 drops "the gate must have a concrete floor".
+  - The `architectural-gate-non-vacuity` tactic drops its concrete-floor and routed-count-floor steps; the only
+    instance of the latter was a Core gate deleted in September. Their failure modes go with them.
+  - The `defect-class-construction-gate` procedure follows the same rule.
 - **Step guidance no longer reads the inert `.kittify/charter/` tree or fixes charter severity, and the docs stop
   naming Core's `charter pack validate` as the validity check** (#164, #426 in part, #282 item 2, #236).
   - software-dev's `analyze` step takes governance from the sources available to it (guidance rendered into the step,
