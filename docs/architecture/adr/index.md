@@ -2,7 +2,7 @@
 title: Architecture Decision Records
 description: Index of architecture decision records for spec-kitty-open-packs, covering the content-from-code docsite direction and its integrity model.
 doc_status: active
-updated: '2026-11-19'
+updated: '2026-12-22'
 kind: Hub
 related:
 - architecture
@@ -31,10 +31,10 @@ context, the options considered, the chosen option, and its consequences.
 | --- | --- | --- | --- |
 | 2026-07-18 | 1 | [MkDocs Material as the docsite generator](2026-07-18-1-mkdocs-material-as-docsite-generator.md) | Superseded |
 | 2026-07-18 | 2 | [Pack reference is generated from source, not hand-authored](2026-07-18-2-pack-reference-generated-from-source.md) | Proposed |
-| 2026-07-18 | 3 | [Build-time checksum tagging as an interim integrity mechanism](2026-07-18-3-build-time-checksum-tagging.md) | Proposed |
+| 2026-07-18 | 3 | [Build-time checksum tagging as an interim integrity mechanism](2026-07-18-3-build-time-checksum-tagging.md) | Superseded |
 | 2026-07-18 | 4 | [Docsite information architecture & ADR placement](2026-07-18-4-docsite-information-architecture.md) | Proposed |
 | 2026-10-17 | 1 | [doc-kitty (Astro) as the docsite generator](2026-10-17-1-doc-kitty-astro-as-docsite-generator.md) | Accepted |
-| 2026-10-20 | 1 | [Semver releases with a reproducible archive per pack](2026-10-20-1-semver-releases-with-per-pack-archives.md) | Accepted |
+| 2026-10-20 | 1 | [Semver releases with a reproducible archive per pack](2026-10-20-1-semver-releases-with-per-pack-archives.md) | Accepted; amended 2026-12-22 (versioning, release candidates and cadence) |
 | 2026-10-26 | 1 | [Author built-in ahead of core, with a pending-vendoring allowlist](2026-10-26-1-built-in-ahead-of-core-with-pending-vendoring-allowlist.md) | Accepted |
 | 2026-11-01 | 1 | [main lands through a merge queue, and pr:pause-ci pauses a parked pull request](2026-11-01-1-merge-queue-readiness-and-pr-pause-ci.md) | Accepted; superseded in part (no merge queue, 2026-11-02) |
 | 2026-11-04 | 1 | [Strict pack composition and the end of as-is CLI compatibility](2026-11-04-1-strict-pack-composition-and-the-end-of-cli-compatibility.md) | Accepted |
@@ -49,7 +49,10 @@ context, the options considered, the chosen option, and its consequences.
 The 2026-07-18 ADRs emerge from the docsite research and await HiC ratification; they document a
 recommended direction, not yet-implemented policy. **ADR 2026-07-18-1 (MkDocs Material) is
 Superseded** by [ADR 2026-10-17-1](2026-10-17-1-doc-kitty-astro-as-docsite-generator.md), which
-adopts doc-kitty (Astro) as the shared product-line docs toolchain.
+adopts doc-kitty (Astro) as the shared product-line docs toolchain. **ADR 2026-07-18-3 (build-time
+checksum tagging) is Superseded** by [ADR 2026-10-20-1](2026-10-20-1-semver-releases-with-per-pack-archives.md)
+and [ADR 2026-11-11-2](2026-11-11-2-record-a-tree-digest-for-every-pack.md): the release digests prove a
+pack's integrity.
 
 The 2026-11-19 ADRs record decisions taken earlier (2026-11-12 to 2026-11-18) that had lived only
 in pull requests, issues and the changelog ([#295](https://github.com/spec-kitty/spec-kitty-open-packs/issues/295)).

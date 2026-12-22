@@ -2,10 +2,11 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-21'
+updated: '2026-12-22'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
+- architecture/adr/2026-10-20-1-semver-releases-with-per-pack-archives
 - guides/author-a-charter-pack
 - guides/validate-a-pack
 - guides/contribute-a-pack
@@ -192,7 +193,7 @@ entries, fixed mtimes, no owner, fixed gzip header), so rebuilding a tag gives t
 sha256. Build them locally with `scripts/release/release_assets.py build vX.Y.Z --rev HEAD`, then
 the index with `scripts/release/registration_index.py vX.Y.Z --rev HEAD --assets dist`.
 A pack may hold only regular files; a symlink or submodule fails the release. Prerelease tags
-(`vX.Y.Z-rc1`) are not released. Assets are uploaded to a draft that is published only once
+(`vX.Y.Z-rc1`) are not released (see [Release candidates](#release-candidates)). Assets are uploaded to a draft that is published only once
 every archive is present, so a failed run never leaves a half-published release.
 
 Once the release is published, the `packages` job pushes the same assets to ghcr.io as OCI artifacts
@@ -207,6 +208,62 @@ release, for example after a failed push or for a release cut before this job ex
 never replaced. Consumers, Spec Kitty core among them, pin a tag together with its commit and
 archive digest, so a moved tag breaks their verification. A bad release is superseded by a new
 version.
+
+The versioning and cadence rules below are recorded in
+[ADR 2026-10-20-1](../architecture/adr/2026-10-20-1-semver-releases-with-per-pack-archives.md#amendment-2026-12-22-versioning-release-candidates-and-cadence)
+(Operator, 2026-12-22).
+
+### Release versions
+
+A release version tells a consumer of the previous release whether it must act to take this one.
+A change is **breaking** when it must: a pack is removed or renamed, a pack's major `pack_version`
+rises, the packs move to a Charter release whose contracts change incompatibly, or a release asset or
+the registration index changes shape.
+
+While the version is `0.x`:
+
+- **Minor** (`0.3.0` → `0.4.0`): a breaking change, or something added, such as a pack, an artifact
+  or alignment with a new Charter release.
+- **Patch** (`0.2.0` → `0.2.1`): fixes only, with nothing added and nothing breaking, such as a
+  release tooling fix or a wording change.
+
+From `1.0.0`, a breaking change bumps the major, an addition the minor and a fix the patch. When to
+cut `1.0.0` is the Operator's decision.
+
+For example, the release that adopts Charter S2 ([#459](https://github.com/open-kitty/open-packs/issues/459)) is `0.4.0`: the descriptor schema moves to
+2.0 and the `built-in` aggregator is renamed, and both are breaking.
+
+### Pack versions
+
+Each pack's `pack_version`, in its `pack.yaml`, versions that pack on its own, under DIRECTIVE_018
+(doctrine versioning, in [foundation](../packs/foundation.md)):
+
+- **Major**: a breaking change to the pack, such as an artifact removed or renamed, or a rule
+  tightened so that conforming work stops conforming. It carries upgrade guidance.
+- **Minor**: an artifact or id added, none removed or renamed.
+- **Patch**: a wording change, with no id added, removed or renamed.
+
+`built-in` and its six members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`
+and `planning-analysis`) move in lockstep: a bump to one is the same bump to all seven, and `built-in`
+pins each member exactly (`==`; see [built-in](../packs/built-in.md)). The changelog entry that changes a
+pack records its new version.
+
+A pack version and the release version are independent: neither sets the other. The archive name
+carries the release version (`<pack>-vX.Y.Z.tar.gz`), and the `pack.yaml` inside carries the pack
+version. A release is at least as breaking as its most breaking pack change: a major `pack_version`
+bump makes the release breaking.
+
+### Release candidates
+
+A pre-release tag (`vX.Y.Z-rc1`) is not published as a release. If a consumer needs one to qualify a
+release before it is cut, it is published as a GitHub pre-release. `release.yml` ignores such tags
+today, so the first one needs a workflow change, made when that need arises. A pre-release tag is never
+moved or deleted either.
+
+### Cadence
+
+A release is cut when the packs align with a new Charter release they pin in `charter.lock.yaml`, and
+otherwise as needed, for example for a fix a consumer is waiting on. There is no fixed schedule.
 
 ## Code of Conduct
 
