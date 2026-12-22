@@ -1,104 +1,109 @@
-# C2 preparation: representative Mission Type definitions (drafts, not shipped)
+# C2 research record: experimental lifecycle definitions for Mission Types
 
-**Status.** Research drafts, prepared 22 Dec 2026 in Op `01MAFGM16ZFVXBRWFM2FKN5GB4` (architect-alphonso). Nothing here
-ships: the folder is outside `packs/`, and no pack, test, script or pin changes. These drafts wait for **both** a
-Charter release that carries the lifecycle provision (charter#434, draft PR #845) **and** a Core release that consumes
-it (Core's receiving-side work). Until then they are unsupported definitions and must not be copied into `packs/`.
-Operator, 22 Dec: "We will release the ecosystem when it works."
+**What this is.** A research record of experimental Mission Type and lifecycle definitions. It is kept as citable
+engineering material for Core's Undertaking II and for later qualification. It is **not** part of any shipped pack, and
+nothing here is a supported production capability. The folder sits outside `packs/`, so no pack, test, script or pin
+reads it. Any of these definitions works only once a Charter release carries the lifecycle provision (charter#434,
+#845) **and** a Core release consumes it. Even then, moving a definition into `packs/` is a separate, deliberate
+change. The Operator merged the folder on these terms on 22 Dec 2026 ("Merge the experimental lifecycle definitions
+as a clearly identified research record … Do not include them in shipped packs or imply that they represent
+supported production capabilities").
 
-**Purpose.** Core #8454 says Mission Types without Work Packages cannot complete today (A1–A4). The fix runs from
-Charter's provision, to Core consuming it, to exercising materially different definitions. These drafts are inputs
-for that third step: each shape is different on purpose, and each names what a consumer must do for it to complete.
+Prepared in Ops `01MAFGM16ZFVXBRWFM2FKN5GB4` and `01MAFJQNPJ0R2E8TJCERJTXG91` (architect-alphonso). It answers Core
+#8454: Mission Types without Work Packages cannot complete today (A1–A4). The fix runs in three stages: Charter's
+provision, then Core's consumption, then exercising materially different definitions. These definitions are for that
+third stage.
 
 ## Layout
 
-Each file is a whole pack file, at the path it would take in the pack (`draft/<pack>/...` mirrors `packs/<pack>/...`).
+Each file is a whole pack file at the path it would take in a pack: `draft/<pack>/...` mirrors `packs/<pack>/...`.
 
 | Path | What |
 |---|---|
 | `draft/foundation/missions/software-dev/` | (a) references `work-package`; moves on implement and review; `completes_when` |
-| `draft/foundation/missions/research/` | (b) no WPs; **Option A**: guard over the source register's rows, publication decided at an operator step |
+| `draft/foundation/missions/research/` | (b) no WPs; two decision steps: evidential sufficiency (`assess-sources`) and publication authorization (`authorize-publication`); no count |
 | `draft/foundation/missions/plan/` | (c) no WPs; a step named `review` that ends the Mission by a declared transition |
 | `draft/writing/missions/documentation/` | (d) no WPs, no implement step, acceptance step `accept`, back-edges to `generate` |
-| `draft/foundation/lifecycles/work-package.lifecycle.yaml` | shipped lifecycle plus optional `outcome` on `done` (`complete`) and `canceled` (`abandoned`) only |
-| `draft/foundation/guards/research-sources-documented.guard.yaml`, `draft/foundation/assets/research_source_register_guard.py{,.asset.yaml}` | the guard Option A needs: `guard/1`, an executable asset (stdlib Python), `config_schema` |
-| `alternatives/research-option-b/` | (b) **Option B**: no executable asset; an operator decision step `assess-sources` |
-| `alternatives/research-strands/` | (e) research with optional per-strand WPs on a light `research-strand` lifecycle (gathering → assessed / dropped) |
+| `draft/foundation/lifecycles/work-package.lifecycle.yaml` | the shipped lifecycle plus an optional `outcome` on `done` (`complete`) and `canceled` (`abandoned`) |
+| `alternatives/research-strands/` | (e) (b) with optional per-strand WPs on a light `research-strand` lifecycle (gathering → assessed / dropped) |
+| `specimens/research-executable-guard/` | a research specimen, **not proposed**: the asset-backed guard variant (see its README) |
 | `validate.py`, `pack_doctor_check.sh`, `validation.txt` | the two checks and their recorded output, with commands |
 
-The drafts are copies of the files at open-packs `81a242b`, with additions only, except in research (below).
-`diff packs/<path> draft/<path>` shows each change.
+The drafts copy the files at open-packs `81a242b` and add to them. Research is the exception: it also drops the event
+wording, the `gate-publication-approved` substep and its `accept` step. `diff packs/<path> draft/<path>` shows
+each change.
+
+## Research: decisions, not a count (Operator, 22 Dec)
+
+"Proceed with the decision-based lifecycle variant for now. Distinguish assessment of evidential sufficiency from
+authorisation to publish … Do not introduce a mandatory source-count proxy for research adequacy."
+
+- `assess-sources`, `role: reviewer`: are the registered sources sufficient for the research question?
+  `sufficient → synthesis` or `gather_more → gathering`.
+- `authorize-publication`, `role: operator`, the last step: `approve → end` or `revise → synthesis`.
+- Each role is a token that the project's delegation resolves to a profile, not a named person. The `reviewer` role
+  has foundation's `reviewer-renata` profile. The `operator` role is held by `human-in-charge`, "a human performs this
+  work … remains accountable"; this means whoever holds publication authority, not the Operator personally. The two
+  roles differ, so the assessor need not be the publisher.
+- Nothing counts sources. The register stays a blocking output of `gathering`.
+
+The executable guard variant is kept as `specimens/research-executable-guard/`. It is a future qualification scenario
+for pack-provided executable assets; Charter #157 applies.
+
+**Option 4, a possible later step, not decided and not drafted.** A count-free format check on the source register
+(the required columns and allowed values #472 lists), added as a guard once the guard contract can locate a Mission's
+files and Charter #157 (executable-asset trust) is settled. #472 stays open as it is.
 
 ## Mapping to Core #8454
 
-A1: research needs hand-written events. A2: accept needs a step named `review`. A3: no route to an end. A4: an `implement`
-step that was never issued is recorded completed. Code locations are #8454's (Core main `fc3e5231`), not re-read here.
+A1: research needs hand-written events. A2: accept needs a step named `review`. A3: there is no route to an end. A4: an
+`implement` step that was never issued is recorded as completed. Code locations are #8454's (Core main `fc3e5231`),
+not re-read here.
 
-| Draft | Exercises | For it to complete, a consumer must |
+| Definition | Exercises | For it to complete, a consumer must |
 |---|---|---|
-| (a) software-dev | Control. A4's converse: WP iteration is declared by `work_package_lifecycle` and `work_package_moves`, not by the step id `implement` | evaluate moves and `completes_when` from the definition; relate consolidation (`approved → done`, which no step declares) to the definition (K5) |
-| (b) research, Option A | A1, A2, A3, A4 (no implement step) | run the declared asset guard on `gathering → synthesis` instead of counting `source_documented` events; apply no name-keyed guard to steps still called `gathering` and `output`; let an operator issue `approve`/`revise` at `accept`; treat `accept → end` as the end with no review step, `lanes.json` or merge |
-| (b') research, Option B | A1 without an executable asset, A2, A3 | as (b), with `sufficient`/`gather_more` issued at `assess-sources` instead of running a guard |
-| (c) plan | A2's control: has `review`, but ends through `review → end` on `approve`, which is declared, not inferred from the name; A3 | end the Mission on the declared transition; accept it because it reached `end`, not because a step is named `review` |
+| (a) software-dev | Control. A4's converse: WP iteration is declared by `work_package_lifecycle` and `work_package_moves`, not by the step id `implement` | evaluate moves and `completes_when` from the definition; relate consolidation (`approved → done`, which no step declares) to the definition (K4) |
+| (b) research | A1 (no events; two declared decisions), A2 (no `review`), A3, A4 (no implement) | let the authorised roles issue `sufficient`/`gather_more` and `approve`/`revise`; apply no name-keyed check to the steps still called `gathering` and `output`; treat `authorize-publication → end` as the end, with no review step, `lanes.json` or merge |
+| (c) plan | A2's control: it has `review`, but ends through the declared `review → end` on `approve`; A3 | end on the declared transition; accept because the Mission reached `end`, not because a step is named `review` |
 | (d) documentation | A2 (no `review`), A4 (no implement, no WPs; `generate` produces the output), A3 | as (c), with `accept → end` on `accepted`; never treat `generate` as a WP step |
-| (e) research strands | A4's converse on a step not named `implement`; `completes_when` with zero WPs (ADR-0089 d5) | iterate WPs because the type references a lifecycle; hold `completes_when` when there are no strands; require no `finalize-tasks`/`lanes.json` when none were made |
-
-## Research: two options, the Operator's choice
-
-The sources: #472 (row checks as a guard asset), the 22 Dec ruling ("Existing template, asset and guard artefact kinds
-… Recover these mechanisms before proposing new ones"; capabilities "invoked by the applicable authored definition"),
-and the guard and asset schemas at `2caef3fc`. No built-in guard fits: the six `builtin:` ids are Core's lane checks
-(ADR-0054 d6; `guard.schema.json` `implemented_by`; `packs/foundation/guards/`).
-
-- **Option A (drafted).** Source count: a pack guard over the register's rows, bound on the declared transition
-  `gathering → synthesis`, `config: {min_sources: 3, count_statuses: [reviewed]}`, its column and enum rules taken
-  from #472. Tried on the shipped template register: 3 reviewed rows pass, a floor of 4 fails, no workspace is
-  indeterminate (exit 2, which blocks). Publication approval is a person's decision, so it is an operator step
-  (`accept`, `role: operator`, `approve → end`, `revise → synthesis`). A guard over an approval file was rejected,
-  because an agent could write that file, which is the defect hand-written events have.
-  Cost: Open Packs' first executable asset, which Core does not run today (Crossroads, as #472 records) and which needs execution authority.
-- **Option B.** No asset: an operator step `assess-sources` (`sufficient → synthesis`, `gather_more → gathering`), and
-  `accept` as in A. Nothing in the definition checks the floor any more, which leaves it to a person's judgement.
-  Its prompt is not written.
-
-Both drop the `gate-publication-approved` substep and the event wording (spec-kitty#8454 A1; prompts are #469). The
-step prompts still describe events and are not redrafted here.
+| (e) research strands | A4's converse on a step not named `implement`; `completes_when` with zero WPs (ADR-0089 d5) | iterate WPs because the type references a lifecycle; hold `completes_when` when there are no strands; require no `finalize-tasks`/`lanes.json` when there are none |
 
 ## Schema fields used (Charter `origin/lifecycle` = `2caef3fc`)
 
 | Field (schema) | Used by |
 |---|---|
 | `work_package_lifecycle.lifecycle` (mission-type) | (a), (e) |
-| step `transitions[].{to, event, guard[].{ref, config}}` (mission-type) | all drafts; `to: end` in (b), (b'), (c), (d) |
+| step `transitions[].{to, event}` (mission-type) | all; `to: end` in (b), (c), (d), (e) |
+| step `transitions[].guard[].{ref, config}` (mission-type) | the specimen only |
 | step `work_package_moves[].transition.{from, to}` (mission-type) | (a) implement, review; (e) gathering |
 | step `completes_when.work_packages_in` (mission-type) | (a) review, accept; (e) gathering |
 | `states[].outcome` (lifecycle) | work-package draft; research-strand |
-| `config_schema`, `limits` (guard); `executable` (asset) | Option A, (e); on Charter main already |
 
-`role` is an existing field; the value `operator` is new to these types. Not used: `add_guards`, `add_lifecycle_guards`,
-anything for actions or emits. Schema blobs are listed in `validation.txt`.
+`role` is an existing field. Not used: `add_guards`, `add_lifecycle_guards`, and anything for actions or emits. The
+schema blob ids are in `validation.txt`.
 
 ## Validation
 
 Recorded in `validation.txt`, with the commands used.
 
 1. **JSON Schema** (jsonschema 4.26.0, draft 2020-12) against the four schemas at `2caef3fc`, plus the helper's own
-   approximations of ADR-0089 d7's refusals. Result: all 11 files `ok`, exit 0. Six planted faults were each refused.
-2. **Charter's pack-doctor**, built from `origin/lifecycle` (`git archive`, then `./gradlew :pack-doctor:packDoctorJar`),
-   `validate --round-trip --full` over foundation and writing with each draft overlaid (manifests restamped in
-   scratch). Result: draft, Option B and strands all exit 0 with checks PACK, CLOSURE, REFERENCES, RELATIONS and
-   ROUND_TRIP, 0 violations, and the same 17 warnings as unchanged `81a242b`. `remediate` rewrote none of the
-   files, so the files here are in canonical form. Planted faults (a non-edge move, a config below `minimum`) were
-   refused with `artifact_schema_error`.
-3. **The guard script**, run by hand on the shipped template register: pass at 3, fail at 4, indeterminate (exit 2)
-   with no workspace.
+   approximations of ADR-0089 d7's refusals. All files are `ok`. Six planted faults were each refused.
+2. **Charter's pack-doctor**, built from `origin/lifecycle`, running `validate --round-trip --full` over foundation
+   and writing with each root overlaid in scratch. Each root got stand-in wiring: graph nodes, `requires` edges and
+   prompts for the two new research steps, and `accept` removed. Draft, strands and specimen each exit 0, with checks
+   PACK, CLOSURE, REFERENCES, RELATIONS and ROUND_TRIP, 0 violations, and the same 17 warnings as unchanged `81a242b`.
+   `remediate` rewrote no file here.
+3. **Repository checks.** No repository check reads `kitty-ops/`: the pack checks and the vocabulary scan cover
+   `packs/`. Locally, `check_vocabulary.py` passes and `tests/docs` and `tests/assets` are OK. `tests/ci` and
+   `validate-packs.sh` cannot fetch the pinned contract from raw.githubusercontent.com in this sandbox (404), which
+   says nothing about this folder.
 
-Shipping would also need:
+Shipping any of this would also need:
 
+- the two research prompts;
+- the graph wiring above;
+- retiring research's `accept` prompt and its scope edges;
 - restamped manifests;
-- for Option B, an `action:research/assess-sources` node and `requires` edge (`mission_step_unlinked` without them)
-  and its prompt;
-- removing `action:research/output`'s scope edges that only the dropped substep used;
 - prompts redrafted (#469);
 - descriptors at 2.0 (S4, #459).
 
@@ -106,33 +111,31 @@ Shipping would also need:
 
 **For Charter (#845):**
 
-1. `guard/1`'s request keys are prose (ADR-0054 d4) and name no Mission workspace. The research guard needs one; it
-   reads a proposed `mission_workspace` and otherwise answers indeterminate. Crossroads' probe guard made the same
-   note (`evidence_cited_guard.py`). Should the contract name the keys, with the workspace among them?
+1. **Observed gap, no proposal.** `guard/1`'s request keys are prose only (ADR-0054 d4), and the list has no Mission
+   workspace, so no guard can locate one Mission's files. The specimen and option 4 both meet this gap.
 2. A Mission without WPs has no outcome (C-004 leaves undertaking outcomes undecided), so the drafts declare no
-   "abandon" route to `end`: it would be indistinguishable from completion. Is that intended for now?
-3. `completes_when` needs `work_package_lifecycle` (d7). For types without WPs, the drafts state completion with
-   transitions, guards and blocking artifacts. Is that the intended form?
+   "abandon" route to `end`: it could not be told apart from completion. Is that intended for now?
+3. `completes_when` needs `work_package_lifecycle` (d7). Types without WPs state completion with transitions and
+   blocking artifacts. Is that the intended form?
 
 **For Core's receiving side:**
 
-- K1. How does an operator issue a declared event (`approve`, `revise`, `gather_more`, `sufficient`, `replan`,
-  `accepted`)? `next --result` takes `success` or `blocked`.
-- K2. Does Core enforce `role: operator` for who may take a decision step? If not, an agent can approve, and A1's
-  defect reappears in another form.
-- K3. Running an asset guard: execution authority and trust (Wayfinder's executable-asset rulings) before Option A
-  can work.
-- K4. `completes_when` with zero WPs must hold (e).
-- K5. `approved → done` is consolidation's, and no step declares it. Can the Mission reach `end` with WPs in
-  `approved`?
-- K6. A3: once a type with no `work_package_lifecycle` reaches `end`, how is it finished (close, archive) without
+- K1. How does an authorised role issue a declared event (`sufficient`, `gather_more`, `approve`, `revise`,
+  `replan`, `accepted`)? `next --result` takes only `success` or `blocked`.
+- K2. Does Core resolve and enforce the step's `role` through the applicable delegation? Without that, an agent could
+  take a decision that belongs to someone else, which is A1's defect in another form.
+- K3. `completes_when` with zero WPs must hold (e).
+- K4. `approved → done` belongs to consolidation, and no step declares it. Can the Mission reach `end` while WPs are
+  in `approved`? (a)
+- K5. A3: once a type with no `work_package_lifecycle` reaches `end`, how is it finished (close, archive) without a
   merge or `lanes.json`?
-- K7. Name-keyed behaviour (`gathering`/`output` guards, `review` for accept, `implement` as the WP switch) must not
-  apply where the definition declares its own (Crossroads disposition Q3: "No additional method-name
+- K6. Name-keyed behaviour (the `gathering`/`output` guards, `review` for accept, `implement` as the WP switch) must
+  not apply where the definition declares its own (Crossroads disposition Q3: "No additional method-name
   specialisations").
 
 ## Unverified
 
-- The `mission_workspace` request key and the role value `operator` are proposals, not contract.
-- No Core run was made: what any Core build does with these drafts is not known.
-- #8454's code locations and Core's behaviour are taken from the issue text.
+- No Core run was made: what any Core build does with these definitions is not known.
+- #8454's code locations and Core's behaviour come from the issue text.
+- That `operator` and `reviewer` resolve through a project's delegation as described is the profiles' stated intent,
+  not observed behaviour.

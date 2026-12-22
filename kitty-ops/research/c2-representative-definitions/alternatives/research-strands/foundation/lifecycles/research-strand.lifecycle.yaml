@@ -9,7 +9,7 @@ states:
   description: Sources for the strand are being found and registered.
 - id: assessed
   title: Assessed
-  description: The strand's sources were assessed and are ready for synthesis.
+  description: The strand's gathering is finished and its sources assessed by the researcher; whether the Mission's evidence suffices is decided at the Mission-level assessment step.
   terminal: true
   outcome: assessed
 - id: dropped
