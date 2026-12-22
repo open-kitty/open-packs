@@ -83,7 +83,7 @@ Load only the minimal necessary context from each artifact:
 
 **From governance:**
 
-- Obtain the governance that applies to this analysis, from each source available to you: guidance rendered into this step by the executor that issued it, direct consultation of your Charter, and native guidance your harness loads itself (for example skills and packs). Do not assume a particular section exists. If no governance is available, say so under Residual Risk and skip pass D
+- Obtain the governance that applies to this analysis, from each source available to you: guidance rendered into this step by the executor that issued it, direct consultation of your Charter (with Spec Kitty, for example `spec-kitty charter context --action analyze`), and native guidance your harness loads itself (for example skills and packs). Do not assume a particular section exists. If no governance is available, say so under Residual Risk and skip pass D
 
 ### 2a. Validate Task Finalization (read-only)
 
@@ -235,6 +235,7 @@ Use this heuristic to prioritize findings:
 - **CRITICAL**: Violates a MUST of the applicable governance (unless that governance assigns the conflict another severity), missing core spec artifact, requirement with zero coverage that blocks baseline functionality, or a `finalize-tasks --validate-only` refusal (step 2a)
 - **HIGH**: Duplicate or conflicting requirement, ambiguous security/performance attribute, or stale finalization reported by a passing validation (`tasks_md_stale`, non-empty `would_modify`)
 - **HIGH** also: a finalize validation that could not run (fail closed), a WP-prompt blocker (step 2b), an untestable or ambiguous requirement that changes what gets built, a scenario gap on a security or data-loss path, a planning-artifact contradiction or ungrounded behaviour that changes what gets built (pass H)
+- **HIGH** also: a conflict with a SHOULD of the applicable governance, or a gate it mandates that is missing (unless that governance assigns another severity)
 - **MEDIUM**: Terminology drift, missing non-functional task coverage, underspecified edge case, a finalize-validation warning, a WP-prompt quality improvement, other requirement-quality or scenario findings, a planning-artifact decision, element or scenario no task reflects
 - **LOW**: Style/wording improvements, minor redundancy not affecting execution order, EARS wording suggestions, a collapsed lane
 - **Product-coherence findings** (pass J) are MEDIUM or LOW, never higher, so they never block the verdict: MEDIUM for intent drift, a lost scenario or a named MVP that delivers no user value; LOW otherwise, including a missing MVP note ("MVP unclear"); their weight goes into the recommendation (step 6).
