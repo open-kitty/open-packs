@@ -1,0 +1,8 @@
+id: research-source-register-guard
+mime: text/x-python
+path: research_source_register_guard.py
+title: Research source register sufficiency (guard/1; draft, not shipped)
+executable:
+  runtime: python
+  min_version: '3.11'
+  entry: research_source_register_guard.py

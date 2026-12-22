@@ -1,0 +1,26 @@
+schema_version: '1.0'
+id: research-strand
+title: Research strand
+description: A light lifecycle for an optional strand of a research Mission (a question or a body of sources), gathered and then assessed or dropped. Methodology and synthesis stay Mission-level steps (open-packs#412, section 5). Draft, not shipped.
+initial: gathering
+states:
+- id: gathering
+  title: Gathering
+  description: Sources for the strand are being found and registered.
+- id: assessed
+  title: Assessed
+  description: The strand's sources were assessed and are ready for synthesis.
+  terminal: true
+  outcome: assessed
+- id: dropped
+  title: Dropped
+  description: The strand was left out, with a reason recorded.
+  terminal: true
+  outcome: abandoned
+transitions:
+- from: gathering
+  to: assessed
+  event: assess
+- from: gathering
+  to: dropped
+  event: drop

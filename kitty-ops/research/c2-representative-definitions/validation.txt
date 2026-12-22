@@ -1,0 +1,62 @@
+# Validation record, 22 Dec 2026 (Op 01MAFGM16ZFVXBRWFM2FKN5GB4). Python 3.13.18, jsonschema 4.26.0, PyYAML 6.0.3.
+
+## 1. JSON Schema + helper checks
+$ python3 -I validate.py --charter /home/user/open-kitty/charter --ref origin/lifecycle
+Charter origin/lifecycle = 2caef3fc1d26006c30686af590b38955fa299d74
+  contracts/packs/schemas/mission-type.schema.json blob 6750abfb591084e4b7f92ec7af55aed6ab95c563
+  contracts/packs/schemas/lifecycle.schema.json blob 8a16c02ade30d595b3673aa30f55b11599894c1b
+  contracts/packs/schemas/guard.schema.json blob 6f890023697c6305f238beba19a942f2b519c9de
+  contracts/packs/schemas/asset.schema.json blob 0536e87ba8be007b17ab28e22a636c08cfd5ac36
+ok   asset        draft/foundation/assets/research_source_register_guard.py.asset.yaml
+ok   guard        draft/foundation/guards/research-sources-documented.guard.yaml
+ok   lifecycle    draft/foundation/lifecycles/work-package.lifecycle.yaml
+ok   mission-type draft/foundation/missions/plan/plan.mission-type.yaml
+ok   mission-type draft/foundation/missions/research/research.mission-type.yaml
+ok   mission-type draft/foundation/missions/software-dev/software-dev.mission-type.yaml
+ok   mission-type draft/writing/missions/documentation/documentation.mission-type.yaml
+ok   mission-type alternatives/research-option-b/foundation/missions/research/research.mission-type.yaml
+     note:   step assess-sources: steps/assess-sources.prompt.md is not in the shipped pack (to be written)
+ok   lifecycle    alternatives/research-strands/foundation/lifecycles/research-strand.lifecycle.yaml
+ok   mission-type alternatives/research-strands/foundation/missions/research/research.mission-type.yaml
+0 file(s) failed; 1 note(s)
+exit=0
+
+## 2. Helper non-vacuity (planted faults, each refused)
+move planned->done: ['step implement: move planned->done is no edge of the lifecycle']
+completes_when w/o lifecycle: ['step gathering: moves or completes_when without work_package_lifecycle']
+config misfit: ['step gathering -> synthesis: config of research-sources-documented: 0 is less than the minimum of 1']
+on_enter (schema): ["Additional properties are not allowed ('on_enter' was unexpected)"]
+to unknown step: ['step accept: transition to finish, neither a step nor end']
+outcome non-terminal: ['state planned: outcome on a non-terminal state']
+
+## 3. Charter pack-doctor, built from origin/lifecycle (2caef3fc)
+$ git -C /home/user/open-kitty/charter archive origin/lifecycle | tar -x -C <src>; (cd <src> && ./gradlew -q :pack-doctor:packDoctorJar)
+jar sha256 00e1fccd807f6d907375096164720853ca3108943390d106402dda9bb6669b46
+Baseline, packs/foundation + packs/writing at 81a242b unchanged: exit 0, violations 0, warnings 17.
+$ ./pack_doctor_check.sh <jar> <scratch>
+draft exit 0 ['PACK', 'CLOSURE', 'REFERENCES', 'RELATIONS', 'ROUND_TRIP'] {'packs': 2, 'violations': 0, 'warnings': 17, 'notices': 0, 'exit_code': 0}
+research-option-b exit 0 ['PACK', 'CLOSURE', 'REFERENCES', 'RELATIONS', 'ROUND_TRIP'] {'packs': 2, 'violations': 0, 'warnings': 17, 'notices': 0, 'exit_code': 0}
+research-strands exit 0 ['PACK', 'CLOSURE', 'REFERENCES', 'RELATIONS', 'ROUND_TRIP'] {'packs': 2, 'violations': 0, 'warnings': 17, 'notices': 0, 'exit_code': 0}
+exit=0
+Each variant: remediate rewrote no draft file (canonical form), so the checked files are the files here byte for byte.
+Planted faults on the draft, refused (exit 1): implement move planned->done -> artifact_schema_error
+  "step 'implement' declares the move planned -> done, but it declares no edge from 'planned' to 'done'";
+  min_sources: 0 -> artifact_schema_error "the config of guard 'research-sources-documented' does not fit its config_schema: minimum at /min_sources".
+Option B without the graph node and requires edge: mission_step_unlinked ("the step assess-sources of mission_type:research has no requires edge from its type").
+
+## 4. The guard asset run on requests by hand (stdin JSON; scratch workspace with the shipped template register)
+request template register, min 3 reviewed
+{"verdict": "pass", "findings": [{"message": "3 documented sources (at least 3 needed)", "path": "research/source-register.csv"}]}
+ exit=0
+request template register, min 4 reviewed
+{"verdict": "fail", "findings": [{"message": "3 documented sources with status in ['reviewed']; at least 4 are needed", "path": "research/source-register.csv"}]}
+ exit=1
+request first row only
+{"verdict": "fail", "findings": [{"message": "1 documented sources with status in ['reviewed']; at least 3 are needed", "path": "research/source-register.csv"}]}
+ exit=1
+request no mission_workspace key
+{"verdict": "indeterminate", "findings": [{"message": "the request names no Mission workspace, so the register cannot be located"}]}
+ exit=2
+request no register
+{"verdict": "fail", "findings": [{"message": "the source register is missing", "path": "research/source-register.csv"}]}
+ exit=1
