@@ -53,8 +53,7 @@ The preflight must:
 - Validate requirement mapping:
   - Every WP has at least one accepted requirement reference (a declared FR, NFR, C or SC; a `<mission-slug>#<ID>` citation does not count)
   - Every ref gets one verdict: `malformed` and `unknown_spec_id` fail; `foreign_qualified` (another mission's ID) never fails; valid refs always count
-  - Every functional requirement declared in spec.md (`FR-###`, including one with a lowercase letter suffix such as `FR-###a`) is mapped to at least one WP
-  - Declared success criteria (`SC-###`) are tracked, not gating: they appear in `success_criteria_coverage` but never fail validation
+  - Coverage follows the requirement kinds this Mission Type declares (`requirement_kinds` in its definition): every declared requirement of a **gated** kind is mapped to at least one WP; a **reported** kind is counted but never fails validation; an **untracked** kind may be cited and is not counted. For software-dev, functional requirements (`FR-###`, including one with a lowercase letter suffix such as `FR-###a`) are gated, success criteria (`SC-###`) are reported, and non-functional requirements and constraints are untracked
 - Keep every authored `requirement_refs` item: finalize never erases or rewrites refs
 
 If the JSON output contains `"error": "Requirement mapping validation failed"`,
@@ -132,9 +131,9 @@ With Spec Kitty, the JSON output includes:
 - `"dependencies_parsed"` - dependency relationships found
 - `"requirement_refs_parsed"` - requirement reference mapping found
 - `"ownership_warnings"` - soft warnings (glob-pattern zero-match, audit coverage)
-- `"parsed_spec_ids"` - requirement IDs parsed from spec.md, grouped as `functional`, `non_functional`, `constraint`, `success_criteria`
+- `"parsed_spec_ids"` - the requirement IDs parsed from spec.md, grouped by kind; read the grouping from the output rather than assuming one
 - `"rejected_requirement_refs"` - per WP, each unusable ref with one reason: `malformed`, `unknown_spec_id` or `foreign_qualified`
-- `"success_criteria_coverage"` - informational: `referenced` (SC -> WPs) and `unreferenced`; never fails the run
+- `"success_criteria_coverage"` - informational coverage of the reported kinds (for software-dev, success criteria): `referenced` (ID -> WPs) and `unreferenced`; never fails the run
 - `"topology_decision"` - the topology settlement: `settled_this_run`, `topology_source` (`explicit`, `owned_checkout`, `default` or null), `settled_topology`, the `rule` that fired (`wp_count_le_2`, `code_lanes_le_1` or `lanes_with_coord`), `wp_count` and `code_lane_count`; with `--validate-only` it is a `preview` and nothing is written
 - Validation details when checks fail (`missing_requirement_refs_wps`, `unknown_requirement_refs`, `unmapped_functional_requirements`, `rejected_requirement_refs`)
 

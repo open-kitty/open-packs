@@ -38,6 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **software-dev's tasks, tasks-finalize and analyze steps describe requirement coverage by the kinds the Mission Type
+  declares** (#473, outcome wording). A gated kind must be mapped to a work package, a reported kind is counted but
+  never fails, and an untracked kind is citable only; for software-dev that is FR gated, SC reported, NFR and C
+  untracked (`requirement_kinds`, since v0.3.0). `parsed_spec_ids` is no longer described as a fixed
+  `functional`/`non_functional`/`constraint`/`success_criteria` grouping. Naming Core's new key layout waits for the
+  Core release that carries open-kitty/spec-kitty#8446.
 - **Mission Type definitions declare two treatments Core used to infer from type names** (#467, #468).
   - The documentation type's `generate` step marks its generated pages (`docs/**/*.md`) as a blocking output, so the
     definition, not the type's name, says that the step is not done without them.
