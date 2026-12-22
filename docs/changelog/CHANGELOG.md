@@ -38,6 +38,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Step guidance no longer reads the inert `.kittify/charter/` tree or fixes charter severity, and the docs stop
+  naming Core's `charter pack validate` as the validity check** (#164, #426 in part, #282 item 2, #236).
+  - software-dev's `analyze` step takes governance from the sources available to it (guidance rendered into the step,
+    direct consultation of the Charter, native guidance) instead of loading `.kittify/charter/charter.md`. How severe a
+    governance conflict is now belongs to that governance; where it assigns none, the step's own severity heuristic
+    rates it. The ratchet in `tests/ci/test_step_prompt_content.py` no longer exempts `analyze.prompt.md`.
+  - The internal `issue-to-mission-delivery` procedure obtains governance the same way, naming `charter context` as an
+    example only, and foundation's `doctrine-version-change` procedure states the outcome (validate against the
+    governing Charter, refresh, activate, check) without naming retired `spec-kitty charter` subcommands.
+  - The pack-authoring guides, the artefacts index and the architecture pages point at
+    [Validate a pack](../guides/validate-a-pack.md): validity is Charter's (its pack schemas, pack-doctor and the
+    Charter service; ADR 2026-11-19-3). The sweep of the remaining retired-command text waits for the Core release that
+    removes those commands (#426, B2).
+  - The software-dev and research tasks templates name the work package in the mark-status example, as an example.
 - **The release versioning and cadence policy is written down** (#458; Operator, 2026-12-22). [Contributing:
   Releases](../guides/contributing.md#releases) now says what bumps a release's major, minor and patch: in `0.x`, a
   breaking change or an addition bumps the minor and a fix alone the patch, so the release adopting Charter S2 (#459)

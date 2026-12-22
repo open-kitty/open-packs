@@ -2,7 +2,7 @@
 title: Architectural overview
 description: "How a Charter Pack reaches a running Mission: pack source, the built-in pin, the three-layer Charter Offering, the Active Charter and the charter seams."
 doc_status: draft
-updated: '2026-12-17'
+updated: '2026-12-22'
 kind: Explanation
 related:
 - architecture
@@ -44,7 +44,7 @@ sequenceDiagram
   participant P as Consumer project
   participant Ch as Charter
   A->>R: author artefacts + drg/fragment.yaml
-  R->>R: CI: charter pack validate, built-in parity
+  R->>R: CI: Charter pack schemas, pack-doctor, Charter service
   R-->>C: packs/built-in/ vendored at a pinned ref
   P->>P: register packs in .kittify/config.yaml
   P->>Ch: charter fetch (git ref + subdir)

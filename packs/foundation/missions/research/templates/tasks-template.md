@@ -16,7 +16,7 @@ description: "Work package task list template for research methodology execution
 - **[P]** indicates the subtask can proceed in parallel (different sources/analysts).
 - Always reference the file or artifact impacted (e.g., `research/evidence-log.csv`).
 - Use research terminology: phases, findings, synthesis, methodology.
-- Subtasks are **reference rows**, not checkboxes: record completion with `spec-kitty agent tasks mark-status <Txxx> --status done`. The reduced event-log snapshot is the sole subtask-completion authority — there is no `- [ ]` box to tick.
+- Subtasks are **reference rows**, not checkboxes: completion is recorded in the status event log (with Spec Kitty, for example: `spec-kitty agent tasks mark-status <Txxx> --wp <WPxx> --status done`, naming the work package wherever you know it). The reduced event-log snapshot is the sole subtask-completion authority — there is no `- [ ]` box to tick.
 
 ## Path Conventions
 
