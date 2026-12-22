@@ -22,6 +22,11 @@ On entering new work here, use this repository's foundation procedure
 [`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml)
 in proportion to the risk of the work; it is available guidance, not a gate.
 
+## Asking for a decision
+
+When you put a decision to the Operator, frame it problem-first, as the escalation step of the foundation tactic
+[`autonomous-operation-protocol`](packs/foundation/tactics/autonomous-operation-protocol.tactic.yaml) describes.
+
 ## Alignment
 
 This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core will align on the charter service later.
