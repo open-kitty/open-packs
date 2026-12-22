@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-21'
+updated: '2026-12-22'
 kind: Changelog
 ---
 # Changelog
@@ -37,6 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The server is not a dependency of this repository.
 
 ### 🔄 Changed
+
+- **Mission Type definitions declare two treatments Core used to infer from type names** (#467, #468).
+  - The documentation type's `generate` step marks its generated pages (`docs/**/*.md`) as a blocking output, so the
+    definition, not the type's name, says that the step is not done without them.
+  - `cave-dev` and `qa` declare `requires_substantive_spec`, as software-dev and research do: each declares a gated
+    requirement kind (FR), so its spec needs a populated requirement of that kind. `plan` and `documentation` declare
+    no gated kind and do not set it.
 
 - **The docs site builds on doc-kitty 0.9.0** (#457; `@open-kitty/doc-toolkit`, from 0.8.2). 0.9.0 raises its `astro` peer
   floor to 7.4.13 (open-kitty/doc-kitty#506, to keep Vite out of a dev-server advisory), so `site/package.json` now asks for

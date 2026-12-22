@@ -2,6 +2,7 @@ schema_version: '1.0'
 id: qa
 title: QA
 description: 'The v0 display/acceptance config for the QA mission type: independent test strategy, planning, design, execution, and reporting across the seven-step QA lifecycle.'
+requires_substantive_spec: true
 requirement_kinds:
 - prefix: FR
   term: foundation::term:spec-kitty-core/functional-requirement
