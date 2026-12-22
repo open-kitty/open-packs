@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 07e104ad42c17d497714630f91a2244de84674f8839fe37a7d436d83f6983e63
+manifest_hash: 4e364df88a718e978a45fd8232222bec6c82563478bcf2b0866df72031ce97ac
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -316,7 +316,7 @@ constituents:
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml
-  content_hash: e0eda059ab7fd6e5a76d57c2fa17b826d190cc546482e29194367d717906ab56
+  content_hash: d94883bf5c5aaacc79fad8e3c8c459a7081efe86e52fb134bfbfba5ffe4f1236
 - kind: procedure
   id: issue-triage-pass
   path: procedures/issue-triage-pass.procedure.yaml
