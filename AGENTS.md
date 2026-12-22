@@ -24,7 +24,7 @@ in proportion to the risk of the work; it is available guidance, not a gate.
 
 ## Asking for a decision
 
-When you put a decision to the Operator, frame it problem-first, as the escalation step of the foundation tactic
+When you put a decision to the Operator, frame it problem-first and in proportion to the decision, as the escalation step of the foundation tactic
 [`autonomous-operation-protocol`](packs/foundation/tactics/autonomous-operation-protocol.tactic.yaml) describes.
 
 ## Alignment
