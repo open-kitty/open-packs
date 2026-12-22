@@ -31,7 +31,7 @@ context, the options considered, the chosen option, and its consequences.
 | --- | --- | --- | --- |
 | 2026-07-18 | 1 | [MkDocs Material as the docsite generator](2026-07-18-1-mkdocs-material-as-docsite-generator.md) | Superseded |
 | 2026-07-18 | 2 | [Pack reference is generated from source, not hand-authored](2026-07-18-2-pack-reference-generated-from-source.md) | Proposed |
-| 2026-07-18 | 3 | [Build-time checksum tagging as an interim integrity mechanism](2026-07-18-3-build-time-checksum-tagging.md) | Superseded |
+| 2026-07-18 | 3 | [Build-time checksum tagging as an interim integrity mechanism](2026-07-18-3-build-time-checksum-tagging.md) | Proposed |
 | 2026-07-18 | 4 | [Docsite information architecture & ADR placement](2026-07-18-4-docsite-information-architecture.md) | Proposed |
 | 2026-10-17 | 1 | [doc-kitty (Astro) as the docsite generator](2026-10-17-1-doc-kitty-astro-as-docsite-generator.md) | Accepted |
 | 2026-10-20 | 1 | [Semver releases with a reproducible archive per pack](2026-10-20-1-semver-releases-with-per-pack-archives.md) | Accepted; amended 2026-12-22 (versioning, release candidates and cadence) |
@@ -49,10 +49,7 @@ context, the options considered, the chosen option, and its consequences.
 The 2026-07-18 ADRs emerge from the docsite research and await HiC ratification; they document a
 recommended direction, not yet-implemented policy. **ADR 2026-07-18-1 (MkDocs Material) is
 Superseded** by [ADR 2026-10-17-1](2026-10-17-1-doc-kitty-astro-as-docsite-generator.md), which
-adopts doc-kitty (Astro) as the shared product-line docs toolchain. **ADR 2026-07-18-3 (build-time
-checksum tagging) is Superseded** by [ADR 2026-10-20-1](2026-10-20-1-semver-releases-with-per-pack-archives.md)
-and [ADR 2026-11-11-2](2026-11-11-2-record-a-tree-digest-for-every-pack.md): the release digests prove a
-pack's integrity.
+adopts doc-kitty (Astro) as the shared product-line docs toolchain.
 
 The 2026-11-19 ADRs record decisions taken earlier (2026-11-12 to 2026-11-18) that had lived only
 in pull requests, issues and the changelog ([#295](https://github.com/spec-kitty/spec-kitty-open-packs/issues/295)).

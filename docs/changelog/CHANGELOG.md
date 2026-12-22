@@ -45,8 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `built-in` and its members in lockstep), that a release candidate is published only as a GitHub pre-release when a
   consumer needs one to qualify (`release.yml` is unchanged and still ignores such tags), and that a release is cut on
   each new Charter release the packs pin, and otherwise as needed. ADR 2026-10-20-1 carries the decision as an
-  amendment. ADR 2026-07-18-3 (build-time checksum tagging), never accepted, is marked Superseded by ADR 2026-10-20-1's
-  "Which digest proves what" and ADR 2026-11-11-2.
+  amendment.
   **What to do:** nothing.
 - **software-dev's tasks, tasks-finalize and analyze steps describe requirement coverage by the kinds the Mission Type
   declares** (#473, outcome wording). A gated kind must be mapped to a work package, a reported kind is counted but

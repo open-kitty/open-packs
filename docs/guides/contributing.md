@@ -193,7 +193,7 @@ entries, fixed mtimes, no owner, fixed gzip header), so rebuilding a tag gives t
 sha256. Build them locally with `scripts/release/release_assets.py build vX.Y.Z --rev HEAD`, then
 the index with `scripts/release/registration_index.py vX.Y.Z --rev HEAD --assets dist`.
 A pack may hold only regular files; a symlink or submodule fails the release. Prerelease tags
-(`vX.Y.Z-rc1`) are not released (see [Release candidates](#release-candidates)). Assets are uploaded to a draft that is published only once
+(`vX.Y.Z-rc1`) are not released by `release.yml` (see [Release candidates](#release-candidates)). Assets are uploaded to a draft that is published only once
 every archive is present, so a failed run never leaves a half-published release.
 
 Once the release is published, the `packages` job pushes the same assets to ghcr.io as OCI artifacts

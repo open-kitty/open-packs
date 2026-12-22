@@ -148,7 +148,7 @@ replaces "Prerelease tags are not released" with the release candidate rule belo
 above is kept as written. The working rules are in
 [Contributing: Releases](../../guides/contributing.md#releases).
 
-**Decision** (Operator, 2026-12-22).
+**Decision** (Operator, 2026-12-22, [accepted on #483](https://github.com/open-kitty/open-packs/pull/483#issuecomment-7960977452); release candidates and cadence were accepted with that pull request).
 
 * **Release versions.** A change is breaking when a consumer of the previous release must act to take
   it. While the version is `0.x`, a breaking change or an addition bumps the minor, and a fix alone
@@ -164,13 +164,8 @@ above is kept as written. The working rules are in
   otherwise as needed.
 
 **Why.** The rules write down existing practice: `0.2.1` was a fix-only patch, `0.3.0` a minor for the
-Charter rc.7 alignment, and pack versions have followed DIRECTIVE_018 in lockstep since `built-in`
-became a distribution pack. Keeping `0.x` breaking changes in the minor saves the major for a stable release contract.
+Charter rc.7 alignment, and `built-in` and its members have moved in lockstep under DIRECTIVE_018 since
+the 2026-11-11 amendment of ADR 2026-11-11-1. Keeping `0.x` breaking changes in the minor saves the major for a stable release contract.
 
 **Consequences.** Release candidates stay unpublished until a consumer asks for one. No check enforces
 these rules; the maintainer who cuts a release applies them.
-
-**Integrity.** [ADR 2026-07-18-3](2026-07-18-3-build-time-checksum-tagging.md) is superseded by this
-ADR's "Which digest proves what" and by
-[ADR 2026-11-11-2](2026-11-11-2-record-a-tree-digest-for-every-pack.md). The content checksum on the
-generated pack pages stays a display, not an integrity mechanism.
