@@ -181,7 +181,7 @@ steps:
       kind: tactic
       candidates:
       - requirements-validation-workflow
-    guidance: Append each accepted source to source-register.csv. The operator decides at assess-sources whether the register is sufficient; aim for at least three reviewed sources.
+    guidance: Append each accepted source to source-register.csv. In this specimen the research-sources-documented guard checks the register's rows before assess-sources.
   - id: validate-sources
     description: Verify each row in source-register.csv has citation, retrieval evidence, and trust grading
     delegates_to:
@@ -195,10 +195,18 @@ steps:
       candidates:
       - DIRECTIVE_029
       - DIRECTIVE_033
+  transitions:
+  - to: assess-sources
+    guard:
+    - ref: research-sources-documented
+      config:
+        min_sources: 3
+        count_statuses:
+        - reviewed
 - id: assess-sources
-  title: Source sufficiency decision
-  description: The operator decides whether the registered sources suffice for synthesis, or sends the Mission back to gathering.
-  role: operator
+  title: Evidential sufficiency assessment
+  description: A reviewer judges whether the registered sources suffice for the research question, or sends the Mission back to gathering.
+  role: reviewer
   prompt_path: steps/assess-sources.prompt.md
   expected_input_artifacts:
   - artifact_key: evidence.source-register
@@ -310,11 +318,11 @@ steps:
       candidates:
       - DIRECTIVE_029
       - DIRECTIVE_033
-- id: accept
-  title: Publication decision
-  description: The operator approves the report for publication, or sends it back to synthesis.
+- id: authorize-publication
+  title: Publication authorization
+  description: The accountable person authorizes publication of the report, or sends it back to synthesis.
   role: operator
-  prompt_path: steps/accept.prompt.md
+  prompt_path: steps/authorize-publication.prompt.md
   expected_input_artifacts:
   - artifact_key: output.report.publication
     path_pattern: report.md

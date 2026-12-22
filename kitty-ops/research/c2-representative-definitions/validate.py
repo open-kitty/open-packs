@@ -24,7 +24,7 @@ from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
 PACKS = HERE.parents[2] / "packs"  # the repository's shipped packs, read only
-ROOTS = [HERE / "draft", HERE / "alternatives" / "research-option-b", HERE / "alternatives" / "research-strands"]
+ROOTS = [HERE / "draft", HERE / "alternatives" / "research-strands", HERE / "specimens" / "research-executable-guard"]
 KINDS = {
     ".mission-type.yaml": "mission-type",
     ".lifecycle.yaml": "lifecycle",

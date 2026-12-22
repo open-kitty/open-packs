@@ -1,23 +1,25 @@
 """guard/1 implementation: the research source register holds enough documented sources.
 
-DRAFT, not shipped (see ../../../README.md). It replaces the hand-written
-``source_documented`` events Core counts today (spec-kitty#8454 A1) with a check
-over the rows of the register the research Mission already writes
-(open-packs#472). Standard library only.
+RESEARCH SPECIMEN, not proposed and not shipped (see ../../README.md). It checks
+the rows of the register the research Mission writes (open-packs#472) instead of
+hand-written ``source_documented`` events (spec-kitty#8454 A1). Kept as a future
+qualification scenario for pack-provided executable assets (Charter #157 applies).
+Standard library only.
 
 Interface (Charter ADR-0054 decision 4): one JSON object on stdin; exit 0 pass,
 1 fail, 2 could not evaluate; ``{"verdict", "findings"}`` on stdout.
 
-UNVERIFIED: the published contract does not name the request's keys, and its
-prose list names the repository root but no Mission workspace. This draft reads
-``mission_workspace`` (a proposed key, absent from every contract) and answers
-"could not evaluate" (exit 2) without it, which blocks unless the guard declares
-``on_indeterminate: pass``. It does not guess a directory layout.
+Observed gap, no proposal: the contract does not name the request's keys, and
+its prose list names the repository root but no Mission workspace, so a guard
+cannot locate one Mission's register. This specimen reads ``repository_root``
+(the reading Crossroads' probe guards made of the prose) and resolves ``register``
+against it, which only fits a register at a fixed path. Without the key it
+answers "could not evaluate" (exit 2), which blocks.
 
 Config (checked against the guard's config_schema at load):
   min_sources     the floor, an integer >= 1 (required)
   count_statuses  the status values that count; default ["reviewed"]
-  register        the register's path in the Mission workspace;
+  register        the register's path under the repository root;
                   default "research/source-register.csv"
 """
 import csv
@@ -52,13 +54,13 @@ def main():
         floor = int(config["min_sources"])
         counted = set(config.get("count_statuses") or ["reviewed"])
         relative = config.get("register") or "research/source-register.csv"
-        workspace = request.get("mission_workspace")
+        root = request.get("repository_root")
     except Exception as error:  # noqa: BLE001 - an unreadable request cannot be evaluated
         finish(2, [finding(f"unreadable guard/1 request: {error}")])
-    if not workspace:
-        finish(2, [finding("the request names no Mission workspace, so the register cannot be located")])
+    if not root:
+        finish(2, [finding("the request names no repository root, so the register cannot be located")])
 
-    register = Path(workspace) / relative
+    register = Path(root) / relative
     if not register.is_file():
         finish(1, [finding("the source register is missing", relative)])
 

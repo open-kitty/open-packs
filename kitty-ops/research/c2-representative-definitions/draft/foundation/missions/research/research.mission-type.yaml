@@ -181,7 +181,7 @@ steps:
       kind: tactic
       candidates:
       - requirements-validation-workflow
-    guidance: Append each accepted source to source-register.csv. The step is left for synthesis only when the register documents at least three reviewed sources; the research-sources-documented guard on that transition checks the rows.
+    guidance: Append each accepted source to source-register.csv. Whether the sources suffice for the research question is decided at assess-sources, not by a count.
   - id: validate-sources
     description: Verify each row in source-register.csv has citation, retrieval evidence, and trust grading
     delegates_to:
@@ -195,14 +195,20 @@ steps:
       candidates:
       - DIRECTIVE_029
       - DIRECTIVE_033
+- id: assess-sources
+  title: Evidential sufficiency assessment
+  description: A reviewer judges whether the registered sources suffice for the research question, or sends the Mission back to gathering.
+  role: reviewer
+  prompt_path: steps/assess-sources.prompt.md
+  expected_input_artifacts:
+  - artifact_key: evidence.source-register
+    path_pattern: research/source-register.csv
+    blocking: true
   transitions:
   - to: synthesis
-    guard:
-    - ref: research-sources-documented
-      config:
-        min_sources: 3
-        count_statuses:
-        - reviewed
+    event: sufficient
+  - to: gathering
+    event: gather_more
 - id: synthesis
   title: Findings Synthesis
   description: Synthesize evidence into findings, tracing each conclusion to documented sources.
@@ -304,11 +310,11 @@ steps:
       candidates:
       - DIRECTIVE_029
       - DIRECTIVE_033
-- id: accept
-  title: Publication decision
-  description: The operator approves the report for publication, or sends it back to synthesis.
+- id: authorize-publication
+  title: Publication authorization
+  description: The accountable person authorizes publication of the report, or sends it back to synthesis.
   role: operator
-  prompt_path: steps/accept.prompt.md
+  prompt_path: steps/authorize-publication.prompt.md
   expected_input_artifacts:
   - artifact_key: output.report.publication
     path_pattern: report.md
