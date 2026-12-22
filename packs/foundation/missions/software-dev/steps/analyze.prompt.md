@@ -113,7 +113,7 @@ Classify the result in this order; the first case that matches wins.
 |---|---|
 | `missing_requirement_refs_wps` | WPs that map to no requirement |
 | `unknown_requirement_refs` | WP requirement refs that name no id declared in `spec.md` (per WP) |
-| `unmapped_functional_requirements` | Functional requirements no WP maps |
+| `unmapped_functional_requirements` | Requirements of a gated kind no WP maps (for software-dev, functional requirements) |
 | `bare_prose_requirement_ids` | Requirement ids cited in prose but not declared in a recognised shape |
 | `missing_wp_sections`, `extra_wp_sections` | WP prompt files with no matching `tasks.md` section, or `tasks.md` sections with no WP file |
 | `cycles` | Circular WP dependencies (no valid execution order) |
@@ -132,7 +132,7 @@ Classify the result in this order; the first case that matches wins.
 - `tasks_md_stale: true`: `tasks.md` is out of step with `wps.yaml`. **HIGH**; Recommended action: re-run `/spec-kitty.tasks-finalize`.
 - `would_modify` not empty: finalization would still rewrite the frontmatter of the listed WPs (each entry names the `wp_id` and the `changes`). Either finalization has not run, or the WP files changed after it ran; either way the WP files are not the finalized metadata implementation will use. **HIGH**; Recommended action: run `/spec-kitty.tasks-finalize`.
 - `ownership_warnings`, `requirement_extraction_warnings`, `post_integration_acceptance_warnings`: one **MEDIUM** finding per warning; they do not stop finalization.
-- `success_criteria_coverage`: success criteria no WP references are informational; fold them into the coverage summary rather than raising findings.
+- `success_criteria_coverage`: requirements of a reported kind (for software-dev, success criteria) no WP references are informational; fold them into the coverage summary rather than raising findings.
 - `validation.lanes_preview.collapse_report`: independent WPs collapsed into one lane are a **LOW** finding (lost parallelism), not a blocker.
 
 ### 2b. Review Every WP Prompt
