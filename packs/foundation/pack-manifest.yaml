@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4ef07284fe829f1d05c3163a621ec977a2aee7ef51b9901b3e819f0f2604c7d3
+manifest_hash: c981ef7e2ffc22fae0e2fc3e91c84af0311ff05d08355a0d9bf7bda0db5a912b
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -228,7 +228,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
-  content_hash: 2580ddc24352f6eea306ed6b560ab7e26ca4ccbaa6d9c99eb4a83d12b3d9c2fe
+  content_hash: ce28aad548e916ef31e565071b6fe7276b1bd5117a316cbd3776a01aded9bb82
 - kind: directive
   id: DIRECTIVE_044
   path: directives/044-canonical-sources-and-unification.directive.yaml
