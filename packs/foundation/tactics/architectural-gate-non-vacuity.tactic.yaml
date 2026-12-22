@@ -2,14 +2,14 @@ id: architectural-gate-non-vacuity
 schema_version: '1.0'
 name: Architectural Gate Non-Vacuity
 purpose: |
-  Concrete recipe for building an AST call-site gate that cannot silently pass because the codebase happens to have zero relevant calls, and cannot be defeated by allowlisting every violation. The four elements — concrete floor, self-mutation test, closed exception list, and routed-count floor — together ensure the gate remains meaningful as the codebase evolves.
+  Concrete recipe for building an AST call-site gate that cannot silently pass a violation of the guarantee it protects, and cannot be defeated by allowlisting every violation. The elements — a named guarantee, a self-mutation test, a closed exception list and an authority read proven live — together keep the gate meaningful as the codebase evolves. A gate's meaning comes from the guarantee it protects (DIRECTIVE_056), not from a count: this tactic sets no count floors.
 steps:
-- title: Establish a concrete floor
+- title: Name the guarantee the gate protects
   description: |
-    Choose a non-zero minimum count of expected compliant call sites and assert it in the gate. The gate must fail if the live count drops below this floor. This prevents the gate from trivially passing on a codebase that has lost all relevant calls (for example, because a refactor replaced them without updating the gate). The floor value must be a real integer derived from the current codebase state, not self-referential or computed from the gate module itself.
+    State, in the gate itself, the guarantee it protects and who relies on it (DIRECTIVE_056, purpose before proxy). That statement is what the gate means; the rest of this recipe makes sure the gate actually holds it. A gate that passes because the codebase happens to contain no relevant calls is not vacuous when its guarantee still holds: the absence of a violation is the guarantee kept. What makes a gate vacuous is that it could not fail on a violation, which the self-mutation step below proves it can. Do not add a minimum count of compliant call sites as a stand-in for that proof.
   examples:
-  - assert len(_ALLOWLIST) >= 2, 'Allowlist must have at least 2 sanctioned call sites'
-  - assert routed_count >= MIN_ROUTED_CALLS, f'Expected >= {MIN_ROUTED_CALLS} routed calls; found {routed_count}'
+  - '# Guarantee: no code outside the git adapter writes to a protected branch; the release process relies on it.'
+  - 'A docstring on the gate test naming the guarantee and the people or process that rely on it'
 - title: Write the self-mutation test
   description: |
     Verify that the gate can detect a violation introduced in the gate module itself. The scan scope should include every file that could receive a disallowed construct, including the gate module if it lives in a scanned path. Confirm the self-mutation check holds red-first: introduce a synthetic violation, observe that the gate fails, then revert.
@@ -21,29 +21,22 @@ steps:
   description: |
     Record the set of permitted call sites as a frozenset constant (for named allowlists) or as a numeric entry in a shared baseline file (for count-based ratchets). The gate fails if any call appears outside the named set, or if the live count exceeds the numeric baseline. How a numeric baseline is raised or lowered is owned by the `frozen-baseline-shrink-only-ratchet` tactic (titled Frozen-Baseline Growth Cap, referenced below) — follow it rather than restating it here.
     Keep the sanctioned owner (the canonical surface itself) separate from grandfathered exceptions; the two are governed differently. Sanctioned sites are the design: the set changes when the design does, by a reviewed edit with a reason. Grandfathered exceptions are existing violations the gate tolerates so that it could land. That list is a deliberate monotonic restriction, and non-vacuity is what it protects: it loses entries as the debt is cleared and gains none, because a gate that can be satisfied by listing each new violation checks nothing. A new violation is fixed, not listed.
-    Exceptions carry a per-run cost for as long as they live: prefer draining them so the gate closes with no exceptions left, as an empty-allowlist invariant.
+    Exceptions carry a per-run cost for as long as they live: prefer draining them so the gate closes with no exceptions left, as an empty-allowlist invariant. A stale entry, one that no longer matches anything, never fails the gate: remove it in review.
     Typical shape: a module-level _ALLOWLIST frozenset; the comparison at "if rel in _ALLOWLIST: continue" skips sanctioned files and flags all others. A numeric companion lives in the shared baseline file.
   examples:
   - '_ALLOWLIST: frozenset[str] = frozenset({''src/myproject/git/protection_policy.py'', ''src/myproject/git/commit_helpers.py''})'
   - 'if rel in _ALLOWLIST: continue  # sanctioned call site — skip'
-- title: Enforce a routed-count floor
-  description: |
-    A route-or-allowlist gate is vacuously satisfiable if all existing calls are allowlisted and the count through the sanctioned surface drops to zero. Assert separately that the count of calls through the canonical (routed) surface is above a minimum. This ensures the gate cannot be defeated by moving all call sites into the allowlist while removing all usage of the approved path.
-    The current live exemplar does not assert a minimum routed-call count; this element is aspirational relative to the current exemplar.
-  examples:
-  - assert canonical_call_count >= 1, 'At least one call must go through the canonical resolver'
-  - assert len([f for f in allowlisted if has_calls(f)]) >= MIN_ROUTED_FILES
 - title: Prove the gate reads its authority at runtime (authority-parse vacuity)
   description: |
-    A census/authority gate (one that reads a list of protected branches, an allowlist file, a policy config, or any other externalized "authority" source) can pass vacuously even when it satisfies the self-mutation and concrete-floor elements above, if the read of that authority is itself defeatable. This is a distinct vacuity axis from the self-mutation step: self-mutation proves the gate detects a violation introduced in the scanned code; authority-parse vacuity proves the gate actually consumes the authority source it claims to enforce, rather than a cached, hardcoded, or stale copy of it.
+    A census/authority gate (one that reads a list of protected branches, an allowlist file, a policy config, or any other externalized "authority" source) can pass vacuously even when it satisfies the self-mutation element above, if the read of that authority is itself defeatable. This is a distinct vacuity axis from the self-mutation step: self-mutation proves the gate detects a violation introduced in the scanned code; authority-parse vacuity proves the gate actually consumes the authority source it claims to enforce, rather than a cached, hardcoded, or stale copy of it.
     Prove this by mutating the authority source in a scratch copy (a temp file, a monkeypatched config loader, or an env-var override) and asserting the gate's verdict flips — it must go red when the authority says something different than what the gate's cached assumption says. An alias or re-export of the authority module (e.g. `from real_module import protected_branches as _protected_branches` re-exported and then imported by the gate) defeats a census gate that only checks "is this name imported from module X" — the alias satisfies the name check while never being invoked, or while wrapping a different implementation.
   examples:
   - Write the gate's authority (e.g. a protected-branches list) to a scratch copy, mutate one entry, point the gate at the scratch copy, and assert the gate's pass/fail verdict changes.
   - Add a re-export alias (`from policy import rule as _rule`) in a sibling module and confirm a census gate that greps for `import rule` still catches the real call sites — not just the alias's presence.
 failure_modes:
-- 'Vacuous gate: all relevant calls are removed; gate trivially passes with zero violations and zero compliant calls.'
+- 'Unnamed guarantee: the gate does not say what it protects or for whom, so no one can tell whether a pass means anything.'
+- 'Proxy floor: a minimum count of compliant calls stands in for the guarantee; the gate fails when the code changes shape while the guarantee still holds, and passes for reasons unrelated to it.'
 - 'Self-blind gate: the gate module lives outside the scan scope; a violation introduced in the gate file is not detected.'
 - 'Exception list reopened: a new violation is added to the grandfathered exceptions instead of being fixed, so the gate passes by listing what it should refuse.'
 - 'Sanctioned site added without rationale: a new permitted call site is silently added, with no recorded reason for the design change.'
-- 'Routed-count absent: all existing calls are allowlisted; the canonical path has zero callers; gate still passes.'
 - 'Authority-parse vacuity: the gate''s authority source is mutated but the gate''s verdict does not change, because the gate reads a cached, hardcoded, or aliased copy instead of the live authority — a re-export or alias satisfies a name-based census check without ever being invoked. Distinct from the self-mutation failure mode above: self-mutation is about the gate detecting a violation in scanned code, authority-parse vacuity is about the gate actually consuming the authority it claims to enforce.'

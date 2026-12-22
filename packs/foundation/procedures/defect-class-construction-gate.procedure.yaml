@@ -13,7 +13,7 @@ steps:
     Name the constraint that, enforced by the build, would turn the omission into a CI failure instead of a review concern.
 - title: Author a non-vacuous gate
   description: |
-    Write the gate (AST walk, type constraint or frozen-baseline ratchet) with a concrete floor and a self-mutation check so it cannot silently become a no-op.
+    Write the gate (AST walk, type constraint or frozen-baseline ratchet) naming the guarantee it protects and who relies on it (DIRECTIVE_056), with a self-mutation check that shows it fails on a violation, so it cannot silently become a no-op. Do not add a count floor as a stand-in for that check.
 - title: Keep the grandfathered list closed
   description: |
     List the existing violations the gate cannot yet remove, with one rationale per entry. The list closes when the gate lands: it loses entries as the debt is cleared and gains none, because a gate that can be satisfied by listing each new violation closes nothing. A new violation is fixed, not listed.

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 619c007d48d951b9b69fbf9b832592f9657560bbd54039ca4a662996d2fcecee
+manifest_hash: 4ef07284fe829f1d05c3163a621ec977a2aee7ef51b9901b3e819f0f2604c7d3
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -228,7 +228,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
-  content_hash: 128c1dd9a30c66eac4f37b81e27dbbd1c8c0721cd72cc6ae7c77b7db400c418f
+  content_hash: 2580ddc24352f6eea306ed6b560ab7e26ca4ccbaa6d9c99eb4a83d12b3d9c2fe
 - kind: directive
   id: DIRECTIVE_044
   path: directives/044-canonical-sources-and-unification.directive.yaml
@@ -444,7 +444,7 @@ constituents:
 - kind: procedure
   id: defect-class-construction-gate
   path: procedures/defect-class-construction-gate.procedure.yaml
-  content_hash: 43ad30296355c6ef6062daea2ec6afd2c73735f0fa62b1ac2be2532b17ef4dd6
+  content_hash: 31fb549adae8680e101a3e05f4d064e97a0799a84b15d2e075634e88ed620255
 - kind: procedure
   id: disciplined-refactoring-cycle
   path: procedures/disciplined-refactoring-cycle.procedure.yaml
@@ -632,7 +632,7 @@ constituents:
 - kind: tactic
   id: architectural-gate-non-vacuity
   path: tactics/architectural-gate-non-vacuity.tactic.yaml
-  content_hash: 4ef2aefea7904933f7662dcf59328438eac0f40087529fea7d077602221cc8ec
+  content_hash: 820a333a4519a8081b4fc379b4abe4b4e09e4e3e5cc80665b11a05eb42056077
 - kind: tactic
   id: deepening-opportunity-assessment
   path: tactics/architecture/deepening-opportunity-assessment.tactic.yaml
