@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-12-21'
+updated: '2026-12-22'
 kind: Planning
 related:
 - plans
@@ -138,7 +138,8 @@ versioned, checksummed releases.
 - Every `suggests` edge carries its condition, the graph has no orphan or file-less nodes, and one
   enforcement vocabulary is defined once.
 - A tagged semver release publishes every pack as an archive with its checksum, and the release
-  cadence and versioning policy are written down.
+  cadence and versioning policy are written down. Both hold: see
+  [Contributing: Releases](../guides/contributing.md#releases).
 
 **Waits on:** the charter graph view, for the graph census.
 

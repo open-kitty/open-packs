@@ -2,19 +2,29 @@
 title: 'ADR: Build-time checksum tagging as an interim integrity mechanism'
 description: Decision for open-packs to generate its own sha256 content hash per pack at build time — published for user verification — until core's verified-distribution scheme lands.
 doc_status: active
-updated: '2026-07-18'
+updated: '2026-12-22'
 kind: ADR
 related:
 - architecture/docsite-design
+- architecture/adr/2026-10-20-1-semver-releases-with-per-pack-archives
+- architecture/adr/2026-11-11-2-record-a-tree-digest-for-every-pack
 - research/blockers-and-core-dependencies
 ---
 # Build-time checksum tagging as an interim integrity mechanism
 
 **Filename:** `2026-07-18-3-build-time-checksum-tagging.md`
 
-**Status:** Proposed
+**Status:** Superseded
 
-**Date:** 2026-07-18
+> **Superseded (2026-12-22)** by
+> [ADR 2026-10-20-1 — Semver releases with a reproducible archive per pack](2026-10-20-1-semver-releases-with-per-pack-archives.md#which-digest-proves-what)
+> and [ADR 2026-11-11-2 — Record a tree digest for every pack](2026-11-11-2-record-a-tree-digest-for-every-pack.md).
+> This record was never accepted. Pack integrity now rests on the release digests: the published
+> `archive_sha256` proves transport, and each pack's recorded `tree_digest` proves content identity.
+> The content checksum on the generated pack pages stays a display, not an integrity mechanism.
+> Kept for history — do not implement from this record.
+
+**Date:** 2026-07-18 (superseded 2026-12-22)
 
 **Deciders:** architect squad (proposed) — pending HiC ratification
 

@@ -2,7 +2,7 @@
 title: 'ADR: Semver releases with a reproducible archive per pack'
 description: Decision to release spec-kitty-open-packs with repository-wide vX.Y.Z tags that publish a deterministic tar.gz and sha256 for every pack, and never to move or delete a release tag.
 doc_status: active
-updated: '2026-10-20'
+updated: '2026-12-22'
 kind: ADR
 related:
 - architecture/adr/2026-07-18-3-build-time-checksum-tagging
@@ -13,7 +13,7 @@ related:
 
 **Filename:** `2026-10-20-1-semver-releases-with-per-pack-archives.md`
 
-**Status:** Accepted
+**Status:** Accepted. Amended 2026-12-22: versioning, release candidates and cadence (see the amendment at the end).
 
 **Date:** 2026-10-20
 
@@ -138,3 +138,39 @@ verifying a fetched asset against its pin confirms the format in use.
 **Cons:**
 
 * Keeps every problem in the context: unreadable bumps, no notes, fragile sparse checkout.
+
+## Amendment 2026-12-22: versioning, release candidates and cadence
+
+The decision above set the release unit and the tag policy, but not what a version number promises,
+how pack versions relate to it, or when a release is cut
+([#458](https://github.com/open-kitty/open-packs/issues/458)). This section adds those rules and
+replaces "Prerelease tags are not released" with the release candidate rule below. The original text
+above is kept as written. The working rules are in
+[Contributing: Releases](../../guides/contributing.md#releases).
+
+**Decision** (Operator, 2026-12-22).
+
+* **Release versions.** A change is breaking when a consumer of the previous release must act to take
+  it. While the version is `0.x`, a breaking change or an addition bumps the minor, and a fix alone
+  bumps the patch. From `1.0.0`, the usual semver rule applies. The next release, which adopts
+  Charter S2 ([#459](https://github.com/open-kitty/open-packs/issues/459): descriptor schema 2.0, the `built-in` aggregator renamed), is `0.4.0`.
+* **Pack versions.** Each pack's `pack_version` versions that pack on its own, under DIRECTIVE_018.
+  `built-in` and its members move in lockstep, and `built-in` pins each member exactly. Neither the
+  release version nor a pack version sets the other, but a major pack bump makes the release breaking.
+* **Release candidates.** A pre-release tag is not published as a release. If a consumer needs one to
+  qualify a release, it is published as a GitHub pre-release; `release.yml` ignores such tags today,
+  and is changed when that need first arises.
+* **Cadence.** A release is cut when the packs align with a new Charter release they pin, and
+  otherwise as needed.
+
+**Why.** The rules write down existing practice: `0.2.1` was a fix-only patch, `0.3.0` a minor for the
+Charter rc.7 alignment, and pack versions have followed DIRECTIVE_018 in lockstep since `built-in`
+became a distribution pack. Keeping `0.x` breaking changes in the minor saves the major for a stable release contract.
+
+**Consequences.** Release candidates stay unpublished until a consumer asks for one. No check enforces
+these rules; the maintainer who cuts a release applies them.
+
+**Integrity.** [ADR 2026-07-18-3](2026-07-18-3-build-time-checksum-tagging.md) is superseded by this
+ADR's "Which digest proves what" and by
+[ADR 2026-11-11-2](2026-11-11-2-record-a-tree-digest-for-every-pack.md). The content checksum on the
+generated pack pages stays a display, not an integrity mechanism.

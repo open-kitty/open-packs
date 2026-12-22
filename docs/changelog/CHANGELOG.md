@@ -38,6 +38,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The release versioning and cadence policy is written down** (#458; Operator, 2026-12-22). [Contributing:
+  Releases](../guides/contributing.md#releases) now says what bumps a release's major, minor and patch: in `0.x`, a
+  breaking change or an addition bumps the minor and a fix alone the patch, so the release adopting Charter S2 (#459)
+  is `0.4.0`. It also says how each pack's `pack_version` relates (versioned on its own under DIRECTIVE_018,
+  `built-in` and its members in lockstep), that a release candidate is published only as a GitHub pre-release when a
+  consumer needs one to qualify (`release.yml` is unchanged and still ignores such tags), and that a release is cut on
+  each new Charter release the packs pin, and otherwise as needed. ADR 2026-10-20-1 carries the decision as an
+  amendment. ADR 2026-07-18-3 (build-time checksum tagging), never accepted, is marked Superseded by ADR 2026-10-20-1's
+  "Which digest proves what" and ADR 2026-11-11-2.
+  **What to do:** nothing.
 - **software-dev's tasks, tasks-finalize and analyze steps describe requirement coverage by the kinds the Mission Type
   declares** (#473, outcome wording). A gated kind must be mapped to a work package, a reported kind is counted but
   never fails, and an untracked kind is citable only; for software-dev that is FR gated, SC reported, NFR and C
