@@ -35,7 +35,6 @@ RETIRED_CHARTER_PATH = re.compile(r"\.kittify/charter/")
 # ruling recorded on open-packs #164. It takes no new entry; an entry leaves when its step is swept.
 CHARTER_PATH_NOT_YET_SWEPT = {
     SOFTWARE_DEV_STEPS / "charter.prompt.md",  # the charter step authors the Charter itself
-    SOFTWARE_DEV_STEPS / "analyze.prompt.md",
 }
 
 

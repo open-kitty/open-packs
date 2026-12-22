@@ -21,7 +21,7 @@ Identify inconsistencies, duplications, ambiguities, and underspecified items ac
 
 **READ-ONLY VALIDATION**: The only `finalize-tasks` invocation this command may make is `--validate-only` (step 2a). Never run `finalize-tasks` without `--validate-only`, and never pass `--refresh-planning-commit` or `--allow-orphaned`: those are the finalization write and commit paths. A `--validate-only` run writes nothing to disk; it only previews the frontmatter bootstrap, the lane computation and the topology decision in memory. Treat everything it reports as a preview of what finalization would do, never as something that happened; a `topology_decision` in the output carries `"preview": true` for the same reason.
 
-**Charter Authority**: The project charter (`.kittify/charter/charter.md`) is **non-negotiable** within this analysis scope. Charter conflicts are automatically CRITICAL and require adjustment of the spec, plan, or tasks - not dilution, reinterpretation, or silent ignoring of the principle. If a principle itself needs to change, that must occur in a separate, explicit charter update outside `/analyze`.
+**Governance Authority**: The governance that applies to this analysis is the standard the artifacts are checked against. A conflict with it requires adjustment of the spec, plan, or tasks - not dilution, reinterpretation, or silent ignoring of the principle. How severe a given conflict is belongs to that governance: use the severity it assigns, and where it assigns none, rate the conflict with the heuristic in step 5 like any other finding. If a principle itself needs to change, that is a separate, explicit governance change outside `/analyze`.
 
 **Issue-Matrix Approval Heads-Up (non-gating)**: if any artifact cites a GitHub
 issue number (`#NNNN`), a bare/unmarked reference will later require an issue-matrix row
@@ -81,9 +81,9 @@ Load only the minimal necessary context from each artifact:
 
 **From every planning artifact:** headings first (for a directory, its file list and then each file's headings); read a body section only when a pass H or J check needs it. Record which inventory entries were read.
 
-**From charter:**
+**From governance:**
 
-- Load `.kittify/charter/charter.md` for principle validation
+- Obtain the governance that applies to this analysis, from each source available to you: guidance rendered into this step by the executor that issued it, direct consultation of your Charter, and native guidance your harness loads itself (for example skills and packs). Do not assume a particular section exists. If no governance is available, say so under Residual Risk and skip pass D
 
 ### 2a. Validate Task Finalization (read-only)
 
@@ -232,7 +232,7 @@ End with exactly one recommendation: revise spec, revise plan, revise tasks, or 
 
 Use this heuristic to prioritize findings:
 
-- **CRITICAL**: Violates charter MUST, missing core spec artifact, requirement with zero coverage that blocks baseline functionality, or a `finalize-tasks --validate-only` refusal (step 2a)
+- **CRITICAL**: Violates a MUST of the applicable governance (unless that governance assigns the conflict another severity), missing core spec artifact, requirement with zero coverage that blocks baseline functionality, or a `finalize-tasks --validate-only` refusal (step 2a)
 - **HIGH**: Duplicate or conflicting requirement, ambiguous security/performance attribute, or stale finalization reported by a passing validation (`tasks_md_stale`, non-empty `would_modify`)
 - **HIGH** also: a finalize validation that could not run (fail closed), a WP-prompt blocker (step 2b), an untestable or ambiguous requirement that changes what gets built, a scenario gap on a security or data-loss path, a planning-artifact contradiction or ungrounded behaviour that changes what gets built (pass H)
 - **MEDIUM**: Terminology drift, missing non-functional task coverage, underspecified edge case, a finalize-validation warning, a WP-prompt quality improvement, other requirement-quality or scenario findings, a planning-artifact decision, element or scenario no task reflects
@@ -415,7 +415,7 @@ Ask the user: "Should all of these findings be addressed before moving on to imp
 - **NEVER run a writing `finalize-tasks`**: `--validate-only` is the only permitted form
 - **NEVER hallucinate missing sections** (if absent, report them accurately)
 - **Label judgement-based findings `Inferred:`**; never claim formal proof
-- **Prioritize charter violations** (these are always CRITICAL)
+- **Rank governance conflicts by the severity the governance assigns** (where it assigns none, use the step 5 heuristic)
 - **Use examples over exhaustive rules** (cite specific instances, not generic patterns)
 - **Report zero issues gracefully** (emit success report with coverage statistics)
 

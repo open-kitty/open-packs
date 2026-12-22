@@ -2,7 +2,7 @@
 title: Use a Charter Pack
 description: Configure a Spec Kitty 4.x consumer project to fetch an open Charter Pack, activate it, and confirm it participates in context resolution.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-22'
 kind: How-To
 related:
 - guides/compose-packs
@@ -11,9 +11,9 @@ related:
 # Use a Charter Pack
 
 This guide shows how a Spec Kitty **consumer project** pulls in an open Charter Pack instead
-of inheriting the entire built-in corpus. It assumes Spec Kitty 4.x with the Charter Pack
-cutover (`spec-kitty charter pack validate --help` works) and an initialized project
-(`spec-kitty init`).
+of inheriting the entire built-in corpus. It assumes a consumer that can register Charter Packs
+(for example, Spec Kitty 4.x) and an initialized project (`spec-kitty init`). Whether a pack is
+valid is Charter's call, not the consumer's: see [Validate a pack](validate-a-pack.md).
 
 > **Spec Kitty 3.x?** The `spec-kitty doctrine …` commands and the `doctrine.org` config key
 > were removed in 4.x without aliases. Run `spec-kitty upgrade` once and follow the

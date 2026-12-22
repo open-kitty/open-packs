@@ -2,7 +2,7 @@
 title: Author a Charter Pack
 description: Lay out a Spec Kitty 4.x Charter Pack, write schema-valid artifacts, namespace IDs, add a DRG fragment, and optionally ship presets, a governing preset and a policy.yaml.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-22'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -14,8 +14,8 @@ related:
 This guide walks a pack author from an empty directory to a validated pack. It adapts the
 canonical upstream reference,
 [How to create an org Charter Pack (core)](https://github.com/open-kitty/spec-kitty/blob/main/docs/guides/how-to/governance/create-an-org-doctrine-pack.md),
-for the open-packs marketplace. Where that guide and the artifact schemas disagree, the schemas
-(`src/charter/offering/schemas/`) and `spec-kitty charter pack validate` win. You do **not** need a Spec Kitty project to author a pack.
+for the open-packs marketplace. Where that guide and the artifact schemas disagree, Charter decides: its pack
+schemas, pack-doctor and the Charter service, as [Validate a pack](validate-a-pack.md) describes. You do **not** need a Spec Kitty project to author a pack.
 
 ## 1. Lay out the directory
 
@@ -192,9 +192,9 @@ Keep such overrides intentional.
 
 ## 4. Add the DRG fragment
 
-Ship a `drg/fragment.yaml` even when the pack adds no relations: `charter pack validate` accepts a
-pack without one, but a consumer's `doctor charter-packs` fails with "org pack missing:
-…/drg/fragment.yaml not found". An empty fragment is `nodes: []` and `edges: []`. Add the pack's
+Ship a `drg/fragment.yaml` even when the pack adds no relations: the pack schemas accept a
+pack without one, but a consumer may refuse it (Spec Kitty's `doctor charter-packs`, for example, fails with "org pack missing:
+…/drg/fragment.yaml not found"). An empty fragment is `nodes: []` and `edges: []`. Add the pack's
 typed graph relations there:
 
 ```yaml

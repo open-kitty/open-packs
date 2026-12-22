@@ -2,7 +2,7 @@
 title: Charter artefacts
 description: "The structure of every charter artefact kind a Charter Pack can carry: directory, file naming and key fields."
 doc_status: draft
-updated: '2026-12-17'
+updated: '2026-12-22'
 kind: Reference
 related:
 - contracts
@@ -13,8 +13,8 @@ related:
 
 A Charter Pack is a set of **charter artefacts**, one YAML file each, grouped in one directory
 per kind. The kind vocabulary is owned by the charter (`ArtifactKind`); every pack, whatever its
-tier, uses the same layout. Field lists below are taken from real files under `packs/`; scaffold a new one with `spec-kitty charter new` and validate with
-`spec-kitty charter pack validate`.
+tier, uses the same layout. Field lists below are taken from real files under `packs/`; start a new one from a real file and validate it as
+[Validate a pack](../guides/validate-a-pack.md) describes.
 
 ## Kinds at a glance
 
