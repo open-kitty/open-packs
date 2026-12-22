@@ -8,7 +8,7 @@ scope: |
   Applies when a defect class has been identified as recurring or systemic: a convention every caller must remember, a boundary that is regularly crossed, or a pattern whose omission has caused defects more than once. Does not apply to one-off mistakes that have a clear root cause unrelated to a missing structural constraint.
 integrity_rules:
 - Adding a process rule or documentation reminder in response to a recurrent defect class, without a corresponding structural gate, is non-compliant with this directive.
-- A gate that does not name the guarantee it protects and who relies on it is non-compliant (DIRECTIVE_056, purpose before proxy, governs). A count floor or call-site minimum is not a guarantee: it is no substitute for one, and a gate is not required to carry one.
+- A gate that does not name the guarantee it protects and who relies on it is non-compliant (DIRECTIVE_056, purpose before proxy, governs). A count floor or call-site minimum is not a guarantee — it is no substitute for one, and a gate is not required to carry one.
 - A gate that has never been seen to fail on a violation of its guarantee (vacuous gate) is non-compliant — show it red-first.
 - Adding a new violation to a gate's grandfathered list is non-compliant — that list closes when the gate lands and only loses entries; a gate that admits new violations no longer closes the class.
 - Adding a sanctioned site to a gate's allowlist, or raising a count budget, without a justification comment is non-compliant. With one, it is an ordinary change.
