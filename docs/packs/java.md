@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/java`
 - **Pack level:** `org`
-- **Declared version:** `3.0.0`
-- **Content checksum (sha256):** `16c978627ddf6376d9bbb4dbee65e20ab6887bf55828f02816fe47ee1ca0f2d7`
+- **Declared version:** `3.1.0`
+- **Content checksum (sha256):** `111a764bc464afbd51009e9e1b2dd3c16da34be20ab517c56a841a4e1e321014`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The Java stack: the Java Jenny profile, Java conventions, Maven review checks and Java supply-chain guidance. The supply-chain guidance also applies to Kotlin on Maven or Gradle.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.13,<4`, [`testing`](testing.md) `>=3.6,<4`
+**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`testing`](testing.md) `>=4.0,<5`
 
 ## Artifact inventory
 

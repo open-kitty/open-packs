@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/spdd`
 - **Pack level:** `org`
-- **Declared version:** `3.2.0`
-- **Content checksum (sha256):** `9939f7b85d14bc3a4315a7162ebba97be1733d00d1037cb27a7a35a099ab3493`
+- **Declared version:** `3.3.0`
+- **Content checksum (sha256):** `d16fd3fab2564c25105b324be16c329d69e1f05d1ae6668e101c0237969eed8a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -35,7 +35,7 @@ fill/review tactics and writing styleguide, and prompt enhancements for the
 `software-dev` specify, plan, tasks, implement and review steps. Activating its `spdd`
 preset selects the doctrine and all five step enhancements together.
 
-**Depends on:** [`architecture`](architecture.md) `>=2.0,<4`, [`foundation`](foundation.md) `>=2.0,<4`
+**Depends on:** [`architecture`](architecture.md) `>=4.0,<5`, [`foundation`](foundation.md) `>=4.0,<5`
 
 ## Artifact inventory
 

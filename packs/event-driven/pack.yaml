@@ -1,9 +1,9 @@
 schema_version: '2.0'
 pack_id: 01M6MF4FV4FEBPHD67V9PECGTD
-pack_version: 4.1.0
+pack_version: 4.2.0
 name: event-driven
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75PCTDT75M19ZMXHRES4CSJ
-  range: '>=2.0,<4'
+  range: '>=4.0,<5'

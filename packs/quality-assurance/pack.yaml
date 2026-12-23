@@ -1,13 +1,13 @@
 schema_version: '2.0'
 pack_id: 01M6MF4FV4AMQF4RC8CY6JNESX
-pack_version: 5.3.1
+pack_version: 5.4.0
 name: quality-assurance
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: '>=3.2,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
-  range: '>=2.0,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP
-  range: '>=2.0,<4'
+  range: '>=4.0,<5'

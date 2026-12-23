@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/python`
 - **Pack level:** `org`
-- **Declared version:** `3.0.0`
-- **Content checksum (sha256):** `2a9c1fe1a45f2458964ae81be33e0083d414fbc293363b40a4b3e70b3f2cb9ac`
+- **Declared version:** `3.1.0`
+- **Content checksum (sha256):** `242e197fbe52cd655a84b4142c065b1d42586e60227704a1bdca20a1a9586f17`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The Python stack: the Python Pedro profile, Python conventions, review checks, supply-chain and mutation tooling.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.13,<4`, [`testing`](testing.md) `>=3.8,<4`
+**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`testing`](testing.md) `>=4.0,<5`
 
 ## Artifact inventory
 

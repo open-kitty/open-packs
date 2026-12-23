@@ -1,17 +1,17 @@
 schema_version: '2.0'
 pack_id: 01M4P01D5TWB5FKZGNNQG3943R
-pack_version: 5.0.1
+pack_version: 5.1.0
 name: spec-kitty-internal
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: '>=3.13,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
-  range: '>=3.8,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75PCTD0V3AFZA9EAXDJ894D
-  range: '>=2.0,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP
-  range: '>=3.8,<4'
+  range: '>=4.0,<5'
 - pack_id: 01M75HSYS69RYRFPB4WCC5AC9D
-  range: '>=3.8,<4'
+  range: '>=4.0,<5'
