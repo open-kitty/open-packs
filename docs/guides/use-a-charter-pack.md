@@ -2,7 +2,7 @@
 title: Use a Charter Pack
 description: Configure a Spec Kitty 4.x consumer project to fetch an open Charter Pack, activate it, and confirm it participates in context resolution.
 doc_status: wip
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/compose-packs
@@ -11,7 +11,7 @@ related:
 # Use a Charter Pack
 
 This guide shows how a Spec Kitty **consumer project** pulls in an open Charter Pack instead
-of inheriting the entire built-in corpus. It assumes a consumer that can register Charter Packs
+of inheriting every artefact of every pack at once. It assumes a consumer that can register Charter Packs
 (for example, Spec Kitty 4.x) and an initialized project (`spec-kitty init`). Whether a pack is
 valid is Charter's call, not the consumer's: see [Validate a pack](validate-a-pack.md).
 
@@ -30,12 +30,12 @@ repository live in subdirectories of one git repository, so name the pack's dire
 charter_packs:
   org:
     packs:
-      - name: qa
-        local_path: "${SPEC_KITTY_PACK_HOME}/qa"
+      - name: quality-assurance
+        local_path: "${SPEC_KITTY_PACK_HOME}/quality-assurance"
         source_type: git
         url: "https://github.com/open-kitty/open-packs.git"
         ref: "<vX.Y.Z release tag or commit SHA>"   # never a branch
-        subdir: packs/qa
+        subdir: packs/quality-assurance
 ```
 
 `SPEC_KITTY_PACK_HOME` is any directory you choose for fetched packs (for example
@@ -56,7 +56,7 @@ Only this named-list form is read. A single-pack `charter_packs.org.local_path` 
 
 ```bash
 spec-kitty charter fetch                              # fetch all configured packs
-spec-kitty charter fetch --pack qa                    # one pack
+spec-kitty charter fetch --pack quality-assurance                    # one pack
 spec-kitty charter fetch --dry-run                    # preview without contacting any remote
 ```
 

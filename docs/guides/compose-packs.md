@@ -1,8 +1,8 @@
 ---
 title: Compose packs
-description: How Spec Kitty 4.x composes Charter Packs vertically (built-in, org, project) and horizontally (independent packs and compound depends_on packs), and how conflicts resolve.
+description: How the charter composes Charter Packs by dependency, how a pack replaces an artefact or a preset it builds on with an explicit overrides entry, and how conflicts resolve.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/use-a-charter-pack
@@ -13,80 +13,112 @@ related:
 Spec Kitty composes charter artefacts along two axes. Understanding both is the key to keeping a
 project's context lean while still pulling in exactly the governance you want.
 
-> **🚧 WIP.** The packs here follow the charter service's strict composition rules, and the as-is
-> CLI rejects `depends_on` ([ADR 2026-11-04-1](../architecture/adr/2026-11-04-1-strict-pack-composition-and-the-end-of-cli-compatibility.md)).
-> The tag `pre-charter-cutover` marks the last commit that was semi-compatible with it. The command
-> wording on this page still describes the core-era CLI.
+> **🚧 WIP.** The packs here follow the charter service's composition rules (charter ADR-0095, Charter S2), and the
+> as-is CLI rejects `depends_on` ([ADR 2026-11-04-1](../architecture/adr/2026-11-04-1-strict-pack-composition-and-the-end-of-cli-compatibility.md)).
+> The tag `pre-charter-cutover` marks the last commit that was semi-compatible with it.
 
-## Vertical composition (today)
+## Packs compose by dependency
 
-Charter artefacts resolve in layers, later layers overriding earlier ones by artifact `id`:
+Every pack is an ordinary pack. The charter composes the **closure** of what a project activates: the packs it names
+and every pack they build on, over `depends_on` and `parent_pack`. No pack outranks another for where it comes from,
+who registered it or its `pack_level`, which is an optional display label that decides nothing. When two packs of a
+closure hold the same id, one rule decides which copy is in force: the copy of the pack that **builds on every other
+holder** wins, and only where it says so.
 
-```
-built-in   →   org (packs)   →   project (local overlay)
-```
+### Replacing something you build on
 
-- **built-in** — the level of the default distribution: the `built-in` distribution pack and its members `foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`. A built-in-level pack may depend only on built-in-level packs, and none is registered at org level.
-- **org** — the packs you configure under `charter_packs.org.packs` (including open packs
-  from this repository).
-- **project** — local, in-repo overrides under `.kittify/charter-packs/` for one project only.
-
-An org pack artifact whose `id` collides with a built-in id field-merges into it and the
-validator raises a `same_id_collision` advisory. Declare the intent as a DRG edge in the pack's
-`drg/fragment.yaml` (`relation: enhances` to keep the merge, `overrides` for a full replacement);
-`doctor charter-packs` fails on an override that the pack does not sanction in its
-`replaceable-builtins.yaml`. Keep such overrides intentional and
-rare — namespaced IDs avoid them.
-
-## Horizontal composition (the pack direction)
-
-Two mechanisms let independent packs combine *within* the org layer:
-
-### 1. Multiple independent packs
-
-List several packs under `charter_packs.org.packs`. Each contributes its artifacts additively;
-there is no dependency between them. This is how you assemble, say, a DDD pack + a Java pack +
-a testing pack for a single project.
-
-Two packs must not declare the same artifact id: the later-listed pack silently shadows the
-earlier one, and `doctor charter-packs` only reports it (this repository's CI fails on it).
-
-> **Known gap ([spec-kitty#5779](https://github.com/open-kitty/spec-kitty/issues/5779)).** Up to
-> 4.0.0rc7, `charter context --include` and `charter activate KIND ID` see only the
-> first-listed org pack; the action context and `doctor charter-packs` see all of them. Fixed by
-> spec-kitty#6005.
-
-### 2. Compound packs (`depends_on`)
-
-A pack may declare that it **depends on** other packs, which it then may reference by name. This
-is `packs/qa/pack.yaml`:
+A pack that holds its own copy of an id (or of a preset) that a pack it builds on holds too must say so, with an
+`overrides` entry in its `pack.yaml`. The entry names the replaced pack by `pack_id` and the version of that pack it
+was written against:
 
 ```yaml
-pack_id: 01M6MF4FV4AMQF4RC8CY6JNESX
+# pack.yaml of a pack that builds on foundation and general-purpose
+schema_version: '2.0'
+pack_id: 01MYORGPACK0000000000000AA
 pack_version: 1.0.0
-parent_pack: null
+name: acme
+depends_on:
+- pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
+  range: '>=4.0,<5'
+- pack_id: 01ARWG13C000000000000000FG   # general-purpose
+  range: '>=6.0,<7'
+overrides:
+- artifact: tactic:acceptance-test-first          # acme's own tactics/…/acceptance-test-first.tactic.yaml
+  replaces: 01M75HSYR9S9KPA372PHGT0EX3
+  version: 4.0.0
+- preset: default                                 # acme's own presets/default.yaml
+  replaces: 01ARWG13C000000000000000FG
+  version: 6.0.0
+```
+
+- Only an `open` copy can be replaced. A copy its pack's `policy.yaml` holds `extendable` (the default) or `locked`
+  cannot: the replacement is refused `override_not_permitted`. `foundation` locks `agent_profile:generic-agent`.
+- Without the entry, the same pack is refused **`pack_sibling_conflict`**: at composition, at registration and by
+  pack-doctor. The detail names the fix:
+
+  ```text
+  pack `acme` (01MYORGPACK0000000000000AA) redefines the preset `default` of pack `general-purpose`
+  (01ARWG13C000000000000000FG), a pack it builds on, without a preset replacement entry; declare an overrides entry
+  {preset: default, replaces: 01ARWG13C000000000000000FG, version: 6.0.0}
+  ```
+
+  This repository keeps a witness of each: the invalid fixtures `bare-redefinition` and `preset-redefinition`
+  ([Validate a pack](validate-a-pack.md#the-charter-service-job)).
+- Namespaced ids avoid the question. Keep replacements intentional and rare.
+
+### Several independent packs
+
+A project can take several packs that do not depend on one another, say a DDD pack, a Java pack and a testing pack.
+Each contributes its artefacts additively. When two of them hold the same id, neither builds on the other: that is a
+**contest**, refused `pack_sibling_conflict` until a pack that builds on both, and holds no copy, settles it:
+
+```yaml
+overrides:
+- artifact: styleguide:naming
+  member: 01M75PCTK534T6D38GECDYXYG0   # the contestant whose copy is in force (java)
+  version: 3.1.0
+```
+
+Two presets with one id from packs that do not build on one another are refused; no entry settles them. The
+must-have items of every governing preset copy in the closure bind together, as their union.
+
+### Compound packs (`depends_on`)
+
+A pack **depends on** the packs it builds on, and may then reference their artefacts. This is the head of
+`packs/quality-assurance/pack.yaml`:
+
+```yaml
+schema_version: '2.0'
+pack_id: 01M6MF4FV4AMQF4RC8CY6JNESX
 name: quality-assurance
 pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
-  - pack_id: 01ARWG13C000000000000000FG
-    range: ">=1.0,<2"
+- pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
+  range: '>=4.0,<5'
+- pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT   # planning-analysis
+  range: '>=4.0,<5'
+- pack_id: 01M75PCTC6HS38NX8HJGT26VTP   # testing
+  range: '>=4.0,<5'
 ```
 
-`depends_on` names a pack by its `pack_id`, not its name, and takes a version range. `pack_level` is
-required beside it. The dependency must be configured too: the service does not fetch it, and refuses
-a `depends_on` that no configured pack answers.
+`depends_on` names a pack by its `pack_id`, not its name, and takes a version range. The dependency must be held by
+the service too: the service does not fetch it, and refuses a `depends_on` that no held pack answers
+(`pack_dependency_unknown`).
 
-Here, every org pack depends on the packs it references, and on nothing else: `foundation`, `writing`, one of the core bundles `testing`, `refactoring`, `architecture` or `planning-analysis` (all built-in level), or one of the opt-in org bundles that remain: `pack-authoring`, `python`, `javascript`, `drupal` and `java` (#73). `built-in` itself is a distribution pack that holds no artifacts, so no pack depends on it to reach one.
+Here, every pack depends on the packs it references, and on nothing else: `foundation`, `writing`, one of the
+bundles `testing`, `refactoring`, `architecture` or `planning-analysis`, or one of the opt-in bundles: `pack-authoring`,
+`python`, `javascript`, `drupal` and `java` (#73). `general-purpose` holds no artefacts, so no pack here depends on it to
+reach one; a consumer's pack depends on it to bring the general-purpose packs and their presets into its closure.
 
 #### Referencing another pack's artifact
 
 A reference to an artifact another pack holds names that pack. The name is the `name` in its
-`pack.yaml`, never its directory, so `packs/qa` answers to `quality-assurance`. References live on
+`pack.yaml`, which here is also its directory, so `packs/quality-assurance` answers to `quality-assurance`. References live on
 graph edges, in the form `<pack>::<kind>:<id>`:
 
 ```yaml
-# An edge in packs/qa/drg/fragment.yaml.
+# An edge in packs/quality-assurance/drg/fragment.yaml.
 - source: procedure:qa-description-to-acceptance-ci
   target: testing::tactic:bdd-scenario-formulation
   relation: suggests
@@ -98,18 +130,16 @@ A reference to your own pack's artifact stays bare. The qualified pack must be i
 
 ## Conflict resolution
 
-When two packs contribute the same artifact `id`, or the same DRG edge:
+The charter service decides, and pack-doctor reports the same codes before you register:
 
-- **Assembly time** (`charter pack assemble`) fails by default with a conflict report. Use
-  `--conflicts-out` to inspect, or `--force` for last-pack-wins.
-- **Resolution time** the layer order (built-in → org → project) decides precedence.
-  `doctor charter-packs` reports collisions between packs; duplicate `asset` or `template`
-  ids across packs are a hard error. Do not re-declare a sibling pack's artifact.
+- a pack that redefines an id or a preset of a pack it builds on without an `overrides` entry, holders that do not
+  build on one another and that no settlement settles, and an `overrides` entry that names a pack it does not build
+  on or an id that pack does not hold are refused **`pack_sibling_conflict`**;
+- a replacement or settlement that would displace a copy that is not `open` is refused **`override_not_permitted`**;
+- a dependency no held pack answers is refused **`pack_dependency_unknown`**, and a cycle **`pack_dependency_cycle`**.
 
-A pack's DRG fragment (`drg/fragment.yaml`) is **additive only** — it may add edges and nodes
-but must not remove or modify built-in graph state. An edge into a sibling pack raises a
-`drg_external_endpoint` advisory; register both packs and run `doctor charter-packs` to check
-the assembled graph.
+A pack's DRG fragment (`drg/fragment.yaml`) is **additive**: it adds nodes and edges, and replaces an artefact only
+through an `overrides` entry in `pack.yaml`.
 
 ## Keeping context lean
 

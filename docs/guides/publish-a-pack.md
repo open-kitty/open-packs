@@ -2,7 +2,7 @@
 title: Publish a pack
 description: Distribute a Spec Kitty Charter Pack via git, HTTPS bundle, or a custom API; version it for reproducibility; and account for the pack trust surface.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -28,7 +28,7 @@ git push origin vX.Y.Z
 Consumers point at the remote and pin the ref (see [Use a Charter Pack](use-a-charter-pack.md)).
 
 > **Subdirectory packs.** Consumers fetch one pack out of this repository with the `subdir`
-> field of their `charter_packs.org.packs` entry (for example `subdir: packs/qa`),
+> field of their `charter_packs.org.packs` entry (for example `subdir: packs/quality-assurance`),
 > so a pack does not need its own repository.
 
 ## Option B — HTTPS bundle
@@ -79,7 +79,7 @@ Publishing a pack that others run is a supply-chain action. As the pack ecosyste
   ([core #2536](https://github.com/open-kitty/spec-kitty/issues/2536),
   [#2542](https://github.com/open-kitty/spec-kitty/issues/2542)).
 - **Content-hash integrity / tamper-evidence** and a graduated trust signal
-  (built-in / org-pack / third-party / verified) are on the roadmap
+  (first-party / third-party / verified) are on the roadmap
   ([core #2539](https://github.com/open-kitty/spec-kitty/issues/2539)).
 
 Read the [security position](../../SECURITY.md) before publishing a code-bearing pack.

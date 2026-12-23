@@ -2,7 +2,7 @@
 title: Validate a pack
 description: Validate a Charter Pack against the charter pack schemas, pack-doctor and the charter service, read the findings, and understand the CI gate run on every pull request.
 doc_status: wip
-updated: '2026-12-21'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/author-a-charter-pack
@@ -79,7 +79,7 @@ nothing names is left as a warning.
 
 A file a skill's `body_path` names is held as that skill's companion, whatever its name. pack-doctor warns on
 the same stray files, as `file_not_held`, and its round trip leaves them out, so they never fail the gate. The
-checks run on every pack, built-in-level ones included, which no registration sees.
+checks run on every pack.
 
 ## What the schemas catch
 
@@ -104,7 +104,7 @@ check, `Validate packs gate`, needs both.
 **`Charter Pack validation`** is the fast pre-check. It runs
 [`scripts/ci/validate-packs.sh`](../../scripts/ci/validate-packs.sh), which:
 
-1. validates every pack under `packs/` (`packs/built-in` included) and `tests/fixtures/valid/`
+1. validates every pack under `packs/` and `tests/fixtures/valid/`
    against the charter schemas, refuses a symbolic link or any other entry that is not a regular file
    or directory (its read guard, see [The read guard](#the-read-guard)), and runs the two manifest
    house rules (see [Pack manifests](#pack-manifests)). The other per-file rules are pack-doctor's
@@ -232,7 +232,7 @@ valid through the service, at a pinned charter version). The job:
      partial or mismatched download leaves nothing behind. Getting the jar and running it are one step, so a
      jar that cannot be had fails the gate.
    - **The run.** [`charter_pack_doctor.py`](../../scripts/ci/charter_pack_doctor.py) runs it over every pack
-     and valid fixture together, one `--pack <dir>` each, built-in-level ones included, under
+     and valid fixture together, one `--pack <dir>` each, under
      `LC_ALL=C.UTF-8`. The JSON on standard output, the `PackDoctorReport`, is what the gate reads.
    - **What fails the job:**
      - any exit but 0, **exit 2 included**: exit 2 is a usage fault or a failure outside a pack read, and
@@ -250,8 +250,10 @@ valid through the service, at a pinned charter version). The job:
        - a check in `skipped` other than `CLOSURE`, `REFERENCES` and `RELATIONS`, a check skipped twice, or a
          check both run and skipped;
      - a pack left out of the verdict, or reported twice.
-   - **The invalid fixtures.** The same script then checks each pack under `tests/fixtures/invalid/` alone, from
-     a copy without its `expected-code` (pack-doctor models no such file). It must exit 1 with the code the
+   - **The invalid fixtures.** The same script then checks each pack under `tests/fixtures/invalid/`, from
+     a copy without its `expected-code` (pack-doctor models no such file), beside the dependency closure it
+     names: the packs of `packs/` and `tests/fixtures/valid/` it reaches over `depends_on` (none for most
+     fixtures; the pack a redefinition fixture redefines, #459). It must exit 1 with the code the
      fixture's `pack-doctor:` line names, in a problem or one of its violations. A fixture accepted, or refused
      with another code, fails the job.
    - **The pin's own answers.** The same step then runs `tests.ci.test_charter_pack_doctor.RealPackDoctor`
@@ -259,18 +261,20 @@ valid through the service, at a pinned charter version). The job:
      judges and what it leaves to this repository (see
      [What pack-doctor covers and what stays here](#what-pack-doctor-covers-and-what-stays-here)).
    - **The report.** Each run's `--report` file and its standard error are uploaded as the
-     `charter-pack-doctor-report` artifact. No registration sees a built-in-level pack, so this is the only
-     check of their manifests that the charter itself makes.
+     `charter-pack-doctor-report` artifact.
    - **It replaced** the charter's `driftTest`, which the job used to build from the pinned source: the same
      round trip under the same rule.
-3. **composes**: starts the service over a configuration root holding every pack of `packs/` and
-   `tests/fixtures/valid/` as `<root>/packs/<directory name>/`, at the level its own `pack.yaml`
-   declares (`pack_level`; there is no other configuration), and calls `GET /api/v1/offering`. It must
-   answer 200 and name every pack at its level with every `depends_on` resolved. A refusal
+3. **composes**: places every pack of `packs/` and `tests/fixtures/valid/` in a configuration root as
+   `<root>/packs/<directory name>/` (a placed pack is served by its directory; there is no other
+   configuration), starts the service over it and calls `GET /api/v1/offering`. It must answer 200 and
+   name every pack with every `depends_on` resolved. The offering's `level` only echoes the optional
+   `pack_level` label: it must equal the label when the pack declares one and be absent when it does not
+   (charter ADR-0095 decision 7). A refusal
    (`pack_unreadable` or a composition code) fails the job and prints the problem document;
-4. **registers**: on a scratch root holding only the built-in-level packs (`built-in`, `foundation`, `writing`; they are read-only to registration,
-   charter ADR-0065), sends each org and project pack whole with `PUT /api/v1/packs/{packId}`,
-   dependencies first, and polls `GET /api/v1/pack-registrations/{id}` until it ends. A `refused`
+4. **registers**: on a second, empty root with registration on, sends every pack of `packs/` and
+   `tests/fixtures/valid/` whole with `PUT /api/v1/packs/{packId}`, dependencies first (placing and
+   registering are two ways to give the service any pack, and none has a special place: charter ADR-0094,
+   ADR-0095; nothing reads `pack_level` to choose a pack, #459), and polls `GET /api/v1/pack-registrations/{id}` until it ends. A `refused`
    registration fails the job and prints its problem and violations. The whole tree is uploaded
    (less a fixture's `expected-code`). A registration holds only files the service models: a retired
    file (`pack.md`, `PROVENANCE.md`, `org-charter.yaml`, or a root case variant of a ruled file) is
@@ -281,7 +285,8 @@ valid through the service, at a pinned charter version). The job:
    mirror also leaves out (excluded, ignored or unmodelled) stays a notice, as R34 (#331) asks; a file the
    mirror classifies as held content fails the job, because the mirror has drifted from the pin;
 5. **proves it is not vacuous**: every pack under `tests/fixtures/invalid/` must be refused with the code
-   its `expected-code` file names, once when composed and once when registered. A fixture accepted, or refused
+   its `expected-code` file names, once when composed and once when registered, each time beside the
+   dependency closure it names (placed). A fixture accepted, or refused
    with another code, fails the job. pack-doctor's check of the fixtures runs in step 2.
 
 The `expected-code` file of a fixture holds `key: value` lines:
@@ -297,6 +302,10 @@ pack-doctor: case_variant         # a code pack-doctor's report must carry, in a
 `unknown-dependency` is well formed and refused only for composing with a pack nobody configured.
 `malformed-pack-version` is the valid example pack with a `pack_version` that is not a version. The schema
 pass accepts it, and the service and pack-doctor refuse it (`pack_version_invalid`).
+`bare-redefinition` depends on `foundation` and holds `DIRECTIVE_001` with no `{artifact, replaces, version}` entry;
+`preset-redefinition` depends on `general-purpose` and holds a `default` preset with no `{preset, replaces, version}`
+entry. Charter S2 refuses each `pack_sibling_conflict`, the same code at composition, at registration and in
+pack-doctor (charter ADR-0095), and the schema pass accepts both.
 
 Run it locally, with the jar of the pin (Java 25 on the `PATH` or in `JAVA_HOME`):
 
@@ -343,7 +352,7 @@ causes the refusal. What pack-doctor refuses is retired from the schema pass: th
 | An agent-profile reference that is bare and held only by a pack outside the writer's `depends_on` closure | accepted ([spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
 | A cycle among agent profiles' `specializes_from` edges within one closure | refused: `specialization_cycle` (`RELATIONS`) | pack-doctor |
 | A `specializes_from` cycle between packs that are never in one closure | accepted: from each root, the other pack's profile is a bare endpoint the root does not hold ([spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NX792SNKX0EYTHMNTS36` |
-| An id declared by a pack of another level | accepted: a layer override | `--cross-pack` |
+| An id redefined by a pack that builds on its holder, with no `overrides` entry (a bare redefinition, of an artefact or a preset) | refused: `pack_sibling_conflict` (`CLOSURE`) | pack-doctor (the level house rule that refused an id of another level retired with the level, #459) |
 | A bare graph edge end that resolves to no node of any pack | accepted | `--cross-pack` (DIV-007) |
 | A graph node that no file of the pack declares, left out of the manifest | accepted: `manifest_membership` derives its lists from the files | the schema pass (`unlisted_nodes`) |
 | A pack without a `pack-manifest.yaml` | accepted: the manifest is optional to the charter | the schema pass (decision `01M8HRXNHS6BR5NMN4JDW7FC7X`) |
@@ -376,21 +385,22 @@ leaves out a file the charter does not hold. Nothing fails it.
 ADR-0083 decision 18). Each is named in [`validate_pack_schemas.py`](../../scripts/ci/validate_pack_schemas.py)
 beside its ruling:
 
-- an id re-declared by a pack of another level. The charter takes it as a layer override (charter ADR-0053
-  decision 6); this repository does not allow it;
 - a bare graph edge end that resolves to no node of any pack (DIV-007);
 - a prompt fragment whose slot the target step's prompt does not declare. The charter refuses one only for a
   stored activation that has it in force (C38). A step with no `prompt_path` has no prompt, so it declares no
   slot.
 
 The schema pass also keeps two per-pack house rules, a missing manifest and the graph node no file declares
-(`unlisted_nodes`; see [Pack manifests](#pack-manifests)). Each of these five has a test in
-`RealPackDoctor` that pins the charter's acceptance and fails when a later pin refuses the case.
+(`unlisted_nodes`; see [Pack manifests](#pack-manifests)). Each of these four has a test in
+`RealPackDoctor` that pins the charter's acceptance and fails when a later pin refuses the case. A fifth, an id
+re-declared by a pack of another level (charter ADR-0053 decision 6), retired with the level in S4 (#459): under
+charter ADR-0095 the charter refuses a bare redefinition itself, and its tripwire now asserts that refusal
+(`test_a_bare_redefinition_is_the_charters`).
 
 Two pack-content house rules read what a pack says rather than its shape. Each is its own script, run by
 `validate-packs.sh` after the schema pass:
 
-- a pack other than `packs/internal` cites no file of the Spec Kitty source repository
+- a pack other than `packs/spec-kitty-internal` cites no file of the Spec Kitty source repository
   ([`check_source_repo_citations.py`](../../scripts/ci/check_source_repo_citations.py)). A consumer project
   does not have `src/specify_cli/` or `tests/architectural/`, so such a path sends the reader nowhere. Spec
   Kitty vocabulary a consumer does have (`kitty-specs/<mission>/`, `WP01`, `FR-001`) is not a citation, and
@@ -403,7 +413,7 @@ Two pack-content house rules read what a pack says rather than its shape. Each i
 
 Each script keeps a closed grandfathered list, `ALLOWED`, of the offenders present when it landed, with one
 reason per entry. The list takes no new entry and only loses entries: a new offender is fixed, not listed, and
-an entry that no longer occurs fails until it is removed. So seven house rules remain in all.
+an entry that no longer occurs fails until it is removed. So six house rules remain in all.
 
 Everything else across packs is pack-doctor's, the agent-profile references and the `specializes_from` cycles
 included. These Python rules are retired:
@@ -475,20 +485,20 @@ judged by the validator:
 | A bare edge end held only by another pack | `pack_reference_unqualified` |
 | A qualifier outside the pack's `depends_on` closure | `pack_reference_pack_missing` |
 | A qualified edge end the named pack does not hold | `pack_reference_artifact_missing` |
-| The same id declared by two packs of one level | `pack_sibling_conflict` |
+| The same id held by two packs that do not build on one another, unsettled; a pack that redefines an id or a preset of a pack it builds on without an `overrides` entry; an `overrides` entry naming a pack it does not build on | `pack_sibling_conflict` |
 | An enhancement without exactly one `enhances` edge, or one whose target is not `action:<type>/<step>` | `pack_unreadable` (`validation_failed` at registration) |
 
 ## The charter pin
 
 [`charter.lock.yaml`](../../charter.lock.yaml) is the one pin of the charter. The schema validator and
 the service job both read it, so the schemas, the service and pack-doctor always come from the same charter.
-Today it is a release pin:
+Today it is a `main` pin, taken on demand:
 
 ```yaml
-commit: 40c66b7e1f1e4668276b15462c84c90f44e14f52   # 40 lowercase hex characters; never a branch or a tag
-release_tag: service-v0.1.0-rc.7   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
-jar_sha256: c0bb087088462a73507c434b454df0c3fb71978a11fce8fa74d5e18975fe0f1a           # the service jar's SHA-256; required with release_tag
-pack_doctor_sha256: c03f057c25116751f8858ea225af1089d1a54b830eb13e540a0926ba69483090   # the pack-doctor jar's SHA-256; required with release_tag
+commit: 1cb1a2344f4bf200e40620ba2f1190680445aaf3   # 40 lowercase hex characters; never a branch or a tag
+release_tag: ""          # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
+jar_sha256: ""           # the service jar's SHA-256; required with release_tag
+pack_doctor_sha256: ""   # the pack-doctor jar's SHA-256; required with release_tag
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
@@ -504,11 +514,13 @@ reviewer of the bump pull request, who confirms both digests against the release
 commit, with the three release keys empty, only on demand: the job then builds the service and pack-doctor
 from `commit`.
 
-The pin is on charter release `service-v0.1.0-rc.7`, moved from `service-v0.1.0-rc.6` (#429) by the rc.7 alignment. From 2026-11-25 to 2026-12-20 it was a `main` pin
+The pin is on charter `main` `1cb1a234`, which carries Charter S2 (charter #858, ADR-0095), on demand by the Operator's
+instruction of 2026-12-23, with S4 (#459): the S1+S2 release is not tagged yet, and a follow-up moves the pin to it.
+Before, it was on charter release `service-v0.1.0-rc.7`, moved from `service-v0.1.0-rc.6` (#429) by the rc.7 alignment. From 2026-11-25 to 2026-12-20 it was a `main` pin
 taken on demand, because no `service-v*` release carried pack-doctor yet (operator ruling, 2026-11-25; #345): first
 `acb4b140`, where pack-doctor adds the `RELATIONS` check (#358), then `68ec4a5f`, which carries charter I-1 (#394).
-rc.6 and rc.7 descend from both, so they keep those checks. Because the lock now names a release, the release track below
-proposes each newer release itself; a `main` pin, which that track never replaces, is again taken only on demand.
+rc.6 and rc.7 descend from both, so they keep those checks. While the lock names a release, the release track below
+proposes each newer release itself; it never replaces a `main` pin such as today's.
 
 The easiest way to move the pin is `scripts/ci/charter_pin.py apply`, which also re-derives everything the
 pin decides: every pack restamped by that pin's `pack-doctor remediate`, every digest and the pack pages. Move

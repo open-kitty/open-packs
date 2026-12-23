@@ -2,7 +2,7 @@
 title: Contribute a pack
 description: The path for an outside author who wants to propose a new Charter Pack or change an existing one here, from the proposal issue through identity, gates and review to the release.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/contributing
@@ -75,7 +75,7 @@ them by hand. [Validate a pack](validate-a-pack.md) explains each check and its 
 When you change an existing pack, bump its `pack_version`. A removed or renamed artifact raises
 the major version (DIRECTIVE_018). For other changes, follow the precedents in the
 [changelog](../changelog/CHANGELOG.md); the reviewer confirms the bump. Some
-packs are pinned exactly by others (the `built-in` members), so a bump there moves those pins as
+packs are pinned exactly by others (the `general-purpose` members), so a bump there moves those pins as
 well; the reviewer will tell you if your change does.
 
 ## 4. Open the pull request

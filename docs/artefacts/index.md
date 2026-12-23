@@ -2,7 +2,7 @@
 title: Charter artefacts
 description: "The structure of every charter artefact kind a Charter Pack can carry: directory, file naming and key fields."
 doc_status: draft
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: Reference
 related:
 - contracts
@@ -130,7 +130,7 @@ activates it with `activated_glossaries`.
 Key fields: `id`, `title`, `description`, `triggers`, `form`, `body_path`, `parameters`,
 `invocation`, `version`, `maintainers`. The charter model has no skill namespace: how a skill's
 directory is named when it is rendered (for example core's `kitty-<id>/SKILL.md` for the
-`internal` pack) is the consumer's rendering.
+`spec-kitty-internal` pack) is the consumer's rendering.
 
 ## Anti-pattern
 
