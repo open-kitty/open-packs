@@ -783,7 +783,7 @@ class RealPackDoctor(unittest.TestCase):
              level: str = "org", parent_pack: str | None = None) -> Path:
         """``root/<case>/<name>``: a well-formed pack at ``level`` holding ``files``, with an empty graph unless they give
         one, depending on ``depends_on`` and naming ``parent_pack`` as its parent when given."""
-        descriptor = (f"schema_version: '1.0'\npack_id: {pack_id}\npack_version: 1.0.0\nname: {name}\n"
+        descriptor = (f"schema_version: '2.0'\npack_id: {pack_id}\npack_version: 1.0.0\nname: {name}\n"
                       f"pack_level: {level}\npack_drg: drg/fragment.yaml\n")
         if parent_pack:
             descriptor += f"parent_pack: {parent_pack}\n"
@@ -1364,7 +1364,7 @@ class RealPackDoctor(unittest.TestCase):
 
     def prompted(self, prompt: str, versioned: bool = True) -> list[Path]:
         """``base`` defines mission type ``dev``, whose step ``specify`` has the prompt ``prompt``; its descriptor is at
-        schema_version 1.0 unless not ``versioned``."""
+        schema_version 2.0 unless not ``versioned``."""
         base = self.pack("base", BASE_ID, {
             "missions/dev/dev.mission-type.yaml": "schema_version: '1.0'\nid: dev\ntitle: Dev\ndescription: Develop.\n"
                                                   "steps:\n- id: specify\n  title: Specify\n  prompt_path: steps/specify.prompt.md\n",
@@ -1374,7 +1374,7 @@ class RealPackDoctor(unittest.TestCase):
                                  "edges:\n- {source: 'mission_type:dev', target: 'action:dev/specify', relation: requires}\n"})
         if not versioned:
             descriptor = base / "pack.yaml"
-            descriptor.write_text(descriptor.read_text(encoding="utf-8").replace("schema_version: '1.0'\n", ""), encoding="utf-8")
+            descriptor.write_text(descriptor.read_text(encoding="utf-8").replace("schema_version: '2.0'\n", ""), encoding="utf-8")
         return [base]
 
     def test_a_malformed_or_filled_prompt_slot_is_refused_at_pack(self) -> None:

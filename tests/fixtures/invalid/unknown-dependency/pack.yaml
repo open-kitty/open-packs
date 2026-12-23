@@ -1,5 +1,6 @@
 # Pack descriptor of the invalid fixture. Every file of this pack is well formed; the pack is refused
 # for what it composes with: it depends on a pack no configuration holds (see expected-code).
+schema_version: '2.0'
 pack_id: 01M74KAZ00PQRSTV0W1X2Y3Z46
 pack_version: 1.0.0
 parent_pack: null
