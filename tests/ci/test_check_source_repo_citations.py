@@ -58,7 +58,7 @@ class CitationCheckTest(unittest.TestCase):
     def test_the_in_house_pack_may_cite_the_source_repository(self) -> None:
         _write(
             self.packs,
-            "internal/procedures/x.md",
+            "spec-kitty-internal/procedures/x.md",
             "run tests/architectural/test_layer_rules.py\n",
         )
         self.assertEqual(citations.check(self.packs, allowed=frozenset()), [])
