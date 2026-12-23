@@ -106,6 +106,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs/packs/` keep the source link only: `scripts/docs/gen_pack_reference.py` now writes `editUrl: false`, because
   a hand edit there fails the drift gate, and the 19 pages are regenerated.
 
+### 🐛 Fixed
+
+- **The PowerShell toolguide names a Mission Type when it creates a Mission** (#496; follows open-kitty/spec-kitty#8502). Core no
+  longer chooses a Mission Type: `spec-kitty agent mission create` without `--mission-type` refuses with
+  `MISSION_TYPE_NOT_CHOSEN`. `packs/foundation/toolguides/powershell-syntax.guide.md` showed that command and its
+  PowerShell example without the option. The command list now passes `--mission-type <type>`, and the example a
+  concrete `--mission-type software-dev`, because `<` is a reserved operator in PowerShell.
+
 ## [0.3.0] - 2026-12-21
 
 The release aligned with Charter rc.7. The packs are proven against charter service `0.1.0-rc.7` and packs contract
