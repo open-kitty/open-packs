@@ -1403,10 +1403,9 @@ class RealPackDoctor(unittest.TestCase):
         # opens with "# S" and a blank line, so its first marker is on line 3.
         prompt = "missions/dev/steps/specify.prompt.md"
         malformed = "prompt_slot_malformed"
-        for versioned in (True, False):
-            with self.subTest("clean", versioned=versioned):
-                self.assert_clean(self.judge(f"slot-clean-{versioned}", lambda: self.prompted(
-                    "# S\n\n<!-- x:a:start -->\n<!-- x:a:end -->\n", versioned)))
+        with self.subTest("clean"):
+            self.assert_clean(self.judge("slot-clean", lambda: self.prompted(
+                "# S\n\n<!-- x:a:start -->\n<!-- x:a:end -->\n")))
         for case, markers, violations in (
                 ("invalid-id", "<!-- X:a:start -->\n<!-- X:a:end -->",
                  [(malformed, prompt, "line 3 of the canonical text: the id 'X:a' does not match"),
@@ -1433,19 +1432,17 @@ class RealPackDoctor(unittest.TestCase):
                 report = self.judge(f"slot-{case}", lambda: self.prompted(f"# S\n\n{markers}\n"),
                                     expected_checks=["PACK", "ROUND_TRIP"])
                 self.assert_refused_at_pack(report, violations)
-        # Under an unversioned descriptor the charter warns of a filled slot, as the retired copy did, and this gate
-        # fails on every warning but file_not_held, so the set's gate refuses it.
-        with self.subTest("filled-unversioned"):
-            self.case = "slot-filled-unversioned"
-            packs = self.prompted("# S\n\n<!-- x:a:start -->\nlegacy\n<!-- x:a:end -->\n", versioned=False)
+        # An unversioned descriptor is refused outright (#459). Charter ADR-0095 decision 9, from the Operator's DC-12
+        # ruling, requires schema_version "2.0" on every descriptor and reads no older shape, so ADR-0066's unversioned
+        # slot path, where a filled slot was only warned of (prompt_slot_not_empty), is gone with it.
+        with self.subTest("unversioned-descriptor"):
+            self.case = "slot-unversioned"
+            packs = self.prompted("# S\n\n<!-- x:a:start -->\n<!-- x:a:end -->\n", versioned=False)
             result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs,
                               self.scratch() / f"{self.case}.yaml")
-            self.assertEqual(result.exit_code, 0, result.stderr[-2000:])
-            self.assertEqual(result.report["problems"], [], gate.problem_lines(result.report))
-            self.assertEqual(result.report["summary"]["warnings"], 1)
-            self.assertEqual([(pack, code) for pack, code, _ in gate.warnings(result.stderr)], [("base", "prompt_slot_not_empty")],
-                             result.stderr[-2000:])
-            self.assertIn(f"pack-doctor warns base: prompt_slot_not_empty {prompt}", "\n".join(gate.judge_set(result, ["base"])))
+            self.assertEqual(result.exit_code, 1, result.stderr[-2000:])
+            self.assertEqual(gate.report_faults(result), [])
+            self.assertIn("pack_unreadable", gate.codes(result.report), gate.problem_lines(result.report))
 
     def test_a_slot_marker_in_a_prompt_fragment_is_prompt_fragment_invalid(self) -> None:
         # The retired prompt_fragment_violations for a marker (ADR-0066 decision 7: "any marker counts").
