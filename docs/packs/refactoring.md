@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/refactoring`
 - **Pack level:** `built-in`
 - **Declared version:** `3.14.0`
-- **Content checksum (sha256):** `924ed8e73c614396c79ea24971eb769b44c7c4baa7adf9e62f2d8f5a02afe94d`
+- **Content checksum (sha256):** `6fa574b1a9ad4bd3cc2553e5fb4e054301551cfde3e89c4b35b4bb3a9071ac69`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

@@ -13,7 +13,7 @@ Teams that model domains and document architecture explicitly.
 
 ## Adopt
 
-Place the pack beside `built-in` and its dependencies (see `depends_on` in `pack.yaml`; it is not registered at org level), then activate what you
+Register or place the pack with its dependencies (see `depends_on` in `pack.yaml`), or take it with `general-purpose`, then activate what you
 need per project with `spec-kitty charter activate ...`. Reference its artifacts from another pack as
 `architecture::<kind>:<id>`.
 
@@ -24,6 +24,6 @@ Every artifact in this pack was carved out of `packs/built-in/` by #73 (mission
 its full history. The ids and content are unchanged; only cross-pack references were qualified and
 graph edges re-homed (see that mission's `research.md`, D4 and D11).
 
-`packs/built-in/` was itself seeded from spec-kitty core (`packs/built-in` at commit
-`f166339300dfe207ea7635a285e498beb877f1a0`, 2026-10-19) and has been authored in this repository since;
-see `packs/built-in.source.yaml`.
+`packs/built-in/` (renamed `packs/general-purpose/` by #459) was itself seeded from spec-kitty core
+(`packs/built-in` at commit `f166339300dfe207ea7635a285e498beb877f1a0`, 2026-10-19) and has been authored in
+this repository since; see `packs/general-purpose.source.yaml`.

@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: da396cc8aaa19520451f51f525df87ca216fd6926a8d04723c44f4c1ecfdb3ef
+manifest_hash: 2d28f7409122b9d5ae822e23f0e9be38e1e406d8cbead99696f2ceaaa092eecd
 constituents: []
 presets:
 - id: default
   path: presets/default.yaml
-  content_hash: aadc257bf00b308336658c95c47366cd6034c04e1675f2230c6399d943999e3d
+  content_hash: 2dd6e27c3c0fdc73ad6891a1f5b457aa6c7818805103feee0e4bf74b4cebf3ff
 - id: minimal
   path: presets/minimal.yaml
   content_hash: 71b5dedc4c971dd71223f09e9cc1f35172fb6936e1357791b8dbe4f79e4e6117

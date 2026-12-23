@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write the registration index of a ``vX.Y.Z`` release: what a party needs to register its packs.
 
-A pack is registered under the ``name`` its ``pack.yaml`` declares, which is not always its directory or asset name
-(``internal`` declares ``spec-kitty-internal``). A registration is refused while a pack it depends on is not held,
+A pack is registered under the ``name`` its ``pack.yaml`` declares. Since #492 every pack directory, and so every asset
+name, equals it (``packs/internal`` became ``packs/spec-kitty-internal``); the index still records both. A registration is refused while a pack it depends on is not held,
 and dependencies are named by descriptor ``pack_id`` and a version range, not by location. So a party that registers
 a release (a deployer, an aggregator, a person) needs, for each pack:
 

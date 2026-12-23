@@ -15,7 +15,7 @@ from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SCANNER_PATH = ROOT / "packs" / "internal" / "assets" / "test-quality-scan.py"
+SCANNER_PATH = ROOT / "packs" / "spec-kitty-internal" / "assets" / "test-quality-scan.py"
 FIXTURES = ROOT / "tests" / "fixtures" / "test_quality_scan" / "python"
 JAVA_FIXTURES = ROOT / "tests" / "fixtures" / "test_quality_scan" / "java"
 _spec = importlib.util.spec_from_file_location("test_quality_scan", SCANNER_PATH)

@@ -69,7 +69,7 @@ from typing import Any
 
 EXIT_OK, EXIT_FAILED, EXIT_CANNOT_RUN = 0, 1, 2
 API = "/api/v1"
-BUILT_IN = "built-in"
+BUILT_IN = "general-purpose"  # the aggregator (packs/built-in until #459)
 START_TIMEOUT_SECONDS = 90
 REGISTRATION_TIMEOUT_SECONDS = 120  # the service's own deadline for one registration is 90 s
 MAX_ARCHIVE_BYTES = 32 * 1024 * 1024  # the service refuses a larger upload (413)
@@ -544,7 +544,7 @@ def main(argv: list[str] | None = None) -> int:
         fixtures = pack_dirs(repo / "tests" / "fixtures" / "invalid")
         built_in = [pack for pack in packs if read_descriptor(pack).get("pack_level") == "built-in"]
         if not packs or not fixtures or not (repo / "packs" / BUILT_IN / "pack.yaml").is_file():
-            raise CannotRun("no pack under packs/ or tests/fixtures/valid/, no invalid fixture, or no packs/built-in: the check would prove nothing")
+            raise CannotRun("no pack under packs/ or tests/fixtures/valid/, no invalid fixture, or no packs/general-purpose: the check would prove nothing")
         for fixture in fixtures:
             parse_expected_code(fixture)  # fail closed before any service starts
         check_composition(args.jar, packs, scratch, report)

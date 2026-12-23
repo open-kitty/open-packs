@@ -1,6 +1,6 @@
 # Foundation pack (`foundation`)
 
-The basis of every Spec Kitty project, and a member of the `built-in` distribution: the fallback
+The basis of every Spec Kitty project, and a member of the `general-purpose` pack: the fallback
 profile (Generic Giannis), the implementer, reviewer and analyst profiles, and the human-performed
 `human-in-charge` profile (role `operator`); the
 software-dev, plan and research mission types, with their steps' substeps, and templates; every
@@ -35,6 +35,6 @@ Every artifact in this pack was carved out of `packs/built-in/` by #73 (mission
 its full history. The ids and content are unchanged; only cross-pack references were qualified and
 graph edges re-homed (see that mission's `research.md`, D4 and D11).
 
-`packs/built-in/` was itself seeded from spec-kitty core (`packs/built-in` at commit
-`f166339300dfe207ea7635a285e498beb877f1a0`, 2026-10-19) and has been authored in this repository since;
-see `packs/built-in.source.yaml`.
+`packs/built-in/` (renamed `packs/general-purpose/` by #459) was itself seeded from spec-kitty core
+(`packs/built-in` at commit `f166339300dfe207ea7635a285e498beb877f1a0`, 2026-10-19) and has been authored in
+this repository since; see `packs/general-purpose.source.yaml`.

@@ -1,0 +1,24 @@
+# Provenance of packs/general-purpose/ (spec-kitty-open-packs#31, core ADR 2026-08-16-2 Option B).
+#
+# packs/general-purpose/ is the pack this repository authors to gather its general-purpose packs. Until S4
+# (#459) it was packs/built-in/, named after the pack Spec Kitty core once bundled; it keeps its pack_id.
+# Core no longer pins, fetches or ships it: a consumer registers or places it like any pack.
+#
+# seeded_from records the last core commit this tree was seeded from, before the authoring flip, under its
+# name and path of the time; it is history, not a re-seed instruction. Edit packs/general-purpose/ here and
+# run `python3 scripts/ci/pack_digest.py --update`; scripts/ci/check-pack-digests.sh enforces it.
+seeded_from:
+  repository: https://github.com/spec-kitty/spec-kitty
+  path: packs/built-in
+  commit: f166339300dfe207ea7635a285e498beb877f1a0
+  date: '2026-10-19'
+# Since #73 the pack holds no artifacts, only its descriptor, README.md, presets and an empty manifest, and
+# depends on its six members: foundation, writing, testing, refactoring, architecture and planning-analysis.
+# A consumer that takes packs/general-purpose/ alone gets no doctrine; take its members at the same release.
+# Each member has its own sidecar, packs/<member>.source.yaml, to check its tree against.
+# snapshot_sha256 (scripts/ci/pack_digest.py, core's algorithm; scripts/ci/built_in_digest.py stays, under its
+# old name, as the compatibility entry point for kitty-stack's `open-packs digest`) over packs/general-purpose/
+# (every file except pack-manifest.yaml; length-prefixed path + size + bytes).
+tree_digest:
+  algorithm: spec-kitty-snapshot-sha256
+  value: 4bad7116dd84261f7a5ff7588742e6472be7500428e70ddd81c45292edba9870

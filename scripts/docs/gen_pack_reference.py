@@ -58,6 +58,8 @@ from pack_digest import tracked_files  # noqa: E402  (one definition of "the pac
 # ---------------------------------------------------------------------------
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+#: The pack that gathers the general-purpose packs; the catalog lists it first (display only).
+AGGREGATOR = "general-purpose"
 DOCS_PACKS_DIR = REPO_ROOT / "docs" / "packs"
 GENERATOR_REL = "scripts/docs/gen_pack_reference.py"
 
@@ -153,21 +155,23 @@ class PackReference:
 
 
 def discover_packs(repo_root: Path) -> list[tuple[str, Path]]:
-    """Return ``(slug, directory)`` for built-in plus every ``packs/*`` dir.
+    """Return ``(slug, directory)`` for general-purpose plus every ``packs/*`` dir.
 
-    built-in (``packs/built-in``) is always first; the rest follow sorted by
-    slug so the catalog order is stable.
+    general-purpose (``packs/general-purpose``), the pack that gathers the
+    general-purpose packs and holds the default presets, is listed first as the
+    usual starting point; the rest follow sorted by slug so the catalog order is
+    stable. The order is display only and decides nothing.
     """
 
     packs: list[tuple[str, Path]] = []
     packs_root = repo_root / "packs"
-    built_in = packs_root / "built-in"
-    if built_in.is_dir():
-        packs.append(("built-in", built_in))
+    aggregator = packs_root / AGGREGATOR
+    if aggregator.is_dir():
+        packs.append((AGGREGATOR, aggregator))
 
     if packs_root.is_dir():
         for child in sorted(packs_root.iterdir(), key=lambda p: p.name):
-            if child.is_dir() and child != built_in:
+            if child.is_dir() and child != aggregator:
                 packs.append((child.name, child))
     # A directory holding no tracked file is not a pack of this repository (#440).
     return [(slug, directory) for slug, directory in packs if _pack_files(directory)]

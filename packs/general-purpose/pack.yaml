@@ -1,7 +1,7 @@
 schema_version: '2.0'
 pack_id: 01ARWG13C000000000000000FG
 pack_version: 5.14.0
-name: built-in
+name: general-purpose
 pack_level: built-in
 fallback_profile: generic-agent
 depends_on:

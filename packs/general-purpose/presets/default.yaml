@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: default
-description: Every built-in artifact is effective; activates the built-in mission types.
+description: Every artifact of the general-purpose packs is effective; activates their mission types.
 activated_mission_types:
 - id: software-dev
 - id: documentation

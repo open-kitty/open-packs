@@ -47,18 +47,18 @@ of this repository:
 charter_packs:
   org:
     packs:
-      - name: qa
-        local_path: "${SPEC_KITTY_PACK_HOME}/qa"
+      - name: quality-assurance
+        local_path: "${SPEC_KITTY_PACK_HOME}/quality-assurance"
         source_type: git
         url: "https://github.com/open-kitty/open-packs.git"
-        ref: "<commit SHA or pack/qa/vX.Y.Z tag>"   # never a branch; SPEC_KITTY_PACK_HOME is any directory
-        subdir: packs/qa
+        ref: "<commit SHA or vX.Y.Z release tag>"   # never a branch; SPEC_KITTY_PACK_HOME is any directory
+        subdir: packs/quality-assurance
 ```
 
 Then:
 
 ```bash
-spec-kitty charter fetch --pack qa
+spec-kitty charter fetch --pack quality-assurance
 spec-kitty doctor charter-packs                       # pack healthy, no dangling endpoints
 spec-kitty charter activate mission-type qa           # if you run QA missions
 spec-kitty agent mission create <slug> --mission-type qa

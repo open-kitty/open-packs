@@ -19,7 +19,7 @@ import pack_digest as pd  # noqa: E402
 
 sys.path.insert(0, str(SCRIPTS.parent / "release"))
 
-BUILT_IN_DIGEST = "88ab09ddfa7d6b289e56083de041af0b25ced5244dd3f965ab953a6e6829229f"
+GENERAL_PURPOSE_DIGEST = "4bad7116dd84261f7a5ff7588742e6472be7500428e70ddd81c45292edba9870"
 FIXTURE = {"a.txt": b"x", "sub/b.txt": b"yz", "pack-manifest.yaml": b"m"}
 
 
@@ -89,9 +89,9 @@ class RecipeTests(unittest.TestCase):
                 pd.snapshot_sha256(root)
 
     def test_real_tree_parity_with_core_pin(self) -> None:
-        recorded = pd.recorded_digest(pd.PACKS / "built-in.source.yaml")
-        self.assertEqual(pd.snapshot_sha256(pd.PACKS / "built-in"), recorded)
-        self.assertEqual(recorded, BUILT_IN_DIGEST)
+        recorded = pd.recorded_digest(pd.PACKS / "general-purpose.source.yaml")
+        self.assertEqual(pd.snapshot_sha256(pd.PACKS / "general-purpose"), recorded)
+        self.assertEqual(recorded, GENERAL_PURPOSE_DIGEST)
 
 
 class TrackedOnlyTests(unittest.TestCase):
@@ -305,19 +305,19 @@ class ShimTests(unittest.TestCase):
 
     def test_no_args_prints_only_the_digest(self) -> None:
         result = self.run_shim()
-        self.assertEqual((result.returncode, result.stdout), (0, BUILT_IN_DIGEST + "\n"))
+        self.assertEqual((result.returncode, result.stdout), (0, GENERAL_PURPOSE_DIGEST + "\n"))
 
     def test_check_passes_on_the_real_tree(self) -> None:
         result = self.run_shim("--check")
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn("ok: packs/built-in/", result.stdout)
+        self.assertIn("ok: packs/general-purpose/", result.stdout)
 
 
     def test_help_and_unknown_flags_behave_like_main(self) -> None:
         helped = self.run_shim("--help")
         self.assertEqual(helped.returncode, 0)
         self.assertIn("--check", helped.stdout)
-        self.assertNotIn(BUILT_IN_DIGEST, helped.stdout)
+        self.assertNotIn(GENERAL_PURPOSE_DIGEST, helped.stdout)
         bad = self.run_shim("--bogus")
         self.assertEqual((bad.returncode, bad.stdout), (2, ""))
         self.assertIn("unrecognized arguments: --bogus", bad.stderr)
@@ -357,9 +357,9 @@ class SymlinkAndNewlineTests(PackFixture):
 
 class CliTests(unittest.TestCase):
     def test_print_mode_lists_digest_and_pack(self) -> None:
-        out = subprocess.run([sys.executable, str(SCRIPTS / "pack_digest.py"), "built-in"],
+        out = subprocess.run([sys.executable, str(SCRIPTS / "pack_digest.py"), "general-purpose"],
                              capture_output=True, text=True, check=False)
-        self.assertEqual((out.returncode, out.stdout), (0, f"{BUILT_IN_DIGEST}  packs/built-in\n"))
+        self.assertEqual((out.returncode, out.stdout), (0, f"{GENERAL_PURPOSE_DIGEST}  packs/general-purpose\n"))
 
     def test_unknown_pack_exits_2(self) -> None:
         out = subprocess.run([sys.executable, str(SCRIPTS / "pack_digest.py"), "nope"],
