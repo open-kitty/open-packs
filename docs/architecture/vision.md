@@ -2,7 +2,7 @@
 title: Vision — canonical publishing home for Spec Kitty Charter Packs
 description: The product vision for spec-kitty-open-packs as the curated, checksum-verifiable publishing home for Spec Kitty Charter Packs, served by a content-from-code docsite.
 doc_status: active
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: Explanation
 related:
 - architecture
@@ -20,9 +20,10 @@ project that skips the (unenforced) charter step inherits the whole corpus and *
 session's context** with charter artefacts it does not need.
 
 `spec-kitty-open-packs` replaces the monolith with **coherent, composable, opt-in packs** — domain
-and purpose slices a team adopts deliberately, composed both **vertically** (built-in → org →
-project) and **horizontally** (independent packs, plus compound stacks shipped as curated **presets
-on `built-in`**, not as separate packs that `depends_on` a stack; see epic
+and purpose slices a team adopts deliberately, composed **by dependency** (a pack builds on the packs it
+`depends_on` and replaces their artefacts only explicitly; charter ADR-0095), side by side as independent packs,
+plus compound stacks shipped as curated **presets on `general-purpose`**, not as separate packs that `depends_on` a
+stack; see epic
 [#17](https://github.com/open-kitty/open-packs/issues/17)).
 
 ## The vision statement

@@ -2,7 +2,7 @@
 title: Guides
 description: Usage and authoring how-to guides for Spec Kitty open Charter Packs — consuming a pack, composing packs, and authoring, validating, and publishing your own.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: Hub
 related:
 - packs/catalog-proposal
@@ -28,8 +28,8 @@ For teams who want to *consume* packs in their own Spec Kitty projects.
 
 - [Use a Charter Pack](use-a-charter-pack.md) — register a pack under `charter_packs`, fetch
   it, activate a preset, and confirm it participates in context resolution.
-- [Compose packs](compose-packs.md) — vertical (built-in → org → project) and horizontal
-  (independent packs + compound `depends_on` packs) composition, how a cross-pack
+- [Compose packs](compose-packs.md) — composition by dependency, explicit `overrides` entries,
+  independent packs and compound `depends_on` packs, how a cross-pack
   reference, and how conflicts resolve.
 
 ## Authoring packs

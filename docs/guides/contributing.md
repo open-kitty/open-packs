@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -49,15 +49,15 @@ path, from the proposal issue through `pack_id` minting, the gates and review. I
    [issue tracker](https://github.com/open-kitty/open-packs/issues) — the pack you
    have in mind may already be proposed or in progress.
 2. Open an issue using the **Pack proposal** template. Describe the pack's purpose, the
-   artifacts it would contain (ideally referencing existing built-in artifacts), any
+   artifacts it would contain (ideally referencing existing artifacts of the packs here), any
    `depends_on` packs, and the intended consumer.
 3. Once the scope is agreed, author the pack following
    [Author a Charter Pack](author-a-charter-pack.md).
 
 ## Authoring standards
 
-- **Namespace your IDs.** Use an organisation/pack prefix so IDs don't collide silently with
-  built-in or project charter artefacts. See the authoring guide for the recommended patterns.
+- **Namespace your IDs.** Use an organisation/pack prefix so IDs don't collide with the artefacts of
+  the packs yours builds on, or of a project's own packs. See the authoring guide for the recommended patterns.
 - **One rule per file.** Resist dumping a whole policy page into a single artifact — split so
   each rule can be cited individually.
 - **Validate before you push.** Run `scripts/ci/validate-packs.sh` (see
@@ -65,8 +65,8 @@ path, from the proposal issue through `pack_id` minting, the gates and review. I
 - **Keep retired names out.** `python3 scripts/ci/check_vocabulary.py` fails on a retired
   doctrine id, the renamed `spec-kitty merge` command (use `spec-kitty consolidate`) or the
   retired governing glossary surface in any pack. The rules are core's; this repository runs
-  them on every pack before a change can reach a pin, while core checks only the synced
-  built-in and internal trees after a pin bump.
+  them on every pack before a change can reach a pin, while core checks only the trees it
+  syncs after a pin bump.
 - **Keep it inert where possible.** Prefer data-only artifacts. If a pack must ship an
   executable gate asset, read the [security position](../../SECURITY.md) first and declare
   the executable surface explicitly.
@@ -173,7 +173,8 @@ the whole repository. Pushing the tag runs `.github/workflows/release.yml`, whic
 validation and then publishes one GitHub release with, for **every** pack under `packs/`, a
 `<pack>-vX.Y.Z.tar.gz`, its `<pack>-vX.Y.Z.tar.gz.sha256` and its `<pack>-vX.Y.Z.source.yaml`, and one
 `registration-index-vX.Y.Z.json`. The index lists, for each pack, the name it is registered under (its
-`pack.yaml` `name`, which is not always the directory name), its asset and digest, its level, its
+`pack.yaml` `name`, which since `0.4.0` is also its directory and asset name, #492), its asset and digest, its
+`pack_level` display label as `level` when it declares one (omitted otherwise; it decides nothing), its
 dependencies resolved to pack names, and an order in which each pack follows the packs it depends on.
 A party that registers the release, a person or a deployer, reads it instead of unpacking every archive.
 It grants no standing to any pack.
@@ -231,7 +232,7 @@ From `1.0.0`, a breaking change bumps the major, an addition the minor and a fix
 cut `1.0.0` is the Operator's decision.
 
 For example, the release that adopts Charter S2 ([#459](https://github.com/open-kitty/open-packs/issues/459)) is `0.4.0`: the descriptor schema moves to
-2.0 and the `built-in` aggregator is renamed, and both are breaking.
+2.0 and the `built-in` aggregator is renamed `general-purpose`, and both are breaking.
 
 ### Pack versions
 
@@ -243,9 +244,10 @@ Each pack's `pack_version`, in its `pack.yaml`, versions that pack on its own, u
 - **Minor**: an artifact or id added, none removed or renamed.
 - **Patch**: a wording change, with no id added, removed or renamed.
 
-`built-in` and its six members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`
-and `planning-analysis`) move in lockstep: a bump to one is the same bump to all seven, and `built-in`
-pins each member exactly (`==`; see [built-in](../packs/built-in.md)). The changelog entry that changes a
+`general-purpose` and its six members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`
+and `planning-analysis`) move in lockstep: a bump to one is the same bump to all seven, and `general-purpose`
+pins each member exactly (`==`; see [general-purpose](../packs/general-purpose.md)). Until `0.4.0` the aggregator
+was named `built-in`. The changelog entry that changes a
 pack records its new version.
 
 A pack version and the release version are independent: neither sets the other. The archive name

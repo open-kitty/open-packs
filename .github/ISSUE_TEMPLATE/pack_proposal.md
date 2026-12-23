@@ -24,7 +24,7 @@ To change a pack that already exists, use the "Enhancement / idea" template inst
 
 ## Contents
 
-Reference existing built-in artifacts by ID where possible; note anything net-new.
+Reference existing artifacts of the packs here by ID where possible; note anything net-new.
 
 - **Directives:**
 - **Tactics:**

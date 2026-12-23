@@ -2,7 +2,7 @@
 title: Spec Kitty Open Packs
 description: "Overview of the Brain Kitty home of open Charter Packs, and how packs reach the Spec Kitty CLI through the Charter Offering."
 doc_status: draft
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: Explanation
 related:
 - architecture/overview
@@ -41,26 +41,27 @@ belongs to the charter.
 ```mermaid
 flowchart LR
   subgraph OP["spec-kitty-open-packs"]
-    BI["packs/built-in/"]
-    PK["packs/* (org)"]
+    GP["packs/general-purpose/<br/>and its six members"]
+    PK["packs/* (opt-in)"]
   end
   subgraph CH["Charter (Brain Kitty)"]
-    OF["Charter Offering<br/>built-in + org packs + project layer"]
+    OF["Charter Offering<br/>every pack held, composed by dependency"]
     AC["Active Charter<br/>what the project activated"]
   end
   CLI["Spec Kitty CLI<br/>(Build Kitty runtime)"]
-  BI -- "vendored at release<br/>(pinned, checksummed)" --> OF
-  PK -- "registered in .kittify/config.yaml<br/>fetched by git ref" --> OF
+  GP -- "release archives<br/>(registered or placed)" --> OF
+  PK -- "release archives<br/>(registered or placed)" --> OF
   OF -- "charter activate" --> AC
   AC -- "charter context --action" --> CLI
 ```
 
-1. **Built-in** content is vendored into the CLI at a pinned, checksummed ref, so every consumer
-   install carries it. `packs/built-in/` is a distribution pack over `packs/foundation/` and
-   `packs/writing/` (#73), which are fetched at the same ref.
-2. **Opt-in** packs (every other `packs/*`) are registered by a project or organisation under
-   `charter_packs.org.packs` and fetched with `spec-kitty charter fetch`.
-3. Together with the project's own layer, they form the project's **Charter Offering**:
+1. Every pack is released as its own reproducible, checksummed archive. A consumer gives the packs it wants to the
+   charter service, by registering or placing them; no pack has a special place. `packs/general-purpose/` gathers the
+   general-purpose packs, `packs/foundation/`, `packs/writing/` and four bundles (#73; named `built-in` until #459),
+   and holds the default presets; its members are taken at the same release.
+2. **Opt-in** packs (every other `packs/*`) are added beside the packs they build on. Packs compose only through
+   their dependencies; a pack replaces what it builds on only with an explicit `overrides` entry.
+3. Together with the project's own packs, they form the project's **Charter Offering**:
    everything it *can* draw from.
 4. The project activates a subset — by preset or artefact by artefact — and that becomes its
    **Active Charter**.

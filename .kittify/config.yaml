@@ -28,7 +28,7 @@ charter_packs:
     packs:
     # spec-kitty-internal (org tier): the in-house / maintainer doctrine pack.
     # This repository is its CANONICAL home (see the Provenance section of
-    # packs/internal/README.md); it is registered here for the repo's own
+    # packs/spec-kitty-internal/README.md); it is registered here for the repo's own
     # maintainer governance. Its governing `base` preset's must-have items (the
     # skills land-pr, issue-triage, mission-from-issue, report-debrief, semi-auto
     # and the maintainer procedures) are its required floor in the charter
@@ -36,15 +36,15 @@ charter_packs:
     # skill_namespace it cannot render the kitty-* skills. The upgrade to 4.0.0rc9
     # (#460) kept the committed kitty-* skill directories tracked by hand: a later
     # `spec-kitty upgrade` may retire them again, so check them after upgrading
-    # (see packs/internal/README.md, "Pack skills").
+    # (see packs/spec-kitty-internal/README.md, "Pack skills").
     - name: internal
-      local_path: packs/internal
+      local_path: packs/spec-kitty-internal
     # spec-kitty-qa (org tier): the QA / promise-traceability doctrine pack that
     # lives here. Registered for the repo's own governance; inert by default
     # (it requires nothing), with specific entries opted in per
     # mission via `charter activate`.
     - name: qa
-      local_path: packs/qa
+      local_path: packs/quality-assurance
 charter: .kittify/charter/charter.yaml
 
 # Operator decision, 2026-11-04 (mission strict-pack-composition): the CLI's charter preflight

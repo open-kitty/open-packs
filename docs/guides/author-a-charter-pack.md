@@ -2,7 +2,7 @@
 title: Author a Charter Pack
 description: Lay out a Spec Kitty 4.x Charter Pack, write schema-valid artifacts, namespace IDs, add a DRG fragment, and optionally ship presets, a governing preset and a policy.yaml.
 doc_status: wip
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -55,7 +55,7 @@ Four pack-root files are easy to confuse, so keep their roles apart:
 
 | File | Who writes it | What it holds |
 | --- | --- | --- |
-| `pack.yaml` | you (hand-authored) | The descriptor: identity and lineage (`pack_id`, `name`, `pack_version`, `parent_pack`, `pack_level`, `depends_on`), plus optional `mutability_policy` and `fallback_profile`. Its charter schema is closed — it has no prose fields. |
+| `pack.yaml` | you (hand-authored) | The descriptor, at `schema_version: "2.0"` (required): identity and lineage (`pack_id`, `name`, `pack_version`, `parent_pack`, `depends_on`), the explicit `overrides` of what it builds on, the optional `pack_level` display label (decides nothing), plus optional `mutability_policy` and `fallback_profile`. Its charter schema is closed — it has no prose fields. |
 | `policy.yaml` | you (hand-authored, optional) | Mutability levels (`open`, `extendable`, `locked`) per artifact kind or artifact; `pack.yaml` points to it with `mutability_policy`. A declared fallback profile must be `locked` here. |
 | `README.md` | you (hand-authored) | The pack **document**, its description: an H1 title, a preamble of "what it is and why" prose, then optional H2 sections (provenance goes in a `## Provenance` section). The charter holds and serves it; the generated reference page renders the preamble under its Purpose heading. `pack.md` and `PROVENANCE.md` are retired and refused. |
 | `pack-manifest.yaml` | tooling only | The constituent inventory and content hashes, derived from the pack. |
@@ -161,8 +161,8 @@ configuration, lockfiles or other machine-readable files.
 
 ## 3. Namespace your IDs
 
-Org-pack IDs collide **globally** with built-in and project IDs. Prefix them to keep
-collisions visible:
+Pack IDs are global across a closure: an id a pack you build on already holds is a redefinition. Prefix your
+IDs to keep collisions visible:
 
 | Artifact type | File pattern | Recommended ID prefix |
 | --- | --- | --- |
@@ -174,21 +174,31 @@ collisions visible:
 | Procedures | `*.procedure.yaml` | `<org>-proc-<seq>` |
 | Agent profiles | `*.agent.yaml` | `<org>-<role>` |
 
-Colliding with a built-in id is *permitted* but raises a `same_id_collision` advisory, and the
-artifact field-merges into the built-in. Say what you mean with a DRG edge from your artifact to
-the built-in in `drg/fragment.yaml` (`relation: enhances` to keep the merge, `overrides` for a full
-replacement; the schemas reject `enhances:`/`overrides:` as artifact fields, whatever the advisory
-text suggests). `doctor charter-packs` then fails on the override until the pack sanctions it in a
-`replaceable-builtins.yaml` at the pack root:
+### Replacing something you build on
+
+A pack may hold its own copy of an id, or of a preset, that a pack it builds on holds, but only by saying so. Declare an
+`overrides` entry in `pack.yaml`, naming the replaced pack by `pack_id` and the version of it you wrote against
+(charter ADR-0095):
 
 ```yaml
-# replaceable-builtins.yaml
-replaceable_builtins:
-  - urn: directive:DIRECTIVE_001
-    reason: Why this pack replaces the built-in rule (mandatory for directives).
+# pack.yaml (schema_version '2.0')
+overrides:
+  - artifact: directive:DIRECTIVE_001        # your directives/…directive.yaml with id DIRECTIVE_001
+    replaces: 01M75HSYR9S9KPA372PHGT0EX3     # foundation
+    version: 4.0.0
+  - preset: default                          # your presets/default.yaml
+    replaces: 01ARWG13C000000000000000FG     # general-purpose
+    version: 6.0.0
 ```
 
-Keep such overrides intentional.
+- The copy you replace must be `open` in its pack's `policy.yaml`: an `extendable` (the default) or `locked` copy
+  cannot be replaced (`override_not_permitted`).
+- Without the entry the pack is refused `pack_sibling_conflict` (a bare redefinition), at registration and by
+  pack-doctor alike.
+- A DRG `overrides` edge and `replaceable-builtins.yaml` are not how a replacement is declared; the entry in `pack.yaml`
+  is. See [Compose packs](compose-packs.md#replacing-something-you-build-on).
+
+Keep such replacements intentional and rare.
 
 ## 4. Add the DRG fragment
 
@@ -206,7 +216,7 @@ edges:
     relation: requires
 ```
 
-Endpoints are `<kind>:<id>`. The fragment is **additive only**. A pack of any level may also carry graph
+Endpoints are `<kind>:<id>`. The fragment is **additive only**. Any pack may also carry graph
 shards (`<name>.graph.yaml`). Keep them at the pack root, the one place every charter reads them. The
 charter no longer models a shard below the root (`drg/<kind>.graph.yaml`) or a `charter.yaml`: each
 is warned as `file_not_held`, not held and not judged, and the whole-pack round trip still names it.
@@ -282,10 +292,10 @@ mission type by a `mission_type:<type> -requires-> action:<type>/<step>` edge, a
 candidate by a `scope` edge from that step's action. See charter ADR-0077 decisions 2 and 4; each relation
 joins only the endpoint kinds decision 5 allows.
 
-## 6. Reuse existing built-in artifacts
+## 6. Reuse existing artifacts
 
-Many open packs are **carved from the built-in corpus** rather than written from scratch.
-When a pack's purpose maps to existing built-in directives/tactics/etc., reference them in
+Many open packs are **carved from the former `built-in` corpus** (now the general-purpose packs) rather than written
+from scratch. When a pack's purpose maps to existing directives, tactics and the like, reference them in
 the pack's tracking issue and, where the pack is a curated subset, keep IDs stable so
 consumers recognize them. See the [pack catalog proposal](../packs/catalog-proposal.md) for
 the source-artifact mapping per proposed pack.

@@ -2,7 +2,7 @@
 title: Contracts
 description: "The machine contracts a Charter Pack meets: pack, README, preset, policy, manifest and DRG files, registration, commands and charter seams."
 doc_status: draft
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: Reference
 related:
 - artefacts
@@ -33,9 +33,8 @@ my-pack/
 Beside each pack directory, outside the tree it describes, sits the sidecar `packs/<name>.source.yaml`
 (see [below](#packsnamesourceyaml--recorded-tree-digest)).
 
-The built-in-level packs are the exception: `built-in`, `foundation` and `writing` ship per-kind
-graph files (`<kind>.graph.yaml`) at their root instead of `drg/fragment.yaml` (`built-in` itself,
-a distribution pack since #73, ships none).
+Two packs ship per-kind graph files (`<kind>.graph.yaml`) at their root instead of `drg/fragment.yaml`:
+`foundation` and `writing`. `general-purpose`, which holds no artefacts since #73, ships neither.
 
 ## `pack.yaml` — pack descriptor
 
@@ -43,19 +42,25 @@ Authored and hand-edited.
 
 | Field | Meaning |
 | --- | --- |
+| `schema_version` | Required: `"2.0"` (charter ADR-0095). A descriptor without it, or with an older version, is refused `pack_unreadable`. |
 | `pack_id` | ULID, minted once and never changed or fabricated downstream. |
 | `pack_version` | SemVer of the pack content. |
 | `parent_pack` | Parent pack id, or `null`. |
 | `name` | Pack name. |
-| `pack_level` | Tier: `built-in`, `org` or `project`. A mismatch with where the pack is loaded fails with `PACK_LEVEL_MISMATCH`; omission with `PACK_LEVEL_MISSING`. |
-| `depends_on` | Optional: the packs this one references, each as `{pack_id, range}`. `pack_level` is required with it. See [Compose packs](../guides/compose-packs.md). |
+| `pack_level` | Optional display label: free text of at most 64 characters on one line. It decides nothing: not composition, precedence, placement, registration, access or integrity. The charter offering echoes it as `level`, and omits `level` when the pack declares none. |
+| `depends_on` | Optional: the packs this one builds on, each as `{pack_id, range}`. See [Compose packs](../guides/compose-packs.md). |
+| `overrides` | Optional: the explicit overrides of this pack, each in one of three forms. A replacement `{artifact, replaces, version}` says this pack's copy of `artifact` wholly replaces the copy held by `replaces`, a pack it builds on, written against its `version`. A preset replacement `{preset, replaces, version}` does the same for a preset. A settlement `{artifact, member, version}` says which of several holders that do not build on one another is in force; it counts only from a pack that builds on every contestant and holds no copy. Without an entry, a redefinition of an id or preset of a pack it builds on is refused `pack_sibling_conflict`. |
 
 ```yaml
+schema_version: '2.0'
 pack_id: 01ARWG13C000000000000000FG
-pack_version: 1.0.0
+pack_version: 6.0.0
 parent_pack: null
-name: built-in
-pack_level: built-in
+name: general-purpose
+pack_level: built-in        # a display label only
+depends_on:
+- pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
+  range: ==4.0.0
 ```
 
 ## `pack-manifest.yaml` — generated inventory
@@ -144,7 +149,7 @@ producer's output is `blocking`.
 
 ## `drg/fragment.yaml` — DRG fragment
 
-This covers org Charter Pack fragments; the built-in-level packs' `<kind>.graph.yaml` shards are a
+This covers the fragment a pack authors; the `<kind>.graph.yaml` shards that `foundation` and `writing` ship are a
 separate, generated format. The authoritative schema is spec-kitty-charter's pack schema
 ([charter#114](https://github.com/open-kitty/spec-kitty-charter/issues/114), charter ADR-0017);
 this table summarises it.
@@ -172,12 +177,12 @@ charter's endpoint table allows (ADR-0077 decision 5).
 charter_packs:
   org:
     packs:
-      - name: qa
-        local_path: "${SPEC_KITTY_PACK_HOME}/qa"
+      - name: quality-assurance
+        local_path: "${SPEC_KITTY_PACK_HOME}/quality-assurance"
         source_type: git            # git | https | artifactory | api
         url: "https://github.com/open-kitty/open-packs.git"
         ref: "<commit SHA or tag>"  # never a branch
-        subdir: packs/qa
+        subdir: packs/quality-assurance
 ```
 
 | Field | Required | Meaning |

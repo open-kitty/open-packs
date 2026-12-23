@@ -31,21 +31,22 @@ Spec Kitty has three product lines:
 
 ```mermaid
 flowchart LR
-  BI["packs/built-in/<br/>(distribution: foundation, writing + 4 core bundles)"] -- vendored at release --> OF
-  PK["packs/* (org)"] -- registered + fetched --> OF
-  OF["Charter Offering<br/>built-in + org + project"] -- charter activate --> AC["Active Charter"]
+  GP["packs/general-purpose/<br/>(gathers foundation, writing + 4 bundles)"] -- released, registered or placed --> OF
+  PK["packs/* (opt-in)"] -- released, registered or placed --> OF
+  OF["Charter Offering<br/>every pack held, composed by dependency"] -- charter activate --> AC["Active Charter"]
   AC -- charter context --> CLI["Spec Kitty CLI"]
 ```
 
-- **`packs/built-in/`** is the built-in *distribution pack* (#73): it holds no artifacts of its own
-  and aggregates its six members, [`foundation`](packs/foundation/), [`writing`](packs/writing/),
+- **`packs/general-purpose/`** gathers the general-purpose packs and holds the default presets (#73; named `built-in`
+  until #459). It is an ordinary pack: it holds no artifacts of its own and depends on its six members, [`foundation`](packs/foundation/), [`writing`](packs/writing/),
   [`testing`](packs/testing/), [`refactoring`](packs/refactoring/), [`architecture`](packs/architecture/)
-  and [`planning-analysis`](packs/planning-analysis/), which must be fetched at the same pinned, checksummed commit. Each `vX.Y.Z`
+  and [`planning-analysis`](packs/planning-analysis/), which a consumer takes at the same release. Each `vX.Y.Z`
   release publishes every pack as a reproducible archive with a `.sha256`, so a consumer can
   pin a release instead of a commit.
-- **Every other `packs/*`** (the stacks, `pack-authoring` and the topical and process packs) is an opt-in org-tier pack. A project registers them in `.kittify/config.yaml`
-  and fetches them with `spec-kitty charter fetch`.
-- Together with the project's own layer they form the project's **Charter Offering**; what the
+- **Every other `packs/*`** (the stacks, `pack-authoring` and the topical and process packs) is opt-in: a project adds it beside
+  the packs it builds on. Packs compose only through their dependencies, and a pack's `pack_level` is a display label
+  that decides nothing (charter ADR-0095).
+- Together with the project's own packs they form the project's **Charter Offering**; what the
   project activates from it is its **Active Charter**. At each Mission step the CLI asks the
   charter for the guidance that applies.
 
@@ -57,9 +58,9 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 
 ## The packs
 
-| Pack | Tier | What it is |
+| Pack | Label (`pack_level`, display only) | What it is |
 | --- | --- | --- |
-| [`built-in`](packs/built-in/) | built-in | The default distribution: aggregates `foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`, holds the presets. |
+| [`general-purpose`](packs/general-purpose/) | built-in | Gathers the general-purpose packs, `foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`, and holds the default presets. |
 | [`foundation`](packs/foundation/) | built-in | The basis: base profiles (Generic Giannis, implementer, reviewer, analyst, and the human-performed operator profile human-in-charge), the software-dev, plan and research missions, every cross-cutting directive with its how-tos, including adversarial-review squads. |
 | [`writing`](packs/writing/) | built-in | Documentation, communication and glossary doctrine, and the documentation mission. |
 | [`testing`](packs/testing/) | built-in | Test design, BDD and mutation testing; the base for the stack packs. |
@@ -70,10 +71,10 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 | [`python`](packs/python/), [`javascript`](packs/javascript/), [`drupal`](packs/drupal/), [`java`](packs/java/) | org (opt-in) | The language stacks. |
 | [`rust`](packs/rust/), [`go`](packs/go/) | org (opt-in) | The Rust and Go stacks, authored here (#191, #192). |
 | [`spdd`](packs/spdd/) | org (opt-in) | Structured-Prompt-Driven Development (REASONS canvas). |
-| [`qa`](packs/qa/) | org (opt-in) | QA and promise traceability. |
+| [`quality-assurance`](packs/quality-assurance/) | org (opt-in) | QA and promise traceability. |
 | [`event-driven`](packs/event-driven/) | org (opt-in) | Event-sourced design: versioned events, projections, idempotent consumers. |
 | [`cave-kitty`](packs/cave-kitty/) | org (opt-in) | A terse, outcome-first communication voice. |
-| [`internal`](packs/internal/) | org (maintainers) | Spec Kitty's own maintainer pack; never shipped in the CLI. |
+| [`spec-kitty-internal`](packs/spec-kitty-internal/) | org (maintainers) | Spec Kitty's own maintainer pack; not meant for consumers. |
 
 Generated per-pack reference: [Packs](https://open-kitty.github.io/open-packs/packs/).
 
@@ -84,16 +85,16 @@ Generated per-pack reference: [Packs](https://open-kitty.github.io/open-packs/pa
 charter_packs:
   org:
     packs:
-      - name: qa
-        local_path: "${SPEC_KITTY_PACK_HOME}/qa"
+      - name: quality-assurance
+        local_path: "${SPEC_KITTY_PACK_HOME}/quality-assurance"
         source_type: git
         url: "https://github.com/open-kitty/open-packs.git"
         ref: "<commit SHA or tag>"   # never a branch
-        subdir: packs/qa
+        subdir: packs/quality-assurance
 ```
 
 ```bash
-spec-kitty charter fetch --pack qa
+spec-kitty charter fetch --pack quality-assurance
 spec-kitty charter pack list
 spec-kitty charter activate directive QA_001
 ```
@@ -103,20 +104,24 @@ Full walkthrough: [Getting started](https://open-kitty.github.io/open-packs/guid
 ### Pull a pack as a package
 
 Each release from `v0.3.0` on also publishes every pack as an OCI artifact on ghcr.io, with the same bytes as the
-release asset (#455). The archive layer's digest is the sha256 in the release's `.sha256`:
+release asset (#455). The archive layer's digest is the sha256 in the release's `.sha256`. From `v0.4.0` the packages
+and archives of three packs take new names, the names the packs are registered under: `general-purpose` (was
+`built-in`), `quality-assurance` (was `qa`) and `spec-kitty-internal` (was `internal`); a release before it keeps the
+old names:
 
 ```bash
-oras pull ghcr.io/open-kitty/open-packs/qa:0.3.0 -o qa/     # qa-v0.3.0.tar.gz and qa-v0.3.0.source.yaml
-oras pull ghcr.io/open-kitty/open-packs/registration-index:0.3.0
+oras pull ghcr.io/open-kitty/open-packs/quality-assurance:0.4.0 -o quality-assurance/   # quality-assurance-v0.4.0.tar.gz and .source.yaml
+oras pull ghcr.io/open-kitty/open-packs/registration-index:0.4.0
 ```
 
-A pushed version is never overwritten. Pin by digest (`…/qa@sha256:<digest>`) as you would pin a tag and commit.
+A pushed version is never overwritten. Pin by digest (`…/quality-assurance@sha256:<digest>`) as you would pin a tag and commit.
 
 ## For organisations
 
-Packs are layered **built-in → org → project**. An org pack can make artefacts mandatory for
+Packs compose **by dependency**: an organisation's pack depends on the packs it builds on and replaces any of their
+artefacts or presets only with an explicit `overrides` entry. It can make artefacts mandatory for
 every project whose closure holds it with a governing preset (preset items marked `must_have: true`)
-and lock them with `policy.yaml` ([Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)); the built-in pack ships `default` and `minimal` presets as standard
+and lock them with `policy.yaml` ([Enforce presets on an organization's projects](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/enforce-org-presets.md)); the `general-purpose` pack ships `default` and `minimal` presets as standard
 provisionings. See [Organisations](https://open-kitty.github.io/open-packs/organisations/).
 
 ## Documentation
@@ -133,7 +138,7 @@ The docsite is built with [doc-kitty](https://github.com/open-kitty/doc-kitty) f
 
 | Aspect | State |
 | --- | --- |
-| Packs | `built-in` (distribution of `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` core bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from it (#73), the `rust` and `go` stack packs, and `qa`, `event-driven`, `cave-kitty`, `spdd`, `internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
+| Packs | `general-purpose` (gathering `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from the former `built-in` pack (#73), the `rust` and `go` stack packs, and `quality-assurance`, `event-driven`, `cave-kitty`, `spdd`, `spec-kitty-internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
 | Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/open-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
 | Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/open-kitty/spec-kitty/issues/2467)). |
 | Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/open-kitty/spec-kitty/issues/2539)). |
