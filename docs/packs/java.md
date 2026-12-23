@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/java`
 - **Pack level:** `org`
 - **Declared version:** `3.0.0`
-- **Content checksum (sha256):** `fca1f799abd59e013f45e7d1a8326c8161de5b91e17901746e1682d63ce413e4`
+- **Content checksum (sha256):** `fb7af9dbba59b23a273e1dfce39a6ac7b46f53aa92ba371a9c8fc0c2faa5ddec`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

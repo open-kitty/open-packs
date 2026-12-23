@@ -4,4 +4,4 @@
 # default `snapshot_sha256(root)`, `pack-manifest.yaml` excluded; not interchangeable with core's pin digests.
 tree_digest:
   algorithm: spec-kitty-snapshot-sha256
-  value: 4f32b3a8f3d767249719996a16a70526e5ef7bf7493d5a82ffd86172a2d5daa6
+  value: d7cd04d11d9b13cc4e965e4220bb79991a25ecf8e2d41d8c08cdcb4a064030b9
