@@ -1,9 +1,9 @@
 """Consumer packs must not cite files of the Spec Kitty source repository.
 
-Every pack except ``packs/internal`` is installed into projects that do not have
+Every pack except ``packs/spec-kitty-internal`` is installed into projects that do not have
 the Spec Kitty source tree, so a citation such as ``src/specify_cli/...`` or
 ``tests/architectural/...`` sends a reader or an agent to a file that does not
-exist where the pack is used. ``packs/internal`` is in-house and may cite it.
+exist where the pack is used. ``packs/spec-kitty-internal`` is in-house and may cite it.
 
 Spec Kitty vocabulary that *does* exist in a consumer project is not a
 citation: ``kitty-specs/<mission>/``, work package ids (``WP01``) and
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 #: Packs that never ship to consumers.
-IN_HOUSE_PACKS = frozenset({"internal"})
+IN_HOUSE_PACKS = frozenset({"spec-kitty-internal"})
 
 #: Directories that exist only in the Spec Kitty source repository. Generic
 #: names a consumer project may have too (``src/runtime``, ``tests/unit``,
@@ -63,7 +63,7 @@ GENERATED_NAMES = frozenset({"pack-manifest.yaml"})
 #: pairs present when this check landed. It takes no new entry. Each entry ends
 #: when the file stops citing that root: reword the guidance to name the
 #: behaviour or the command instead of the source file, pin the provenance, or
-#: move the artifact to packs/internal if it is in-house guidance.
+#: move the artifact to packs/spec-kitty-internal if it is in-house guidance.
 ALLOWED: frozenset[tuple[str, str]] = frozenset(
     {
         ('architecture/templates/user-journey-template.md', 'src/charter'),  # unpinned provenance of the recovered template; ends when pinned to a commit

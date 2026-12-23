@@ -43,7 +43,7 @@ class RetiredIdTest(unittest.TestCase):
             "see contracts/adversarial-evidence-contract.md\n"
         )
         self.assertEqual(
-            set(vocab.retired_ids_in(snippet, "packs/qa/x.yaml")),
+            set(vocab.retired_ids_in(snippet, "packs/quality-assurance/x.yaml")),
             {"bug-fixing-checklist", "locality-of-change", "boring-code-review", "adversarial-squad-cadence", "adversarial-evidence-contract"},
         )
 
@@ -54,13 +54,13 @@ class RetiredIdTest(unittest.TestCase):
             "- type: styleguide\n  id: boring-code-review\n"
             "styleguide:boring-code-review\n"
         )
-        self.assertEqual(vocab.retired_ids_in(snippet, "packs/built-in/x.yaml"), [])
+        self.assertEqual(vocab.retired_ids_in(snippet, "packs/general-purpose/x.yaml"), [])
 
     def test_internal_allowlist_covers_only_the_moved_ids(self) -> None:
         snippet = "- tracker-organisation-workflow\n- iterative-deepening-review\n- bug-fixing-checklist\n"
-        self.assertEqual(vocab.retired_ids_in(snippet, "packs/internal/drg/fragment.yaml"), ["bug-fixing-checklist"])
+        self.assertEqual(vocab.retired_ids_in(snippet, "packs/spec-kitty-internal/drg/fragment.yaml"), ["bug-fixing-checklist"])
         self.assertEqual(
-            set(vocab.retired_ids_in(snippet, "packs/qa/x.yaml")),
+            set(vocab.retired_ids_in(snippet, "packs/quality-assurance/x.yaml")),
             {"tracker-organisation-workflow", "iterative-deepening-review", "bug-fixing-checklist"},
         )
 
@@ -84,19 +84,19 @@ class RetiredIdTest(unittest.TestCase):
 class CommandAndSurfaceTest(unittest.TestCase):
     def test_flags_the_renamed_command_with_its_line(self) -> None:
         text = "intro\nthen run Spec-Kitty merge --dry-run\n"
-        self.assertEqual([line for line, _ in vocab.findings_in(text, "packs/qa/prompt.md")], [2])
+        self.assertEqual([line for line, _ in vocab.findings_in(text, "packs/quality-assurance/prompt.md")], [2])
 
     def test_spares_merge_compounds_and_consolidate(self) -> None:
         text = (
             "spec-kitty merge-driver-event-log %O %A %B\nspec-kitty merge-mission\nspec-kitty consolidate\ngit merge --no-ff\n"
             "spec-kitty merges the approved lanes\nonce spec-kitty merged them\n"
         )
-        self.assertEqual(vocab.findings_in(text, "packs/qa/prompt.md"), [])
+        self.assertEqual(vocab.findings_in(text, "packs/quality-assurance/prompt.md"), [])
 
     def test_flags_the_retired_surface_only_in_a_glossary(self) -> None:
         text = f"terms:\n  - name: {_SURFACE}\n  - name: {_SURFACE} pack\n  - name: \"{_SURFACE}\"\n  - name: '{_SURFACE}'  # old\n"
         self.assertEqual([line for line, _ in vocab.findings_in(text, "packs/foundation/glossaries/x.glossary.yaml")], [2, 4, 5])
-        self.assertEqual(vocab.findings_in(text, "packs/built-in/notes.yaml"), [])
+        self.assertEqual(vocab.findings_in(text, "packs/general-purpose/notes.yaml"), [])
 
 
 class RuntimeFamilyLanguageTest(unittest.TestCase):
@@ -472,19 +472,19 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_planted_finding_fails_with_an_annotation(self) -> None:
-        self._write("packs/qa/missions/prompt.md", "ok\nrun spec-kitty merge now\n")
+        self._write("packs/quality-assurance/missions/prompt.md", "ok\nrun spec-kitty merge now\n")
         code, out = self._main()
         self.assertEqual(code, 1)
-        self.assertIn("::error file=packs/qa/missions/prompt.md,line=2::", out)
+        self.assertIn("::error file=packs/quality-assurance/missions/prompt.md,line=2::", out)
 
     def test_planted_self_binding_phrase_fails(self) -> None:
-        self._write("packs/qa/directives/x.directive.yaml", "id: X\nenforcement: required\nscope: >\n  Advisory in v1.\n")
+        self._write("packs/quality-assurance/directives/x.directive.yaml", "id: X\nenforcement: required\nscope: >\n  Advisory in v1.\n")
         code, out = self._main()
         self.assertEqual(code, 1)
-        self.assertIn("::error file=packs/qa/directives/x.directive.yaml,line=4::", out)
+        self.assertIn("::error file=packs/quality-assurance/directives/x.directive.yaml,line=4::", out)
 
     def test_untracked_files_are_not_scanned(self) -> None:
-        scratch = self.repo / "packs" / "qa" / "scratch.md"
+        scratch = self.repo / "packs" / "quality-assurance" / "scratch.md"
         scratch.parent.mkdir(parents=True, exist_ok=True)
         scratch.write_text("tactic:bug-fixing-checklist\n", encoding="utf-8")
         self.assertEqual(self._main()[0], 0)

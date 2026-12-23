@@ -23,13 +23,13 @@ editUrl: false
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
 - **Declared version:** `3.14.0`
-- **Content checksum (sha256):** `98d3fa36a0b993264e42e9022db9fc2eb666e06ade1232ca78682ab7c52d2519`
+- **Content checksum (sha256):** `7806cb178dae1f9013acd196fadda85a6356133d56506a833cce21c14d0c19c5`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
-Documentation, communication and terminology doctrine, and a member of the `built-in`
-distribution: the documentation mission type; the comms, scribe, minutes, synthesis, diagram,
+Documentation, communication and terminology doctrine, and a member of the `general-purpose`
+pack: the documentation mission type; the comms, scribe, minutes, synthesis, diagram,
 lexical and curator profiles; Common Docs and audience-oriented writing directives, the
 documentation styleguides, the diagram and docs structural-lint toolguides, the
 glossary-stewardship tactics and templates, the docs structural lint and the writing-audience

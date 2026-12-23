@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "ci"))
 import validate_pack_schemas as validator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILT_IN_ID = "01ARWG13C000000000000000FG"
+GENERAL_PURPOSE_ID = "01ARWG13C000000000000000FG"
 SPDD_ID = "01M6Y9ACNAAD96XPNQS0XWP2FF"
 
 
@@ -150,14 +150,14 @@ class PromptFragmentComposition(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
-        self.base = root / "built-in"
+        self.base = root / "general-purpose"
         self.spdd = root / "spdd"
         (self.base / "missions" / "software-dev" / "steps").mkdir(parents=True)
         (self.spdd / "missions" / "software-dev" / "enhancements").mkdir(parents=True)
         (self.spdd / "drg").mkdir(parents=True)
-        (self.base / "pack.yaml").write_text(f"pack_id: {BUILT_IN_ID}\nname: built-in\n", encoding="utf-8")
+        (self.base / "pack.yaml").write_text(f"pack_id: {GENERAL_PURPOSE_ID}\nname: general-purpose\n", encoding="utf-8")
         (self.spdd / "pack.yaml").write_text(
-            f"pack_id: {SPDD_ID}\nname: spdd\ndepends_on:\n- {{pack_id: {BUILT_IN_ID}, range: '>=1.0,<2'}}\n",
+            f"pack_id: {SPDD_ID}\nname: spdd\ndepends_on:\n- {{pack_id: {GENERAL_PURPOSE_ID}, range: '>=1.0,<2'}}\n",
             encoding="utf-8",
         )
         (self.base / "missions" / "software-dev" / "software-dev.mission-type.yaml").write_text(
@@ -171,7 +171,7 @@ class PromptFragmentComposition(unittest.TestCase):
         self.fragment = self.spdd / "drg" / "fragment.yaml"
         self.fragment.write_text(
             "nodes: []\nedges:\n- {source: 'step_enhancement:spdd-specify', "
-            "target: 'built-in::action:software-dev/specify', relation: enhances}\n", encoding="utf-8")
+            "target: 'general-purpose::action:software-dev/specify', relation: enhances}\n", encoding="utf-8")
 
     def found(self) -> str:
         return "\n".join(validator.prompt_fragment_composition_violations([self.base, self.spdd]))
@@ -198,7 +198,7 @@ class PromptFragmentComposition(unittest.TestCase):
         found = validator.prompt_fragment_composition_violations([self.base, self.spdd])
         self.assertEqual(found, [
             "spdd/missions/software-dev/enhancements/spdd-specify.step-enhancement.yaml: prompt_slot_missing at "
-            "/prompt_fragments/0/slot: target 'built-in::action:software-dev/specify' declares no slot "
+            "/prompt_fragments/0/slot: target 'general-purpose::action:software-dev/specify' declares no slot "
             "'spdd:reasons-block'",
         ])
 
@@ -206,7 +206,7 @@ class PromptFragmentComposition(unittest.TestCase):
         # A target that is not action:<type>/<step> and an enhancement without exactly one enhances edge are
         # pack_unreadable at composition and validation_failed at registration (charter_service_check.py).
         target = self.fragment.read_text()
-        self.fragment.write_text(target.replace("built-in::action:software-dev/specify", "directive:DIRECTIVE_038"), encoding="utf-8")
+        self.fragment.write_text(target.replace("general-purpose::action:software-dev/specify", "directive:DIRECTIVE_038"), encoding="utf-8")
         self.assertEqual(self.found(), "")
         self.fragment.write_text("nodes: []\nedges: []\n", encoding="utf-8")
         self.assertEqual(self.found(), "")

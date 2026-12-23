@@ -2,7 +2,7 @@
 """Vocabulary guard for pack content: retired names stay out of every pack.
 
 Core (``spec-kitty/spec-kitty``) checks the same rules, but only after a pin bump,
-over the synced ``packs/built-in`` and ``packs/internal`` trees
+over the trees it syncs from this repository
 (spec-kitty/spec-kitty#6553). This script runs them here, on every pack, before a
 change can reach a pin. Keep the rules in step with core's guards:
 
@@ -79,9 +79,9 @@ RETIRED_IDS: dict[str, re.Pattern[str]] = {
     "adversarial-evidence-contract": _any_identifier_form("adversarial-evidence-contract"),
 }
 
-#: Two ids moved into the internal pack (``iterative-deepening-review`` renamed on
+#: Two ids moved into the spec-kitty-internal pack (``iterative-deepening-review`` renamed on
 #: the move) and may be named there.
-INTERNAL_PACK = "packs/internal/"
+INTERNAL_PACK = "packs/spec-kitty-internal/"
 MOVED_TO_INTERNAL = frozenset({"iterative-deepening-review", "tracker-organisation-workflow"})
 
 #: Prose that names a retired id *as retired*: (path, stem, exact phrase). The

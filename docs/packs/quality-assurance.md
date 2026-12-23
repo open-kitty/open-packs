@@ -1,6 +1,6 @@
 ---
-title: qa pack reference
-description: "Generated reference for the qa Charter Pack: artifact inventory, per-kind counts, and content checksum."
+title: quality-assurance pack reference
+description: "Generated reference for the quality-assurance Charter Pack: artifact inventory, per-kind counts, and content checksum."
 doc_status: active
 updated: '2026-11-12'
 kind: Reference
@@ -14,16 +14,16 @@ generated:
 editUrl: false
 ---
 
-# qa pack reference
+# quality-assurance pack reference
 
 > **Generated page — do not edit by hand.** This file is produced by `scripts/docs/gen_pack_reference.py` from the pack source. Hand edits are overwritten on regeneration, and the CI drift gate fails on any difference.
 
 ## Provenance & integrity
 
-- **Pack directory:** `packs/qa`
+- **Pack directory:** `packs/quality-assurance`
 - **Pack level:** `org`
 - **Declared version:** `5.3.1`
-- **Content checksum (sha256):** `8cd5ef1e816fad1b93395157843bb973ae8cbfa9e80ac1b8a90e4980ae5a822f`
+- **Content checksum (sha256):** `8e9a8a66b8fe7e1f79f1f7c5ab729307aebe366dc186a065a31cd5eef3e1558a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

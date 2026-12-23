@@ -16,7 +16,7 @@ import yaml
 
 PACKS = Path(__file__).resolve().parents[2] / "packs"
 CORE = PACKS / "foundation" / "glossaries" / "spec-kitty-core.glossary.yaml"
-INTERNAL = PACKS / "internal" / "glossaries" / "spk-internal-glossary.glossary.yaml"
+INTERNAL = PACKS / "spec-kitty-internal" / "glossaries" / "spk-internal-glossary.glossary.yaml"
 
 #: What a consumer definition must not cite: core's source and test trees, ADRs, issue numbers, docs pages, work
 #: packages, requirement ids and code symbols.

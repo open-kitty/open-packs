@@ -1,6 +1,6 @@
 ---
-title: internal pack reference
-description: "Generated reference for the internal Charter Pack: artifact inventory, per-kind counts, and content checksum."
+title: spec-kitty-internal pack reference
+description: "Generated reference for the spec-kitty-internal Charter Pack: artifact inventory, per-kind counts, and content checksum."
 doc_status: active
 updated: '2026-11-12'
 kind: Reference
@@ -14,25 +14,26 @@ generated:
 editUrl: false
 ---
 
-# internal pack reference
+# spec-kitty-internal pack reference
 
 > **Generated page — do not edit by hand.** This file is produced by `scripts/docs/gen_pack_reference.py` from the pack source. Hand edits are overwritten on regeneration, and the CI drift gate fails on any difference.
 
 ## Provenance & integrity
 
-- **Pack directory:** `packs/internal`
+- **Pack directory:** `packs/spec-kitty-internal`
 - **Pack level:** `org`
 - **Declared version:** `5.0.1`
-- **Content checksum (sha256):** `a6e0b8e5a0f76e65a4b687a9e45eb193dcab95ebdc45a10575786c85134c8773`
+- **Content checksum (sha256):** `df9a539966b3a70e7043cec10a6bea14e4903552d0d1d946336e8347e0f8fe83`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 This is Spec Kitty's own **internal** Charter Pack: the doctrine that governs
 *contributors, maintainers, and the core team* of the Spec Kitty project itself.
-It is loaded as an **org-tier** pack (registered in `.kittify/config.yaml` under
-`charter_packs.org.packs`), overlaying the public `packs/built-in/` product doctrine. It is never shipped to consumers:
-maintainer-only doctrine must not be force-shipped on the wheel.
+This repository registers it for its own governance in `.kittify/config.yaml`
+(under `charter_packs.org.packs`), beside the general-purpose packs it builds on.
+It is never shipped to consumers: maintainer-only doctrine must not reach a
+consumer's project.
 
 **Depends on:** [`foundation`](foundation.md) `>=3.13,<4`, [`planning-analysis`](planning-analysis.md) `>=3.8,<4`, [`refactoring`](refactoring.md) `>=2.0,<4`, [`testing`](testing.md) `>=3.8,<4`, [`writing`](writing.md) `>=3.8,<4`
 

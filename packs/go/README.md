@@ -43,7 +43,7 @@ spec-kitty charter activate --pack go --preset go
 Registering the pack activates nothing on its own. See
 [Use a Charter Pack](../../docs/guides/use-a-charter-pack.md).
 
-`built-in` does not include this pack. Stack packs are opt-in
+`general-purpose` does not include this pack. Stack packs are opt-in
 ([#73](https://github.com/open-kitty/open-packs/issues/73)).
 
 ## Not covered

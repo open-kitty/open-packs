@@ -1,30 +1,30 @@
-# `spec-kitty-internal` — org-tier Charter Pack (NOT shipped to consumers)
+# `spec-kitty-internal` — Spec Kitty's own maintainer pack (NOT shipped to consumers)
 
 This is Spec Kitty's own **internal** Charter Pack: the doctrine that governs
 *contributors, maintainers, and the core team* of the Spec Kitty project itself.
-It is loaded as an **org-tier** pack (registered in `.kittify/config.yaml` under
-`charter_packs.org.packs`), overlaying the public `packs/built-in/` product doctrine. It is never shipped to consumers:
-maintainer-only doctrine must not be force-shipped on the wheel.
+This repository registers it for its own governance in `.kittify/config.yaml`
+(under `charter_packs.org.packs`), beside the general-purpose packs it builds on.
+It is never shipped to consumers: maintainer-only doctrine must not reach a
+consumer's project.
 
-## Why this is a separate pack — and why it is NOT built-in
+## Why this is a separate pack
 
-- The `built-in` tier (`packs/built-in/`) is the **public product doctrine** that
-  ships to every consumer in the CLI wheel. It is single-rooted and resolved by
-  a kernel ancestor-walk (`kernel.sibling_paths.resolve_installed_sibling`), so it
-  **cannot** host a second pack.
+- The general-purpose packs (`foundation`, `writing`, `testing` and the rest,
+  gathered by `general-purpose`) are the **public product doctrine**: every
+  consumer may take them, so they hold nothing repository-specific.
 - Maintainer-only doctrine (how *we* land PRs, process the tracker, keep main
-  honest, run our internal glossary) must **not** be force-shipped to consumers.
-  It is therefore an **org pack**, and `pyproject.toml` narrows the wheel/sdist
-  `packs` include to `packs/built-in/` specifically so this tree never ships.
-  `tests/cross_cutting/packaging/test_packaging_safety.py` guards that boundary.
+  honest, run our internal glossary) must **not** reach consumers. It is
+  therefore its own pack, which depends on the packs it refines and is taken
+  only by the repositories that want it. Its `pack_level` label (`org`) is
+  display text and decides nothing.
 
-## Layout (org-tier shape — differs from `built-in`)
+## Layout
 
 ```
-packs/internal/
-├── pack.yaml                                        # the descriptor: identity, level and lineage
+packs/spec-kitty-internal/
+├── pack.yaml                                        # the descriptor: identity, dependencies and label
 ├── README.md                                        # this file: the pack document
-├── drg/fragment.yaml                                # SINGLE DRG fragment (org tier), not sharded *.graph.yaml;
+├── drg/fragment.yaml                                # SINGLE DRG fragment, not sharded *.graph.yaml;
 │                                                    #   declares every node and edge below
 ├── directives/
 │   ├── operator-signal-contract.directive.yaml      # OPERATOR_SIGNAL_CONTRACT — a path that decides must also signal
@@ -99,8 +99,7 @@ packs/internal/
         └── *.asset.yaml                             # one sidecar per file above
 ```
 
-Asset sidecar `path` values are relative to this `assets/` folder (org-tier
-anchor), so `spec-kitty charter pack asset path <id>` resolves them to a real file.
+Asset sidecar `path` values are relative to this `assets/` folder, so `spec-kitty charter pack asset path <id>` resolves them to a real file.
 The debrief files sit in a `debrief/` subfolder so the template's relative links
 to the logo and fonts keep working.
 
@@ -198,7 +197,7 @@ once. Only remove directories whose `<command>` is a Spec Kitty command; other
 
 ## Reference, don't duplicate
 
-The built-in Charter Pack is repository-agnostic; the Spec Kitty specifics of a
+The general-purpose packs are repository-agnostic; the Spec Kitty specifics of a
 built-in artifact live here in a node that **refines** it (the `spec-kitty-*`
 nodes above, #5203), rather than re-authoring the built-in artifact. A
 closed census (`tests/architectural/test_builtin_pack_provenance_ratchet.py`), which only loses entries,
@@ -217,7 +216,7 @@ test-run and red-main substance.
 
 ## Provenance
 
-This is the **canonical home** of the in-house (org-tier) **internal** Charter
+This is the **canonical home** of the in-house **internal** Charter
 Pack. It is registered for `spec-kitty-open-packs`' own governance via
 `.kittify/config.yaml` → `charter_packs.org.packs`, and other repositories take
 it from here at a pinned commit.
