@@ -38,7 +38,7 @@ applies only to PowerShell cmdlets and your own functions, never to
 
 ```powershell
 spec-kitty agent mission create "user-authentication" `
-  --mission-type <type> `
+  --mission-type software-dev `
   --friendly-name "User Authentication" `
   --json
 ```
