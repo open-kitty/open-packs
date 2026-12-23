@@ -21,7 +21,7 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/spdd`
-- **Pack level:** `org`
+- **Label (`pack_level`, display only):** `org`
 - **Declared version:** `3.3.0`
 - **Content checksum (sha256):** `d16fd3fab2564c25105b324be16c329d69e1f05d1ae6668e101c0237969eed8a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.

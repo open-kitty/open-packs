@@ -521,7 +521,7 @@ def _java_parser() -> Any:
     except ImportError as exc:
         raise JavaDependencyError(
             "Java scanning requires tree-sitter==0.25.2 and tree-sitter-java==0.23.5. "
-            "Run `uv run packs/internal/assets/test-quality-scan.py ...`, or install them with "
+            "Run `uv run packs/spec-kitty-internal/assets/test-quality-scan.py ...`, or install them with "
             "`python -m pip install tree-sitter==0.25.2 tree-sitter-java==0.23.5`."
         ) from exc
     return Parser(Language(tree_sitter_java.language()))

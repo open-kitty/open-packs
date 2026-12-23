@@ -276,10 +276,10 @@ class GeneratorDeterminismTest(unittest.TestCase):
                 "**Depends on:** [`foundation`](foundation.md) `>=1.0,<2`, `01ARWG13C000000000000000BB` `>=2.1,<3`",
                 page,
             )
-            self.assertIn("- **Pack level:** `org`", page)
+            self.assertIn("- **Label (`pack_level`, display only):** `org`", page)
             self.assertNotIn("None", page)
             self.assertIn("- **Declared version:** `1.0.0`", page)
-            self.assertIn("- **Pack level:** `built-in`",
+            self.assertIn("- **Label (`pack_level`, display only):** `built-in`",
                           gen.render_page(gen.build_reference(root, "foundation", foundation)))
 
     def test_the_page_records_no_validation_verdict(self) -> None:

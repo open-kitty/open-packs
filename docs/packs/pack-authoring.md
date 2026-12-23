@@ -21,7 +21,7 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/pack-authoring`
-- **Pack level:** `org`
+- **Label (`pack_level`, display only):** `org`
 - **Declared version:** `1.6.0`
 - **Content checksum (sha256):** `9160fc67a6e0ff5568ac1add319f5d0275a0325c0507e8015dd2336819521be1`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.

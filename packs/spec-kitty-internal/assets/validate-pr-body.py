@@ -7,9 +7,9 @@ in ``docs/development/how-to/pr-landing.md`` ("PR-body contract"): exactly five
 
 Usage::
 
-    python packs/internal/assets/validate-pr-body.py BODY.md
-    gh pr view 123 --json body -q .body | python packs/internal/assets/validate-pr-body.py -
-    python packs/internal/assets/validate-pr-body.py BODY.md --verify-discovery --expected-head <sha>
+    python packs/spec-kitty-internal/assets/validate-pr-body.py BODY.md
+    gh pr view 123 --json body -q .body | python packs/spec-kitty-internal/assets/validate-pr-body.py -
+    python packs/spec-kitty-internal/assets/validate-pr-body.py BODY.md --verify-discovery --expected-head <sha>
 
 A missing ``closes``/``fixes`` issue link in the Issue section is a **warning**, not a
 violation: a PR that legitimately closes no issue (for example one that only records

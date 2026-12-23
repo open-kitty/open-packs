@@ -21,24 +21,20 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/general-purpose`
-- **Pack level:** `built-in`
+- **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `6.0.0`
-- **Content checksum (sha256):** `8e420dec8eb036f7680dc97aac56d7df54e5023cb19ec3d58fdd9aeedbd54ad4`
+- **Content checksum (sha256):** `ee3aca5367dc5206af217f8744cd1eabbf714774c2bf6598b7dd804b3089a8a1`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
-The **general-purpose** pack gathers the general-purpose packs of this repository and holds the default presets. It
-is an ordinary pack: it holds no artifacts of its own and depends, through `depends_on`, on its six members,
-`foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`, each pinned exactly
-(`==`) and released in lockstep with it. It keeps the `default` and `minimal` presets and declares the fallback
-profile.
-
-Its members are the packs that serve any project, whatever its stack or domain: the foundation basics, writing
-doctrine, and the testing, refactoring, architecture and planning-analysis bundles. The stacks (`python`,
-`javascript`, `drupal`, `java`, `go`, `rust`), `pack-authoring` and the topical and process packs
-(`quality-assurance`, `event-driven`, `spdd`, `cave-kitty`, `spec-kitty-internal`) are not members: a project
-adds them beside this pack when it wants them.
+The **general-purpose** pack brings together the packs that serve any project, whatever its stack or domain:
+`foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`. It holds no artifacts of its
+own: it depends on those six members, each pinned exactly (`==`) and released in lockstep with it, keeps the
+`default` and `minimal` presets and declares the fallback profile. The stacks (`python`, `javascript`, `drupal`,
+`java`, `go`, `rust`), `pack-authoring` and the topical and process packs (`quality-assurance`, `event-driven`,
+`spdd`, `cave-kitty`, `spec-kitty-internal`) are not members: a project adds them beside this pack when it wants
+them.
 
 A project that activates this pack brings its members with it. A pack that builds on it and keeps its own `default`
 or `minimal` preset says so with a preset replacement, `{preset: default, replaces: 01ARWG13C000000000000000FG,

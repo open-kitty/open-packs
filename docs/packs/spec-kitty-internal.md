@@ -21,9 +21,9 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/spec-kitty-internal`
-- **Pack level:** `org`
+- **Label (`pack_level`, display only):** `org`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `8a16c2a076132d0780bbf134706514cd9900478804990c66d220f955886173a5`
+- **Content checksum (sha256):** `5829db81ea9b5657d1a37f02f401755b7769aa9cadca362e08f3766b4f6c9c12`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
