@@ -1,0 +1,13 @@
+# Pack descriptor of the invalid fixture (#459). Every file is well formed; the pack is refused for what it composes
+# with. It builds on foundation and holds a directive under foundation's id DIRECTIVE_001 with no overrides entry: a
+# bare redefinition, which charter ADR-0095 refuses `pack_sibling_conflict` (an explicit
+# {artifact, replaces, version} entry is the remedy). See expected-code.
+schema_version: '2.0'
+pack_id: 01MAH9Z000BAREREDEF1N1T10N
+pack_version: 1.0.0
+parent_pack: null
+name: bare-redefinition
+pack_level: org
+depends_on:
+  - pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
+    range: ">=3.14,<5"

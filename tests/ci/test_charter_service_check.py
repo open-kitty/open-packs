@@ -182,6 +182,26 @@ class Packs(unittest.TestCase):
         cyclic_b = self.make(self.root, "y", "01Y", depends_on=("01X",))
         self.assertEqual(len(check.registration_order([cyclic_a, cyclic_b])), 2)  # a cycle is the service's to refuse
 
+    def test_an_invalid_fixture_is_judged_beside_the_closure_it_names_and_no_label_chooses_it(self) -> None:
+        # #459: the staging reads no pack_level; a fixture gets the packs it reaches over depends_on, transitively.
+        base = self.make(self.root, "a-base", "01BASE", level="built-in")
+        middle = self.make(self.root, "b-middle", "01MID", depends_on=("01BASE",))
+        other = self.make(self.root, "c-other", "01OTHER", level="built-in")
+        fixture = self.make(self.root / "invalid", "bad", "01BAD", depends_on=("01MID", "01NOWHERE"))
+        self.assertEqual(check.dependency_closure(fixture, [base, middle, other]), [base, middle])
+        self.assertEqual(check.dependency_closure(base, [base, middle, other]), [])
+        cyclic = self.make(self.root, "x", "01X", depends_on=("01Y",))
+        self.make(self.root, "y", "01Y", depends_on=("01X",))
+        self.assertEqual([p.name for p in check.dependency_closure(cyclic, check.pack_dirs(self.root))], ["y"])
+
+    def test_the_offering_level_only_echoes_the_label(self) -> None:
+        # charter ADR-0095 decision 7, DC-23: OfferingPack.level echoes pack_level verbatim, and is omitted without one.
+        self.assertIsNone(check.label_echo_fault({"pack_level": "org"}, {"level": "org"}))
+        self.assertIsNone(check.label_echo_fault({}, {"packId": "p"}))
+        self.assertIn("'org'", check.label_echo_fault({"pack_level": "org"}, {"level": "built-in"}))
+        self.assertIn("'org'", check.label_echo_fault({"pack_level": "org"}, {}))
+        self.assertIn("declares no pack_level", check.label_echo_fault({}, {"level": "org"}))
+
     def test_the_archive_is_the_real_tree(self) -> None:
         pack = self.make(self.root, "p", "01P")
         for name in ("README.md", "PROVENANCE.md", "org-charter.yaml", "stray.md",

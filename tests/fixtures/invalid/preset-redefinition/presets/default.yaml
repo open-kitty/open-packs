@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: default
+description: A local default preset that redefines general-purpose's without a preset replacement entry.
+activated_directives:
+- id: DIRECTIVE_001

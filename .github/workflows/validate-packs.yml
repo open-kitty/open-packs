@@ -148,7 +148,7 @@ jobs:
 
   # The charter service is the authority on composition and on whole-pack registration (charter
   # ADR-0070): this job starts it at the commit pinned in charter.lock.yaml and asks it to compose every
-  # pack, register every org and project pack, and refuse every invalid fixture with the code its
+  # pack, register every pack (dependencies first), and refuse every invalid fixture with the code its
   # expected-code file names. It also gates every pack on the charter's whole-pack check, pack-doctor (#345):
   # `validate --round-trip --full`, each pack, the closure, the references, the relations and the round trip, from the
   # pack-doctor jar of the pin (the release's on a release pin, built from the pinned commit on a commit pin). The
@@ -215,7 +215,7 @@ jobs:
           set -euo pipefail
           jar="$(scripts/ci/charter_service_jar.sh "$RUNNER_TEMP/charter-service")"
           echo "jar=$jar" >> "$GITHUB_OUTPUT"
-      # The charter's whole-pack check over every pack, built-in-level ones included (#345; charter ADR-0075 decision 9,
+      # The charter's whole-pack check over every pack (#345; charter ADR-0075 decision 9,
       # ADR-0083, ADR-0070 decision 4 as amended 2026-11-13): `pack-doctor validate --round-trip --full`, each pack, the
       # closure of the set, the references over depends_on, the relations of each root's closure, and the round trip by
       # meaning. The jar is the pinned release's pack-doctor, checked against pack_doctor_sha256 (never "latest"), or,

@@ -1,0 +1,9 @@
+# The codes this pack must be refused with: by the charter service (scripts/ci/charter_service_check.py), judged beside
+# general-purpose and its members, and by pack-doctor (scripts/ci/charter_pack_doctor.py), likewise.
+# It holds a `default` preset, which general-purpose holds too, and declares no {preset, replaces, version} entry: a
+# bare preset redefinition (charter ADR-0095 decision 5, DC-7). S2 refuses it with the same code at composition, at
+# registration (422) and in pack-doctor. Its files are well formed, so the per-pack schema pass accepts it.
+composition: pack_sibling_conflict
+registration: pack_sibling_conflict
+precheck: accepted
+pack-doctor: pack_sibling_conflict

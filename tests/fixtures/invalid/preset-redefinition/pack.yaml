@@ -1,0 +1,12 @@
+# Pack descriptor of the invalid fixture (#459). Every file is well formed; the pack is refused for what it composes
+# with. It builds on general-purpose and holds its own `default` preset with no {preset, replaces, version} entry: a
+# bare preset redefinition, which charter ADR-0095 refuses `pack_sibling_conflict` (DC-7). See expected-code.
+schema_version: '2.0'
+pack_id: 01MAH9Z000PRESETREDEF1N1T0
+pack_version: 1.0.0
+parent_pack: null
+name: preset-redefinition
+pack_level: org
+depends_on:
+  - pack_id: 01ARWG13C000000000000000FG   # general-purpose
+    range: ">=5.14,<7"
