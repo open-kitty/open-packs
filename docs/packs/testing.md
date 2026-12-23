@@ -21,7 +21,7 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/testing`
-- **Pack level:** `built-in`
+- **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `4.0.0`
 - **Content checksum (sha256):** `a4084a3b1d816c932aa48b7784b8e5e29cc504362d3d39795c10de360835bd1e`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.

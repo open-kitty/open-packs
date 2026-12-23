@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4e364df88a718e978a45fd8232222bec6c82563478bcf2b0866df72031ce97ac
+manifest_hash: 6c87cfa504d0aa2ff969faadbcb57da830ab00ec8db4c1d634523c8bd03938ad
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -312,7 +312,7 @@ constituents:
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml
-  content_hash: 895cd4ea9e9b43267f2c9820d41241dbae0d33f55b962cf49070811a45b4fb36
+  content_hash: 3e00d87bd9491f2a92678d7b684581ae7e93b3fdca23f75c175869fe1328367e
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml

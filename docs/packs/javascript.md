@@ -21,7 +21,7 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/javascript`
-- **Pack level:** `org`
+- **Label (`pack_level`, display only):** `org`
 - **Declared version:** `3.1.0`
 - **Content checksum (sha256):** `4271094a96ecbbc7a6926ea23df86f9ca1aec2253f63453588b8d677996a40ed`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.

@@ -122,8 +122,8 @@ def build_index(repo: Path, rev: str, tag: str, assets: Path) -> dict:
             "descriptor_pack_id": data["pack_id"],
             "version": str(data["pack_version"]),
         }
-        if data.get("pack_level"):  # the label, echoed as declared; nothing reads it (charter ADR-0095)
-            entry["level"] = str(data["pack_level"])
+        if data.get("pack_level") is not None:  # the label, passed through unchanged; nothing reads it (charter ADR-0095)
+            entry["level"] = data["pack_level"]
         entries[data["name"]] = {**entry, "depends_on": depends_on}
     commit = subprocess.run(
         ["git", "-C", str(repo), "rev-parse", f"{rev}^{{commit}}"], check=True, capture_output=True, text=True

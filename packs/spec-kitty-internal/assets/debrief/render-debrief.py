@@ -6,7 +6,7 @@ in docs/development/reporting/debrief-styleguide.md) and enforces the **ref-exis
 every `#NNNN` in the rendered output must appear in the collector's `valid_refs`.
 If synthesis invented an issue, this refuses rather than shipping a lie.
 
-    python packs/internal/assets/debrief/render-debrief.py \
+    python packs/spec-kitty-internal/assets/debrief/render-debrief.py \
         --synthesis synthesis.json --collector debrief.json --out report.html
 
 PDF is a separate step (headless browser print), so this stays dependency-free

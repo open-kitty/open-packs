@@ -230,15 +230,13 @@ never edit it, re-mint its `pack_id` or diverge from it.
 
 ### How downstream repositories take the pack
 
-- `spec-kitty-charter` holds no tracked copy (spec-kitty-charter#364). Its
-  `packs/internal` and `packs/qa` are gitignored copies that `./gradlew syncPacks`
-  syncs from this repository at the commit named by `openPacksRef` in
-  `gradle.properties`; `packs/open-packs.lock.yaml` records their tree digests.
-- `spec-kitty` core pins a commit of this repository the same way and takes the
-  pack with `spec-kitty charter pack vendor --pack internal --ref <sha>`.
+A downstream repository takes the pack from a release of this repository: its archive,
+`spec-kitty-internal-vX.Y.Z.tar.gz`, or the ghcr.io package of the same name, registered with or placed in its
+charter service. `spec-kitty-charter` no longer syncs a copy: it tests its own example packs, and this repository
+proves its content against a pinned charter (charter ADR-0070).
 
 A change lands here first and reaches a downstream repository when that
-repository bumps its pin. Nothing is copied back.
+repository takes a newer release. Nothing is copied back.
 
 ### Received from built-in (#73)
 

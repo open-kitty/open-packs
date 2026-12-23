@@ -495,7 +495,7 @@ def render_page(ref: PackReference) -> str:
     lines.append("")
     lines.append(f"- **Pack directory:** `{ref.rel_directory}`")
     if ref.descriptor.pack_level:
-        lines.append(f"- **Pack level:** `{ref.descriptor.pack_level}`")
+        lines.append(f"- **Label (`pack_level`, display only):** `{ref.descriptor.pack_level}`")
     if ref.descriptor.pack_version:
         lines.append(f"- **Declared version:** `{ref.descriptor.pack_version}`")
     lines.append(f"- **Content checksum (sha256):** `{ref.checksum}`")

@@ -21,7 +21,7 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/rust`
-- **Pack level:** `org`
+- **Label (`pack_level`, display only):** `org`
 - **Declared version:** `2.1.0`
 - **Content checksum (sha256):** `b62e66bf53a60b80e6343dba6a99235478cf621514392c4af3a234ca2bacad1c`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.

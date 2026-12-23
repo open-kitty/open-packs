@@ -4,7 +4,7 @@
 
 `test-quality-scan.py` is the static first pass of the
 `test-suite-quality-assessment` procedure. It lives in this pack as an asset
-(`packs/internal/assets/test-quality-scan.py`), so a run never has to rebuild
+(`packs/spec-kitty-internal/assets/test-quality-scan.py`), so a run never has to rebuild
 it. The file name does not match `test_*.py`, so pytest never collects it.
 
 It **runs no tests**. The Python front end parses `test_*.py` and `*_test.py`
