@@ -2,7 +2,7 @@
 title: Pack Catalog Proposal
 description: Proposed set of domain and purpose Charter Packs carved from the Spec Kitty built-in corpus, with source-artifact mappings, dependencies, and compound stacks.
 doc_status: wip
-updated: '2026-12-17'
+updated: '2026-12-23'
 kind: Explanation
 related:
 - guides/author-a-charter-pack
@@ -26,9 +26,12 @@ related:
 > rather than this proposal one-to-one. See
 > [ADR 2026-11-11-1](../architecture/adr/2026-11-11-1-split-built-in-into-foundation-writing-and-opt-in-bundles.md).
 > The remaining proposals here are still open.
+>
+> **Note (2026-12-23, #459).** `built-in` was renamed `general-purpose`; it is an ordinary pack that gathers the
+> general-purpose packs and holds the default presets. The text below keeps the name of its time.
 
 > **Status (2026-11-16, #17).** Compound stacks are reshaped: a stack ships as a curated **preset on
-> `built-in`**, not as a separate pack that `depends_on` its base packs. The compound-pack text
+> `built-in`** (now `general-purpose`, #459, an ordinary pack), not as a separate pack that `depends_on` its base packs. The compound-pack text
 > below (design principle 4 and the stack sections) records the July proposal; the
 > [roadmap](../plans/roadmap.md#catalog-shape-and-publication) tracks the preset model.
 

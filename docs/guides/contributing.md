@@ -250,6 +250,10 @@ pins each member exactly (`==`; see [general-purpose](../packs/general-purpose.m
 was named `built-in`. The changelog entry that changes a
 pack records its new version.
 
+Moving a descriptor to a new schema, such as `schema_version: "2.0"`, does not by itself make a change breaking for
+the pack: DIRECTIVE_018 judges its artifacts. The format break is the release's to record, in its version and its
+changelog.
+
 A pack version and the release version are independent: neither sets the other. The archive name
 carries the release version (`<pack>-vX.Y.Z.tar.gz`), and the `pack.yaml` inside carries the pack
 version. A release is at least as breaking as its most breaking pack change: a major `pack_version`

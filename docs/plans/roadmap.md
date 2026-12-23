@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: Planning
 related:
 - plans
@@ -122,7 +122,7 @@ stack presets and the graph hygiene are Later inside this theme, because they wa
 redistribution and on the charter's graph shape.
 
 **Goal:** "Coherent, composable, opt-in packs", with compound stacks shipped as curated presets on
-`built-in` ([vision](../architecture/vision.md#the-problem-this-repository-answers)), published as
+`general-purpose` ([vision](../architecture/vision.md#the-problem-this-repository-answers)), published as
 versioned, checksummed releases.
 
 **Epics:** [#190](https://github.com/open-kitty/open-packs/issues/190),
@@ -133,7 +133,7 @@ versioned, checksummed releases.
 **Exit criteria:**
 
 - Every pack has one clear home, and each remaining catalog idea is built or explicitly parked.
-- Each compound stack registers as a preset on `built-in`, and the vision and
+- Each compound stack registers as a preset on `general-purpose`, and the vision and
   [catalog proposal](../packs/catalog-proposal.md) describe the preset model.
 - Every `suggests` edge carries its condition, the graph has no orphan or file-less nodes, and one
   enforcement vocabulary is defined once.

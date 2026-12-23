@@ -93,7 +93,8 @@ spec-kitty charter context --action implement --json
 spec-kitty charter context --include directive:<ID>
 ```
 
-Resolved artifacts carry a `source` of `builtin`, `org`, or `project`. Artifacts your pack
+The CLI labels each resolved artifact with a `source` of `builtin`, `org` or `project`. That label is the CLI's
+display of where it found the artifact; under the charter it decides nothing (charter ADR-0095). Artifacts your pack
 contributes appear with `source: org`.
 
 ## Migrate reclassified built-in paradigms
