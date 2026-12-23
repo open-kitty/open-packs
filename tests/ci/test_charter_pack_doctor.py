@@ -406,11 +406,14 @@ class ExpectedCode(unittest.TestCase):
 
     def test_every_invalid_fixture_names_its_pack_doctor_code(self) -> None:
         fixtures = sorted(path for path in (ROOT / "tests" / "fixtures" / "invalid").iterdir() if path.is_dir())
-        self.assertEqual(len(fixtures), 5)
+        self.assertEqual(len(fixtures), 7)
         expected = {fixture.name: gate.expected_pack_doctor(fixture) for fixture in fixtures}
         # #343: the two expectations that lagged charter main now name what pack-doctor answers.
         self.assertEqual(expected["case-variant-readme"], "case_variant")
         self.assertEqual(expected["malformed-pack-version"], "pack_version_invalid")
+        # #459: the S2 refusal witnesses, the same code as at composition and registration.
+        self.assertEqual(expected["bare-redefinition"], "pack_sibling_conflict")
+        self.assertEqual(expected["preset-redefinition"], "pack_sibling_conflict")
 
 
 STUB = textwrap.dedent("""\
