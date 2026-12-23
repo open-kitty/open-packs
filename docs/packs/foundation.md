@@ -21,14 +21,14 @@ editUrl: false
 ## Provenance & integrity
 
 - **Pack directory:** `packs/foundation`
-- **Pack level:** `built-in`
-- **Declared version:** `3.14.0`
-- **Content checksum (sha256):** `c9bfc44e8589739b52d2cf9decb17718d1cdda21f1e8a57abc4d36032d715009`
+- **Label (`pack_level`, display only):** `built-in`
+- **Declared version:** `4.0.0`
+- **Content checksum (sha256):** `56dc38d067c8f1f74647a4bc5d86cf19919f1b71b7dd662b6407778e446b1289`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
-The basis of every Spec Kitty project, and a member of the `built-in` distribution: the fallback
+The basis of every Spec Kitty project, and a member of the `general-purpose` pack: the fallback
 profile (Generic Giannis), the implementer, reviewer and analyst profiles, and the human-performed
 `human-in-charge` profile (role `operator`); the
 software-dev, plan and research mission types, with their steps' substeps, and templates; every
