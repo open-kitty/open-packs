@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-22'
+updated: '2026-12-23'
 kind: Changelog
 ---
 # Changelog
@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The server is not a dependency of this repository.
 
 ### 🔄 Changed
+
+- **The packs are pinned to charter release `service-v0.1.0-rc.8`** (#253, opened by `charter-track.yml`).
+  `charter.lock.yaml` moves from `service-v0.1.0-rc.7` to `service-v0.1.0-rc.8`, its commit
+  `5b7a6b6d05845b601527b1d82c81f4f40544d2ed` and the digests its service and pack-doctor `.sha256` assets state. Every pack manifest, digest and pack
+  page is re-derived at the new pin; the scheduled run proved the whole gate green on that tree.
 
 - **Decisions are put to a human problem-first** (#490; the Operator's guidance of 22 Dec). The escalation step of
   the foundation `autonomous-operation-protocol` tactic now asks the agent to explain the problem, its significance,
