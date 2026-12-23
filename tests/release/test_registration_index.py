@@ -30,9 +30,9 @@ def _git(repo: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
 
 
-def _pack(pack_id: str, name: str, level: str, *depends_on: str) -> str:
+def _pack(pack_id: str, name: str, level: str | None, *depends_on: str) -> str:
     deps = "".join(f"- pack_id: {d}\n  range: ==1.0.0\n" for d in depends_on)
-    return (f"pack_id: {pack_id}\nname: {name}\npack_version: 1.0.0\npack_level: {level}\n"
+    return (f"pack_id: {pack_id}\nname: {name}\npack_version: 1.0.0\n" + (f"pack_level: {level}\n" if level else "")
             + (f"depends_on:\n{deps}" if deps else ""))
 
 
@@ -78,6 +78,13 @@ class RegistrationIndexTest(unittest.TestCase):
         self.assertEqual(internal["sha256"], recorded)
         self.assertEqual([d["name"] for d in internal["depends_on"]], ["middle", "base"])
         self.assertEqual(internal["level"], "org")
+
+    def test_level_echoes_the_label_and_is_omitted_without_one(self) -> None:
+        # #459: pack_level is an optional display label (charter ADR-0095); the index passes it through, never requires it.
+        self._seed({"base": _pack("ID-BASE", "base", None)})
+        by_name = {p["name"]: p for p in self._index()["packs"]}
+        self.assertNotIn("level", by_name["base"])
+        self.assertEqual(by_name["middle"]["level"], "built-in")
 
     def test_the_index_names_the_commit_it_was_built_from(self) -> None:
         head = subprocess.run(["git", "-C", str(self.repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout

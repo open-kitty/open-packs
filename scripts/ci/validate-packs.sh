@@ -9,7 +9,7 @@
 # This is the fast pre-check; the charter service is the authority on composition and registration
 # and judges every pack in its own job (scripts/ci/charter_service_check.py).
 #
-#   1. Every file of every pack under packs/ (built-in included) and of tests/fixtures/valid/
+#   1. Every file of every pack under packs/ and of tests/fixtures/valid/
 #      validates against the schema the contract maps it to. The pass refuses a symbolic link or any
 #      other entry that is not a regular file or directory: its read guard, so it never reads a file
 #      outside the pack (decisions 01M8SNNT5FWVS6TWVA55TCZC1W, 01M8SPC3274JKBSQ8Z3R0GWZ92; pack-doctor
@@ -19,8 +19,7 @@
 #      pack-doctor's only (ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB). A file is classified as the charter does
 #      (a root case variant of a ruled file is retired; Markdown nothing models falls to `ignored`):
 #      a file no rule models is warned as `file_not_held` (#309), and so is an ignored file other than a README.md
-#      note (operator ruling R34, #331: a stray file warns; a skill body its skill's body_path names is held), in
-#      built-in-level packs too, which no registration sees.
+#      note (operator ruling R34, #331: a stray file warns; a skill body its skill's body_path names is held).
 #      Two per-pack house rules on the manifest: a pack with no pack-manifest.yaml is refused, naming
 #      `pack-doctor remediate <pack>` (pack-doctor treats the manifest as optional; decision 01M8HRXNHS6BR5NMN4JDW7FC7X),
 #      and a graph node no file of the pack declares is reported unless the manifest lists it; the fix is
@@ -28,14 +27,16 @@
 #   2. Non-vacuity: every pack under tests/fixtures/invalid/ must FAIL validation, so a
 #      validator that silently passes everything turns this job red. A fixture whose expected-code
 #      says `precheck: accepted` is well formed file by file and refused only by the service
-#      (a dependency no pack holds); it is left to the service job.
+#      (a dependency no pack holds, or a redefinition of an id or preset of a pack it builds on); it is left to the
+#      service job and pack-doctor.
 #
 #   3. Cross-pack (--cross-pack, all packs together): only the house rules, what the charter does not judge by
 #      ruling (#348; C-005, ADR-0083 decision 18), each named in validate_pack_schemas.py with its ruling:
-#      - an id re-declared by a pack of another level (ADR-0053 decision 6: the charter takes it as a layer override);
 #      - a bare DRG fragment edge endpoint that resolves to no node of any pack (DIV-007);
 #      - a prompt-fragment slot the target step's prompt does not declare (C38).
-#      With the two per-pack manifest rules of step 1, these are the schema pass's five house rules. Everything else
+#      With the two per-pack manifest rules of step 1, these are the schema pass's four house rules. The fifth, an id
+#      re-declared by a pack of another level (ADR-0053 decision 6), retired with the level in S4 (#459): since charter
+#      ADR-0095 the charter refuses a bare redefinition itself (pack_sibling_conflict). Everything else
 #      across packs is pack-doctor's (`validate --round-trip --full`, scripts/ci/charter_pack_doctor.py, charter
 #      docs/guides/check-packs.md): composition, the preset items (preset_item_undeclared, preset_item_not_held),
 #      the graph and agent-profile references, the specializes_from cycles, the step enhancements' targets and the
@@ -46,12 +47,12 @@
 #   4. Pack content (every pack under packs/): two more house rules, each its own script with a closed grandfathered
 #      list (ALLOWED) of the offenders present when it landed; a new offender fails, and so does an entry that no
 #      longer occurs:
-#      - a pack other than packs/internal cites no file of the Spec Kitty source repository (src/specify_cli/...,
+#      - a pack other than packs/spec-kitty-internal cites no file of the Spec Kitty source repository (src/specify_cli/...,
 #        tests/architectural/...); a path pinned to a commit (spec-kitty/<repo>@<sha> <path>) is provenance
 #        (scripts/ci/check_source_repo_citations.py);
 #      - a relative markdown link resolves to a file inside its own pack; mission templates are skipped, since they
 #        are rendered into the consumer's Mission directory (scripts/ci/check_relative_links.py).
-#      With the five of steps 1 and 3, seven house rules in all.
+#      With the four of steps 1 and 3, six house rules in all.
 #
 # The schema validator fails closed (exit 2) on an unloadable schema, a known-kind file with no schema
 # mapping, or a pack with zero files checked.

@@ -22,8 +22,10 @@ charter's guide, ``docs/guides/check-packs.md`` in spec-kitty-charter. This scri
      directory, the report file), with nothing on standard output: nothing was judged.
    - **A warning other than ``file_not_held`` fails**, as it did in charter's driftTest, which this replaces.
      ``file_not_held`` is printed as a notice: a stray file warns, never fails (operator ruling R34, #331).
-2. **Non-vacuity.** Every pack under ``tests/fixtures/invalid/`` is checked alone, from a copy without its own
-   ``expected-code`` (pack-doctor models no such file, so it would be red for that file alone). Its ``expected-code``
+2. **Non-vacuity.** Every pack under ``tests/fixtures/invalid/`` is checked from a copy without its own
+   ``expected-code`` (pack-doctor models no such file, so it would be red for that file alone), beside the dependency
+   closure it names: the packs of ``packs/`` and ``tests/fixtures/valid/`` it reaches over ``depends_on``, by
+   ``pack_id`` (none for most fixtures; a redefinition fixture needs the pack it redefines, #459). Its ``expected-code``
    names, in a ``pack-doctor:`` line, a code that must appear in a problem or one of its violations, with exit 1. A
    fixture that passes, or is refused another way, fails the gate.
 
@@ -51,6 +53,9 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from charter_service_check import dependency_closure  # noqa: E402  (one reading of a fixture's closure, standard library)
 
 EXIT_OK, EXIT_FAILED, EXIT_CANNOT_RUN = 0, 1, 2
 ROOT = Path(__file__).resolve().parents[2]
@@ -397,7 +402,8 @@ def main(argv: list[str] | None = None) -> int:
                 shutil.copytree(fixture, copy, symlinks=True)
                 (copy / "expected-code").unlink()  # the fixture's own file, at its root only
                 report_file = report_dir / f"invalid-{fixture.name}.yaml" if report_dir else None
-                found = judge_invalid(run(java, args.jar, [copy], report_file), expected)
+                closure = dependency_closure(fixture, packs)
+                found = judge_invalid(run(java, args.jar, [*closure, copy], report_file), expected)
                 if found:
                     failed = True
                     print(f"::error::pack-doctor: invalid fixture {fixture.name}: {found[0]}")

@@ -7,7 +7,8 @@ and dependencies are named by descriptor ``pack_id`` and a version range, not by
 a release (a deployer, an aggregator, a person) needs, for each pack:
 
 - the name to register it under, the asset and the asset's SHA-256;
-- its descriptor ``pack_id``, version and level;
+- its descriptor ``pack_id`` and version, and its ``pack_level`` label as ``level`` when it declares one (a display
+  label that decides nothing, charter ADR-0095; omitted when the pack declares none);
 - its dependencies, each resolved to the name of the pack in this release that declares it;
 - and an order in which every pack comes after the packs it depends on.
 
@@ -46,7 +47,7 @@ def _pack_yaml(repo: Path, rev: str, pack: str) -> dict:
         ["git", "-C", str(repo), "show", f"{rev}:{PACKS_DIR}/{pack}/pack.yaml"], check=True, capture_output=True
     ).stdout
     data = yaml.safe_load(text)
-    for key in ("pack_id", "name", "pack_version", "pack_level"):
+    for key in ("pack_id", "name", "pack_version"):
         if not data.get(key):
             raise ReleaseError(f"{PACKS_DIR}/{pack}/pack.yaml declares no {key}")
     return data
@@ -114,15 +115,16 @@ def build_index(repo: Path, rev: str, tag: str, assets: Path) -> dict:
                     f"{PACKS_DIR}/{pack} depends on {dependency['pack_id']}, which no pack of this release declares"
                 )
             depends_on.append({"descriptor_pack_id": dependency["pack_id"], "range": dependency.get("range"), "name": name})
-        entries[data["name"]] = {
+        entry = {
             "name": data["name"],
             "asset": asset,
             "sha256": _sha256(assets, asset),
             "descriptor_pack_id": data["pack_id"],
             "version": str(data["pack_version"]),
-            "level": data["pack_level"],
-            "depends_on": depends_on,
         }
+        if data.get("pack_level"):  # the label, echoed as declared; nothing reads it (charter ADR-0095)
+            entry["level"] = str(data["pack_level"])
+        entries[data["name"]] = {**entry, "depends_on": depends_on}
     commit = subprocess.run(
         ["git", "-C", str(repo), "rev-parse", f"{rev}^{{commit}}"], check=True, capture_output=True, text=True
     ).stdout.strip()

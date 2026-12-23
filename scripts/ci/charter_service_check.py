@@ -11,18 +11,19 @@ and on a developer machine::
 
 Three phases, every one of which runs even when an earlier one failed:
 
-1. **Composition.** Every pack under ``packs/`` and ``tests/fixtures/valid/`` is placed in a
-   configuration root, ``<root>/packs/<directory name>/``, and the service is started over it. A pack
-   declares its own level in ``pack.yaml`` (``pack_level``), so the root needs no other
-   configuration (charter ADR-0038). ``GET /api/v1/offering`` must answer 200, name every pack at its
-   declared level and resolve every ``depends_on`` entry. A refusal (``pack_unreadable``, a
-   composition code) fails the run, printing the problem document.
-2. **Registration.** Built-in-level packs are read-only to registration (charter ADR-0065 D3), so a
-   scratch root holds every pack declaring ``pack_level: built-in`` (the ``built-in`` distribution
-   and its members, ``foundation``, ``writing``, ``testing``, ``refactoring``, ``architecture`` and
-   ``planning-analysis``, since #73); every org and project pack is then
-   sent whole, dependencies first,
-   with ``PUT /api/v1/packs/{packId}`` and its registration polled until it ends. A ``refused``
+1. **Composition (placement).** Every pack under ``packs/`` and ``tests/fixtures/valid/`` is placed in a
+   configuration root, ``<root>/packs/<directory name>/``, and the service is started over it; a placed
+   pack is served by its directory and needs no other configuration (charter ADR-0038, ADR-0095).
+   ``GET /api/v1/offering`` must answer 200, name every pack and resolve every ``depends_on`` entry. The
+   offering's ``level`` is only an echo of the optional ``pack_level`` display label (ADR-0095 decision 7):
+   it must equal the label a pack declares, and be absent when it declares none. A refusal
+   (``pack_unreadable``, a composition code) fails the run, printing the problem document.
+2. **Registration.** Placing and registering are two ways to give the service any pack, and no pack has a
+   special place (charter ADR-0094, ADR-0095; the charter's run-the-service guide). So a second, empty
+   root starts with registration on, and every pack under ``packs/`` and ``tests/fixtures/valid/`` is
+   sent whole, dependencies first (a registration is refused ``pack_dependency_unknown`` while a pack it
+   depends on is not held), with ``PUT /api/v1/packs/{packId}`` and its registration polled until it
+   ends. Nothing here reads ``pack_level`` to choose a pack (#459). A ``refused``
    registration fails the run, printing its problem and violations. A succeeded registration's
    diagnostics are printed as notices. Each ``file_not_held`` file is classified with the schema
    validator's mirror of the pinned contract: a file the mirror also leaves out (excluded, ignored or
@@ -30,8 +31,11 @@ Three phases, every one of which runs even when an earlier one failed:
    pack; only a file the mirror takes for held content fails the run, because the mirror has drifted. The composed offering of the resulting root must also
    answer 200.
 3. **Non-vacuity.** Every pack under ``tests/fixtures/invalid/`` names, in its ``expected-code`` file,
-   the code the service must refuse it with, once composed and once registered. A fixture the service
-   accepts, or refuses with another code, fails the run: a service that passes everything is not a gate.
+   the code the service must refuse it with, once composed and once registered. Each is judged beside the
+   dependency closure it names (the packs of ``packs/`` and ``tests/fixtures/valid/`` it reaches over
+   ``depends_on``, by ``pack_id``): composed with them placed, and registered onto a root where they are
+   placed. A fixture the service accepts, or refuses with another code, fails the run: a service that
+   passes everything is not a gate.
 
 ``expected-code`` holds ``key: value`` lines (``#`` starts a comment)::
 
@@ -69,7 +73,6 @@ from typing import Any
 
 EXIT_OK, EXIT_FAILED, EXIT_CANNOT_RUN = 0, 1, 2
 API = "/api/v1"
-BUILT_IN = "general-purpose"  # the aggregator (packs/built-in until #459)
 START_TIMEOUT_SECONDS = 90
 REGISTRATION_TIMEOUT_SECONDS = 120  # the service's own deadline for one registration is 90 s
 MAX_ARCHIVE_BYTES = 32 * 1024 * 1024  # the service refuses a larger upload (413)
@@ -409,6 +412,38 @@ def registration_order(packs: list[Path]) -> list[Path]:
     return ordered
 
 
+def label_echo_fault(descriptor: dict[str, Any], entry: dict[str, Any]) -> str | None:
+    """What is wrong with the offering's ``level`` for a pack, or None.
+
+    The level decides nothing (charter ADR-0095 decision 7). ``OfferingPack.level`` only echoes the ``pack_level``
+    label verbatim when the descriptor declares one and is omitted when it does not (DC-23); this checks that echo
+    and nothing else."""
+    label = descriptor.get("pack_level")
+    if label is None:
+        if "level" in entry:
+            return f"declares no pack_level label, but the offering has level {entry.get('level')!r}"
+        return None
+    if entry.get("level") != label:
+        return f"declares the pack_level label {label!r}, but the offering has level {entry.get('level')!r}"
+    return None
+
+
+def dependency_closure(pack: Path, packs: list[Path]) -> list[Path]:
+    """The packs of ``packs`` that ``pack`` reaches over ``depends_on`` (by ``pack_id``), without ``pack`` itself.
+
+    A dependency no pack of ``packs`` declares is left out: the service refuses it (``pack_dependency_unknown``)."""
+    by_id = {read_descriptor(candidate).get("pack_id"): candidate for candidate in packs}
+    found: list[Path] = []
+    pending = list(read_descriptor(pack)["depends_on"])
+    while pending:
+        dependency = by_id.get(pending.pop(0))
+        if dependency is None or dependency in found or dependency == pack:
+            continue
+        found.append(dependency)
+        pending.extend(read_descriptor(dependency)["depends_on"])
+    return sorted(found)
+
+
 def check_composition(jar: Path, packs: list[Path], scratch: Path, report: Report) -> None:
     root = scratch / "composition"
     stage(root, packs)
@@ -427,36 +462,30 @@ def check_composition(jar: Path, packs: list[Path], scratch: Path, report: Repor
             if entry is None:
                 report.fail(f"composition: {pack.name} is configured but the offering does not name it")
                 continue
-            if entry.get("level") != descriptor.get("pack_level"):
-                report.fail(f"composition: {pack.name} declares level {descriptor.get('pack_level')!r}, the offering has {entry.get('level')!r}")
+            echo = label_echo_fault(descriptor, entry)
+            if echo:
+                report.fail(f"composition: {pack.name}: {echo}")
             resolved = {item.get("descriptorPackId") for item in entry.get("dependsOn", [])}
             missing = [by_id.get(dep, dep) for dep in descriptor["depends_on"] if dep not in resolved]
             if missing:
                 report.fail(f"composition: {pack.name} depends on {missing}, which the offering does not resolve")
-            elif entry.get("level") == descriptor.get("pack_level"):
-                report.ok(f"composition: {pack.name} at level {entry.get('level')}, {len(descriptor['depends_on'])} dependencies resolved")
+            elif not echo:
+                report.ok(f"composition: {pack.name} composes, {len(descriptor['depends_on'])} dependencies resolved")
         extra = sorted(set(offered) - {pack.name for pack in packs})
         if extra:
             report.fail(f"composition: the offering names packs nobody configured: {extra}")
 
 
-def check_registration(jar: Path, packs: list[Path], built_in: list[Path], scratch: Path, report: Report) -> None:
+def check_registration(jar: Path, packs: list[Path], scratch: Path, report: Report) -> None:
     root = scratch / "registration"
-    stage(root, built_in)
-    registrable = [pack for pack in packs if read_descriptor(pack).get("pack_level") in ("org", "project")]
-    others = [pack for pack in packs if pack not in built_in]
-    if not registrable or len(registrable) != len(others):
-        raise CannotRun(
-            f"{len(registrable)} of {len(others)} non-built-in packs declare pack_level org or project; "
-            "every non-built-in pack must be registered"
-        )
+    (root / "packs").mkdir(parents=True)
     validator = _validator()
     try:
         contract = validator.contract_for(None)
     except validator.GateError as error:
         raise CannotRun(f"the file_not_held policy cannot load the pinned contract: {error}") from error
     with running_service(jar, root, registration=True, log_dir=scratch) as service:
-        for pack in registration_order(registrable):
+        for pack in registration_order(packs):
             result = register(service, pack)
             if result["state"] == "succeeded":
                 files = {path.relative_to(pack).as_posix() for path in archive_members(pack) if path.is_file()}
@@ -500,11 +529,12 @@ def composition_refusal(status: int, document: Any, pack: str) -> str | None:
     return next((item.get("code") for item in refused if isinstance(item, dict) and item.get("root") == pack), None)
 
 
-def check_invalid(jar: Path, fixtures: list[Path], built_in: list[Path], scratch: Path, report: Report) -> None:
+def check_invalid(jar: Path, fixtures: list[Path], packs: list[Path], scratch: Path, report: Report) -> None:
     for fixture in fixtures:
         expected = parse_expected_code(fixture)
+        closure = dependency_closure(fixture, packs)
         compose_root = scratch / f"invalid-compose-{fixture.name}"
-        stage(compose_root, [*built_in, fixture])
+        stage(compose_root, [*closure, fixture])
         with running_service(jar, compose_root, registration=False, log_dir=scratch) as service:
             answer = service.get("/offering")
             code = composition_refusal(answer.status, answer.json(), fixture.name)
@@ -515,7 +545,8 @@ def check_invalid(jar: Path, fixtures: list[Path], built_in: list[Path], scratch
             else:
                 report.ok(f"non-vacuity: {fixture.name} refused at composition with {code}")
         register_root = scratch / f"invalid-register-{fixture.name}"
-        stage(register_root, built_in)
+        stage(register_root, closure)
+        (register_root / "packs").mkdir(parents=True, exist_ok=True)
         with running_service(jar, register_root, registration=True, log_dir=scratch) as service:
             result = register(service, fixture)
             code = refusal_code(result.get("problem"))
@@ -542,14 +573,13 @@ def main(argv: list[str] | None = None) -> int:
             raise CannotRun(f"no jar at {args.jar}")
         packs = pack_dirs(repo / "packs", repo / "tests" / "fixtures" / "valid")
         fixtures = pack_dirs(repo / "tests" / "fixtures" / "invalid")
-        built_in = [pack for pack in packs if read_descriptor(pack).get("pack_level") == "built-in"]
-        if not packs or not fixtures or not (repo / "packs" / BUILT_IN / "pack.yaml").is_file():
-            raise CannotRun("no pack under packs/ or tests/fixtures/valid/, no invalid fixture, or no packs/general-purpose: the check would prove nothing")
+        if not packs or not fixtures:
+            raise CannotRun("no pack under packs/ or tests/fixtures/valid/, or no invalid fixture: the check would prove nothing")
         for fixture in fixtures:
             parse_expected_code(fixture)  # fail closed before any service starts
         check_composition(args.jar, packs, scratch, report)
-        check_registration(args.jar, packs, built_in, scratch, report)
-        check_invalid(args.jar, fixtures, built_in, scratch, report)
+        check_registration(args.jar, packs, scratch, report)
+        check_invalid(args.jar, fixtures, packs, scratch, report)
     except CannotRun as error:
         print(f"::error::cannot run the charter service check: {error}")
         return EXIT_CANNOT_RUN

@@ -602,7 +602,7 @@ class ValidatorExitCodes(unittest.TestCase):
             found = validator.cross_pack_violations([pack], contract)
             self.assertEqual(found, ["g/drg/fragment.yaml: edge target 'term:core/bar' resolves to no node of any pack"])
 
-    def test_cross_pack_rules_catch_a_dangling_bare_edge_and_an_id_shared_across_levels(self) -> None:
+    def test_cross_pack_rules_catch_a_dangling_bare_edge_and_leave_an_id_shared_across_packs_to_the_charter(self) -> None:
         def pack(root: Path, name: str, nodes: str, edges: str = "[]", level: str = "org") -> Path:
             (root / name / "drg").mkdir(parents=True)
             (root / name / "pack.yaml").write_text(f"pack_id: {name}\nname: {name}\npack_level: {level}\n", encoding="utf-8")
@@ -618,9 +618,10 @@ class ValidatorExitCodes(unittest.TestCase):
             bad = pack(root, "b", "  - {id: D_2, kind: directives}\n", "[{source: 'directive:D_2', target: 'tactic:T_9'}]")
             twin = pack(root, "c", node, level="built-in")
             found = "\n".join(validator.cross_pack_violations([clean, bad, twin]))
-            for expected in ("b/drg/fragment.yaml: edge target 'tactic:T_9' resolves to no node of any pack",
-                             "directive:D_1: declared by packs of different levels (a [org], c [built-in])"):
-                self.assertIn(expected, found)
+            self.assertIn("b/drg/fragment.yaml: edge target 'tactic:T_9' resolves to no node of any pack", found)
+            # The level house rule retired with the level (#459, charter ADR-0095): an id two packs declare, whatever
+            # their labels, is the charter's to judge (pack_sibling_conflict for a bare redefinition).
+            self.assertNotIn("declared by packs", found)
             # Artifact files declare ids too, by the kind their schema names (needs the contract).
             # A glossary file declares the node glossary_context:<id>, which the fragment plural glossaries names too
             # (file-kinds.yaml, charter ADR-0053 decision 13).
@@ -643,12 +644,11 @@ class ValidatorExitCodes(unittest.TestCase):
                          "[{source: 'directive:D_4', target: 'glossary_context:D_1', relation: vocabulary}]")
             found = "\n".join(validator.cross_pack_violations([clean, wrong], contract))
             self.assertIn("edge target 'glossary_context:D_1' resolves to no node of any pack", found)
-            # A file-only id shared by two packs is a collision.
+            # A file-only id shared by two packs with different labels is no longer reported here: it is the charter's.
             other = pack(root, "g", "  - {id: D_3, kind: directives}\n", level="built-in")
             (other / "glossaries").mkdir()
             (other / "glossaries" / "qa-terms.glossary.yaml").write_text("id: qa-terms\n", encoding="utf-8")
-            found = "\n".join(validator.cross_pack_violations([filed, other], contract))
-            self.assertIn("glossary_context:qa-terms: declared by packs of different levels (e [org], g [built-in])", found)
+            self.assertEqual(validator.cross_pack_violations([filed, other], contract), [])
             empty = pack(root, "d", "", "[]")
             (empty / "drg" / "fragment.yaml").write_text("nodes: []\n", encoding="utf-8")
             with self.assertRaises(validator.GateError):  # an empty id index must not pass
@@ -720,18 +720,20 @@ class CompositionChecks(unittest.TestCase):
     def found(self, *packs: Path) -> str:
         return "\n".join(validator.cross_pack_violations(list(packs), self.CONTRACT))
 
-    def test_an_id_declared_at_another_level_fails_and_one_declared_twice_at_one_level_is_the_services(self) -> None:
+    def test_an_id_declared_by_two_packs_is_the_charters_whatever_their_labels(self) -> None:
+        # The house rule that refused an id re-declared at another level (ADR-0053 decision 6) retired with the level
+        # (#459). Under charter ADR-0095 a pack that builds on another and redefines its id without an overrides entry is
+        # refused pack_sibling_conflict by the charter (the bare-redefinition fixture); unordered holders are a contest
+        # the charter judges too. The schema pass reads no pack_level and reports neither.
         built_in = self.write("built-in", {"pack.yaml": self.descriptor(BUILT_IN, "built-in", level="built-in"),
                                            "tactics/held.tactic.yaml": "id: held\n"})
         org = self.write("org", {"pack.yaml": self.descriptor(OTHER, "org", (BUILT_IN,), level="org"),
                                  "tactics/held.tactic.yaml": "id: held\n"})
-        found = self.found(built_in, org)
-        self.assertIn("tactic:held: declared by packs of different levels (built-in [built-in], org [org])", found)
-        sibling = self.write("sibling", {"pack.yaml": self.descriptor(CONSUMER, "sibling", (BUILT_IN,), level="org"),
+        sibling = self.write("sibling", {"pack.yaml": self.descriptor(CONSUMER, "sibling", (BUILT_IN,)),
                                          "tactics/held.tactic.yaml": "id: held\n"})
-        # two org packs holding one id are a sibling conflict, which the service refuses (pack_sibling_conflict)
-        self.assertEqual(self.found(built_in, sibling).count("different levels"), 1)
-        self.assertNotIn("different levels", self.found(org, sibling))
+        for packs in ((built_in, org), (built_in, sibling), (org, sibling)):
+            with self.subTest([pack.name for pack in packs]):
+                self.assertNotIn("declared by packs", self.found(*packs))
 
     def test_a_bare_dangling_edge_end_fails_and_composition_defects_are_left_to_the_service(self) -> None:
         built_in = self.built_in()
@@ -773,8 +775,8 @@ class CompositionChecks(unittest.TestCase):
                 "missions/dev/enhancements/enh.step-enhancement.yaml": "id: enh\nprompt_fragments:\n- {slot: 'x:other', path: f.md}\n",
             })
         found = self.found(built_in, consumer)
+        self.assertNotIn("declared by packs", found)  # the level rule retired (#459): the charter judges a redefinition
         for expected in (
-            "tactic:held: declared by packs of different levels",  # ADR-0053 decision 6
             "consumer/drg/fragment.yaml: edge target 'tactic:nowhere' resolves to no node of any pack",  # DIV-007
             "prompt_slot_missing at /prompt_fragments/0/slot",  # C38
         ):

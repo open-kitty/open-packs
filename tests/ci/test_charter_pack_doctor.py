@@ -711,10 +711,15 @@ class RealPackDoctor(unittest.TestCase):
         return cls.checkout
 
     def test_every_invalid_fixture_is_refused_as_its_expected_code_says(self) -> None:
-        # The five fixtures (case_variant and pack_version_invalid since #343), beside one valid pack so the set passes.
+        # Every fixture (case_variant and pack_version_invalid since #343; the two redefinitions since #459), beside one
+        # valid pack so the set passes, and the packs the redefinition fixtures build on, which the gate gives each of
+        # them as its dependency closure: general-purpose and its six members.
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             shutil.copytree(ROOT / "tests" / "fixtures" / "valid" / "example-pack", repo / "packs" / "example-pack")
+            for name in ("general-purpose", "foundation", "writing", "testing", "refactoring", "architecture",
+                         "planning-analysis"):
+                shutil.copytree(ROOT / "packs" / name, repo / "packs" / name)
             shutil.copytree(ROOT / "tests" / "fixtures" / "invalid", repo / "tests" / "fixtures" / "invalid")
             done = self.gate(repo)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
@@ -1215,25 +1220,38 @@ class RealPackDoctor(unittest.TestCase):
     # ------------------------------------------------------------------ the house rules: left to open-packs
 
     def test_house_rules_are_left_to_open_packs(self) -> None:
-        # The five house rules the schema pass keeps, each with a tripwire here: when one fails, the pinned pack-doctor
+        # The four house rules the schema pass keeps, each with a tripwire here: when one fails, the pinned pack-doctor
         # judges that rule, and the Python copy can go. Three stand on their own above:
         # test_an_undeclared_prompt_slot_is_left_to_open_packs (the C38 slot),
         # test_a_graph_node_no_file_declares_is_left_to_open_packs (unlisted_nodes, decision 01M8BMA8) and
         # test_a_pack_without_a_manifest_is_left_to_open_packs (the missing manifest, decision 01M8HRXNHS6BR5NMN4JDW7FC7X).
-        # The other two are this table's rows.
-        def redeclared() -> list[Path]:  # ADR-0053 decision 6: the charter takes it as a layer override
-            return [self.pack("base", BASE_ID, artifact("directive", "B_001"), level="built-in"),
-                    self.pack("top", TOP_ID, artifact("directive", "B_001"), depends_on=(BASE_ID,))]
-
+        # The fourth is this one. The fifth, an id re-declared at another level, is the charter's now: see
+        # test_a_bare_redefinition_is_the_charters below.
         def bare_endpoint() -> list[Path]:  # DIV-007: a bare endpoint no pack resolves
             return [self.pack("top", TOP_ID, {
                 **artifact("directive", "T_001"),
                 "drg/fragment.yaml": "nodes:\n- {id: T_001, kind: directives, title: T, body_path: directives/t-001.directive.yaml}\n"
                                      "edges:\n- {source: 'directive:T_001', target: 'directive:NOWHERE', relation: requires}\n"})]
 
-        for name, build in (("id-re-declared-at-another-level", redeclared), ("bare-endpoint-no-pack-resolves", bare_endpoint)):
-            with self.subTest(name):
-                self.assert_clean(self.judge(name, build))
+        self.assert_clean(self.judge("bare-endpoint-no-pack-resolves", bare_endpoint))
+
+    def test_a_bare_redefinition_is_the_charters(self) -> None:
+        # The tripwire of the retired level house rule (ADR-0053 decision 6), inverted (#459). It asserted that pack-doctor
+        # accepted an id re-declared by a pack of another level, so the Python copy had to stay. Under charter ADR-0095
+        # (S2) the labels decide nothing, and `top`, which builds on `base` and holds its id with no overrides entry, is a
+        # bare redefinition: pack-doctor refuses it pack_sibling_conflict, so the Python copy went.
+        def redeclared() -> list[Path]:
+            return [self.pack("base", BASE_ID, artifact("directive", "B_001"), level="built-in"),
+                    self.pack("top", TOP_ID, artifact("directive", "B_001"), depends_on=(BASE_ID,))]
+
+        self.case = "bare-redefinition"
+        packs = redeclared()
+        result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs,
+                          self.scratch() / f"{self.case}.yaml")
+        self.assertEqual(result.exit_code, 1, result.stderr[-2000:])
+        self.assertEqual(gate.report_faults(result), [])
+        self.assertIn("pack_sibling_conflict", gate.codes(result.report), gate.problem_lines(result.report))
+        self.assertEqual(result.report["summary"]["exit_code"], 1)
 
     # ------------------------------------------------------------------ manifest_stale: pack-doctor's (#347)
 

@@ -1,0 +1,5 @@
+schema_version: "1.0"
+id: DIRECTIVE_001
+title: A local copy of foundation's DIRECTIVE_001
+intent: Redefine an id of a pack this pack builds on, without saying that it replaces it.
+enforcement: required

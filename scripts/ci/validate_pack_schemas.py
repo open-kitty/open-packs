@@ -1186,10 +1186,8 @@ def cross_pack_violations(pack_dirs: list[Path], contract: Contract | None = Non
     """The house rules across all packs together: what the charter does not judge, by ruling (#348). Everything else is
     pack-doctor's (``validate --round-trip --full``, run by ``scripts/ci/charter_pack_doctor.py``): composition, the
     preset items, the graph and agent-profile references, the specialization cycles and the step enhancements'
-    targets. It runs exactly three rules:
+    targets. It runs exactly two rules:
 
-    * an id declared by two packs of different levels (ADR-0053 decision 6; the charter takes it as a layer override,
-      C-005, ADR-0083 decision 18). The same id in two packs of one level is the charter's ``pack_sibling_conflict``;
     * a DRG edge endpoint written bare (``<kind>:<id>``) in a pack's fragment that resolves to no node of any pack
       (DIV-007; the charter accepts it). A qualified endpoint is pack-doctor's ``pack_reference_*``;
     * a prompt-fragment slot the target step's prompt does not declare, in every pack, activated or not (C38;
@@ -1198,24 +1196,21 @@ def cross_pack_violations(pack_dirs: list[Path], contract: Contract | None = Non
     With ``contract``, artifact files count as declarations too (``declared_nodes``), and the files a pack holds
     resolve a bare endpoint (``held_artifacts``).
 
+    An id declared by two packs is the charter's to judge since S2 (charter ADR-0095): a bare redefinition by a pack
+    that builds on the other is ``pack_sibling_conflict``, and so is a contest of unordered holders that no override
+    settles. The house rule that refused an id re-declared at another level (ADR-0053 decision 6) retired with the
+    level (#459): nothing here reads ``pack_level``.
+
     Fails closed (GateError) when no pack declares any node.
     """
     known = {key for pack in pack_dirs for key in held_artifacts(pack, contract)}
-    levels = {pack: descriptor.get("pack_level") for pack, descriptor in _descriptors(pack_dirs).items()}
     owners: dict[tuple[str, str], list[Path]] = {}
     for pack in pack_dirs:
         for key in declared_nodes(pack, contract):
             owners.setdefault(key, []).append(pack)
     if not owners:
         raise GateError("cross-pack rules: no pack declares any DRG node; the id index is empty and would prove nothing")
-    # House rule (not a charter rule): ADR-0053 decision 6: the charter takes an id re-declared at another level as a
-    # layer override (C-005, ADR-0083 decision 18); open-packs does not let an org pack re-declare a built-in id.
-    violations = [
-        f"{kind}:{node_id}: declared by packs of different levels "
-        f"({', '.join(sorted(f'{pack.name} [{levels[pack]}]' for pack in packs))}); a pack re-declaring another level's id is not allowed here"
-        for (kind, node_id), packs in sorted(owners.items())
-        if len({levels[pack] for pack in packs}) > 1
-    ]
+    violations: list[str] = []
     for pack in pack_dirs:
         fragment = _load_or_none(pack / "drg" / "fragment.yaml")
         for edge in (fragment.get("edges") or []) if isinstance(fragment, dict) else []:
@@ -1245,9 +1240,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--expect-invalid", action="append", default=[], type=Path, metavar="PACK",
                         help="a pack directory that must produce schema violations (non-vacuity)")
     parser.add_argument("--cross-pack", action="store_true",
-                        help="also check the given packs together for the 3 house rules, what the charter does not "
-                             "judge by ruling (#348): an id declared by packs of different levels (ADR-0053 decision 6), "
-                             "a bare DRG edge endpoint that resolves to no node of any pack (DIV-007), and a "
+                        help="also check the given packs together for the 2 house rules, what the charter does not "
+                             "judge by ruling (#348): a bare DRG edge endpoint that resolves to no node of any pack (DIV-007), and a "
                              "prompt-fragment slot the target step's prompt does not declare (C38). Everything else "
                              "across packs (composition, preset items, graph and agent-profile references, "
                              "specialization cycles, step-enhancement targets, manifests) is pack-doctor's: "

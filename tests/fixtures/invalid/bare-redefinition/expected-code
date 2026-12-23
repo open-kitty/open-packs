@@ -1,0 +1,10 @@
+# The codes this pack must be refused with: by the charter service (scripts/ci/charter_service_check.py), judged beside
+# foundation, the pack it depends on, and by pack-doctor (scripts/ci/charter_pack_doctor.py), likewise.
+# It holds DIRECTIVE_001, which foundation holds too, and declares no {artifact, replaces, version} entry: a bare
+# redefinition (charter ADR-0095 decision 2). S2 refuses it with the same code at composition, at registration (422)
+# and in pack-doctor. Its files are well formed, so the per-pack schema pass accepts it; the schema pass no longer
+# keeps a copy of the retired level rule that once refused it (#459).
+composition: pack_sibling_conflict
+registration: pack_sibling_conflict
+precheck: accepted
+pack-doctor: pack_sibling_conflict
