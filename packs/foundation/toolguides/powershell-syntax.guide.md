@@ -18,7 +18,7 @@ double-dash flags, from PowerShell exactly as you would from Bash.
 
 **Common commands:**
 
-- `spec-kitty agent mission create <slug> --json` - Create a new mission
+- `spec-kitty agent mission create <slug> --mission-type <type> --json` - Create a new mission (name its Mission Type; Spec Kitty chooses none)
 - `spec-kitty verify-setup` - Check environment and paths
 - `spec-kitty agent action implement <WPID> --agent <name> --mission <handle>` - Start implementing a work package (moves it to `in_progress`)
 - `spec-kitty agent action review <WPID> --agent <name> --mission <handle>` - Start reviewing a work package
@@ -38,6 +38,7 @@ applies only to PowerShell cmdlets and your own functions, never to
 
 ```powershell
 spec-kitty agent mission create "user-authentication" `
+  --mission-type <type> `
   --friendly-name "User Authentication" `
   --json
 ```
