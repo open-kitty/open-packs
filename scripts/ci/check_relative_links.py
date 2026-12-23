@@ -54,7 +54,7 @@ ALLOWED: frozenset[tuple[str, str]] = frozenset(
         ('foundation/missions/README.md', '../../../docs/glossary/index.md'),  # repository docs page linked from the pack README; ends when it links the published glossary
         ('go/README.md', '../../docs/guides/compose-packs.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
         ('go/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
-        ('qa/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide named for the configuration fields; ends when it links the published guide
+        ('quality-assurance/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide named for the configuration fields; ends when it links the published guide
         ('rust/README.md', '../../docs/guides/compose-packs.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
         ('rust/README.md', '../../docs/guides/use-a-charter-pack.md'),  # repository guide linked from the Adopt section; ends when it links the published guide
     }
