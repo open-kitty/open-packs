@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/cave-kitty`
 - **Pack level:** `org`
-- **Declared version:** `2.5.1`
-- **Content checksum (sha256):** `f558fb55c1519571861cfc8fd67bbfeb0cf6deda06d0b895720ae5787ae1c387`
+- **Declared version:** `2.6.0`
+- **Content checksum (sha256):** `15b4dbe9d43a9a7ce1f94cc98d02a570a8cdba1665d33bcdab39707347753820`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -32,7 +32,7 @@ An open Spec Kitty Charter Pack that makes an agent answer in a **compressed, to
 "caveman" voice** — outcome-first, filler cut — while keeping every payload and every negation
 exact and restoring full sentences at a cliff edge.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.3,<4`
+**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`
 
 ## Artifact inventory
 

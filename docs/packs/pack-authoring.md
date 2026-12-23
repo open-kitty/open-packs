@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/pack-authoring`
 - **Pack level:** `org`
-- **Declared version:** `1.5.2`
-- **Content checksum (sha256):** `77214db47023ab54bff859f904929eceadd0ced60d0eeab6b1f2794c77a30706`
+- **Declared version:** `1.6.0`
+- **Content checksum (sha256):** `9160fc67a6e0ff5568ac1add319f5d0275a0325c0507e8015dd2336819521be1`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Doctrine and pack authoring: the Doctrine Daphne profile, onboarding external agents into a pack, deployable skill authoring, the voice doctrine instructions are written in, and the migration-to-charter procedure.
 
-**Depends on:** [`foundation`](foundation.md) `>=2.0,<4`, [`writing`](writing.md) `>=2.0,<4`
+**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`writing`](writing.md) `>=4.0,<5`
 
 ## Artifact inventory
 

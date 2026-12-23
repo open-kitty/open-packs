@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/event-driven`
 - **Pack level:** `org`
-- **Declared version:** `4.1.0`
-- **Content checksum (sha256):** `2734a2610819fbcf0c96093b672fb353ef7ddf55776ff2707780bd3989875964`
+- **Declared version:** `4.2.0`
+- **Content checksum (sha256):** `c6a3121d6c12f420e2e319ec5ecac0977a35c8d473e25b45d0b22137893e4d8f`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -43,7 +43,7 @@ domain core --decides--> EventBridge port --> canonical writer --> ledger --> su
 The pack names no framework, broker or storage. A JSONL file with one writer qualifies as a
 ledger as much as an event store does.
 
-**Depends on:** [`architecture`](architecture.md) `>=2.0,<4`
+**Depends on:** [`architecture`](architecture.md) `>=4.0,<5`
 
 ## Artifact inventory
 
