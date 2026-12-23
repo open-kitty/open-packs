@@ -58,14 +58,17 @@ sequenceDiagram
 ## How packs compose
 
 The charter composes the **closure** of what a project activates: the packs it names and the packs they build on,
-over `depends_on` and `parent_pack` (charter ADR-0095). One rule decides which copy of an id is in force:
+over `depends_on` and `parent_pack` (charter ADR-0095). One rule decides which copy of an id is in force: the copy of
+the pack that builds on every other holder of the id. Around it:
 
 - A pack that builds on another may **replace** that pack's copy of an artefact or a preset, but only explicitly, with
   an `overrides` entry in its `pack.yaml`: `{artifact, replaces, version}` or `{preset, replaces, version}`, naming the
   replaced pack's `pack_id` and the version it was written against. A bare redefinition of an id it builds on is
-  refused (`pack_sibling_conflict`), and only an `open` copy can be replaced.
+  refused (`pack_sibling_conflict`). An artefact replacement needs the replaced copy to be `open` (the default);
+  a preset has no mutability level.
 - Holders that do not build on one another are a **contest**, settled only by a common dependent that holds no copy,
-  with `{artifact, member, version}`.
+  with `{artifact, member, version}`; a settlement from a pack that holds a copy is refused. Two such holders of one
+  preset id cannot be settled.
 - A governing preset's must-have items bind as the union of every governing copy in the closure.
 
 Nothing is decided by where a pack comes from, who registered it, or its `pack_level`, which is an optional display

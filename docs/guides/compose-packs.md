@@ -10,8 +10,9 @@ related:
 ---
 # Compose packs
 
-Spec Kitty composes charter artefacts along two axes. Understanding both is the key to keeping a
-project's context lean while still pulling in exactly the governance you want.
+The charter composes Charter Packs by dependency: a pack brings in the packs it builds on, and replaces their
+artefacts or presets only where it says so. Knowing that rule is the key to keeping a project's context lean while
+still pulling in exactly the governance you want.
 
 > **🚧 WIP.** The packs here follow the charter service's composition rules (charter ADR-0095, Charter S2), and the
 > as-is CLI rejects `depends_on` ([ADR 2026-11-04-1](../architecture/adr/2026-11-04-1-strict-pack-composition-and-the-end-of-cli-compatibility.md)).
@@ -51,8 +52,10 @@ overrides:
   version: 6.0.0
 ```
 
-- Only an `open` copy can be replaced. A copy its pack's `policy.yaml` holds `extendable` (the default) or `locked`
-  cannot: the replacement is refused `override_not_permitted`. `foundation` locks `agent_profile:generic-agent`.
+- An artefact replacement needs the replaced copy to be `open`, which is the default when the pack's `policy.yaml`
+  names no level for it (charter ADR-0063). A copy held `extendable` or `locked` cannot be replaced: the replacement
+  is refused `override_not_permitted`. In this repository only `foundation`'s `agent_profile:generic-agent` is locked.
+  Presets have no mutability level, so a preset replacement has no such gate.
 - Without the entry, the same pack is refused **`pack_sibling_conflict`**: at composition, at registration and by
   pack-doctor. The detail names the fix:
 

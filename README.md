@@ -67,14 +67,14 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 | [`refactoring`](packs/refactoring/) | built-in | The refactoring catalogue and semantic compression. |
 | [`architecture`](packs/architecture/) | built-in | Domain-driven design and C4 modelling. |
 | [`planning-analysis`](packs/planning-analysis/) | built-in | Planning, research, retrospectives and brownfield analysis. |
-| [`pack-authoring`](packs/pack-authoring/) | org (opt-in) | Doctrine and Charter Pack authoring. |
-| [`python`](packs/python/), [`javascript`](packs/javascript/), [`drupal`](packs/drupal/), [`java`](packs/java/) | org (opt-in) | The language stacks. |
-| [`rust`](packs/rust/), [`go`](packs/go/) | org (opt-in) | The Rust and Go stacks, authored here (#191, #192). |
-| [`spdd`](packs/spdd/) | org (opt-in) | Structured-Prompt-Driven Development (REASONS canvas). |
-| [`quality-assurance`](packs/quality-assurance/) | org (opt-in) | QA and promise traceability. |
-| [`event-driven`](packs/event-driven/) | org (opt-in) | Event-sourced design: versioned events, projections, idempotent consumers. |
-| [`cave-kitty`](packs/cave-kitty/) | org (opt-in) | A terse, outcome-first communication voice. |
-| [`spec-kitty-internal`](packs/spec-kitty-internal/) | org (maintainers) | Spec Kitty's own maintainer pack; not meant for consumers. |
+| [`pack-authoring`](packs/pack-authoring/) | org | Opt-in. Doctrine and Charter Pack authoring. |
+| [`python`](packs/python/), [`javascript`](packs/javascript/), [`drupal`](packs/drupal/), [`java`](packs/java/) | org | Opt-in. The language stacks. |
+| [`rust`](packs/rust/), [`go`](packs/go/) | org | Opt-in. The Rust and Go stacks, authored here (#191, #192). |
+| [`spdd`](packs/spdd/) | org | Opt-in. Structured-Prompt-Driven Development (REASONS canvas). |
+| [`quality-assurance`](packs/quality-assurance/) | org | Opt-in. QA and promise traceability. |
+| [`event-driven`](packs/event-driven/) | org | Opt-in. Event-sourced design: versioned events, projections, idempotent consumers. |
+| [`cave-kitty`](packs/cave-kitty/) | org | Opt-in. A terse, outcome-first communication voice. |
+| [`spec-kitty-internal`](packs/spec-kitty-internal/) | org | For maintainers: Spec Kitty's own maintainer pack; not meant for consumers. |
 
 Generated per-pack reference: [Packs](https://open-kitty.github.io/open-packs/packs/).
 

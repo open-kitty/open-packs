@@ -28,7 +28,7 @@ where the pack comes from or how it is labelled:
   on two packs which both hold an id settles the contest with `{artifact, member, version}`.
 - **It makes artefacts mandatory with a governing preset**: items with `must_have: true` (below). The must-haves of
   every governing copy in the closure bind together, as their union.
-- **It locks with `policy.yaml`**: only an `open` copy can be replaced; `extendable` and `locked` cannot.
+- **It locks with `policy.yaml`**: another pack can replace one of its artefacts only while that artefact is `open`, the default; `extendable` and `locked` artefacts cannot be replaced. Presets have no mutability level.
 
 A project can take **several** packs, for example your company pack and the open `quality-assurance` pack; each
 composes with the others only through what it depends on. Where a project's own pack sits, and who registered it,
@@ -36,9 +36,9 @@ is the project's business, not a level: the `pack_level` label in a `pack.yaml` 
 
 ```mermaid
 flowchart TB
-  GP["general-purpose<br/>(and its six members)"]
-  O["your-company pack<br/>depends on general-purpose"] --> GP
-  Q["quality-assurance (open)"] --> GP
+  GP["general-purpose"] --> M["its six members<br/>foundation, testing, planning-analysis, …"]
+  O["your-company pack"] --> GP
+  Q["quality-assurance (opt-in)"] -->|"foundation, testing,<br/>planning-analysis"| M
   P["a project's own pack<br/>depends on your-company"] --> O
   P --> Q
   P -->|activate| AC["Active Charter"]

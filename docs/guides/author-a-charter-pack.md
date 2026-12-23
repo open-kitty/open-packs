@@ -191,8 +191,9 @@ overrides:
     version: 6.0.0
 ```
 
-- The copy you replace must be `open` in its pack's `policy.yaml`: an `extendable` (the default) or `locked` copy
-  cannot be replaced (`override_not_permitted`).
+- An artefact you replace must be `open` in its pack, which it is unless that pack's `policy.yaml` names another
+  level for it (the default is `open`, charter ADR-0063): an `extendable` or `locked` copy cannot be replaced
+  (`override_not_permitted`). A preset replacement has no mutability gate.
 - Without the entry the pack is refused `pack_sibling_conflict` (a bare redefinition), at registration and by
   pack-doctor alike.
 - A DRG `overrides` edge and `replaceable-builtins.yaml` are not how a replacement is declared; the entry in `pack.yaml`
