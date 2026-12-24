@@ -1,0 +1,11 @@
+id: charter-service
+schema_version: '1.0'
+tool: spec-kitty-charter
+title: Charter Service Administration (REST)
+guide_path: charter-service.guide.md
+summary: |
+  A map to the charter service's own documentation for an agent or person who administers a Charter over its REST contract: telling absence from unavailability, obtaining and starting the service, connecting and finding the token, registering the Open Packs distribution, inspecting what is available and what is in force, managing activations, and the scope tiers, conditional writes and refusal dispatch that the contract enforces. Charter's documentation is authoritative; this guide points to it and repeats no procedure.
+commands:
+- java -jar spec-kitty-charter-service-<version>.jar
+- curl
+last_updated: '2026-12-24'

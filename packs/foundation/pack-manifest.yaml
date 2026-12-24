@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 8b1fde035902c51a7a232324c694c99ced9220784e5f48341b97eda41baf746a
+manifest_hash: ba73fc053c070fbfd605bf0bd1aaed7ad382bb367018161596708d2e845765bb
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -573,6 +573,10 @@ constituents:
   id: default
   path: routing_catalogs/default.routing-catalog.yaml
   content_hash: 1e1c3bf44b1568e4cb7a0198a865911149ff7dad3dbcb8aeb3972b412317ccef
+- kind: skill
+  id: administer-charter
+  path: skills/administer-charter.skill.yaml
+  content_hash: f62789edc8243636467ad7d51e0efff53270d2b8f6c43fc61dbbe5b4be66cbf8
 - kind: styleguide
   id: boring-code-review
   path: styleguides/boring-code-review.styleguide.yaml
@@ -829,6 +833,10 @@ constituents:
   id: work-package-completion-validation
   path: tactics/work-package-completion-validation.tactic.yaml
   content_hash: 7078760419798b14c8c818cabcf25e83825a90a0ef2bb10ca58e3231bd270837
+- kind: toolguide
+  id: charter-service
+  path: toolguides/charter-service.toolguide.yaml
+  content_hash: 0dba6ee2cbe402a10f91f5e61648893f01b5e4c0e64562356be3d39e863c285c
 - kind: toolguide
   id: efficient-local-tooling
   path: toolguides/efficient-local-tooling.toolguide.yaml

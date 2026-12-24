@@ -1,0 +1,19 @@
+schema_version: '1.0'
+id: administer-charter
+title: Administer a Charter service
+description: Use when you are to set up, connect to or change a Charter served by the spec-kitty-charter service over its REST API, or you have been given a Charter endpoint and token, including before any Charter is configured. Covers obtaining and starting the service, finding the token, registering the Open Packs distribution, reading what is available and what is in force, changing activations, and handling scope, If-Match and refusals. Not for the spec-kitty charter commands of Spec Kitty core.
+triggers:
+- administer Charter
+- Charter endpoint and token
+- start the charter service
+- register packs with Charter
+- what governance is in force
+- change a Charter activation
+- CHARTER_TOKEN
+- scope_missing
+form: prompt
+body_path: administer-charter.skill.md
+invocation:
+  user_invocable: true
+  model_invocable: true
+version: 1.0.0

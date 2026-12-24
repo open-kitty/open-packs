@@ -101,6 +101,10 @@ spec-kitty charter activate directive QA_001
 
 Full walkthrough: [Getting started](https://open-kitty.github.io/open-packs/guides/getting-started/).
 
+**Administering a Charter service?** Agents and people who run the charter service, or were handed its endpoint
+and a token, start at [Administer a Charter service](https://open-kitty.github.io/open-packs/guides/administer-a-charter-service/)
+or copy the native skill [`skills/administer-charter`](skills/administer-charter/), even before any Charter is configured.
+
 ### Pull a pack as a package
 
 Each release from `v0.3.0` on also publishes every pack as an OCI artifact on ghcr.io, with the same bytes as the
