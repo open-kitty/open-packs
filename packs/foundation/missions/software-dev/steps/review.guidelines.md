@@ -32,6 +32,7 @@ These guidelines govern the quality and correctness standards for work package r
 - Approve: move WP to `approved` with a summary note. Consolidation later records `done`.
 - Reject: write structured feedback to the temp file path shown in the prompt, then move WP back to `in_progress` with that feedback file attached, as the review prompt's "On Rejection" section shows. This is the `changes_requested` move of the `work-package` lifecycle. Moving to `planned` is a different event (`reset`): it sends the WP back to be planned and claimed again, rather than returning the work to its implementer with your feedback.
 - Use the exact temp file path provided by the prompt to avoid conflicts with other review agents.
+- Never cancel a WP to finish the review. Cancel (move to `canceled`) only when the Operator tells you to, and record their instruction as the reason. The review step counts every canceled WP as finished, so a cancel made on your own initiative would skip review.
 
 ---
 

@@ -51,3 +51,9 @@ If a file or path is uncertain, verify with `ls` or `test -f` before reading it.
 ## Contract Closed-Set Values
 
 - When an in-scope contract pins a closed set of string values (discriminators, enum members, status, reason or diagnostic codes, branch or lane names), at least one test compares the implementation's exact values with the contract or a single source of truth checked against it.
+
+---
+
+## Canceling a Work Package
+
+- Cancel a WP (move to `canceled`) only when the Operator tells you to, and record their instruction as the reason. A canceled WP counts as finished for implement, review and accept, so canceling work you cannot finish would hide it.
