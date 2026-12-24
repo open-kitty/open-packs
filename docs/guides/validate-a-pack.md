@@ -2,7 +2,7 @@
 title: Validate a pack
 description: Validate a Charter Pack against the charter pack schemas, pack-doctor and the charter service, read the findings, and understand the CI gate run on every pull request.
 doc_status: wip
-updated: '2026-12-23'
+updated: '2026-12-24'
 kind: How-To
 related:
 - guides/author-a-charter-pack
@@ -492,13 +492,13 @@ judged by the validator:
 
 [`charter.lock.yaml`](../../charter.lock.yaml) is the one pin of the charter. The schema validator and
 the service job both read it, so the schemas, the service and pack-doctor always come from the same charter.
-Today it is a `main` pin, taken on demand:
+Today it names a release:
 
 ```yaml
-commit: 1cb1a2344f4bf200e40620ba2f1190680445aaf3   # 40 lowercase hex characters; never a branch or a tag
-release_tag: ""          # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
-jar_sha256: ""           # the service jar's SHA-256; required with release_tag
-pack_doctor_sha256: ""   # the pack-doctor jar's SHA-256; required with release_tag
+commit: 03579a6e81693350f8c85cbe0a975637b85872c4   # 40 lowercase hex characters; never a branch or a tag
+release_tag: service-v0.1.0-rc.10   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
+jar_sha256: 753b854686d93911c23245e9d126e7cc3013ca0c1612aca1e6075c0ed097c429           # the service jar's SHA-256; required with release_tag
+pack_doctor_sha256: 316225b8ed64a01a8927d0c660e55212f5193062db5ba3ab921e06af9a925207   # the pack-doctor jar's SHA-256; required with release_tag
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
@@ -514,13 +514,14 @@ reviewer of the bump pull request, who confirms both digests against the release
 commit, with the three release keys empty, only on demand: the job then builds the service and pack-doctor
 from `commit`.
 
-The pin is on charter `main` `1cb1a234`, which carries Charter S2 (charter #858, ADR-0095), on demand by the Operator's
-instruction of 2026-12-23, with S4 (#459): the S1+S2 release is not tagged yet, and a follow-up moves the pin to it.
+The pin is on charter release `service-v0.1.0-rc.10` (packs contract `contract-packs-v0.1.0-rc.5`), which carries
+Charter S2 (charter #858, ADR-0095), with S4 (#459). S4 was first written against charter `main` `1cb1a234`, on demand
+by the Operator's instruction of 2026-12-23, before that release was tagged; rc.10 descends from it.
 Before, it was on charter release `service-v0.1.0-rc.7`, moved from `service-v0.1.0-rc.6` (#429) by the rc.7 alignment. From 2026-11-25 to 2026-12-20 it was a `main` pin
 taken on demand, because no `service-v*` release carried pack-doctor yet (operator ruling, 2026-11-25; #345): first
 `acb4b140`, where pack-doctor adds the `RELATIONS` check (#358), then `68ec4a5f`, which carries charter I-1 (#394).
 rc.6 and rc.7 descend from both, so they keep those checks. While the lock names a release, the release track below
-proposes each newer release itself; it never replaces a `main` pin such as today's.
+proposes each newer release itself; it never replaces a `main` pin.
 
 The easiest way to move the pin is `scripts/ci/charter_pin.py apply`, which also re-derives everything the
 pin decides: every pack restamped by that pin's `pack-doctor remediate`, every digest and the pack pages. Move

@@ -21,8 +21,9 @@
 # Moved to charter `service-v0.1.0-rc.7` (packs contract `contract-packs-v0.1.0-rc.4`, the same commit) by the rc.7
 # alignment pull request, 2026-12-21: every pack is accepted by rc.7's pack-doctor and service unchanged.
 # Moved to charter `main` 1cb1a234, which carries Charter S2 (#858, ADR-0095: packs compose by dependency, descriptor
-# schema_version 2.0), on demand by the Operator's instruction relayed 2026-12-23, with S4 (#459). The S1+S2 release
-# is not tagged yet; a follow-up moves the pin to that release tag and its digests.
+# schema_version 2.0), on demand by the Operator's instruction relayed 2026-12-23, with S4 (#459).
+# Moved back to a release pin, charter `service-v0.1.0-rc.10` (a descendant of 1cb1a234 that carries S2; packs
+# contract unchanged at `contract-packs-v0.1.0-rc.5`), with S4 (#459), 2026-12-24.
 # The pin is consumed here by pack validation: the schema pass reads contracts/packs at `commit`, and the gate runs
 # the pinned charter's pack-doctor and charter service jars over every pack (built from `commit` on a main pin).
 #
@@ -42,7 +43,7 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
-commit: 1cb1a2344f4bf200e40620ba2f1190680445aaf3
-release_tag: ""
-jar_sha256: ""
-pack_doctor_sha256: ""
+commit: 03579a6e81693350f8c85cbe0a975637b85872c4
+release_tag: service-v0.1.0-rc.10
+jar_sha256: 753b854686d93911c23245e9d126e7cc3013ca0c1612aca1e6075c0ed097c429
+pack_doctor_sha256: 316225b8ed64a01a8927d0c660e55212f5193062db5ba3ab921e06af9a925207
