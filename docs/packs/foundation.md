@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `4.0.0`
-- **Content checksum (sha256):** `b101d5a2c61466f024a169f51f7a4c3afd77219d5daba787c8ecb71cc1c31fda`
+- **Content checksum (sha256):** `835e740fa03baf3614d8fe2a87eafa90f6fb0522c4587fe4ca408958a802cfd4`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -43,7 +43,7 @@ glossary.
 | `directives` | 35 |
 | `tactics` | 63 |
 | `styleguides` | 1 |
-| `toolguides` | 12 |
+| `toolguides` | 14 |
 | `paradigms` | 2 |
 | `procedures` | 44 |
 | `anti_patterns` | 30 |
@@ -54,7 +54,8 @@ glossary.
 | `lifecycles` | 1 |
 | `missions` | 60 |
 | `routing_catalogs` | 1 |
-| **Total files** | **283** |
+| `skills` | 2 |
+| **Total files** | **287** |
 
 ### Full listing
 
@@ -176,8 +177,10 @@ glossary.
 </details>
 
 <details>
-<summary><code>toolguides</code> (12)</summary>
+<summary><code>toolguides</code> (14)</summary>
 
+- `charter-service.guide.md`
+- `charter-service.toolguide.yaml`
 - `efficient-local-tooling.guide.md`
 - `efficient-local-tooling.toolguide.yaml`
 - `execution-lanes.guide.md`
@@ -404,5 +407,13 @@ glossary.
 <summary><code>routing_catalogs</code> (1)</summary>
 
 - `default.routing-catalog.yaml`
+
+</details>
+
+<details>
+<summary><code>skills</code> (2)</summary>
+
+- `administer-charter.skill.md`
+- `administer-charter.skill.yaml`
 
 </details>

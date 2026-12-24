@@ -15,6 +15,8 @@ glossary.
   human serves every step or procedure that asks for the operator).
 - **Mission types:** `software-dev`, `plan`, `research`.
 - **Doctrine:** every cross-cutting directive with its how-to procedures, tactics and toolguides.
+- **Skill:** `administer-charter`, with the `charter-service` toolguide it points to: administering a Charter
+  served by the `spec-kitty-charter` service. It is also published as a native skill under the repository's `skills/`.
 
 ## Adopt
 

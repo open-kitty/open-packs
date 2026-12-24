@@ -2,7 +2,7 @@
 title: Guides
 description: Usage and authoring how-to guides for Spec Kitty open Charter Packs — consuming a pack, composing packs, and authoring, validating, and publishing your own.
 doc_status: wip
-updated: '2026-12-23'
+updated: '2026-12-24'
 kind: Hub
 related:
 - packs/catalog-proposal
@@ -31,6 +31,12 @@ For teams who want to *consume* packs in their own Spec Kitty projects.
 - [Compose packs](compose-packs.md) — composition by dependency, explicit `overrides` entries,
   independent packs and compound `depends_on` packs, how a cross-pack
   reference, and how conflicts resolve.
+
+## Administering a Charter service
+
+- [Administer a Charter service](administer-a-charter-service.md) — for agents and people with no
+  Charter configured yet, or only an endpoint and a token: the skill and toolguide that point into the
+  charter service's own documentation.
 
 ## Authoring packs
 
