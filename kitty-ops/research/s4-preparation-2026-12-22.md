@@ -1,5 +1,12 @@
 # S4 preparation: adopting Charter S2 in Open Packs (#459)
 
+> **Superseded (2026-12-24).** This is a dated preparation record, kept as written. Its work landed in #493 and
+> shipped in 0.4.0. Nothing here is a current instruction: paths, line numbers, "old"/"new" names and open
+> questions reflect 22 Dec 2026 (Open Packs main `c29d6da`). The note was revised after its Op closed, to fold in
+> the 22 Dec decisions and S2's answers. Two items did not happen as written: the S4 ADR that §2 asks for was not
+> written, and the optional `replacement-of-locked` fixture was not added. For the current state, read the 0.4.0
+> entry in `docs/changelog/CHANGELOG.md` and the packs on main.
+
 Op `01MAFBN1AC55F2SJX55739EJMM` (architect-alphonso, analysis), 22 Dec 2026. This note is preparation only: no pack,
 descriptor, script or test changed. Baseline: Open Packs main `c29d6da`. Charter refs: `main` `203b78a`;
 `origin/s2a` (lane a, WP01, `70be870`); `origin/s2` (mission branch, `a8240f9`); `origin/s2d` (lane d, WP01–04,
