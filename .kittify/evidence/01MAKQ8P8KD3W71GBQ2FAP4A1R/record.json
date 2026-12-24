@@ -1,0 +1,8 @@
+{
+  "event": "completed",
+  "invocation_id": "01MAKQ8P8KD3W71GBQ2FAP4A1R",
+  "completed_at": "2026-12-24T09:50:36.238320+00:00",
+  "outcome": "done",
+  "closed_by": "agent",
+  "evidence_ref": "/tmp/claude-0/s/129310858611/scratchpad/walk/rehearsal.md"
+}
