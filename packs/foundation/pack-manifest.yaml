@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1f631588e14da458865517d25a98fb512254cf85df9a2588e4f6e2d3db777aa3
+manifest_hash: 0013b157b38c17949715887d8f155b21d178a848121940a4bbd33dd5b1b806e7
 constituents:
 - kind: agent_profile
   id: analyst-annie
