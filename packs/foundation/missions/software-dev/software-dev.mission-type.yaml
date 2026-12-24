@@ -32,6 +32,8 @@ path_conventions:
   tests: tests/
   deliverables: contracts/
   documentation: docs/
+work_package_lifecycle:
+  lifecycle: work-package
 expected_output_artifacts:
 - artifact_key: evidence.research
   artifact_class: evidence
@@ -286,6 +288,19 @@ steps:
   - id: status-transition
     description: Move WP to for_review
     command: spec-kitty agent tasks move-task {wp_id} --to for_review --mission {mission_slug}
+  work_package_moves:
+  - transition:
+      from: planned
+      to: claimed
+  - transition:
+      from: claimed
+      to: in_progress
+  - transition:
+      from: blocked
+      to: in_progress
+  - transition:
+      from: in_progress
+      to: for_review
 - id: review
   title: Code Review
   description: Review and validate
@@ -342,6 +357,33 @@ steps:
     description: Move WP to approved or request changes
     command: spec-kitty agent tasks move-task {wp_id} --to approved --mission {mission_slug}
     guidance: If changes are needed, move to in_progress with a reason. If review passes, move to approved with evidence. Consolidate later records done.
+  work_package_moves:
+  - transition:
+      from: for_review
+      to: in_review
+  - transition:
+      from: in_review
+      to: approved
+  - transition:
+      from: in_review
+      to: done
+  - transition:
+      from: in_review
+      to: in_progress
+  - transition:
+      from: approved
+      to: in_progress
+  - transition:
+      from: in_review
+      to: planned
+  - transition:
+      from: approved
+      to: planned
+  completes_when:
+    work_packages_in:
+    - approved
+    - done
+    - canceled
 - id: accept
   title: Acceptance
   description: Validate mission completeness
@@ -350,6 +392,11 @@ steps:
   - artifact_key: output.tasks.list
     path_pattern: tasks.md
     blocking: true
+  completes_when:
+    work_packages_in:
+    - approved
+    - done
+    - canceled
 on_demand_steps:
 - id: charter
   title: Charter
