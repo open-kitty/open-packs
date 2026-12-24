@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     reset to `planned`), and completes when every Work Package is `approved`, `done` or `canceled`;
   - `accept` completes under the same condition.
 
+  The Operator confirmed both conditions as intended (#505). Who may cancel is guidance, not lifecycle: the `implement`
+  and `review` guidelines say to cancel a Work Package only on the Operator's instruction, recorded as the reason.
+
   A consumer that obtains the definition through Charter now receives the lifecycle with it; before this change,
   software-dev declared none, which under Charter's rule means it had no work-package lifecycle at all. The declaration
   is partial by design (charter ADR-0089, open question 2): it names the moves each step performs, and `tests/ci` checks
