@@ -32,13 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   software-dev declared none, which under Charter's rule means it had no work-package lifecycle at all. The declaration
   is partial by design (charter ADR-0089, open question 2): it names the moves each step performs, and `tests/ci` checks
   that each is a lifecycle edge and that each step's command moves only to a lane it declares.
-- **The `work-package` lifecycle declares the move it makes on landing** (#502; Operator rulings of 24 December 2026:
-  consolidation moves a Work Package only through a transition its lifecycle declares for that occurrence; "Declare it
-  in packs"). The `approved -> done` edge's event is now `landed`, which the executor raises when consolidation lands
-  the Work Package's content, still guarded by `review-approved`. `in_review -> done` keeps the event `complete`. The
-  former combined entry is split in two, one per event. A consumer that read `complete` on `approved -> done` reads
-  `landed` there now. **Versions:** both changes are part of the unreleased `foundation` 4.1.0, which carries no
-  further bump.
+- **Landing is to become the action of the `approved -> done` transition** (#502, #503; Operator ruling E-1 of 24 December 2026:
+  "a land step, calling an action in core", that is, `land` as the transition's action). The charter contract cannot
+  yet express a transition action: the lifecycle schema's transition holds `from`, `to`, `event` and `guard` only, and
+  charter ADR-0050 decisions 15 and 16 (action points) are accepted but not built. So the `work-package` lifecycle keeps
+  its combined `in_review | approved -> done` edge on `complete`, guarded by `review-approved`. The `landed` event that
+  #502 put on `approved -> done` is withdrawn before any release. **Interim:** consolidating content moves no Work
+  Package (Operator ruling of 24 December 2026). Until the charter supports transition actions and a pack release
+  declares `land`, software-dev Work Packages show `approved` after landing under an executor that follows that ruling.
+  **Versions:** part of the unreleased `foundation` 4.1.0, which carries no further bump.
 - **Guidance for administering a Charter, findable before one is configured** (#498; Front Door III; disposition Q7:
   Charter owns its documentation, Open Packs points to it). `foundation` gains a `charter-service` toolguide, which maps
   each administration topic to Charter's own pages, and an `administer-charter` skill with the order of work and its
