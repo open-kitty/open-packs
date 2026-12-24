@@ -23,7 +23,7 @@
 # Moved to charter `main` 1cb1a234, which carries Charter S2 (#858, ADR-0095: packs compose by dependency, descriptor
 # schema_version 2.0), on demand by the Operator's instruction relayed 2026-12-23, with S4 (#459).
 # Moved back to a release pin, charter `service-v0.1.0-rc.10` (a descendant of 1cb1a234 that carries S2; packs
-# contract unchanged at `contract-packs-v0.1.0-rc.5`), with S4 (#459), 2026-12-24.
+# contract `contract-packs-v0.1.0-rc.5`, schemas identical at `commit`), with S4 (#459), 2026-12-24.
 # The pin is consumed here by pack validation: the schema pass reads contracts/packs at `commit`, and the gate runs
 # the pinned charter's pack-doctor and charter service jars over every pack (built from `commit` on a main pin).
 #
