@@ -2,7 +2,7 @@
 title: Compose packs
 description: How the charter composes Charter Packs by dependency, how a pack replaces an artefact or a preset it builds on with an explicit overrides entry, and how conflicts resolve.
 doc_status: wip
-updated: '2026-12-23'
+updated: '2026-12-24'
 kind: How-To
 related:
 - guides/use-a-charter-pack
@@ -82,6 +82,10 @@ overrides:
   version: 3.1.0
 ```
 
+A settlement from a pack that does not build on every contestant is ignored; of two counting settlers, the one that
+builds on the other decides; unordered settlers that agree pass; and settlers that disagree, including one settler
+whose entries name different members, are refused (charter ADR-0095 decision 3, DC-6, DC-13, DC-27).
+
 Two presets with one id from packs that do not build on one another are refused; no entry settles them. The
 must-have items of every governing preset copy in the closure bind together, as their union.
 
@@ -111,7 +115,7 @@ the service too: the service does not fetch it, and refuses a `depends_on` that 
 
 Here, every pack depends on the packs it references, and on nothing else: `foundation`, `writing`, one of the
 bundles `testing`, `refactoring`, `architecture` or `planning-analysis`, or one of the opt-in bundles: `pack-authoring`,
-`python`, `javascript`, `drupal` and `java` (#73). `general-purpose` holds no artefacts, so no pack here depends on it to
+`python`, `javascript`, `drupal`, `java`, `go` and `rust` (#73). `general-purpose` holds no artefacts, so no pack here depends on it to
 reach one; a consumer's pack depends on it to bring the general-purpose packs and their presets into its closure.
 
 #### Referencing another pack's artifact
@@ -136,8 +140,9 @@ A reference to your own pack's artifact stays bare. The qualified pack must be i
 The charter service decides, and pack-doctor reports the same codes before you register:
 
 - a pack that redefines an id or a preset of a pack it builds on without an `overrides` entry, holders that do not
-  build on one another and that no settlement settles, and an `overrides` entry that names a pack it does not build
-  on or an id that pack does not hold are refused **`pack_sibling_conflict`**;
+  build on one another and that no settlement settles, a replacement that names a pack it does not build on or an id
+  that pack does not hold, and a settlement by a pack that holds the contested id are refused
+  **`pack_sibling_conflict`**;
 - a replacement or settlement that would displace a copy that is not `open` is refused **`override_not_permitted`**;
 - a dependency no held pack answers is refused **`pack_dependency_unknown`**, and a cycle **`pack_dependency_cycle`**.
 

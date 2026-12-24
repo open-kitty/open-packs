@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 870af887d737591a738a6b1a8bfbcc163fa0bbe40b3f0ba6113dc839d63a8b0c
+manifest_hash: 2c471bdbf8012fa765beddd657fd217460be446e17c4047bb5b09416e1dffe2d
 constituents:
 - kind: agent_profile
   id: doctrine-daphne
   path: agent_profiles/doctrine-daphne.agent.yaml
-  content_hash: 5d52412861f774d6c32ae10cd5f6b196767db4f902218809912fcde9c642b56b
+  content_hash: b01712f076c826b7599be1dfd1b8dc112316c0db126d5756b767899a0eb899a6
 - kind: anti_pattern
   id: ambiguous-trigger-surface
   path: anti_patterns/ambiguous-trigger-surface.anti-pattern.yaml
@@ -68,7 +68,7 @@ constituents:
 - kind: procedure
   id: onboard-external-agent-to-pack
   path: procedures/onboard-external-agent-to-pack.procedure.yaml
-  content_hash: 1597cfdef2b861cb8e368a0ebdafc64de7563bc405ec2cee6e0e08d28427a227
+  content_hash: a074ea1dcb4ec6314ad2a0ec5a194fee6517984e75bc85d74eb91624c678c037
 - kind: styleguide
   id: deployable-skill-authoring
   path: styleguides/deployable-skill-authoring.styleguide.yaml

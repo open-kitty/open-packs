@@ -604,6 +604,7 @@ class ValidatorExitCodes(unittest.TestCase):
 
     def test_cross_pack_rules_catch_a_dangling_bare_edge_and_leave_an_id_shared_across_packs_to_the_charter(self) -> None:
         def pack(root: Path, name: str, nodes: str, edges: str = "[]", level: str = "org") -> Path:
+            """A pack labelled ``level``; the label is varied to show it changes nothing."""
             (root / name / "drg").mkdir(parents=True)
             (root / name / "pack.yaml").write_text(f"pack_id: {name}\nname: {name}\npack_level: {level}\n", encoding="utf-8")
             (root / name / "drg" / "fragment.yaml").write_text(f"nodes:\n{nodes}edges: {edges}\n", encoding="utf-8")
@@ -661,7 +662,7 @@ CONSUMER = "01ARWG13C000000000000000YY"
 
 
 class CompositionChecks(unittest.TestCase):
-    """What ``--cross-pack`` still judges because the charter does not: an id re-declared at another level, a bare
+    """What ``--cross-pack`` still judges because the charter does not: a bare
     edge end no pack resolves, an undeclared prompt-fragment slot, and the held-artifact rules a bare end resolves
     against. The composition rules the service makes (descriptors, ``depends_on``, edge ends) are its job, in
     ``scripts/ci/charter_service_check.py``, and are no longer judged here."""
@@ -692,6 +693,7 @@ class CompositionChecks(unittest.TestCase):
         return self.root / directory
 
     def descriptor(self, pack_id: str, name: str, depends_on: tuple[str, ...] = (), level: str | None = None) -> str:
+        """A descriptor; ``level`` is varied to show the label changes nothing."""
         entries = "".join(f"- {{pack_id: {dep}, range: '>=1.0,<2'}}\n" for dep in depends_on)
         return (f"pack_id: {pack_id}\nname: {name}\n" + (f"pack_level: {level}\n" if level else "")
                 + (f"depends_on:\n{entries}" if entries else ""))

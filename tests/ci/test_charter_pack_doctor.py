@@ -789,8 +789,8 @@ class RealPackDoctor(unittest.TestCase):
 
     def pack(self, name: str, pack_id: str, files: dict[str, str], depends_on: tuple[str, ...] = (),
              level: str = "org", parent_pack: str | None = None) -> Path:
-        """``root/<case>/<name>``: a well-formed pack at ``level`` holding ``files``, with an empty graph unless they give
-        one, depending on ``depends_on`` and naming ``parent_pack`` as its parent when given."""
+        """``root/<case>/<name>``: a well-formed pack labelled ``level`` (varied to show the label changes nothing)
+        holding ``files``, with an empty graph unless they give one, depending on ``depends_on`` and naming ``parent_pack`` as its parent when given."""
         descriptor = (f"schema_version: '2.0'\npack_id: {pack_id}\npack_version: 1.0.0\nname: {name}\n"
                       f"pack_level: {level}\npack_drg: drg/fragment.yaml\n")
         if parent_pack:

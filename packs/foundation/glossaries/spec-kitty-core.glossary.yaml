@@ -565,7 +565,7 @@ terms:
   status: active
 - id: overrides
   name: overrides
-  definition: Declarative field on a Charter Pack artifact that asserts the artifact fully replaces a built-in artifact with the same ID. Suppresses the same-ID advisory and auto-emits an `OVERRIDES` DRG edge.
+  definition: 'An entry of the `overrides` list in a pack''s `pack.yaml`, naming an artifact or preset, the pack it replaces (or the member it settles on) and the version it was written against: `{artifact, replaces, version}` or `{preset, replaces, version}` for a replacement of a pack it builds on, and `{artifact, member, version}` for a settlement among packs that do not build on one another.'
   avoid:
   - replaces
   - supersedes
@@ -1213,7 +1213,7 @@ terms:
   status: active
 - id: pack-level
   name: Pack Level
-  definition: The level a Charter Pack occupies, declared by `pack_level` in its `pack.yaml`, one of `built-in`, `org` or `project` in ascending precedence. A pack states its own level; loading refuses a pack whose declared level disagrees with where it is configured.
+  definition: An optional display label that a pack states as `pack_level` in its `pack.yaml`. It decides nothing about composition, registration or reads.
   status: active
   see_also:
   - term:spec-kitty-core/charter-pack

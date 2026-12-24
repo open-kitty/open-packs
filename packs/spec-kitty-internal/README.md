@@ -202,7 +202,7 @@ built-in artifact live here in a node that **refines** it (the `spec-kitty-*`
 nodes above, #5203), rather than re-authoring the built-in artifact. A
 closed census (`tests/architectural/test_builtin_pack_provenance_ratchet.py`), which only loses entries,
 fails when new repo-local paths or provenance tokens (issue numbers, WP/FR ids)
-land in `packs/built-in/`. Only genuinely
+land in core's `packs/built-in/` tree. Only genuinely
 repo-only residue (PR-landing specifics, the internal glossary, the
 maintainer-only `OPERATOR_SIGNAL_CONTRACT` and `NO_FULL_HEAVY_SUITES_IN_MISSION`
 directives) is authored here. `NO_FULL_HEAVY_SUITES_IN_MISSION` itself
