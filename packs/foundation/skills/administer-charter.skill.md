@@ -13,8 +13,9 @@ own pages. Read the page before you act on a topic.
   decides the token, the port, the configuration root and whether registration is on. Follow the toolguide's
   *Obtain and start it*, and ask for any of those decisions you do not have.
 - **You have an endpoint and a token.** Continue with step 2.
-- **A Charter exists but does not answer, or answers `401`.** It is unavailable. Report it with the status, and do
-  not proceed as if no Charter exists.
+- **It answers `401`.** The token is missing, malformed or wrong. Fix it, or ask for the token.
+- **A Charter exists but does not answer, or the connection fails.** It is unavailable. Report it with what you saw,
+  and do not proceed as if no Charter exists.
 
 ## 2. Connect and record what you are talking to
 
@@ -33,7 +34,10 @@ own pages. Read the page before you act on a topic.
 
 ## 4. Change things one conditional write at a time
 
-- Before each write, read the resource again. Send its revision in `If-Match`, or `If-None-Match: *` to create.
+- Before each activation write or per-artifact write, read the resource again. Send its revision in `If-Match`, or
+  `If-None-Match: *` to create. A whole-pack registration needs none, except that one from a git branch that names
+  no commit takes `If-Match` or `If-None-Match: *`
+  ([Conditional requests](https://open-kitty.github.io/spec-kitty-charter/development/rest-resource-conventions/#conditional-requests)).
 - For a pack registration, judge it first with `dryRun=true`. Register dependencies before the packs that depend
   on them. Registering a pack puts nothing in force.
 - After each write, read the result back. Report what you read, not the status code alone.
@@ -43,11 +47,11 @@ own pages. Read the page before you act on a topic.
 - `403 scope_missing`: your token lacks the scope that its `WWW-Authenticate` header names. Stop. Ask the person
   who issues tokens. Do not look for another token.
 - `412`: someone else changed the resource. Read it again and decide again. Do not replay the write.
-- `428`: you left out `If-Match`.
+- `428`: the write needs a precondition and you sent none. See the conditional-write rule in step 4.
 - A body with a `code`: a charter refusal. Branch on the code. Retry only a code the contract marks retryable.
   Otherwise fix the request, or report the refusal verbatim.
 - `503 pack_source_unavailable`: registration, or that source kind, is switched off. That is the deployer's
-  setting.
+  setting. Stop and ask the deployer, unless setting it up is your task.
 
 ## 6. Report
 

@@ -16,4 +16,8 @@ body_path: administer-charter.skill.md
 invocation:
   user_invocable: true
   model_invocable: true
+  side_effects:
+  - charter-write
 version: 1.0.0
+maintainers:
+- '@spec-kitty/core'

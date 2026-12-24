@@ -7,7 +7,9 @@ registered packs, **activations** that put chosen artifacts of those packs in fo
 an activation answers for a piece of work. It is administered over a REST contract, `/api/v1/`, with a bearer token.
 It is not the `spec-kitty charter` command of Spec Kitty core, which reads packs in process.
 
-This guide is a map. Charter owns its operational documentation, and every instruction below is a pointer into it.
+This guide is a map. Charter owns its operational documentation. The guide points to Charter's own pages for each
+procedure and states only what an agent needs to choose the right page. A specific marked *(as of Charter rc.10)* is
+stated for Charter `service-v0.1.0-rc.10` and may differ on another release.
 Charter's documentation site is `https://open-kitty.github.io/spec-kitty-charter/` (`llms.txt` there indexes it).
 It documents Charter's `main` branch, not a release. The service you talk to says which contract it implements
 (`GET /api/v1/info`: `serviceVersion`, `contractVersion`, `packsContractVersion`), and its own contract
@@ -22,13 +24,16 @@ Establish which of three states you are in before you act:
   a service as a side effect of another task. Setting one up is a deployer's act: follow *Obtain and start it*
   below only when that is your task.
 - **You were given an endpoint and a token.** Start at the API root. The links and the contract lead from there.
-- **A Charter exists but cannot be reached** (no answer, `401`, a refused host). It is unavailable. Report it, and
-  treat what it would require as undetermined. Never treat it as absent.
+- **A Charter exists but cannot be reached** (no answer, a connection failure, a refused host). It is unavailable.
+  Report it, and treat what it would require as undetermined. Never treat it as absent.
+- **It answers `401`.** The token is missing, malformed or wrong. Fix it or ask for it. Until then, treat what the
+  Charter would require as undetermined.
 
 ## Obtain and start it
 
 - Charter publishes the service as a jar on its GitHub releases (`service-v<version>`), with checksums and
-  attestations. It needs Java 25 or later. There is no native executable and no published container image.
+  attestations. It needs Java 25 or later. There is no native executable and no published container image
+  (as of Charter rc.10).
   [Run the service](https://open-kitty.github.io/spec-kitty-charter/guides/run-the-service/) covers download,
   check, token, configuration root, port and the first reads.
 - To run it under docker compose, with secrets mounted, see
@@ -43,12 +48,12 @@ Establish which of three states you are in before you act:
   for the token. Do not search the machine for one.
 - Send it as `Authorization: Bearer <token>` on every request, including the API root. Keep it out of argv, logs,
   commits and reports.
-- Charter refuses any request from a browser with `403`. Call it from a shell, a script or a server.
+- Charter refuses any request from a browser with `403` (as of Charter rc.10). Call it from a shell, a script or a server.
 - [Run the service, Start it and check it](https://open-kitty.github.io/spec-kitty-charter/guides/run-the-service/#start-it-and-check-it)
   covers the bind address, the port (random unless set), the API root and `GET /info`.
 - [Run the service in a container, Health check](https://open-kitty.github.io/spec-kitty-charter/guides/run-in-a-container/#health-check)
-  covers the tokenless health check of the container profile. A jar started as in *Run the service* answered
-  `401` on that path without a token. To check that it is up there, use `GET /api/v1/info` with the token.
+  covers the tokenless health check of the container profile. Observed on Charter rc.10: a jar started as in
+  *Run the service* answered `401` on that path without a token. To check that it is up there, use `GET /api/v1/info` with the token.
 
 ## Register the Open Packs distribution
 
@@ -59,7 +64,7 @@ Establish which of three states you are in before you act:
 - Before you register, check that the release is written for the packs contract the service reads. Compare
   `packsContractVersion` from `GET /info` with the charter that the release's `charter.lock.yaml` pins. If they
   differ, register with `dryRun=true` first. The service's judgment decides, and a refusal names each fault.
-- Registration is off by default and answers `503 pack_source_unavailable` until the deployer switches it on.
+- Registration is off by default and answers `503 pack_source_unavailable` until the deployer switches it on (as of Charter rc.10).
 - Register each pack after the packs it depends on, aggregator last. Registering a pack makes it available. It puts
   nothing in force.
 - [Run the service, Give it the Open Packs foundation packs](https://open-kitty.github.io/spec-kitty-charter/guides/run-the-service/#give-it-the-open-packs-foundation-packs)
@@ -96,17 +101,21 @@ Establish which of three states you are in before you act:
 
 - **Scope.** A token holds role scopes: `offering:read`, `offering:publish`, `activation:read`,
   `activation:compose` and `activation:modify`. `activation:modify` adds to an activation. Undoing an established
-  choice needs `activation:compose`. A scope covers every activation. A missing scope is
+  choice needs `activation:compose`. A scope covers every activation (scopes as of Charter rc.10). A missing scope is
   `403 scope_missing`, and its `WWW-Authenticate` header names the scope. That is a question of authority for the
   person who issues tokens, not an error to work around. The table of scopes is in
   [Run the service in a container, Scoped tokens](https://open-kitty.github.io/spec-kitty-charter/guides/run-in-a-container/#scoped-tokens).
-- **Concurrency.** Activation writes are conditional. To create, send `If-None-Match: *`. To write, send
-  `If-Match` with the revision from a fresh read: a stale revision answers `412`, and a sub-resource write without
-  `If-Match` answers `428`. On `412`, read again and decide again. Do not replay the write blindly. The rules are in
-  [REST resource conventions, Conditional requests](https://open-kitty.github.io/spec-kitty-charter/development/rest-resource-conventions/#conditional-requests).
+- **Concurrency** (as of Charter rc.10). Activation writes and per-artifact writes are conditional. To create an
+  activation, send `If-None-Match: *`. To write, send `If-Match` with the revision from a fresh read: a stale
+  revision answers `412`, and a sub-resource or per-artifact write without `If-Match` answers `428`. A whole-pack
+  registration needs none, except that one from a git branch that names no commit takes `If-Match` or
+  `If-None-Match: *`. On `412`, read again and decide again. Do not replay the write blindly. The rules are in
+  [REST resource conventions, Conditional requests](https://open-kitty.github.io/spec-kitty-charter/development/rest-resource-conventions/#conditional-requests)
+  and [HTTP status codes](https://open-kitty.github.io/spec-kitty-charter/development/http-status-codes/) (`428`).
 - **Refusals.** Every error is `application/problem+json`. A refusal carries a `code` from a closed enum, so branch
   on `code`, never on `title`. The same request is refused again unless the code is retryable or the packs change.
-  `401` and `403` are transport failures without a charter code. Pack writes take `dryRun=true` to be judged
+  A `401`, and a `403` to a browser request, carry no charter code. `403 scope_missing` is a refusal with a code
+  ([HTTP status codes](https://open-kitty.github.io/spec-kitty-charter/development/http-status-codes/)). Pack writes take `dryRun=true` to be judged
   without being written. How a client dispatches and which codes are retryable are in
   [HTTP status codes, How a client dispatches](https://open-kitty.github.io/spec-kitty-charter/development/http-status-codes/#how-a-client-dispatches)
   and [Service contract, Error model](https://open-kitty.github.io/spec-kitty-charter/api/service-contract/#error-model).
