@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+The release aligned with Charter rc.10 and Charter S2. The packs are proven against charter service `0.1.0-rc.10` and
+packs contract `0.1.0-rc.5` (commit `03579a6e81693350`), through its schema pass, pack-doctor and the service itself.
+Every descriptor is `schema_version: "2.0"`; the aggregator `built-in` is renamed `general-purpose`, and the `qa` and
+`internal` directories are renamed `quality-assurance` and `spec-kitty-internal`. The entries below cover everything
+since `0.3.0`.
+
 ### 💥 Breaking
 
 The packs adopt Charter S2 (#459; charter ADR-0095, charter #858): packs compose only by dependency, and a pack's
