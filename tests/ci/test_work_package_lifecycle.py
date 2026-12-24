@@ -8,6 +8,7 @@ lane so each guard sits only on the edges core checks.
 
 from __future__ import annotations
 
+import re
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -90,3 +91,42 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+SOFTWARE_DEV = FOUNDATION / "missions" / "software-dev" / "software-dev.mission-type.yaml"
+MOVE_TASK_TARGET = re.compile(r"move-task\s+\S+\s+--to\s+([a-z_]+)")
+
+
+class SoftwareDevDeclaresOnlyLifecycleMovesTest(unittest.TestCase):
+    """software-dev's declared work-package moves and completion stay inside the lifecycle it names (#502).
+
+    A declared move that is not an edge, or a ``completes_when`` state the lifecycle lacks, is a definition no
+    executor can honour; a step command that moves a work package to a lane its own declaration omits is the
+    declaration drifting from the step.
+    """
+
+    def setUp(self) -> None:
+        self.lifecycle = _load(LIFECYCLE)
+        self.mission = _load(SOFTWARE_DEV)
+        self.edges = {key for key, _ in _edges(self.lifecycle)}
+        self.states = {state["id"] for state in self.lifecycle["states"]}
+
+    def test_it_names_the_foundation_lifecycle(self) -> None:
+        self.assertEqual(self.mission["work_package_lifecycle"], {"lifecycle": self.lifecycle["id"]})
+
+    def test_every_declared_move_is_an_edge_and_every_completion_state_exists(self) -> None:
+        for step in self.mission["steps"]:
+            with self.subTest(step=step["id"]):
+                for move in step.get("work_package_moves", []):
+                    edge = (move["transition"]["from"], move["transition"]["to"])
+                    self.assertIn(edge, self.edges, f"{step['id']} declares {edge}, which is not a lifecycle edge")
+                for state in step.get("completes_when", {}).get("work_packages_in", []):
+                    self.assertIn(state, self.states)
+
+    def test_each_step_command_moves_only_to_a_lane_its_step_declares(self) -> None:
+        for step in self.mission["steps"]:
+            targets = {move["transition"]["to"] for move in step.get("work_package_moves", [])}
+            for substep in step.get("substeps", []):
+                for match in MOVE_TASK_TARGET.finditer(substep.get("command", "")):
+                    with self.subTest(step=step["id"], substep=substep.get("id")):
+                        self.assertIn(match.group(1), targets)

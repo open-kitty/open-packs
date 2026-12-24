@@ -301,6 +301,13 @@ steps:
   - transition:
       from: in_progress
       to: for_review
+  completes_when:
+    work_packages_in:
+    - for_review
+    - in_review
+    - approved
+    - done
+    - canceled
 - id: review
   title: Code Review
   description: Review and validate
