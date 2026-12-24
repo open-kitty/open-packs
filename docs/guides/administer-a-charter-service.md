@@ -1,6 +1,6 @@
 ---
 title: Administer a Charter service
-description: "For agents and people with no Charter configured yet, or only an endpoint and a token: where to find the guidance for obtaining and starting the charter service, connecting, registering the Open Packs distribution, inspecting definitions, managing activations, and scope, concurrency and refusals."
+description: "For agents and people with no Charter configured yet: where the guidance is for starting, connecting to and administering the charter service, in Charter's own documentation."
 doc_status: wip
 updated: '2026-12-24'
 kind: How-To
@@ -28,15 +28,8 @@ process. This page is about the service.
 
 ## What the guidance covers
 
-Each topic below points into [Charter's documentation](https://open-kitty.github.io/spec-kitty-charter/):
-
-- telling absence from unavailability;
-- obtaining and starting the service;
-- connecting, and finding the token;
-- registering the Open Packs distribution;
-- inspecting what is available and what is in force;
-- managing activations;
-- scope tiers, conditional writes and refusal dispatch.
+The [Charter service toolguide](https://github.com/open-kitty/open-packs/blob/main/packs/foundation/toolguides/charter-service.guide.md)
+lists its topics and points to [Charter's documentation](https://open-kitty.github.io/spec-kitty-charter/) for each.
 
 Charter's site documents its `main` branch. The service you talk to states its own versions (`GET /api/v1/info`)
 and serves its own contract (`GET /api/v1/openapi.yaml`). That contract is the authority for that service.

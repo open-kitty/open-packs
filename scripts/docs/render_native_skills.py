@@ -9,7 +9,8 @@ skill directories that an agent or a person copies as they are, for example into
 The pack skill stays the one source. For each skill in ``NATIVE``, this script writes ``skills/<id>/SKILL.md``
 from the skill's YAML (``name``, ``description``) and its body, and copies every file of the same pack that the
 body links to by a relative path into ``skills/<id>/references/``, rewriting the link. A copied reference may
-not itself hold a relative link. The output is deterministic.
+not itself hold a relative link, and no two linked files may share a basename. A link may carry a double-quoted
+title; other title forms are not supported. The output is deterministic.
 
 Usage (from the repository root; needs pyyaml):
   python3 scripts/docs/render_native_skills.py           # write the native skills
@@ -33,7 +34,7 @@ NATIVE = [
     "packs/foundation/skills/administer-charter.skill.yaml",
 ]
 
-LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s#]+)(#[^)\s]*)?\)")
+LINK = re.compile(r'\]\((?!https?://|#|mailto:)([^)\s#]+)(#[^)\s]*)?(\s+"[^"]*")?\)')
 
 
 def _quote(text: str) -> str:
@@ -48,16 +49,22 @@ def render(skill_yaml: Path) -> dict[Path, str]:
     body = body_file.read_text(encoding="utf-8")
     target = OUT / spec["id"]
     files: dict[Path, str] = {}
+    sources: dict[str, Path] = {}
 
     def relink(match: re.Match[str]) -> str:
         source = (body_file.parent / match.group(1)).resolve()
         if pack.resolve() not in source.parents or not source.is_file():
             raise SystemExit(f"{body_file.relative_to(ROOT)}: link {match.group(1)} does not name a file of its pack")
+        if sources.setdefault(source.name, source) != source:
+            raise SystemExit(
+                f"{body_file.relative_to(ROOT)}: {sources[source.name].relative_to(ROOT)} and "
+                f"{source.relative_to(ROOT)} would both be references/{source.name}"
+            )
         text = source.read_text(encoding="utf-8")
         if LINK.search(text):
             raise SystemExit(f"{source.relative_to(ROOT)}: a native skill reference may hold no relative link")
         files[target / "references" / source.name] = text
-        return f"](references/{source.name}{match.group(2) or ''})"
+        return f"](references/{source.name}{match.group(2) or ''}{match.group(3) or ''})"
 
     body = LINK.sub(relink, body)
     source_rel = skill_yaml.relative_to(ROOT).as_posix()

@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/architecture`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `4.0.0`
-- **Content checksum (sha256):** `8b8c03c43d0075b19916444b927e75cc2553c61e639424b76a13ff8840ba6e32`
+- **Declared version:** `4.1.0`
+- **Content checksum (sha256):** `0e4da55dc12a091fefa7297b634bb49b12a2ab37f23f84d8902e5953efb1ddc6`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bounded-context and aggregate tactics, architecture templates and anti-patterns, and the Architect Alphonso and Paula Patterns profiles.
 
-**Depends on:** [`foundation`](foundation.md) `==4.0.0`, [`refactoring`](refactoring.md) `==4.0.0`, [`writing`](writing.md) `==4.0.0`
+**Depends on:** [`foundation`](foundation.md) `==4.1.0`, [`refactoring`](refactoring.md) `==4.1.0`, [`writing`](writing.md) `==4.1.0`
 
 ## Artifact inventory
 

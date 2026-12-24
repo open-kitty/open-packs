@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/general-purpose`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `6.0.0`
-- **Content checksum (sha256):** `ee3aca5367dc5206af217f8744cd1eabbf714774c2bf6598b7dd804b3089a8a1`
+- **Declared version:** `6.1.0`
+- **Content checksum (sha256):** `79c1e2590b0ac60d95230d8ae568cdf06191296c48cd89d9743c788ad2d93f4c`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -42,7 +42,7 @@ version: <the version it was written against>}`; a bare same-id preset is refuse
 
 It has no `parent_pack`. Its `pack_level` label is display text and decides nothing.
 
-**Depends on:** [`foundation`](foundation.md) `==4.0.0`, [`writing`](writing.md) `==4.0.0`, [`testing`](testing.md) `==4.0.0`, [`refactoring`](refactoring.md) `==4.0.0`, [`architecture`](architecture.md) `==4.0.0`, [`planning-analysis`](planning-analysis.md) `==4.0.0`
+**Depends on:** [`foundation`](foundation.md) `==4.1.0`, [`writing`](writing.md) `==4.1.0`, [`testing`](testing.md) `==4.1.0`, [`refactoring`](refactoring.md) `==4.1.0`, [`architecture`](architecture.md) `==4.1.0`, [`planning-analysis`](planning-analysis.md) `==4.1.0`
 
 ## Artifact inventory
 
