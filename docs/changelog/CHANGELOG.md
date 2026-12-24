@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+The release that adopts Charter S2. The packs are proven against charter service `0.1.0-rc.10` and packs contract
+`0.1.0-rc.5` (commit `03579a6e8169`), through its schema pass, pack-doctor and the service itself. Packs compose only
+by dependency, `pack_level` decides nothing, and three packs take new names (`general-purpose`, `quality-assurance`,
+`spec-kitty-internal`). Consumption through Spec Kitty Core is not yet qualified. The entries below cover everything
+since `0.3.0`.
+
 ### 💥 Breaking
 
 The packs adopt Charter S2 (#459; charter ADR-0095, charter #858): packs compose only by dependency, and a pack's
