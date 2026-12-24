@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-22'
+updated: '2026-12-24'
 kind: Changelog
 ---
 # Changelog
@@ -16,7 +16,82 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 💥 Breaking
+
+The packs adopt Charter S2 (#459; charter ADR-0095, charter #858): packs compose only by dependency, and a pack's
+`pack_level` is a display label that decides nothing. No Open Packs pack changes what it puts in force: every pack
+composes, registers and passes pack-doctor at charter `service-v0.1.0-rc.10` with no `overrides` entry. The break falls on
+**consumers' own packs** and on **the names of three packs**.
+The charter service accepts these packs; consumption through Spec Kitty Core is not yet qualified (the journey is
+pending).
+
+- **Every pack descriptor is `schema_version: "2.0"`, and the charter pin is charter `service-v0.1.0-rc.10`** (#459). All 19
+  packs and every fixture declare it; the charter refuses an older or unversioned descriptor `pack_unreadable`, naming
+  the remedy. `charter.lock.yaml` moves from `service-v0.1.0-rc.7` to `service-v0.1.0-rc.10` (packs contract
+  `contract-packs-v0.1.0-rc.5`), the first release that carries S2. No
+  pack declared the retired `org-fragment` kind, which S2 renames `drg-fragment`.
+  **What to do:** move your own packs to `schema_version: "2.0"` (charter's `scripts/migrate/s2_descriptor_2_0.py`
+  does it mechanically) and register them again at a newer `pack_version`, dependencies first. Take these packs from a
+  charter service that carries S2; an earlier service cannot read them.
+- **A bare same-id redefinition needs an explicit override** (#459; ADR-0095 decisions 2, 3 and 5). A pack that builds
+  on another and holds its own copy of one of that pack's ids, or of one of its presets, is refused
+  `pack_sibling_conflict` at composition, at registration and by pack-doctor, unless its `pack.yaml` declares it:
+  `{artifact, replaces, version}` for an artefact, `{preset, replaces, version}` for a preset, naming the replaced pack's
+  `pack_id` and the version written against. Holders that do not build on one another are a contest, settled only by
+  `{artifact, member, version}` from a pack that builds on every contestant and holds no copy. An artefact replacement
+  needs the replaced copy to be `open`, the default (in these packs only `foundation`'s `agent_profile:generic-agent`
+  is locked); presets have no mutability level. Before S2, a pack at a "later level" won such an id silently.
+  **What to do:**
+  - for each id or preset your pack shares with a pack it builds on (the `default` and `minimal` presets of
+    `general-purpose` included), add the matching `overrides` entry, or rename your copy. The refusal's detail names
+    the entry to write;
+  - for an id your pack shares with a pack it does **not** build on (the common case of an "org" pack that redefined a
+    "built-in" id without depending on it), the two are now a refused contest. Either make your pack depend on that
+    pack and add a `{artifact, replaces, version}` entry, or let a pack that builds on both settle it with
+    `{artifact, member, version}`;
+  - two packs that do not build on one another and hold the same preset id cannot be settled (ADR-0095 decision 5):
+    rename one of the presets.
+- **`built-in` is renamed `general-purpose`** (#459). `packs/built-in/` becomes `packs/general-purpose/`, its `pack.yaml`
+  `name` is `general-purpose`, and its archive, `.source.yaml` and ghcr.io package follow: `general-purpose-vX.Y.Z.tar.gz`,
+  `ghcr.io/open-kitty/open-packs/general-purpose`. It keeps its `pack_id`, `01ARWG13C000000000000000FG`. It is an
+  ordinary pack that gathers the general-purpose packs and holds the default presets; the `pack_level: built-in`
+  labels of it and its six members stay, as display text. **What to do:** register or place it under
+  `general-purpose`, and replace `built-in::` qualifiers with `general-purpose::`. A `depends_on` or `replaces` that
+  names its `pack_id` is unchanged. The old `ghcr.io/…/built-in` package keeps its published versions. Where a charter service already
+  holds a pack registered as `built-in`, registering `general-purpose` as a new pack beside it is refused
+  `409 registration_conflict`, because its `pack_id` is taken (composition rules G4). Replace the existing registration
+  in place (same `pack_id`), or remove `built-in` (and anything that depends on it, if the service blocks the removal)
+  and then register `general-purpose`.
+- **`qa` and `internal` take their declared names as directories** (#492). `packs/qa/` becomes
+  `packs/quality-assurance/` and `packs/internal/` becomes `packs/spec-kitty-internal/`, with their sidecars. Their
+  `pack.yaml` names are unchanged, so a registration was already under `quality-assurance` and `spec-kitty-internal`;
+  now the archive (`quality-assurance-vX.Y.Z.tar.gz`, `spec-kitty-internal-vX.Y.Z.tar.gz`), the directory it unpacks
+  to and the ghcr.io package carry the same name. Before, a placed archive served the pack under `qa` or `internal`.
+  **What to do:** take the new archive and package names; a project that placed `qa/` or `internal/` places
+  `quality-assurance/` or `spec-kitty-internal/` instead, and a `subdir: packs/qa` or `packs/internal` becomes the new
+  path.
+- **The pack reference pages move** (#459, #492). The generated pages follow the directories:
+  `/packs/built-in/` is now `/packs/general-purpose/`, `/packs/qa/` is `/packs/quality-assurance/` and
+  `/packs/internal/` is `/packs/spec-kitty-internal/`. **What to do:** update links and bookmarks to them.
+- **Pack versions** (DIRECTIVE_018; [Pack versions](../guides/contributing.md#pack-versions)):
+  - `general-purpose` `6.0.0` and its six members `foundation`, `writing`, `testing`, `refactoring`, `architecture` and
+    `planning-analysis` `4.0.0`, in lockstep, with the aggregator's exact pins moved to `==4.0.0`. The major is the
+    aggregator's rename: a `built-in::` reference and a registration under `built-in` stop resolving.
+  - Every other pack, a minor: `cave-kitty` `2.6.0`, `drupal` `3.1.0`, `event-driven` `4.2.0`, `go` `2.1.0`, `java`
+    `3.1.0`, `javascript` `3.1.0`, `pack-authoring` `1.6.0`, `python` `3.1.0`, `quality-assurance` `5.4.0`, `rust`
+    `2.1.0`, `spdd` `3.3.0`, `spec-kitty-internal` `5.1.0`. Their artefacts are unchanged, except that `pack-authoring` rewords one profile and one procedure for S2;
+    their descriptors declare
+    `schema_version: "2.0"` and depend on the members at `>=4.0,<5`. That is more than a wording change and removes
+    or renames nothing, so a minor. The archive, ghcr.io package and directory names of `quality-assurance` and
+    `spec-kitty-internal` change while their declared names do not, so under the policy that is not a contract break.
+  **What to do:** a pack of yours that depends on a member with an upper bound of `<4` widens it to `<5`.
+
 ### ✨ Added
+
+- **Two invalid fixtures witness S2's refusals** (#459). `bare-redefinition` depends on `foundation` and holds
+  `DIRECTIVE_001` with no replacement entry; `preset-redefinition` depends on `general-purpose` and holds a `default`
+  preset with no preset replacement entry. Each must be refused `pack_sibling_conflict` at composition, at
+  registration and by pack-doctor, judged beside the packs it depends on. **What to do:** nothing.
 
 - **`llms.txt` opens with a short version stance** (#457; doc-kitty 0.9.0's `preamble`, open-kitty/doc-kitty#265). After the summary it says the
   site documents `main`, where releases and their ghcr.io artifacts are, that the packs follow the charter contracts
@@ -38,6 +113,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The tooling reads no `pack_level`** (#459; ADR-0095 decision 7).
+  - The schema pass's house rule that refused an id re-declared by a pack of another level (ADR-0053 decision 6) is
+    retired: the charter refuses a bare redefinition itself. Four house rules remain in the schema pass (two manifest
+    rules, the bare edge end and the undeclared prompt slot), and six in all with the two pack-content scripts. Its
+    pack-doctor tripwire is inverted and now asserts the refusal.
+  - The charter service check places every pack for composition and registers every pack, dependencies first, onto
+    an empty root, instead of choosing by label which packs to place; it judges each invalid fixture, and pack-doctor
+    each invalid fixture, beside the dependency closure the fixture names. It checks the offering's `level` only as an
+    echo of the label: equal to it, or absent when the pack declares none.
+  - The registration index no longer requires `pack_level`: an entry's `level` echoes the label when the pack declares
+    one and is omitted otherwise. Every pack here still declares one, so this release's index has the same shape.
+  - `scripts/ci/built_in_digest.py` keeps its name, for kitty-stack's `open-packs digest`, and now digests
+    `packs/general-purpose/`.
+  **What to do:** a reader of the registration index treats `level` as optional display text.
+- **The docs describe composition by dependency** (#459). The architecture overview, contracts, glossary,
+  organisations, Compose packs, Author a Charter Pack, the packs hub and Validate a pack drop the tiers, the layer order,
+  field-merge and `replaceable-builtins.yaml`, and show the three `overrides` forms with the refusal a consumer sees
+  without one. **What to do:** nothing.
 - **Decisions are put to a human problem-first** (#490; the Operator's guidance of 22 Dec). The escalation step of
   the foundation `autonomous-operation-protocol` tactic now asks the agent to explain the problem, its significance,
   the evidence and the consequences of each option before any implementation detail, to name the judgement or
