@@ -1,0 +1,3 @@
+{"event": "started", "invocation_id": "01MAKWZ2VKAFD35ZYMHMKWJK2X", "profile_id": "planner-priti", "action": "plan", "request_text": "Prepare the Open Packs 0.4.0 release PR (S4, Charter rc.10) with tag commands for the Captain, after #493 landed", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "9a9eae84998acc6b", "governance_context_available": true, "started_at": "2026-12-24T11:28:51.719470+00:00"}
+{"event": "completed", "invocation_id": "01MAKWZ2VKAFD35ZYMHMKWJK2X", "completed_at": "2026-12-24T11:29:38.057561+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "commit_link", "invocation_id": "01MAKWZ2VKAFD35ZYMHMKWJK2X", "at": "2026-12-24T11:29:38.060629+00:00", "sha": "1a2d9e0"}
