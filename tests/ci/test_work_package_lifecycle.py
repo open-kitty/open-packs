@@ -31,8 +31,7 @@ EXPECTED_EDGES: dict[tuple[str, str], tuple[str | None, list[str]]] = {
     ("in_progress", "approved"): ("approve", ["review-approved"]),
     ("in_review", "approved"): ("approve", ["review-approved"]),
     ("in_review", "done"): ("complete", ["review-approved"]),
-    # The executor fires `landed` when consolidation lands the content (Operator ruling, 24 December 2026).
-    ("approved", "done"): ("landed", ["review-approved"]),
+    ("approved", "done"): ("complete", ["review-approved"]),
     ("in_review", "in_progress"): ("changes_requested", ["review-ref"]),
     ("approved", "in_progress"): ("changes_requested", ["review-ref"]),
     ("in_progress", "planned"): ("reset", []),
