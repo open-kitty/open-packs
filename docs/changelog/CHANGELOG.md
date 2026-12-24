@@ -16,6 +16,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Guidance for administering a Charter, findable before one is configured** (#498; Front Door III; disposition Q7:
+  Charter owns its documentation, Open Packs points to it). `foundation` gains a `charter-service` toolguide, which maps
+  each administration topic to Charter's own pages, and an `administer-charter` skill with the order of work and its
+  stop rules (stop on `scope_missing`, never look for another token). A copy of the skill that an agent can place by
+  hand lives in `skills/administer-charter/`, generated from the pack skill by `scripts/docs/render_native_skills.py`
+  and checked for staleness by `tests/docs`. The site's `llms.txt`, the README, the foundation README and the new guide
+  [Administer a Charter service](../guides/administer-a-charter-service.md) point to it. The Charter specifics it
+  states are those of Charter `service-v0.1.0-rc.10`.
+  **Versions:** two ids added to the released `foundation` 4.0.0, so the lockstep minor: `foundation`, `writing`,
+  `testing`, `refactoring`, `architecture` and `planning-analysis` 4.1.0, `general-purpose` 6.1.0 with its exact pins.
+
 ## [0.4.0] - 2026-12-24
 
 The release that adopts Charter S2. The packs are proven against charter service `0.1.0-rc.10` and packs contract
