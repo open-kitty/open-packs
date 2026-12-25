@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The charter pin moves to `service-v0.1.0-rc.11`** (packs contract `contract-packs-v0.1.0-rc.6`, charter contract
+  `contract-charter-v0.2.0-rc.11`, commit `1f4775e9`).
+  - rc.11 carries lifecycle transition actions (charter #885, ADR-0096) and the published `guard/1` input
+    (charter #886, ADR-0054 as amended on 2026-12-25).
+  - Every pack is accepted unchanged by rc.11's schema pass, its pack-doctor and its service.
+
 ## [0.5.0] - 2026-12-25
 
 The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`
