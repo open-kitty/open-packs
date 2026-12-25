@@ -1,9 +1,9 @@
 # Foundation pack (`foundation`)
 
 The basis of every Spec Kitty project, and a member of the `general-purpose` pack: the fallback
-profile (Generic Giannis), the implementer, reviewer and analyst profiles, and the human-performed
+profile (Generic Giannis), the implementer and analyst profiles, and the human-performed
 `human-in-charge` profile (role `operator`); the
-software-dev, plan and research mission types, with their steps' substeps, and templates; every
+software-dev and plan mission types, with their steps' substeps, and templates; every
 cross-cutting directive with the procedures, tactics and toolguides that make it actionable (git
 workflow, execution lanes and adversarial-review squads included); and the spec-kitty-core
 glossary.
@@ -11,9 +11,10 @@ glossary.
 ## Contents
 
 - **Agent profiles:** `generic-agent` (Generic Giannis, the fallback), `implementer-ivan`,
-  `reviewer-renata`, `analyst-annie`, and `human-in-charge` (`performer: human`, role `operator`: a
+  `analyst-annie`, and `human-in-charge` (`performer: human`, role `operator`: a
   human serves every step or procedure that asks for the operator).
-- **Mission types:** `software-dev`, `plan`, `research`.
+- **Mission types:** `software-dev`, `plan`. The `research` type moved to `planning-analysis`, and the generic
+  `research-inquiry` type and the reviewer profile `reviewer-renata` are in `analysis-research`.
 - **Doctrine:** every cross-cutting directive with its how-to procedures, tactics and toolguides.
 - **Skill:** `administer-charter`, with the `charter-service` toolguide it points to: administering a Charter
   served by the `spec-kitty-charter` service. It is also published as a native skill under the repository's `skills/`.
@@ -22,7 +23,7 @@ glossary.
 
 Build on it from another pack with `depends_on` (`range: ">=1.0,<2"`) and reference its artifacts
 as `foundation::<kind>:<id>`. Mission roles no installed profile fills (for example `researcher`
-without the `planning-analysis` bundle) go to a profile that lists the role as an alt-role (for
+or `reviewer` without the `analysis-research` pack) go to a profile that lists the role as an alt-role (for
 example `comms-cleo` or `synthesizer-sam` in `writing`, for `researcher`), else to Generic Giannis.
 
 ## Authored and generated files

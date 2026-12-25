@@ -40,7 +40,7 @@ pack_version: 1.0.0
 name: acme
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
-  range: '>=4.0,<5'
+  range: '>=5.0,<6'
 - pack_id: 01ARWG13C000000000000000FG   # general-purpose
   range: '>=6.0,<7'
 overrides:
@@ -102,11 +102,11 @@ pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
-  range: '>=4.0,<5'
+  range: '>=5.0,<6'
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT   # planning-analysis
-  range: '>=4.0,<5'
+  range: '>=5.0,<6'
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP   # testing
-  range: '>=4.0,<5'
+  range: '>=5.0,<6'
 ```
 
 `depends_on` names a pack by its `pack_id`, not its name, and takes a version range. The dependency must be held by
@@ -114,7 +114,7 @@ the service too: the service does not fetch it, and refuses a `depends_on` that 
 (`pack_dependency_unknown`).
 
 Here, every pack depends on the packs it references, and on nothing else: `foundation`, `writing`, one of the
-bundles `testing`, `refactoring`, `architecture` or `planning-analysis`, or one of the opt-in bundles: `pack-authoring`,
+bundles `testing`, `refactoring`, `architecture`, `analysis-research` or `planning-analysis`, or one of the opt-in bundles: `pack-authoring`,
 `python`, `javascript`, `drupal`, `java`, `go` and `rust` (#73). `general-purpose` holds no artefacts, so no pack here depends on it to
 reach one; a consumer's pack depends on it to bring the general-purpose packs and their presets into its closure.
 

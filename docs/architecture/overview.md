@@ -26,7 +26,7 @@ into the CLI; content is owned here. See the [vision](vision.md#division-of-resp
 | --- | --- | --- |
 | Pack source (`packs/general-purpose/`, `packs/foundation/`, `packs/writing/`, the other members, `packs/<name>/`) | this repository | Authored charter artefacts, DRG fragments, presets, `pack.yaml`. |
 | Pack schemas and validation | the charter (`spec-kitty-charter`) | The JSON Schemas in `contracts/packs/` at the commit pinned in `charter.lock.yaml`; CI validates every pack against them and round-trips the packs through the charter service. |
-| Release archives | this repository's releases | One archive per pack and a registration index per release (`<pack>-vX.Y.Z.tar.gz`, also on ghcr.io); each archive unpacks to a directory named after the pack. A consumer registers or places the packs it wants; `general-purpose` gathers six members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`, `planning-analysis`), taken at the same release. |
+| Release archives | this repository's releases | One archive per pack and a registration index per release (`<pack>-vX.Y.Z.tar.gz`, also on ghcr.io); each archive unpacks to a directory named after the pack. A consumer registers or places the packs it wants; `general-purpose` gathers seven members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`, `analysis-research`, `planning-analysis`), taken at the same release. |
 | Org pack cache | consumer machine | Packs fetched by `spec-kitty charter fetch` into `local_path`. |
 | Project layer | consumer project (`.kittify/charter-packs/`) | Project-local artefacts, pack id `project`. |
 | Charter Offering | the charter | The merged set a project can draw from. |

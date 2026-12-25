@@ -70,9 +70,10 @@ notes: |
     for deferring and where it is tracked (e.g. a Non-Goal or follow-up issue).
 
   Example casting by role (examples, not rules). Which profile fills a role is the
-  activation preset's choice: this pack ships the reviewer (`reviewer-renata`),
-  implementer (`implementer-ivan`) and analyst (`analyst-annie`) profiles; the other
-  roles need a pack that ships a profile for them.
+  activation preset's choice: this pack ships the implementer (`implementer-ivan`) and
+  analyst (`analyst-annie`) profiles; the reviewer (`reviewer-renata`) is in
+  `analysis-research`, with its code-review specialization in `planning-analysis`; the
+  other roles need a pack that ships a profile for them.
   - pre-spec: a planner, a researcher and an architect — is the scope right, what prior art exists, is the defect still live?
   - post-spec: a reviewer and an analyst — are the acceptance criteria fakeable; does the spec duplicate an existing authority?
   - post-plan: an architect, a researcher and a refactoring specialist — split-brain, foldable issues, duplication the plan missed?

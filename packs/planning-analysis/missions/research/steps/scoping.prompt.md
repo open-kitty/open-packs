@@ -3,7 +3,7 @@ description: Frame the research question, boundaries, and success criteria for a
 ---
 # Research Scoping — Define the Question
 
-**Mission type**: `research` | **Step**: `scoping` (sequence index 0) | **Requested role**: `researcher` (a researcher profile, such as the planning-analysis pack's `researcher-robbie` when installed, fills it)
+**Mission type**: `research` | **Step**: `scoping` (sequence index 0) | **Requested role**: `researcher` (a researcher profile, such as `researcher-robbie` (`analysis-research`), or its code specialization `researcher-robbie-software` (`planning-analysis`) where the work is source code, fills it)
 
 **Path reference rule:** When you mention directories or files, provide either the absolute path or a path relative to the project root (for example, `kitty-specs/<mission>/spec.md`). Never refer to a file by name alone.
 

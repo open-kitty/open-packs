@@ -38,9 +38,9 @@ flowchart LR
 ```
 
 - **`packs/general-purpose/`** gathers the general-purpose packs and holds the default presets (#73; named `built-in`
-  until #459). It is an ordinary pack: it holds no artifacts of its own and depends on its six members, [`foundation`](packs/foundation/), [`writing`](packs/writing/),
-  [`testing`](packs/testing/), [`refactoring`](packs/refactoring/), [`architecture`](packs/architecture/)
-  and [`planning-analysis`](packs/planning-analysis/), which a consumer takes at the same release. Each `vX.Y.Z`
+  until #459). It is an ordinary pack: it holds no artifacts of its own and depends on its seven members, [`foundation`](packs/foundation/), [`writing`](packs/writing/),
+  [`testing`](packs/testing/), [`refactoring`](packs/refactoring/), [`architecture`](packs/architecture/),
+  [`analysis-research`](packs/analysis-research/) and [`planning-analysis`](packs/planning-analysis/), which a consumer takes at the same release. Each `vX.Y.Z`
   release publishes every pack as a reproducible archive with a `.sha256`, so a consumer can
   pin a release instead of a commit.
 - **Every other `packs/*`** (the stacks, `pack-authoring` and the topical and process packs) is opt-in: a project adds it beside
@@ -60,13 +60,14 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 
 | Pack | Label (`pack_level`, display only) | What it is |
 | --- | --- | --- |
-| [`general-purpose`](packs/general-purpose/) | built-in | Gathers the general-purpose packs, `foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`, and holds the default presets. |
-| [`foundation`](packs/foundation/) | built-in | The basis: base profiles (Generic Giannis, implementer, reviewer, analyst, and the human-performed operator profile human-in-charge), the software-dev, plan and research missions, every cross-cutting directive with its how-tos, including adversarial-review squads. |
+| [`general-purpose`](packs/general-purpose/) | built-in | Gathers the general-purpose packs, `foundation`, `writing`, `testing`, `refactoring`, `architecture`, `analysis-research` and `planning-analysis`, and holds the default presets. |
+| [`foundation`](packs/foundation/) | built-in | The basis: base profiles (Generic Giannis, implementer, analyst, and the human-performed operator profile human-in-charge), the software-dev and plan missions, every cross-cutting directive with its how-tos, including adversarial-review squads. |
 | [`writing`](packs/writing/) | built-in | Documentation, communication and glossary doctrine, and the documentation mission. |
 | [`testing`](packs/testing/) | built-in | Test design, BDD and mutation testing; the base for the stack packs. |
 | [`refactoring`](packs/refactoring/) | built-in | The refactoring catalogue and semantic compression. |
 | [`architecture`](packs/architecture/) | built-in | Domain-driven design and C4 modelling. |
-| [`planning-analysis`](packs/planning-analysis/) | built-in | Planning, research, retrospectives and brownfield analysis. |
+| [`analysis-research`](packs/analysis-research/) | built-in | Research and analysis for any undertaking: the generic researcher and reviewer, the runnable `research-inquiry` Mission Type with its executable guards (authored and validated, not yet executed by Core), and the research method. |
+| [`planning-analysis`](packs/planning-analysis/) | built-in | The software extension of `analysis-research`: planning, tracking, brownfield analysis, the code researcher and reviewer specializations, and the `research` Mission Type. |
 | [`pack-authoring`](packs/pack-authoring/) | org | Opt-in. Doctrine and Charter Pack authoring. |
 | [`python`](packs/python/), [`javascript`](packs/javascript/), [`drupal`](packs/drupal/), [`java`](packs/java/) | org | Opt-in. The language stacks. |
 | [`rust`](packs/rust/), [`go`](packs/go/) | org | Opt-in. The Rust and Go stacks, authored here (#191, #192). |
@@ -74,7 +75,6 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 | [`quality-assurance`](packs/quality-assurance/) | org | Opt-in. QA and promise traceability. |
 | [`event-driven`](packs/event-driven/) | org | Opt-in. Event-sourced design: versioned events, projections, idempotent consumers. |
 | [`cave-kitty`](packs/cave-kitty/) | org | Opt-in. A terse, outcome-first communication voice. |
-| [`research-inquiry`](packs/research-inquiry/) | org | Opt-in. Research by lines of inquiry: investigate, opposed challenge, accept or reject; ships the first executable guards. Authored and validated, not yet executed by Core. |
 | [`spec-kitty-internal`](packs/spec-kitty-internal/) | org | For maintainers: Spec Kitty's own maintainer pack; not meant for consumers. |
 
 Generated per-pack reference: [Packs](https://open-kitty.github.io/open-packs/packs/).
@@ -143,7 +143,7 @@ The docsite is built with [doc-kitty](https://github.com/open-kitty/doc-kitty) f
 
 | Aspect | State |
 | --- | --- |
-| Packs | `general-purpose` (gathering `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from the former `built-in` pack (#73), the `rust` and `go` stack packs, and `quality-assurance`, `event-driven`, `cave-kitty`, `spdd`, `research-inquiry`, `spec-kitty-internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
+| Packs | `general-purpose` (gathering `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from the former `built-in` pack (#73), the `rust` and `go` stack packs, and `quality-assurance`, `event-driven`, `cave-kitty`, `spdd`, `spec-kitty-internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
 | Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/open-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
 | Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/open-kitty/spec-kitty/issues/2467)). |
 | Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/open-kitty/spec-kitty/issues/2539)). |
