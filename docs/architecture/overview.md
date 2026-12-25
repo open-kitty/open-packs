@@ -2,7 +2,7 @@
 title: Architectural overview
 description: "How a Charter Pack reaches a running Mission: pack source, the release archives, composition by dependency, the Charter Offering, the Active Charter and the charter seams."
 doc_status: draft
-updated: '2026-12-23'
+updated: '2026-12-25'
 kind: Explanation
 related:
 - architecture

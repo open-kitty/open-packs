@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 97b9b6cb4328e82068b3a4e013996f38d00677ca62f2958391ae1ad74de61153
+manifest_hash: 7f41e2a332e473fe9701b8ecb2efcea31ac4ad8de8ce79ab9261a3f30ebb36e2
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -356,7 +356,7 @@ constituents:
 - kind: procedure
   id: adversarial-squad-deployment
   path: procedures/adversarial-squad-deployment.procedure.yaml
-  content_hash: 47068c47ad049a76c300d803ad6f5ccf379b050de16275066209dafe6e8051a4
+  content_hash: a0cfae1263c56f0e94370538e1cfed388a91f5406b4c02d15583a366fa9c200b
 - kind: procedure
   id: agent-commit-signing
   path: procedures/agent-commit-signing.procedure.yaml
@@ -728,7 +728,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: ceb35b9877c91e36bad4be38dd8601901a029ee113c4d881ccfba0fa9d376b19
+  content_hash: a51e219148e633dd9826cb48fa868403324be2012da3dd999a4fe4a080c6bceb
 - kind: tactic
   id: secure-design-checklist
   path: tactics/secure-design-checklist.tactic.yaml

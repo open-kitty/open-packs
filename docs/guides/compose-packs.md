@@ -2,7 +2,7 @@
 title: Compose packs
 description: How the charter composes Charter Packs by dependency, how a pack replaces an artefact or a preset it builds on with an explicit overrides entry, and how conflicts resolve.
 doc_status: wip
-updated: '2026-12-24'
+updated: '2026-12-25'
 kind: How-To
 related:
 - guides/use-a-charter-pack
