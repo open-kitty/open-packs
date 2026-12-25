@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 7a80ca33acec92367465c3b4f988307c5e463afeb90f3162738b7ae0823cdd17
+manifest_hash: 62693f32a59e52644d1e25dc3c5ad5834459667bbea22e0ac19008e0efad2b5d
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -400,7 +400,7 @@ constituents:
 - kind: styleguide
   id: executive-debrief
   path: styleguides/executive-debrief.styleguide.yaml
-  content_hash: c2f121019c06560d0c82ecac7ed5ce5448c448db218b1f32d27f0e1c1c202207
+  content_hash: 1fe9838478cc96e825b3e8d0fd69b7700d105083f482fd2a31a81eb0541c3007
 - kind: styleguide
   id: feature-and-scenario-authoring
   path: styleguides/feature-and-scenario-authoring.styleguide.yaml
@@ -456,7 +456,7 @@ constituents:
 - kind: toolguide
   id: branded-document-generation
   path: toolguides/branded-document-generation.toolguide.yaml
-  content_hash: ef38e7dccc54c525feabfef70d01f1082dab430881501cb023c9152b7c3bfbc3
+  content_hash: 976efc40e6ab99c81db8ff60f597c33515e4c7d3781813c43bb8569d7cde1e5a
 - kind: toolguide
   id: terminology-guard
   path: toolguides/terminology-guard.toolguide.yaml

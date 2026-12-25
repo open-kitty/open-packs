@@ -16,27 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 💥 Breaking
-
-- **`spec-kitty-internal` 6.0.0: the branded-PDF generator takes the Open Kitty identity.** The
-  `spec-kitty-branded-pdf` asset is replaced by `open-kitty-branded-pdf`, which takes its fonts (DINish, JetBrains
-  Mono, loaded locally), shield and colour tokens from `open-kitty/open-kitty-design` instead of `spec-kitty-design`.
-  That repository is not incorporated, pending rights clarification (Wayfinder #155). The generator keeps the
-  executive-debrief layout and adds a `wtf` cover (`--cover wtf`, `--stamp`, `--note`). The styleguide, procedure,
-  skill, tactic, toolguide and anti-pattern that named the old asset now name the new one. The one-pager debrief
-  template still carries the Spec Kitty logo and Falling Sky fonts; moving it is a follow-up.
-  **What to do:** look the generator up as `open-kitty-branded-pdf` (`spec-kitty charter pack asset path
-  open-kitty-branded-pdf`), and point `--design-repo` at an `open-kitty-design` checkout.
-
 ## [0.5.0] - 2026-12-25
 
 The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`
 Mission Type and the first executable assets Open Packs ships (two `guard/1` guards). `planning-analysis` becomes its
-software extension, so it is a breaking release: the lockstep members are 5.0.0 and `general-purpose` is 7.0.0.
-**Software projects:** state `environment.facts` `medium: [source-code]` in the activation, or the review step
-selects a reviewer with no code-review content (the first item below). The packs are proven against charter service
-`0.1.0-rc.11` (commit `1f4775e9f60f`) through its schema pass, pack-doctor and the service itself. Consumption through
-Spec Kitty Core is not yet qualified. The entries below cover everything since `0.4.0`.
+software extension, so it is a breaking release: the lockstep members are 5.0.0 and `general-purpose` is 7.0.0;
+`spec-kitty-internal` is 6.0.0. **Software projects:** state `environment.facts` `medium: [source-code]` in the
+activation, or the review step selects a reviewer with no code-review content (the first item below). The packs are
+proven against charter service `0.1.0-rc.11` (commit `1f4775e9f60f`) through its schema pass, pack-doctor and the
+service itself. Consumption through Spec Kitty Core is not yet qualified. The entries below cover everything since
+`0.4.0`.
 
 ### 💥 Breaking
 
@@ -113,6 +102,18 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   `general-purpose` itself to `>=7.0,<8`. **What to do:** widen your own packs' ranges the same way.
 - **`quality-assurance` gains a direct `analysis-research` dependency** (`>=5.0,<6`). **What to do:** register
   `analysis-research` before `quality-assurance`.
+- **`spec-kitty-internal` 6.0.0: the branded-PDF generator takes the Open Kitty identity.** The
+  `spec-kitty-branded-pdf` asset is replaced by `open-kitty-branded-pdf`, which takes its fonts (DINish, JetBrains
+  Mono, loaded locally), shield and colour tokens from `open-kitty/open-kitty-design` instead of `spec-kitty-design`.
+  That repository is not incorporated, pending rights clarification (Wayfinder #155). The generator keeps the
+  executive-debrief layout and adds a `wtf` cover (`--cover wtf`, `--stamp`, `--note`). The styleguide, procedure,
+  skill, tactic, toolguide and anti-pattern that named the old asset now name the new one. The one-pager debrief
+  template still carries the Spec Kitty logo and Falling Sky fonts; moving it is a follow-up.
+  **What to do:** look the generator up as `open-kitty-branded-pdf` (`spec-kitty charter pack asset path
+  open-kitty-branded-pdf`), and point `--design-repo` at an `open-kitty-design` checkout.
+  Raw HTML in the Markdown source is no longer passed through: it renders as literal text, and the render reads
+  only local files under the design repo and the output directory (no network, no file attachments).
+  **What to do:** if a source relied on raw HTML, rewrite it in Markdown; put any figure beside the output PDF.
 
 ### ✨ Added
 
