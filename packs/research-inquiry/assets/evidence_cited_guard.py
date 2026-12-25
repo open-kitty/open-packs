@@ -9,14 +9,19 @@ ASSUMPTION until #879 is settled:
 
 - ``repository_root`` (ASSUMED): the absolute path of the repository the guard runs over.
 - ``work_package_id`` (ASSUMED): the id of the Work Package, here one line of inquiry.
-- ``mission_workspace`` (ASSUMED, and not in the ADR's list at all): the Mission's workspace directory, absolute
-  or relative to ``repository_root``. The ADR names no Mission workspace; without one a guard cannot find one
-  Mission's files, so this script asks for it rather than guessing (#879).
+- ``details`` (ASSUMED): a generic key-value object of parameters the client passes through to the guard
+  (Operator ruling of 25 Dec 2026: no Mission-specific guard/1 key; a generic field instead). Its name is assumed
+  until spec-kitty-charter #879 publishes the input shape.
+  - ``details.inquiry_workspace``: the key this pack names and publishes in its README and Mission Type, the
+    research-inquiry Mission's directory, absolute or relative to ``repository_root``.
 - ``config`` (ASSUMED): the transition entry's config; this guard takes none.
 
 Any missing key, or an unreadable request, is "could not evaluate" (exit 2): the guard fails closed.
 
-What it checks: ``<mission_workspace>/evidence/<work_package_id>.md`` exists and holds at least one line
+Bounded and deterministic: it reads one file of at most MAX_BYTES, follows no link out of the workspace and
+reaches no network; a larger file is "could not evaluate". Its verdict is a function of the request and that file.
+
+What it checks: ``<inquiry_workspace>/evidence/<work_package_id>.md`` exists and holds at least one line
 ``source: <non-empty citation>``. That is the presence of a citation, not the adequacy of the evidence, which
 the opposed reviewer judges in the challenge step.
 """
@@ -26,7 +31,10 @@ import sys
 from pathlib import Path
 
 SOURCE_LINE = re.compile(r"^\s*source:\s*\S", re.MULTILINE)
+DETAILS = "details"  # ASSUMED field name (#879)
+WORKSPACE_KEY = "inquiry_workspace"  # published by this pack
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
+MAX_BYTES = 1_048_576
 
 
 def finish(code: int, message: str, path: str | None = None) -> None:
@@ -42,7 +50,7 @@ def workspace(request: dict) -> tuple[Path, Path]:
     root = Path(request["repository_root"])
     if not root.is_absolute():
         raise ValueError("repository_root is not an absolute path")
-    space = Path(request["mission_workspace"])
+    space = Path(request[DETAILS][WORKSPACE_KEY])
     return root, space if space.is_absolute() else root / space
 
 
@@ -60,6 +68,10 @@ def main() -> None:
     if not note.is_file():
         finish(1, f"no evidence note for {unit}", shown)
     try:
+        if note.is_symlink():
+            raise OSError("the evidence note is a symbolic link")
+        if note.stat().st_size > MAX_BYTES:
+            raise OSError(f"the evidence note is larger than {MAX_BYTES} bytes")
         text = note.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as error:
         finish(2, f"cannot read the evidence note for {unit}: {error}", shown)
