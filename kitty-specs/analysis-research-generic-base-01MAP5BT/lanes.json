@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "mission_slug": "analysis-research-generic-base-01MAP5BT",
+  "mission_id": "01MAP5BTKVBGXSG70N3S06XV1S",
+  "mission_branch": "kitty/mission-analysis-research-generic-base-01MAP5BT",
+  "target_branch": "kitty/mission-analysis-research-generic-base-01MAP5BT",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "README.md",
+        "docs/**",
+        "packs/*.source.yaml",
+        "packs/README.md",
+        "packs/analysis-research/**",
+        "packs/architecture/**",
+        "packs/cave-kitty/**",
+        "packs/foundation/**",
+        "packs/general-purpose/**",
+        "packs/planning-analysis/**",
+        "packs/quality-assurance/**",
+        "packs/refactoring/**",
+        "packs/research-inquiry/**",
+        "packs/spec-kitty-internal/**",
+        "packs/testing/**",
+        "packs/writing/**",
+        "tests/ci/test_charter_pack_doctor.py",
+        "tests/ci/test_research_inquiry.py"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-25T09:19:13.900908+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "65145de63b12745348bb383f039c940dca7433f7"
+}

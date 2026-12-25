@@ -1,0 +1,265 @@
+{
+  "kind": "mission_type",
+  "id": "research-inquiry",
+  "packId": "research-inquiry",
+  "missionType": {
+    "id": "research-inquiry",
+    "workPackageLifecycle": {
+      "ref": "research-inquiry",
+      "pack": "research-inquiry",
+      "id": "research-inquiry",
+      "title": "Line of inquiry",
+      "initial": "proposed",
+      "states": [
+        {
+          "id": "proposed",
+          "title": "Proposed",
+          "terminal": false,
+          "description": "The line is opened by framing the question; no evidence is gathered yet."
+        },
+        {
+          "id": "investigating",
+          "title": "Investigating",
+          "terminal": false,
+          "description": "Evidence is being gathered for the line."
+        },
+        {
+          "id": "challenged",
+          "title": "Challenged",
+          "terminal": false,
+          "description": "An opposed reviewer is attacking the finding the evidence supports."
+        },
+        {
+          "id": "accepted",
+          "title": "Accepted",
+          "terminal": true,
+          "description": "The finding survived challenge.",
+          "outcome": "complete"
+        },
+        {
+          "id": "rejected",
+          "title": "Rejected",
+          "terminal": true,
+          "description": "The finding was refuted, or the line was out of scope. A refuted hypothesis is a finding too.",
+          "outcome": "complete-negative"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "proposed",
+          "to": "investigating",
+          "event": "start",
+          "guards": []
+        },
+        {
+          "from": "proposed",
+          "to": "rejected",
+          "event": "out_of_scope",
+          "guards": []
+        },
+        {
+          "from": "investigating",
+          "to": "challenged",
+          "event": "submit",
+          "guards": [
+            {
+              "guard": "evidence-cited",
+              "pack": "research-inquiry",
+              "blocking": true,
+              "source": {
+                "kind": "lifecycle",
+                "pack": "research-inquiry",
+                "id": "research-inquiry"
+              }
+            }
+          ]
+        },
+        {
+          "from": "challenged",
+          "to": "investigating",
+          "event": "more_evidence",
+          "guards": []
+        },
+        {
+          "from": "challenged",
+          "to": "accepted",
+          "event": "sufficient",
+          "guards": [
+            {
+              "guard": "opposed-review-recorded",
+              "pack": "research-inquiry",
+              "blocking": true,
+              "source": {
+                "kind": "lifecycle",
+                "pack": "research-inquiry",
+                "id": "research-inquiry"
+              },
+              "config": "{\"min_opposed\":1}"
+            }
+          ]
+        },
+        {
+          "from": "challenged",
+          "to": "rejected",
+          "event": "refuted",
+          "guards": [
+            {
+              "guard": "opposed-review-recorded",
+              "pack": "research-inquiry",
+              "blocking": true,
+              "source": {
+                "kind": "lifecycle",
+                "pack": "research-inquiry",
+                "id": "research-inquiry"
+              },
+              "config": "{\"min_opposed\":1}"
+            }
+          ]
+        }
+      ],
+      "description": "The states a line of inquiry moves through. It is investigated, then challenged by an opposed reviewer, and sent back for more evidence until it is accepted or rejected. Each line is one Work Package of a research-inquiry Mission."
+    },
+    "guards": [
+      {
+        "id": "evidence-cited",
+        "pack": "research-inquiry",
+        "title": "The evidence note cites a source",
+        "implementedBy": "asset:evidence-cited-guard",
+        "_links": {
+          "artifact": {
+            "href": "/api/v1/packs/research-inquiry/artifacts/asset/evidence-cited-guard"
+          }
+        },
+        "description": "A line of inquiry goes to challenge only when its evidence note names at least one source. It checks that a citation is present, not that the evidence is adequate; adequacy is the opposed reviewer's judgement in challenge.",
+        "interface": "guard/1",
+        "limits": {
+          "timeoutSeconds": 30
+        }
+      },
+      {
+        "id": "opposed-review-recorded",
+        "pack": "research-inquiry",
+        "title": "An opposed review is recorded",
+        "implementedBy": "asset:opposed-review-guard",
+        "_links": {
+          "artifact": {
+            "href": "/api/v1/packs/research-inquiry/artifacts/asset/opposed-review-guard"
+          }
+        },
+        "configSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"min_opposed\":{\"type\":\"integer\",\"minimum\":1}}}",
+        "description": "A line of inquiry leaves challenge, accepted or rejected, only when at least min_opposed reviews that argued against its finding are recorded for it.",
+        "interface": "guard/1",
+        "limits": {
+          "timeoutSeconds": 30
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "frame-question",
+        "role": null,
+        "workPackageMoves": null,
+        "completesWhen": null,
+        "transitions": [
+          {
+            "to": "investigate",
+            "event": "next",
+            "guards": [],
+            "implicit": true
+          }
+        ]
+      },
+      {
+        "id": "investigate",
+        "role": null,
+        "workPackageMoves": [
+          {
+            "from": "proposed",
+            "to": "investigating"
+          },
+          {
+            "from": "proposed",
+            "to": "rejected"
+          },
+          {
+            "from": "investigating",
+            "to": "challenged"
+          }
+        ],
+        "completesWhen": {
+          "workPackagesIn": [
+            "challenged",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "transitions": [
+          {
+            "to": "challenge-findings",
+            "event": "next",
+            "guards": [],
+            "implicit": true
+          }
+        ]
+      },
+      {
+        "id": "challenge-findings",
+        "role": null,
+        "workPackageMoves": [
+          {
+            "from": "challenged",
+            "to": "investigating"
+          },
+          {
+            "from": "challenged",
+            "to": "accepted"
+          },
+          {
+            "from": "challenged",
+            "to": "rejected"
+          }
+        ],
+        "completesWhen": {
+          "workPackagesIn": [
+            "investigating",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "transitions": [
+          {
+            "to": "investigate",
+            "event": "more_evidence",
+            "guards": [],
+            "implicit": false
+          },
+          {
+            "to": "publish-findings",
+            "event": "sufficient",
+            "guards": [],
+            "implicit": false
+          }
+        ]
+      },
+      {
+        "id": "publish-findings",
+        "role": null,
+        "workPackageMoves": null,
+        "completesWhen": {
+          "workPackagesIn": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "transitions": [
+          {
+            "to": "end",
+            "event": "published",
+            "guards": [],
+            "implicit": false
+          }
+        ]
+      }
+    ]
+  }
+}
