@@ -2,7 +2,7 @@
 title: Packs
 description: The open Charter Pack catalog — what packs are, when to use them, and a link to each pack's generated reference page plus the forward-looking catalog.
 doc_status: active
-updated: '2026-12-23'
+updated: '2026-12-25'
 kind: Hub
 related:
 - packs/catalog-proposal
@@ -24,6 +24,7 @@ related:
 - packs/event-driven
 - packs/quality-assurance
 - packs/spdd
+- packs/research-inquiry
 - packs/spec-kitty-internal
 - guides/use-a-charter-pack
 - guides/compose-packs
@@ -96,6 +97,7 @@ this table are authored **here**.
 | `event-driven` | Event-sourced design guidance: a schema version on every event, one canonical writer behind an event-bridge port, projections and replay, upcasting, and idempotent consumers. | [event-driven reference](event-driven.md) |
 | `quality-assurance` | Quality assurance as governed work: a `qa` mission type and a description-to-acceptance CI loop that keeps acceptance tests tied to the product's promises. | [quality-assurance reference](quality-assurance.md) |
 | `spdd` | Opt-in Structured-Prompt-Driven Development and REASONS canvas guidance, including step-specific prompt fragments for `software-dev`. | [spdd reference](spdd.md) |
+| `research-inquiry` | Opt-in research by lines of inquiry, each a Work Package that is investigated, challenged by an opposed reviewer and accepted or rejected, behind two executable `guard/1` guards. Authored and validated on Charter rc.10; not yet executed by Core. | [research-inquiry reference](research-inquiry.md) |
 | `spec-kitty-internal` | Spec Kitty's own maintainer pack — the dogfooded charter that governs how the project's contributors and maintainers land PRs, process the tracker, and keep main honest. Not shipped to consumers. | [spec-kitty-internal reference](spec-kitty-internal.md) |
 
 ## The forward-looking catalog

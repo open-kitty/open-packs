@@ -1,0 +1,27 @@
+schema_version: '1.0'
+manifest_hash: 3a7d5eb916bdf55f2abb2351cf07dcb1e4feeeca7ba812acaf8b5f86254ad954
+constituents:
+- kind: asset
+  id: evidence-cited-guard
+  path: assets/evidence_cited_guard.py.asset.yaml
+  content_hash: dba5a3fad279e0aae84fdf456ae32e7ad790a8bb18368efead5141e6c09410ea
+- kind: asset
+  id: opposed-review-guard
+  path: assets/opposed_review_guard.py.asset.yaml
+  content_hash: 7478c742264382e182afcb227e6621d0264362bd2c3970057e22d750b4e8bd71
+- kind: guard
+  id: evidence-cited
+  path: guards/evidence-cited.guard.yaml
+  content_hash: 2e6c18327e3d1d5fb8c16e3ac28d89253e391ba9b222578d33e9d792879d95e1
+- kind: guard
+  id: opposed-review-recorded
+  path: guards/opposed-review-recorded.guard.yaml
+  content_hash: 80c2cd8efdeb6df3ef7065a51e8754b9726188774d1225c363087383fed72e2c
+- kind: lifecycle
+  id: research-inquiry
+  path: lifecycles/research-inquiry.lifecycle.yaml
+  content_hash: 33ce43cfcb13bceef5162fba40b4f9e6b0f834e42210763ce5fe0e37b1c9db01
+- kind: mission_type
+  id: research-inquiry
+  path: missions/research-inquiry/research-inquiry.mission-type.yaml
+  content_hash: d5f0a8db29b4384ce749dc47b2ecdca341dcaa29da9cf05b3baf570d021cbc26
