@@ -45,6 +45,21 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   `MISSION_DEFINITION_UNSUPPORTED_FIELD`, because it now names its `work_package_lifecycle` (#502).
   **What to do:** a Core that predates the Core release carrying slice S1 keeps an earlier Open Packs release; take
   this release together with that Core release.
+- **`in_review -> done` is removed from `foundation`'s `work-package` lifecycle** (#510; Operator ruling of 25 Dec),
+  and `software-dev`'s `review` step no longer declares it. A work package reaches `done` only from `approved`, so
+  landing always follows the approved stop.
+  - Spec Kitty Core's current status model still accepts an unforced `in_review -> done` and reads it as an
+    approval.
+  - **What to do:** projects, and Core's rebuild of work-package execution, route a reviewed work package through
+    `approved` (`in_review -> approved`, then `approved -> done`). A work package already in `in_review` in a running
+    Mission moves to `approved` first; one already `done` is unaffected. A definition of your own that declares
+    `in_review -> done` on this lifecycle is refused: the lifecycle no longer has that edge.
+- **`foundation` needs Charter `service-v0.1.0-rc.11` or later,** because its `work-package` lifecycle declares
+  `on_transition` on `approved -> done` (#510). Charter `service-v0.1.0-rc.10` refuses the field, and every pack depends
+  on `foundation`. A client that does not implement the executor action `land` refuses the definition too (charter
+  ADR-0096 decision 4).
+  **What to do:** register these packs on Charter `service-v0.1.0-rc.11` or later, with a Core release that implements
+  `land`; otherwise keep an earlier Open Packs release.
 - **A new pack, `analysis-research`, depends on `foundation`, and `planning-analysis` depends on it.**
   **What to do:** if you take `general-purpose`, register `analysis-research` with the other members. Otherwise,
   register it after `foundation` and before `planning-analysis`.
@@ -114,7 +129,7 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
     `service-v0.1.0-rc.10` and `service-v0.1.0-rc.11` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
     preset does not activate it. The executor must pass the three `parameters` keys to its guards, or every guarded
-    move is blocked. What the contract cannot express is left out (#880, #882 and transition actions) or approximated:
+    move is blocked. What the contract could not express when it was written is left out (#880, #882 and transition actions) or approximated:
     #881 by a `reinvestigate` edge from publish to investigate, and #883's work-unit completion clause by
     `publish-findings`' `completes_when`.
   - **Generic profiles:**
@@ -138,8 +153,8 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   - `implement` declares the moves into and through implementation: `planned -> claimed -> in_progress -> for_review`,
     and `blocked -> in_progress`, and completes once every Work Package has left implementation (`for_review`,
     `in_review`, `approved`, `done` or `canceled`);
-  - `review` declares the review moves (`for_review -> in_review`, then `approved`, `done`, back to `in_progress`, or
-    reset to `planned`), and completes when every Work Package is `approved`, `done` or `canceled`;
+  - `review` declares the review moves (`for_review -> in_review`, then `approved`, back to `in_progress`, or reset
+    to `planned`), and completes when every Work Package is `approved`, `done` or `canceled`;
   - `accept` completes under the same condition.
 
   The Operator confirmed both conditions as intended (#505). Who may cancel is guidance, not lifecycle: the `implement`
@@ -149,15 +164,17 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   software-dev declared none, which under Charter's rule means it had no work-package lifecycle at all. The declaration
   is partial by design (charter ADR-0089, open question 2): it names the moves each step performs, and `tests/ci` checks
   that each is a lifecycle edge and that each step's command moves only to a lane it declares.
-- **Landing is to become the action of the `approved -> done` transition** (#502, #503; Operator ruling E-1 of 24 December 2026:
-  "a land step, calling an action in core", that is, `land` as the transition's action). The charter contract cannot
-  yet express a transition action: the lifecycle schema's transition holds `from`, `to`, `event` and `guard` only, and
-  charter ADR-0050 decisions 15 and 16 (action points) are accepted but not built. So the `work-package` lifecycle keeps
-  its combined `in_review | approved -> done` edge on `complete`, guarded by `review-approved`. The `landed` event that
-  #502 put on `approved -> done` is withdrawn before any release. **Interim:** consolidating content moves no Work
-  Package (Operator ruling of 24 December 2026). Until the charter supports transition actions and a pack release
-  declares `land`, software-dev Work Packages show `approved` after landing under an executor that follows that ruling.
-  **Versions:** part of the unreleased `foundation` 4.1.0, which carries no further bump.
+- **The work-package lifecycle invokes the executor's landing on `approved -> done`** (#502, #503, #510; Operator
+  ruling E-1 of 24 December 2026, "a land step, calling an action in core", and the rulings of 25 Dec; charter
+  ADR-0096, charter #885, in `service-v0.1.0-rc.11`).
+  - `foundation`'s `work-package` lifecycle declares `on_transition: [{executor_action: land}]` on `approved -> done`.
+    Taking that move invokes the executor's landing of the work package's changes.
+  - It is an authored invocation of a capability the executor provides. It attaches no meaning to the states:
+    `approved` and `done` mean what they meant before. Landing does not itself imply a lifecycle transition, a
+    terminal state, approval or fulfilment. Charter validates and serves the action; it performs nothing. The
+    executor remains responsible for safe incorporation and truthful recording of the operation's outcome: a failed
+    operation must not falsely record successful completion (charter ADR-0096 decision 3, as clarified).
+  - The `landed` event that #502 first put on `approved -> done` is withdrawn; the move's event stays `complete`.
 - **Guidance for administering a Charter, findable before one is configured** (#498; Front Door III; disposition Q7:
   Charter owns its documentation, Open Packs points to it). `foundation` gains a `charter-service` toolguide, which maps
   each administration topic to Charter's own pages, and an `administer-charter` skill with the order of work and its
