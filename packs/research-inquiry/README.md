@@ -29,9 +29,15 @@ running service. No Spec Kitty Core release runs it yet; Core's rebuild plans to
 ## What the guards assume
 
 `guard/1`'s input keys are not published (spec-kitty-charter #879). The guards read `repository_root`,
-`work_package_id`, `config` and `mission_workspace`, the Mission's directory. Each is an assumption, and the last is
-in no published list. A request without them is "could not evaluate", so the move is blocked: the guards fail
-closed.
+`work_package_id` and `config`, and, in a generic key-value field `details`, this pack's own key:
+
+- **`details.inquiry_workspace`**: the research-inquiry Mission's directory, absolute or relative to
+  `repository_root`. A client that runs these guards passes it through the generic field. It is not a
+  Mission-specific `guard/1` key (Operator ruling, 25 Dec 2026).
+
+Every one of these names is an assumption until #879 publishes the input shape. A request without them is "could
+not evaluate", so the move is blocked: the guards fail closed. Each guard reads a bounded amount: one file, or at
+most 200 review files, each of at most 1 MiB, with no network.
 
 They read these files in the Mission's directory, which the step prompts tell performers to write:
 

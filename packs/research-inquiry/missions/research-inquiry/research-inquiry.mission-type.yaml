@@ -12,6 +12,10 @@ content: |-
   - An opposed reviewer attacks each finding before it is accepted or rejected, and may send it back for more
     evidence.
   - A refuted line is a finding too: publish what was rejected, and why, beside what was accepted.
+
+  The two guards find a line's files in the Mission's directory, which a client passes them as
+  details.inquiry_workspace (guard/1 input): evidence/<work-package-id>.md with a source: line per source, and
+  challenges/<work-package-id>/*.review.md with a stance: opposed line.
 path_conventions:
   deliverables: findings.md
 work_package_lifecycle:

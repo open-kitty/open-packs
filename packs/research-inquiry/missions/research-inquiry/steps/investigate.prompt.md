@@ -11,7 +11,7 @@ You gather evidence for each line of inquiry that is `proposed`, or that challen
    scope** (`proposed` to `rejected`) and record why in its inquiry file.
 2. **Gather evidence** and write it to `evidence/<work-package-id>.md` in the Mission's directory:
    - what each source shows, kept apart from your interpretation of it;
-   - one line `source: <citation>` for each source, with enough to find it again (a URL, a DOI, a path and commit,
+   - one line `source: <citation>` for each source, with enough to find it again (a URL, a DOI, a file path and its version,
      or a document and section);
    - the finding the evidence supports, and how strongly;
    - what would weaken it, and what you looked for and did not find.

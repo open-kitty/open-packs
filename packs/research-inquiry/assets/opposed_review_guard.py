@@ -9,14 +9,21 @@ ASSUMPTION until #879 is settled:
 
 - ``repository_root`` (ASSUMED): the absolute path of the repository the guard runs over.
 - ``work_package_id`` (ASSUMED): the id of the Work Package, here one line of inquiry.
-- ``mission_workspace`` (ASSUMED, and not in the ADR's list at all): the Mission's workspace directory, absolute
-  or relative to ``repository_root`` (#879).
+- ``details`` (ASSUMED): a generic key-value object of parameters the client passes through to the guard
+  (Operator ruling of 25 Dec 2026: no Mission-specific guard/1 key; a generic field instead). Its name is assumed
+  until spec-kitty-charter #879 publishes the input shape.
+  - ``details.inquiry_workspace``: the key this pack names and publishes in its README and Mission Type, the
+    research-inquiry Mission's directory, absolute or relative to ``repository_root``.
 - ``config`` (ASSUMED): the transition entry's config, ``{min_opposed}``; the guard's config_schema checks it at
   load, and 1 applies when it is absent.
 
 Any missing key, or an unreadable request, is "could not evaluate" (exit 2): the guard fails closed.
 
-What it checks: at least ``min_opposed`` files ``<mission_workspace>/challenges/<work_package_id>/*.review.md``
+Bounded and deterministic: it reads at most MAX_REVIEWS files of at most MAX_BYTES each, in sorted order, follows
+no link and reaches no network; more or larger files are "could not evaluate". Its verdict is a function of the
+request and those files.
+
+What it checks: at least ``min_opposed`` files ``<inquiry_workspace>/challenges/<work_package_id>/*.review.md``
 hold a line ``stance: opposed``. It does not check that the reviewer differs from the investigator: no published
 input carries the performers (spec-kitty-charter #882).
 """
@@ -26,7 +33,11 @@ import sys
 from pathlib import Path
 
 OPPOSED_LINE = re.compile(r"^\s*stance:\s*opposed\s*$", re.MULTILINE)
+DETAILS = "details"  # ASSUMED field name (#879)
+WORKSPACE_KEY = "inquiry_workspace"  # published by this pack
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
+MAX_BYTES = 1_048_576
+MAX_REVIEWS = 200
 
 
 def finish(code: int, message: str, path: str | None = None) -> None:
@@ -44,7 +55,7 @@ def main() -> None:
         root = Path(request["repository_root"])
         if not root.is_absolute():
             raise ValueError("repository_root is not an absolute path")
-        space = Path(request["mission_workspace"])
+        space = Path(request[DETAILS][WORKSPACE_KEY])
         space = space if space.is_absolute() else root / space
         unit = str(request["work_package_id"])
         if not SAFE_ID.match(unit):
@@ -58,8 +69,19 @@ def main() -> None:
     folder = space / "challenges" / unit
     shown = str(folder.relative_to(root)) if folder.is_relative_to(root) else str(folder)
     try:
+        if folder.is_symlink():
+            raise OSError("the challenges folder is a symbolic link")
         reviews = sorted(folder.glob("*.review.md")) if folder.is_dir() else []
-        opposed = [p for p in reviews if OPPOSED_LINE.search(p.read_text(encoding="utf-8"))]
+        if len(reviews) > MAX_REVIEWS:
+            raise OSError(f"more than {MAX_REVIEWS} review files")
+        opposed = []
+        for review in reviews:
+            if review.is_symlink() or not review.is_file():
+                raise OSError(f"{review.name} is not a regular file")
+            if review.stat().st_size > MAX_BYTES:
+                raise OSError(f"{review.name} is larger than {MAX_BYTES} bytes")
+            if OPPOSED_LINE.search(review.read_text(encoding="utf-8")):
+                opposed.append(review)
     except (OSError, UnicodeDecodeError) as error:
         finish(2, f"cannot read the reviews of {unit}: {error}", shown)
     if len(opposed) >= needed:
