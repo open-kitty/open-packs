@@ -3,7 +3,7 @@
 The definition is authored from Operation Crossroads' research-inquiry specimen (Wayfinder 3e3f779) in Charter
 rc.10's contract. These tests pin what was authored and how the guard assets behave under guard/1: one JSON object
 on stdin; exit 0 pass, 1 fail, 2 could not evaluate; a {verdict, findings} object on stdout. The stdin keys are
-assumed (spec-kitty-charter #879); the guards fail closed without them.
+assumed (spec-kitty-charter #879), the workspace in a generic `details` field under the pack's own key; the guards fail closed without them.
 """
 
 from __future__ import annotations
@@ -140,8 +140,8 @@ class GuardBehaviourTest(unittest.TestCase):
         self._tmp.cleanup()
 
     def request(self, **over) -> dict:
-        base = {"repository_root": str(self.root), "mission_workspace": "kitty-specs/m", "work_package_id": "WP01",
-                "config": {}}
+        base = {"repository_root": str(self.root), "details": {"inquiry_workspace": "kitty-specs/m"},
+                "work_package_id": "WP01", "config": {}}
         base.update(over)
         return {k: v for k, v in base.items() if v is not None}
 
@@ -163,7 +163,7 @@ class GuardBehaviourTest(unittest.TestCase):
         self.assertVerdict(_run(script, self.request()), 1)  # an empty source line cites nothing
         self.write("evidence/WP01.md", "# Evidence\nsource: RFC 9110, section 15.5\n")
         self.assertVerdict(_run(script, self.request()), 0)
-        absolute = self.request(mission_workspace=str(self.space))
+        absolute = self.request(details={"inquiry_workspace": str(self.space)})
         self.assertVerdict(_run(script, absolute), 0)
 
     def test_opposed_review_recorded(self) -> None:
@@ -180,12 +180,22 @@ class GuardBehaviourTest(unittest.TestCase):
         for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
             with self.subTest(script=script):
                 self.assertVerdict(_run(script, "not json"), 2)
-                self.assertVerdict(_run(script, self.request(mission_workspace=None)), 2)
+                self.assertVerdict(_run(script, self.request(details=None)), 2)
+                self.assertVerdict(_run(script, self.request(details={"other": "x"})), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id=None)), 2)
                 self.assertVerdict(_run(script, self.request(repository_root=None)), 2)
                 self.assertVerdict(_run(script, self.request(repository_root="relative/root")), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id="../escape")), 2)
         self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 0})), 2)
+
+    def test_both_are_bounded(self) -> None:
+        self.write("evidence/WP01.md", "source: x\n" + "y" * 1_048_577)
+        self.assertVerdict(_run("evidence_cited_guard.py", self.request()), 2)
+        for n in range(201):
+            self.write(f"challenges/WP01/r-{n:03}.review.md", "stance: opposed\n")
+        self.assertVerdict(_run("opposed_review_guard.py", self.request()), 2)
+        (self.space / "evidence" / "WP02.md").symlink_to(self.space / "evidence" / "WP01.md")
+        self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP02")), 2)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 3a7d5eb916bdf55f2abb2351cf07dcb1e4feeeca7ba812acaf8b5f86254ad954
+manifest_hash: dbc1781d604e486757353ee839a1c24e7457a8db2a65c776032e9157f0746afc
 constituents:
 - kind: asset
   id: evidence-cited-guard
@@ -24,4 +24,4 @@ constituents:
 - kind: mission_type
   id: research-inquiry
   path: missions/research-inquiry/research-inquiry.mission-type.yaml
-  content_hash: d5f0a8db29b4384ce749dc47b2ecdca341dcaa29da9cf05b3baf570d021cbc26
+  content_hash: 56939c710d084c4fe3eb217ff64008ca576f8278839d4002ebf2038d81b3dd83
