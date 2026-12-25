@@ -16,14 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 🔄 Changed
-
-- **The charter pin moves to `service-v0.1.0-rc.11`** (packs contract `contract-packs-v0.1.0-rc.6`, charter contract
-  `contract-charter-v0.2.0-rc.11`, commit `1f4775e9`).
-  - rc.11 carries lifecycle transition actions (charter #885, ADR-0096) and the published `guard/1` input
-    (charter #886, ADR-0054 as amended on 2026-12-25).
-  - Every pack is accepted unchanged by rc.11's schema pass, its pack-doctor and its service.
-
 ## [0.5.0] - 2026-12-25
 
 The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`
@@ -31,7 +23,7 @@ Mission Type and the first executable assets Open Packs ships (two `guard/1` gua
 software extension, so it is a breaking release: the lockstep members are 5.0.0 and `general-purpose` is 7.0.0.
 **Software projects:** state `environment.facts` `medium: [source-code]` in the activation, or the review step
 selects a reviewer with no code-review content (the first item below). The packs are proven against charter service
-`0.1.0-rc.10` (commit `03579a6e8169`) through its schema pass, pack-doctor and the service itself. Consumption through
+`0.1.0-rc.11` (commit `1f4775e9f60f`) through its schema pass, pack-doctor and the service itself. Consumption through
 Spec Kitty Core is not yet qualified. The entries below cover everything since `0.4.0`.
 
 ### 💥 Breaking
@@ -120,7 +112,7 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
       `config`. Both refuse input that is not a `guard/1` input as could-not-evaluate (exit 2). Until the executor
       supplies the three keys, every guarded move is blocked: the guards fail closed.
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
-    `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
+    `service-v0.1.0-rc.10` and `service-v0.1.0-rc.11` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
     preset does not activate it. The executor must pass the three `parameters` keys to its guards, or every guarded
     move is blocked. What the contract cannot express is left out (#880, #882 and transition actions) or approximated:
     #881 by a `reinvestigate` edge from publish to investigate, and #883's work-unit completion clause by
@@ -179,6 +171,11 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
 
 ### 🔄 Changed
 
+- **The charter pin moves to `service-v0.1.0-rc.11`** (packs contract `contract-packs-v0.1.0-rc.6`, charter contract
+  `contract-charter-v0.2.0-rc.11`, commit `1f4775e9`).
+  - rc.11 carries lifecycle transition actions (charter #885, ADR-0096) and the published `guard/1` input
+    (charter #886, ADR-0054 as amended on 2026-12-25).
+  - Every pack is accepted unchanged by rc.11's schema pass, its pack-doctor and its service.
 - **`review-intent-and-risk-first` (foundation) is generalised** to any work product. Its risk category
   Maintainability is renamed Durability; the categories are Correctness, Durability, Impact and Misuse.
 
