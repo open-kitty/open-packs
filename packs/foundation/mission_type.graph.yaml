@@ -5,9 +5,6 @@ nodes:
 - urn: mission_type:plan
   kind: mission_type
   label: Plan
-- urn: mission_type:research
-  kind: mission_type
-  label: Research
 - urn: mission_type:software-dev
   kind: mission_type
   label: Software Development
@@ -53,39 +50,6 @@ edges:
   relation: scope
 - source: mission_type:plan
   target: tactic:traceable-decisions
-  relation: scope
-- source: mission_type:research
-  target: action:research/accept
-  relation: requires
-- source: mission_type:research
-  target: action:research/gathering
-  relation: requires
-- source: mission_type:research
-  target: action:research/methodology
-  relation: requires
-- source: mission_type:research
-  target: action:research/output
-  relation: requires
-- source: mission_type:research
-  target: action:research/retrospect
-  relation: requires
-- source: mission_type:research
-  target: action:research/scoping
-  relation: requires
-- source: mission_type:research
-  target: action:research/synthesis
-  relation: requires
-- source: mission_type:research
-  target: tactic:dialectic-research
-  relation: scope
-- source: mission_type:research
-  target: tactic:forensic-repository-audit
-  relation: scope
-- source: mission_type:research
-  target: tactic:reverse-speccing
-  relation: scope
-- source: mission_type:research
-  target: tactic:safe-to-fail-experiment
   relation: scope
 - source: mission_type:software-dev
   target: action:software-dev/accept

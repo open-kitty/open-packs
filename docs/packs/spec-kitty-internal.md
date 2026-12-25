@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `bdaffcb504edbe599619859e761fe69c600d07072e46e2216330f504de0a09f4`
+- **Declared version:** `5.2.0`
+- **Content checksum (sha256):** `67f869acfe91e5aee6f87651e084d58377545f4d3f826fd0b5f403dd910ac7cd`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -35,7 +35,7 @@ This repository registers it for its own governance in `.kittify/config.yaml`
 It is never shipped to consumers: maintainer-only doctrine must not reach a
 consumer's project.
 
-**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`planning-analysis`](planning-analysis.md) `>=4.0,<5`, [`refactoring`](refactoring.md) `>=4.0,<5`, [`testing`](testing.md) `>=4.0,<5`, [`writing`](writing.md) `>=4.0,<5`
+**Depends on:** [`foundation`](foundation.md) `>=5.0,<6`, [`planning-analysis`](planning-analysis.md) `>=5.0,<6`, [`refactoring`](refactoring.md) `>=5.0,<6`, [`testing`](testing.md) `>=5.0,<6`, [`writing`](writing.md) `>=5.0,<6`
 
 ## Artifact inventory
 

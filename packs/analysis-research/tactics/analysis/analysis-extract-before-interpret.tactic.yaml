@@ -1,0 +1,31 @@
+id: analysis-extract-before-interpret
+schema_version: '1.0'
+name: Extract Before Interpret
+purpose: |
+  Prevent premature interpretation by first extracting observable facts and patterns before assigning meaning or drawing conclusions. Separating extraction from interpretation creates a shared factual foundation that reduces bias and allows independent review of raw evidence before reasoning begins. Apply when: analysis or synthesis is required and the risk of premature judgment exists, reviewing documents, records, or transcripts where familiarity might cause assumptions, or any multi-step reasoning task where source material is ambiguous. Not applicable: time-critical decisions requiring immediate interpretation, or source material that is already fully structured and unambiguous.
+steps:
+- title: Identify source material and scope
+  description: |
+    Define what will be extracted: which documents, transcripts, records, datasets, or sections are in scope. Record what questions the extraction is intended to answer. Extraction without a defined purpose produces noise, not signal.
+- title: Extract observable elements verbatim
+  description: |
+    List structures, terms, statements, and patterns exactly as they appear in the source — without paraphrasing, summarising, or inferring meaning. Organise extracted elements into simple lists or tables. Label the output explicitly as "extraction only" to signal that no interpretation has occurred yet.
+  examples:
+  - 'Terms used in the consultation responses (verbatim): "affordability", "waiting list", "eligibility", "second refusal"'
+  - 'Statements in interview 4 (verbatim): "We stopped applying after the second refusal."; "Nobody told us the deadline had moved."'
+  - Stop without asking 'what does this mean?' — that is the next step.
+- title: Explicitly stop before interpreting
+  description: |
+    When the extraction is complete, halt. Do not collapse extraction and interpretation into a single step. The boundary between the two phases is the value of this tactic. A brief review of the extraction artifact is appropriate here; drawing conclusions is not.
+- title: Proceed with interpretation as a separate step
+  description: |
+    Only after extraction is complete, begin interpretation using the extraction artifact as the primary input. Reference source material to validate interpretations, but do not revise the extraction to fit your interpretation. If the extraction is incomplete, return to step 2 rather than filling gaps with inference.
+  examples:
+  - 'From the extracted terms: ''affordability and eligibility are the respondents'' two dominant concerns'' — this is interpretation.'
+  - 'From the extracted statements: ''repeated refusals discourage people from reapplying'' — this is interpretation.'
+failure_modes:
+- Collapsing extraction and interpretation — writing 'respondents distrust the process' during extraction embeds an interpretation before the extraction is complete.
+- Premature normalization — renaming, grouping, or paraphrasing extracted elements during extraction loses source fidelity; extract terms as they appear, rename during interpretation.
+- Omitting details that seem irrelevant — relevance judgement is a form of interpretation; during extraction, prefer completeness over relevance filtering.
+notes: |
+  Exit criteria: extracted data contains no interpretation or judgment; source references are preserved for each extracted item; the extraction artifact can be reviewed independently without domain knowledge; extraction is complete enough to support the planned interpretation. Pairs well with: reviewing a work product (extract what it says before interpreting intent or risk), event or incident analysis (extract events before inferring causation), needs gathering (extract stated needs before proposing solutions).

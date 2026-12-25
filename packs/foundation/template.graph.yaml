@@ -8,12 +8,6 @@ nodes:
 - urn: template:plan/plan-spec-skeleton.md
   kind: template
   label: plan/plan-spec-skeleton.md
-- urn: template:research/research-plan-template.md
-  kind: template
-  label: research/research-plan-template.md
-- urn: template:research/research-spec-template.md
-  kind: template
-  label: research/research-spec-template.md
 - urn: template:software-dev/plan-template.md
   kind: template
   label: software-dev/plan-template.md

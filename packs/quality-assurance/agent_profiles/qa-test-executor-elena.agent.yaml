@@ -10,7 +10,7 @@ specialization:
     Executing suites, cases and exploratory sessions at the `implement` step — starting timeboxed runs, tracking pass/fail/flaky outcomes honestly against the frozen exit criteria, and closing out exploratory sessions with a recorded debrief.
 collaboration:
   operating-procedures:
-  - planning-analysis::spike-timebox-policy
+  - analysis-research::spike-timebox-policy
   canonical-verbs:
   - run
 initialization-declaration: |

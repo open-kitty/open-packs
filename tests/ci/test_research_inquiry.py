@@ -1,4 +1,4 @@
-"""The research-inquiry pack: its Mission Type, its lifecycle and its two guard/1 assets.
+"""The research-inquiry Mission Type in the analysis-research pack: its definition, its lifecycle and its two guard/1 assets.
 
 The definition is authored from Operation Crossroads' research-inquiry specimen (Wayfinder 3e3f779) in Charter
 rc.10's contract. These tests pin what was authored and how the guard assets behave under guard/1: one JSON object
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-PACK = Path(__file__).resolve().parents[2] / "packs" / "research-inquiry"
+PACK = Path(__file__).resolve().parents[2] / "packs" / "analysis-research"
 MISSION = PACK / "missions" / "research-inquiry" / "research-inquiry.mission-type.yaml"
 LIFECYCLE = PACK / "lifecycles" / "research-inquiry.lifecycle.yaml"
 ASSETS = PACK / "assets"

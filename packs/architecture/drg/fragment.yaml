@@ -337,9 +337,6 @@ edges:
 - source: foundation::mission_type:plan
   target: paradigm:domain-driven-design
   relation: scope
-- source: foundation::mission_type:research
-  target: procedure:event-storming-discovery
-  relation: scope
 - source: paradigm:c4-incremental-detail-modeling
   target: anti_pattern:big-upfront-design
   relation: rejects

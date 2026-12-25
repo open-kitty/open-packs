@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `4.1.0`
-- **Content checksum (sha256):** `360bb9ea1315a2f20f9d31ee9c7549550e116b05d7c960b565937dbcad0c4cfc`
+- **Declared version:** `5.0.0`
+- **Content checksum (sha256):** `b1c01ac2dac51d02bf19f2cd300e7fd51cf6747124a6714acbaa122bc7973700`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -47,15 +47,15 @@ glossary.
 | `paradigms` | 2 |
 | `procedures` | 44 |
 | `anti_patterns` | 30 |
-| `agent_profiles` | 6 |
+| `agent_profiles` | 5 |
 | `assets` | 4 |
 | `glossaries` | 1 |
 | `guards` | 5 |
 | `lifecycles` | 1 |
-| `missions` | 60 |
+| `missions` | 36 |
 | `routing_catalogs` | 1 |
 | `skills` | 2 |
-| **Total files** | **287** |
+| **Total files** | **262** |
 
 ### Full listing
 
@@ -291,14 +291,13 @@ glossary.
 </details>
 
 <details>
-<summary><code>agent_profiles</code> (6)</summary>
+<summary><code>agent_profiles</code> (5)</summary>
 
 - `README.md`
 - `analyst-annie.agent.yaml`
 - `generic-agent.agent.yaml`
 - `human-in-charge.agent.yaml`
 - `implementer-ivan.agent.yaml`
-- `reviewer-renata.agent.yaml`
 
 </details>
 
@@ -338,7 +337,7 @@ glossary.
 </details>
 
 <details>
-<summary><code>missions</code> (60)</summary>
+<summary><code>missions</code> (36)</summary>
 
 - `README.md`
 - `plan/README.md`
@@ -351,30 +350,6 @@ glossary.
 - `plan/templates/README.md`
 - `plan/templates/plan-plan-skeleton.md`
 - `plan/templates/plan-spec-skeleton.md`
-- `research/README.md`
-- `research/research.mission-type.yaml`
-- `research/steps/accept.prompt.md`
-- `research/steps/gathering.guidelines.md`
-- `research/steps/gathering.prompt.md`
-- `research/steps/methodology.guidelines.md`
-- `research/steps/methodology.prompt.md`
-- `research/steps/output.guidelines.md`
-- `research/steps/output.prompt.md`
-- `research/steps/retrospect.prompt.md`
-- `research/steps/scoping.guidelines.md`
-- `research/steps/scoping.prompt.md`
-- `research/steps/synthesis.guidelines.md`
-- `research/steps/synthesis.prompt.md`
-- `research/templates/README.md`
-- `research/templates/data-model-template.md`
-- `research/templates/research-plan-template.md`
-- `research/templates/research-spec-template.md`
-- `research/templates/research-template.md`
-- `research/templates/research/README.md`
-- `research/templates/research/evidence-log.csv`
-- `research/templates/research/source-register.csv`
-- `research/templates/task-prompt-template.md`
-- `research/templates/tasks-template.md`
 - `software-dev/README.md`
 - `software-dev/software-dev.mission-type.yaml`
 - `software-dev/steps/accept.prompt.md`

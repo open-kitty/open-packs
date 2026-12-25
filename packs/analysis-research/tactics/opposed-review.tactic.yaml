@@ -1,0 +1,47 @@
+id: opposed-review
+schema_version: '1.0'
+name: Opposed Review
+purpose: |
+  Test one finding before it is accepted by having a single reviewer take the stance against it. The reviewer's task is to find what is wrong with the finding, not to confirm it, and to hold that stance even when they expect the finding to survive. The reviewer did not produce the finding: someone who investigated a line of inquiry is poorly placed to see what it missed. The review ends in a recorded verdict — more evidence, accept, or reject — so that acceptance rests on a challenge that was actually made rather than on the absence of objection. Where dialectic-research runs a corroborating and a refuting pass side by side over a claim, an opposed review is the refuting pass alone, applied to a finding that already has its supporting evidence.
+steps:
+- title: Take the opposed stance on one finding
+  description: |
+    Choose exactly one finding to review, and confirm you did not produce it. Read the finding, the question it answers, its evidence and any earlier reviews. Commit in writing to arguing against it: record `stance: opposed` at the top of the review before writing any objection.
+- title: Check that the cited sources say what is claimed
+  description: |
+    Open every cited source and compare it with the claim made from it. Note each place where a source is misquoted, quoted out of context, overstated, outdated, or not the source it is said to be. An uncited step in the argument is itself an objection.
+  examples:
+  - The finding says the report "shows rents rose 20% in five years"; the cited table shows 20% over eight years, and only for one district.
+- title: Separate support from mere non-contradiction
+  description: |
+    For each piece of evidence, ask whether it makes the finding more likely than its alternatives, or only fails to contradict it. Evidence that would be just as expected if the finding were false does not support it. Record which evidence survives as support and which is only consistent with the finding.
+  examples:
+  - That no respondent mentioned cost is consistent with "cost is not a barrier", but the survey never asked about cost, so it does not support it.
+- title: Seek alternative explanations and counterexamples
+  description: |
+    Name at least one alternative explanation that fits the same evidence, and describe what a counterexample to the finding would look like. Check whether the investigation looked for either; if it did not, look yourself within reason. An alternative that was never considered is an objection even when the finding may still hold.
+  examples:
+  - Attendance rose in the programme schools, but it also rose in the neighbouring schools that had no programme; was the regional trend ruled out?
+- title: Judge against the question's evidential standard
+  description: |
+    Compare what survives the previous steps with the evidential standard set for the question when it was framed (for example, two independent sources, a stated sample size, or a primary record). Judge the finding against that standard, not against a standard of your own, and say which part of it is or is not met.
+- title: Record each objection and the verdict
+  description: |
+    Write each objection as its own item: what is wrong, the source or step it concerns, and what would answer it. Then give one verdict. More evidence: the finding may hold, but its evidence does not yet meet the standard; say what is missing. Accept: the finding survived the challenge; say which objections it answered. Reject: the finding is refuted, or cannot meet the standard. Record the reviewer, the stance, the objections and the verdict together, so a later reader can see that an opposed review took place and what it found.
+  examples:
+  - |
+    stance: opposed
+    reviewer: second reviewer
+    objection 1: the cited table covers eight years, not five (source 2, table 3)
+    objection 2: the regional trend was not ruled out as the cause
+    verdict: more evidence — a comparison with schools outside the programme is needed
+failure_modes:
+- 'Friendly review: the reviewer looks for reasons to agree, or softens objections, so the stance is opposed in name only.'
+- 'Self-review: the person who produced the finding reviews it, and sees only the gaps they already knew of.'
+- 'Unchecked citations: objections are made to the argument while the cited sources are never opened.'
+- 'Absence as support: treating a lack of contradicting evidence as evidence for the finding.'
+- 'Moving standard: judging the finding against a stricter or looser standard than the one set for its question.'
+- 'Verdict without objections: recording accept or reject with no objection written down, so nothing shows the challenge was made.'
+- 'Several findings at once: reviewing a batch of findings together, so each one gets a shallower challenge.'
+notes: |
+  The research-inquiry Mission of this pack applies this tactic in its challenge-findings step, where the review is stored as a file and the guard opposed-review-recorded checks that a review holding a line `stance: opposed` exists before a finding is accepted or rejected. That guard cannot yet check that the reviewer differs from the investigator; the tactic asks for it all the same. Pairs well with: dialectic-research (run both passes when the claim has no supporting case yet), analysis-extract-before-interpret (extract what each source says before judging the claim made from it), review-intent-and-risk-first (summarise the finding's intent before attacking it).

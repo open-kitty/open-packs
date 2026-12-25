@@ -22,35 +22,35 @@ editUrl: false
 
 - **Pack directory:** `packs/planning-analysis`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `4.1.0`
-- **Content checksum (sha256):** `a84501c04153024fb8f293e9d72068c1a03dc2c028253911b4bd91ef1d536954`
+- **Declared version:** `5.0.0`
+- **Content checksum (sha256):** `a1d7aed8bab434fa72336347ff24d9f22bf0e268643c9f5ec33e345c4d5ae0af`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Planning, research and brownfield analysis: the planner and researcher profiles, the retrospective facilitator, situational assessment, legacy triage, spikes and the planning templates.
 
-**Depends on:** [`architecture`](architecture.md) `==4.1.0`, [`foundation`](foundation.md) `==4.1.0`
+**Depends on:** [`architecture`](architecture.md) `==5.0.0`, [`foundation`](foundation.md) `==5.0.0`, [`analysis-research`](analysis-research.md) `==5.0.0`
 
 ## Artifact inventory
 
 | Kind | Count |
 | --- | --- |
-| `tactics` | 2 |
+| `tactics` | 1 |
 | `styleguides` | 1 |
 | `paradigms` | 1 |
-| `procedures` | 5 |
-| `anti_patterns` | 19 |
-| `agent_profiles` | 3 |
+| `procedures` | 3 |
+| `anti_patterns` | 12 |
+| `agent_profiles` | 4 |
 | `drg` | 1 |
-| **Total files** | **35** |
+| `missions` | 24 |
+| **Total files** | **50** |
 
 ### Full listing
 
 <details>
-<summary><code>tactics</code> (2)</summary>
+<summary><code>tactics</code> (1)</summary>
 
-- `analysis/analysis-extract-before-interpret.tactic.yaml`
 - `analysis/vertical-skeleton-first.tactic.yaml`
 
 </details>
@@ -70,47 +70,39 @@ Planning, research and brownfield analysis: the planner and researcher profiles,
 </details>
 
 <details>
-<summary><code>procedures</code> (5)</summary>
+<summary><code>procedures</code> (3)</summary>
 
-- `domain-aware-decision-interview.procedure.yaml`
 - `issue-triage-state-machine.procedure.yaml`
 - `legacy-codebase-triage.procedure.yaml`
 - `situational-assessment.procedure.yaml`
-- `spike-timebox-policy.procedure.yaml`
 
 </details>
 
 <details>
-<summary><code>anti_patterns</code> (19)</summary>
+<summary><code>anti_patterns</code> (12)</summary>
 
-- `batch-questioning.anti-pattern.yaml`
 - `blocking-on-the-optional-steps.anti-pattern.yaml`
-- `budgetless-spike.anti-pattern.yaml`
 - `child-ticket-checklist-in-the-epic-body.anti-pattern.yaml`
 - `closing-a-community-duplicate-before-migrating-its-evidence.anti-pattern.yaml`
 - `implementation-coupled-briefs.anti-pattern.yaml`
 - `memory-only-rejection.anti-pattern.yaml`
 - `meta-tracker-as-canonical-parent.anti-pattern.yaml`
 - `multiple-active-state-labels.anti-pattern.yaml`
-- `over-interviewing.anti-pattern.yaml`
 - `over-reading-squash-merged-history.anti-pattern.yaml`
-- `premature-decision-records.anti-pattern.yaml`
-- `rationalised-outcome.anti-pattern.yaml`
 - `skipping-the-exclusion-list.anti-pattern.yaml`
 - `substituting-triage-for-deeper-investigation.anti-pattern.yaml`
-- `terminology-policing.anti-pattern.yaml`
 - `treating-triage-as-a-verdict.anti-pattern.yaml`
-- `unwritten-finding.anti-pattern.yaml`
 - `vague-needs-info-questions.anti-pattern.yaml`
 
 </details>
 
 <details>
-<summary><code>agent_profiles</code> (3)</summary>
+<summary><code>agent_profiles</code> (4)</summary>
 
 - `planner-priti.agent.yaml`
-- `researcher-robbie.agent.yaml`
+- `researcher-robbie-software.agent.yaml`
 - `retrospective-facilitator.agent.yaml`
+- `reviewer-renata-software.agent.yaml`
 
 </details>
 
@@ -118,5 +110,35 @@ Planning, research and brownfield analysis: the planner and researcher profiles,
 <summary><code>drg</code> (1)</summary>
 
 - `fragment.yaml`
+
+</details>
+
+<details>
+<summary><code>missions</code> (24)</summary>
+
+- `research/README.md`
+- `research/research.mission-type.yaml`
+- `research/steps/accept.prompt.md`
+- `research/steps/gathering.guidelines.md`
+- `research/steps/gathering.prompt.md`
+- `research/steps/methodology.guidelines.md`
+- `research/steps/methodology.prompt.md`
+- `research/steps/output.guidelines.md`
+- `research/steps/output.prompt.md`
+- `research/steps/retrospect.prompt.md`
+- `research/steps/scoping.guidelines.md`
+- `research/steps/scoping.prompt.md`
+- `research/steps/synthesis.guidelines.md`
+- `research/steps/synthesis.prompt.md`
+- `research/templates/README.md`
+- `research/templates/data-model-template.md`
+- `research/templates/research-plan-template.md`
+- `research/templates/research-spec-template.md`
+- `research/templates/research-template.md`
+- `research/templates/research/README.md`
+- `research/templates/research/evidence-log.csv`
+- `research/templates/research/source-register.csv`
+- `research/templates/task-prompt-template.md`
+- `research/templates/tasks-template.md`
 
 </details>

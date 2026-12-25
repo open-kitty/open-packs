@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/drupal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `3.1.0`
-- **Content checksum (sha256):** `c735ca18686494ae8adb01299b5f0802d26b6f59e05a19a019fc1eec0ef614b2`
+- **Declared version:** `3.2.0`
+- **Content checksum (sha256):** `ce33506ce33afa4181835b863b85074e9c1d5b33981c21cdf9fabe303d6faa32`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The Drupal stack: the Drupal Dries profile, Drupal conventions, security and performance guidance, and review checks.
 
-**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`testing`](testing.md) `>=4.0,<5`
+**Depends on:** [`foundation`](foundation.md) `>=5.0,<6`, [`testing`](testing.md) `>=5.0,<6`
 
 ## Artifact inventory
 

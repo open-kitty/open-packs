@@ -14,9 +14,6 @@ nodes:
 - urn: agent_profile:implementer-ivan
   kind: agent_profile
   label: Implementer Ivan
-- urn: agent_profile:reviewer-renata
-  kind: agent_profile
-  label: Reviewer Renata
 edges:
 - source: agent_profile:analyst-annie
   target: directive:DIRECTIVE_003
@@ -101,66 +98,3 @@ edges:
   target: tactic:dependency-hygiene
   relation: requires
   reason: Pin and audit dependencies, restrict resolution to approved registries, and regenerate the SBOM after any change; for install-time supply-chain safety, run the supply-chain-install-safety tactic's checklist alongside these steps.
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_001
-  relation: requires
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_024
-  relation: requires
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_030
-  relation: requires
-  when: when assessing the quality of the tests under review
-  reason: 'The reviewer profile should reach the test-quality-gate hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_032
-  relation: requires
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_034
-  relation: requires
-  when: when assessing whether a test-first claim or its stated exemption holds for the change under review
-  reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run or gate evidence and the configuration carve-out.
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_041
-  relation: requires
-  when: when assessing whether the tests under review are a clear scaffold rather than friction
-  reason: 'The reviewer profile should reach the tests-as-scaffold hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_054
-  relation: requires
-  when: when assessing whether the tests under review substitute only at the responsibility boundary
-  reason: The reviewer profile should reach the mock-boundary directive when assessing the doubles in the tests under review.
-- source: agent_profile:reviewer-renata
-  target: directive:DIRECTIVE_051
-  relation: requires
-- source: agent_profile:reviewer-renata
-  target: tactic:code-review-incremental
-  relation: requires
-  reason: Structured review discipline — read intent first, identify risks by category, formulate observations not instructions
-- source: agent_profile:reviewer-renata
-  target: tactic:delete-the-assertion-not-the-test
-  relation: requires
-  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
-- source: agent_profile:reviewer-renata
-  target: tactic:language-driven-design
-  relation: requires
-  reason: Detect terminology conflicts in diffs as early signals of architectural problems or missing bounded context boundaries
-- source: agent_profile:reviewer-renata
-  target: tactic:reverse-speccing
-  relation: requires
-  reason: Validate that tests serve as executable specifications by reconstructing system understanding from test code alone
-- source: agent_profile:reviewer-renata
-  target: tactic:supply-chain-install-safety
-  relation: requires
-  reason: Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped silently.
-- source: agent_profile:reviewer-renata
-  target: tactic:test-readability-clarity-check
-  relation: requires
-  reason: 'Apply the dual-perspective reconstruction check during review: read only the test suite and attempt to reconstruct system behavior, then compare against the specification. Tests that fail reconstruction are documentation gaps.'
-- source: agent_profile:reviewer-renata
-  target: tactic:test-scaffolding-as-design-smell
-  relation: requires
-  reason: Treat heavy test setup or many doubles, or any double of owned logic (DIRECTIVE_054), in a diff as a design smell to flag, not accept — request a pure boundary/seam instead of more doubles.
-- source: agent_profile:reviewer-renata
-  target: procedure:adversarial-squad-deployment
-  relation: requires

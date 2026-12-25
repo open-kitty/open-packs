@@ -1,30 +1,26 @@
 schema_version: '1.0'
-manifest_hash: 0593c3a952704bd8a0b7cb8a7a70aab6b00a6c42add0daddfbdd1ff505864edd
+manifest_hash: 5ef81caacb669f49eb41ab0b2804178782c099ce0815196c824051ca0d749bf2
 constituents:
 - kind: agent_profile
   id: planner-priti
   path: agent_profiles/planner-priti.agent.yaml
   content_hash: 47d9c2a9e0d70f2d2b06ef3054ae6367b2297c2e7148c619bf64dba64238c59a
 - kind: agent_profile
-  id: researcher-robbie
-  path: agent_profiles/researcher-robbie.agent.yaml
-  content_hash: 362ad199ad55da48b9647fe974ad4e1563d21d32abb348881ee081e849b811d2
+  id: researcher-robbie-software
+  path: agent_profiles/researcher-robbie-software.agent.yaml
+  content_hash: 4880db45a9a6fb3b0d36d7bda92cce8d79f4afe176cb222d44044e2c42283868
 - kind: agent_profile
   id: retrospective-facilitator
   path: agent_profiles/retrospective-facilitator.agent.yaml
   content_hash: a5197400485110207d8abc9ce482e2406bf5304870a0d1ab418b501fd688fa99
-- kind: anti_pattern
-  id: batch-questioning
-  path: anti_patterns/batch-questioning.anti-pattern.yaml
-  content_hash: 3c3b858a4c87f916a579dfc5fb82520839da90d67f0a00103a011c97d3cc47fb
+- kind: agent_profile
+  id: reviewer-renata-software
+  path: agent_profiles/reviewer-renata-software.agent.yaml
+  content_hash: f1cd57eac49001eb26fef82abcc75469cbabe1f20c88766612c9c038dfbcc324
 - kind: anti_pattern
   id: blocking-on-the-optional-steps
   path: anti_patterns/blocking-on-the-optional-steps.anti-pattern.yaml
   content_hash: 7e7046e2a9948bfe272c07997b15258bc63ce533c778b7f8e5abb0d047f102d9
-- kind: anti_pattern
-  id: budgetless-spike
-  path: anti_patterns/budgetless-spike.anti-pattern.yaml
-  content_hash: 22c81b7b6bcde11897e4c6b823abe4568e5a993d8d7d232ce0074d7af15471cb
 - kind: anti_pattern
   id: child-ticket-checklist-in-the-epic-body
   path: anti_patterns/child-ticket-checklist-in-the-epic-body.anti-pattern.yaml
@@ -50,21 +46,9 @@ constituents:
   path: anti_patterns/multiple-active-state-labels.anti-pattern.yaml
   content_hash: 5452a98ff3681230bed6626156a06124b15e43003f0372c539ac1f8aa7a9427e
 - kind: anti_pattern
-  id: over-interviewing
-  path: anti_patterns/over-interviewing.anti-pattern.yaml
-  content_hash: 66f8bc9f435bab8c48c46f4f1430e23d5bf83b4ca1e325e7569ac6879bf691db
-- kind: anti_pattern
   id: over-reading-squash-merged-history
   path: anti_patterns/over-reading-squash-merged-history.anti-pattern.yaml
   content_hash: 71b58144a5d7c6e0aa644617834dd7297815201f8d19f82f1db3016a5d092619
-- kind: anti_pattern
-  id: premature-decision-records
-  path: anti_patterns/premature-decision-records.anti-pattern.yaml
-  content_hash: d34998faf34a99a00e44da6661905c510ab72f9d23c8c4e85338b88555f10ee5
-- kind: anti_pattern
-  id: rationalised-outcome
-  path: anti_patterns/rationalised-outcome.anti-pattern.yaml
-  content_hash: 746bf84d8f51b5b312e71152293e683f4b6ea3e041db913c8060697f274c2c9a
 - kind: anti_pattern
   id: skipping-the-exclusion-list
   path: anti_patterns/skipping-the-exclusion-list.anti-pattern.yaml
@@ -74,29 +58,53 @@ constituents:
   path: anti_patterns/substituting-triage-for-deeper-investigation.anti-pattern.yaml
   content_hash: b19627e48fb2f5687cdb11c14cba984f85822d794d287e25c716ba9f2ba8c7dc
 - kind: anti_pattern
-  id: terminology-policing
-  path: anti_patterns/terminology-policing.anti-pattern.yaml
-  content_hash: d49994d4769718019f662b7dfdacfdc1bb9017234807705fe14b365b91c9ee53
-- kind: anti_pattern
   id: treating-triage-as-a-verdict
   path: anti_patterns/treating-triage-as-a-verdict.anti-pattern.yaml
   content_hash: caed4a8a583f7a3ea4b5592de9c620a4d07fc346b9f58c127bcc60e21e229c67
 - kind: anti_pattern
-  id: unwritten-finding
-  path: anti_patterns/unwritten-finding.anti-pattern.yaml
-  content_hash: baa27ff4ef07327cd94c322e640a800c627a6adbc02a6a43524e8ade9b1a2652
-- kind: anti_pattern
   id: vague-needs-info-questions
   path: anti_patterns/vague-needs-info-questions.anti-pattern.yaml
   content_hash: 969920c9b42a3ccd193cf16de25a7e87e998f058f6d310f5afc5380d7e7d5e73
+- kind: mission_type
+  id: research
+  path: missions/research/research.mission-type.yaml
+  content_hash: aee642722a5144e1934a9c6b8899119581444b878c1cbcfaf6f0d12a03cac0f2
+- kind: template
+  id: research/data-model-template.md
+  path: missions/research/templates/data-model-template.md
+  content_hash: b511abe2f0c9bc276358adc3b015fafb5472f61b4c58ff893ce5f3755e5dc9e7
+- kind: template
+  id: research/research-plan-template.md
+  path: missions/research/templates/research-plan-template.md
+  content_hash: 99175d0cab52ff494a2c2c8bf5bf6d922281ea113970756ebdebab3061943de5
+- kind: template
+  id: research/research-spec-template.md
+  path: missions/research/templates/research-spec-template.md
+  content_hash: 4ed011750ab3758a5c1a76b32ee6b9a2b3707c2f15d2404f4d8a65427c4cb29b
+- kind: template
+  id: research/research-template.md
+  path: missions/research/templates/research-template.md
+  content_hash: eb79c497259364f0857a2a9e8c3035c83c895175aedc976d601d9c8943f98bb3
+- kind: template
+  id: research/research/evidence-log.csv
+  path: missions/research/templates/research/evidence-log.csv
+  content_hash: fb7b2021cbf3e5aa0c3a99f4cdd375a73410380d82bd7dd476cc0f4be1954d5c
+- kind: template
+  id: research/research/source-register.csv
+  path: missions/research/templates/research/source-register.csv
+  content_hash: 2bd413c1cb1d9ff979604d02c7c3ddb2b06b93561827ec62bb621a5f55d291a6
+- kind: template
+  id: research/task-prompt-template.md
+  path: missions/research/templates/task-prompt-template.md
+  content_hash: 258d47aa94de6a2d4589ce1aaa9453ab7a8f47b12c810362a606e8f3d3c804ce
+- kind: template
+  id: research/tasks-template.md
+  path: missions/research/templates/tasks-template.md
+  content_hash: b8b07defbd863025e5c0052a6faace3f47b10192afab3f5c0c0f488f5f0a248f
 - kind: paradigm
   id: brownfield-onboarding
   path: paradigms/brownfield-onboarding.paradigm.yaml
   content_hash: 4381527942d8be8136f960011f7b16c0af10c6306f28f446ada2dc701e7cd89d
-- kind: procedure
-  id: domain-aware-decision-interview
-  path: procedures/domain-aware-decision-interview.procedure.yaml
-  content_hash: ae53c43699a23211f6df020c74e60463a7c8eb9916dc080ab6988dcc2c8bec3f
 - kind: procedure
   id: issue-triage-state-machine
   path: procedures/issue-triage-state-machine.procedure.yaml
@@ -109,18 +117,10 @@ constituents:
   id: situational-assessment
   path: procedures/situational-assessment.procedure.yaml
   content_hash: 0ccf06832ad1b69ec581a40e691750a8fae4490845f83a6f92abaada4fed15c6
-- kind: procedure
-  id: spike-timebox-policy
-  path: procedures/spike-timebox-policy.procedure.yaml
-  content_hash: a2243cf28375c113445d209034ab68f27e94be24cff1396d7a9d7008eae82554
 - kind: styleguide
   id: planning-and-tracking
   path: styleguides/planning-and-tracking.styleguide.yaml
   content_hash: 5d8b67ece1b29c782b9936f1b2d622c3fa16e8116ed4a870a8e3f7ab062e40ba
-- kind: tactic
-  id: analysis-extract-before-interpret
-  path: tactics/analysis/analysis-extract-before-interpret.tactic.yaml
-  content_hash: 1b7e00f322b72693f205ca830471798ad20666870781904deb6b85ee48cd960b
 - kind: tactic
   id: vertical-skeleton-first
   path: tactics/analysis/vertical-skeleton-first.tactic.yaml

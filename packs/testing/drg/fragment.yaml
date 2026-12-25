@@ -261,11 +261,6 @@ edges:
 - source: foundation::agent_profile:implementer-ivan
   target: procedure:test-first-bug-fixing
   relation: requires
-- source: foundation::agent_profile:reviewer-renata
-  target: directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
-  relation: suggests
-  when: when assessing whether the tests under review actually constrain behaviour
-  reason: 'The reviewer profile should reach the mutation hub when assessing test quality under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: styleguide:test-desiderata-and-boundaries
   target: foundation::directive:DIRECTIVE_054
   relation: suggests
