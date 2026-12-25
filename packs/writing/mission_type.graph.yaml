@@ -78,6 +78,3 @@ edges:
 - source: mission_type:documentation
   target: toolguide:plantuml-diagramming
   relation: scope
-- source: foundation::mission_type:research
-  target: styleguide:research-citation-discipline
-  relation: scope

@@ -1,21 +1,25 @@
 id: review-intent-and-risk-first
 schema_version: '1.0'
 name: Review Intent and Risk First
-purpose: Review work by first understanding intent and surfacing risks before suggesting changes or solutions.
+purpose: Review a work product (a change set, document, finding, plan, or proposal) by first understanding its intent and surfacing risks before suggesting changes or solutions.
 steps:
-- title: Read the entire change without commenting
-  description: Consume the full change set, document, or proposal in one pass before forming any opinion.
+- title: Read the entire work product without commenting
+  description: Consume the full change set, document, finding, plan, or proposal in one pass before forming any opinion.
 - title: Summarise apparent intent
   description: Write one paragraph capturing what the author was trying to achieve. Record open intent questions in the review output rather than waiting on live author confirmation before proceeding.
   examples:
-  - This change refactors the authentication layer to support OAuth2 alongside the existing session-based flow.
+  - 'Policy brief: this draft argues that the eligibility threshold should rise so that more low-income households qualify.'
+  - 'Research finding: this note claims the reading programme raised attendance in all four participating schools.'
+  - 'Change set: this change adds a second sign-in method alongside the existing one.'
 - title: Identify potential risks and unknowns
-  description: List concerns without proposing solutions yet. Categorise each risk by type – Correctness, Maintainability, Impact, or Misuse.
+  description: List concerns without proposing solutions yet. Categorise each risk by type – Correctness (is it accurate and internally consistent?), Durability (will it hold up as it is revisited, extended, or relied on later?), Impact (who or what it affects, and how widely), or Misuse (how it could be misread, misapplied, or exploited).
   examples:
-  - 'Correctness: token expiry is not validated on refresh. Impact: this endpoint is called on every page load.'
+  - 'Finding — Correctness: the cited survey covers only two of the four schools. Durability: the claim rests on a single term of attendance figures.'
+  - 'Plan — Impact: the timeline assumes all three partners sign by March. Misuse: the summary table could be quoted without its caveats.'
+  - 'Change set — Correctness: an expired sign-in is not rejected on renewal. Impact: this path is used on every visit.'
 - title: Stop without proposing fixes unless asked
   description: |
     Deliver intent summary and risk list to the author.
     Propose solutions only if explicitly requested or if a critical correctness risk requires immediate discussion.
 - title: Escalate critical findings
-  description: If correctness, security, or safety risks are found, prioritise them and flag for immediate discussion rather than deferring to the next review cycle.
+  description: If correctness, security, safety, or legal risks are found, prioritise them and flag for immediate discussion rather than deferring to the next review cycle.

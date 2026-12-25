@@ -702,7 +702,7 @@ edges:
   target: foundation::tactic:model-task-routing
   relation: suggests
 - source: procedure:landing-contributor-prs
-  target: foundation::agent_profile:reviewer-renata
+  target: planning-analysis::agent_profile:reviewer-renata-software
   relation: suggests
 - source: procedure:charter-offering-scenario-extraction
   target: styleguide:feature-and-scenario-authoring

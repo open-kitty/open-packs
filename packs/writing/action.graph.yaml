@@ -202,9 +202,6 @@ edges:
 - source: action:documentation/validate
   target: foundation::directive:DIRECTIVE_033
   relation: scope
-- source: foundation::action:research/retrospect
-  target: styleguide:kitty-glossary-writing
-  relation: scope
 - source: foundation::action:software-dev/retrospect
   target: styleguide:kitty-glossary-writing
   relation: scope

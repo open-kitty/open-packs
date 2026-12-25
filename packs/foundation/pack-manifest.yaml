@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 0013b157b38c17949715887d8f155b21d178a848121940a4bbd33dd5b1b806e7
+manifest_hash: 97b9b6cb4328e82068b3a4e013996f38d00677ca62f2958391ae1ad74de61153
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -17,10 +17,6 @@ constituents:
   id: implementer-ivan
   path: agent_profiles/implementer-ivan.agent.yaml
   content_hash: 7855cb35a4625d325257689094c447c2897baf4b5951d57072bf851406532354
-- kind: agent_profile
-  id: reviewer-renata
-  path: agent_profiles/reviewer-renata.agent.yaml
-  content_hash: 684212424a3f243c4bbcf6235eb29197dcfacd3f6972ca8886424993886e9c1b
 - kind: anti_pattern
   id: assert-on-internal-field-values
   path: anti_patterns/assert-on-internal-field-values.anti-pattern.yaml
@@ -329,42 +325,6 @@ constituents:
   id: plan/plan-spec-skeleton.md
   path: missions/plan/templates/plan-spec-skeleton.md
   content_hash: 011392bd6582cecd12288bf742c363565376a97869305a150c78750086c54610
-- kind: mission_type
-  id: research
-  path: missions/research/research.mission-type.yaml
-  content_hash: 4dc757d9ddd6b498b5038709b5b258a15c4a47f8457d422197a312806eb8b842
-- kind: template
-  id: research/data-model-template.md
-  path: missions/research/templates/data-model-template.md
-  content_hash: b511abe2f0c9bc276358adc3b015fafb5472f61b4c58ff893ce5f3755e5dc9e7
-- kind: template
-  id: research/research-plan-template.md
-  path: missions/research/templates/research-plan-template.md
-  content_hash: 99175d0cab52ff494a2c2c8bf5bf6d922281ea113970756ebdebab3061943de5
-- kind: template
-  id: research/research-spec-template.md
-  path: missions/research/templates/research-spec-template.md
-  content_hash: 4ed011750ab3758a5c1a76b32ee6b9a2b3707c2f15d2404f4d8a65427c4cb29b
-- kind: template
-  id: research/research-template.md
-  path: missions/research/templates/research-template.md
-  content_hash: eb79c497259364f0857a2a9e8c3035c83c895175aedc976d601d9c8943f98bb3
-- kind: template
-  id: research/research/evidence-log.csv
-  path: missions/research/templates/research/evidence-log.csv
-  content_hash: fb7b2021cbf3e5aa0c3a99f4cdd375a73410380d82bd7dd476cc0f4be1954d5c
-- kind: template
-  id: research/research/source-register.csv
-  path: missions/research/templates/research/source-register.csv
-  content_hash: 2bd413c1cb1d9ff979604d02c7c3ddb2b06b93561827ec62bb621a5f55d291a6
-- kind: template
-  id: research/task-prompt-template.md
-  path: missions/research/templates/task-prompt-template.md
-  content_hash: 258d47aa94de6a2d4589ce1aaa9453ab7a8f47b12c810362a606e8f3d3c804ce
-- kind: template
-  id: research/tasks-template.md
-  path: missions/research/templates/tasks-template.md
-  content_hash: b8b07defbd863025e5c0052a6faace3f47b10192afab3f5c0c0f488f5f0a248f
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
@@ -684,7 +644,7 @@ constituents:
 - kind: tactic
   id: code-review-incremental
   path: tactics/code-review-incremental.tactic.yaml
-  content_hash: 46d8a223d8bfbc48f48bcb1a7afeb3d0ae8d3840c439cf6b61d113d73ca8fc5e
+  content_hash: 572f84ef0b6d1c7aed25c4611c0e9d96baa8092a7d3a5d53643ce9e2a8230cbf
 - kind: tactic
   id: adr-drafting-workflow
   path: tactics/communication/adr-drafting-workflow.tactic.yaml
@@ -764,7 +724,7 @@ constituents:
 - kind: tactic
   id: review-intent-and-risk-first
   path: tactics/review-intent-and-risk-first.tactic.yaml
-  content_hash: b121e3356550d52fa875b6e6e9c9ea676668b6e647a2a1564ed76817734f5b1f
+  content_hash: 1a850845cb3b4bbd3e634c00afbfb9e281bfd0a207edf74bf4d928f9cc313e25
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml

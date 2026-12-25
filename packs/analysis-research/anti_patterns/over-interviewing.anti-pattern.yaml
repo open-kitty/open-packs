@@ -1,0 +1,6 @@
+schema_version: '1.0'
+id: over-interviewing
+title: Over-interviewing
+description: 'Asking questions whose answers are already present in the sources, documents, or the current plan wastes human attention. Procedure domain-aware-decision-interview, step "Load local language and decisions", gives the remedy: "If the answer can be discovered from the available sources, inspect them instead of asking the human."'
+severity: smell
+bad_example: The interviewer asks in which year the grant scheme started, though the answer is on the first page of its published annual report.

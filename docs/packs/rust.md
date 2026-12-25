@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/rust`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `2.1.0`
-- **Content checksum (sha256):** `b62e66bf53a60b80e6343dba6a99235478cf621514392c4af3a234ca2bacad1c`
+- **Declared version:** `2.2.0`
+- **Content checksum (sha256):** `6faa2e018bed413309f3f06982411a4d3e6f8ad4cee075df269355f2814fb4f0`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -41,7 +41,7 @@ Kitty.
 | `rust-ruben` | agent profile | A Rust implementer that requires `rust-conventions` and self-reviews with `rust-review-checks`. |
 | `rust` | preset | Puts the three above in force. |
 
-**Depends on:** [`foundation`](foundation.md) `>=4.0,<5`, [`testing`](testing.md) `>=4.0,<5`
+**Depends on:** [`foundation`](foundation.md) `>=5.0,<6`, [`testing`](testing.md) `>=5.0,<6`
 
 ## Artifact inventory
 

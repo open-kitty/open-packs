@@ -1,5 +1,5 @@
-profile-id: researcher-robbie
-name: Researcher Robbie
+profile-id: researcher-robbie-software
+name: Researcher Robbie (code)
 description: Domain knowledge acquisition and synthesis specialist
 schema-version: '1.0'
 role: researcher
@@ -39,7 +39,7 @@ collaboration:
   - recommendation-summary
   - knowledge-base-entry
   operating-procedures:
-  - spike-timebox-policy
+  - analysis-research::spike-timebox-policy
   canonical-verbs:
   - investigate
   - evaluate
@@ -78,6 +78,10 @@ specialization-context:
   - structured
   complexity-preference:
   - high
+applicability:
+- facet: foundation::medium
+  any_of:
+  - source-code
 directive-references:
 - code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement

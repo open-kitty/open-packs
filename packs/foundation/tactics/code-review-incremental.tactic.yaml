@@ -15,7 +15,7 @@ steps:
     Apply review-intent-and-risk-first's intent-summary step: write one paragraph describing what the change attempts to accomplish. This anchors all subsequent feedback.
 - title: Identify risks using the intent-first taxonomy
   description: |
-    Apply review-intent-and-risk-first's risk taxonomy (Correctness, Maintainability, Impact, Misuse) in priority order -- this tactic does not maintain a second, competing taxonomy. Stop when the change size does not warrant deeper analysis.
+    Apply review-intent-and-risk-first's risk taxonomy (Correctness, Durability, Impact, Misuse) in priority order -- this tactic does not maintain a second, competing taxonomy. Stop when the change size does not warrant deeper analysis.
 - title: Formulate feedback as observations and questions
   description: |
     Use observation language ("I notice...", "This appears to..."). Frame concerns as questions ("Does this handle...", "What happens when..."). Avoid prescriptive commands ("Change X to Y"). Reference specific lines or files.

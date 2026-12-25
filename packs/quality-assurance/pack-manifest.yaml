@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: a679c7e109e163a81fd0002315a2f64284cae5a8867a2ef1e0232c71ae8c5530
+manifest_hash: 9ba1c47f5c97aaf7dc7d933ace1fa968cbb5406a274b8dc5ba8f8a7611101446
 constituents:
 - kind: agent_profile
   id: qa-defect-triager-dmitri
@@ -20,7 +20,7 @@ constituents:
 - kind: agent_profile
   id: qa-test-executor-elena
   path: agent_profiles/qa-test-executor-elena.agent.yaml
-  content_hash: 099bc9ef9a57a74fe1ae9133556aa0679ca1bfa7fcd8e7559ae46a0a6c06a173
+  content_hash: 698dacb07936d717d48a6d84f6d01a95888430ddda0652d88afef2b6a5c5a696
 - kind: anti_pattern
   id: rubber-stamp-sign-off
   path: anti_patterns/rubber-stamp-sign-off.anti-pattern.yaml

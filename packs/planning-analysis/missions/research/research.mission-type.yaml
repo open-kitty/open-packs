@@ -23,13 +23,13 @@ content: |-
 requires_substantive_spec: true
 requirement_kinds:
 - prefix: DR
-  term: term:spec-kitty-core/data-collection-requirement
+  term: foundation::term:spec-kitty-core/data-collection-requirement
   coverage: gated
 - prefix: AR
-  term: term:spec-kitty-core/analysis-requirement
+  term: foundation::term:spec-kitty-core/analysis-requirement
   coverage: gated
 - prefix: QR
-  term: term:spec-kitty-core/quality-requirement
+  term: foundation::term:spec-kitty-core/quality-requirement
   coverage: gated
 path_conventions:
   workspace: research/
@@ -77,20 +77,20 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
-      - DIRECTIVE_037
+      - foundation::DIRECTIVE_010
+      - foundation::DIRECTIVE_037
   - id: validate-scope
     description: Validate scope boundaries against research mission inputs and feasibility
     delegates_to:
       kind: tactic
       candidates:
-      - requirements-validation-workflow
+      - foundation::requirements-validation-workflow
   - id: document-decisions
     description: Record any scoping decisions made during specification
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_003
+      - foundation::DIRECTIVE_003
   - id: write-spec
     description: Write spec.md to kitty-specs/{mission_slug}/
     command: Write spec.md in kitty-specs/{mission_slug}/
@@ -99,8 +99,8 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_029
-      - DIRECTIVE_033
+      - foundation::DIRECTIVE_029
+      - foundation::DIRECTIVE_033
 - id: methodology
   title: Methodology Design
   description: Document the research methodology, frameworks, and reproducibility plan.
@@ -126,20 +126,20 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
+      - foundation::DIRECTIVE_010
   - id: design-methodology
     description: Document research methodology — design choices, frameworks, reproducibility plan
     delegates_to:
       kind: tactic
       candidates:
-      - requirements-validation-workflow
-      - adr-drafting-workflow
+      - foundation::requirements-validation-workflow
+      - foundation::adr-drafting-workflow
   - id: document-decisions
     description: Record methodology decisions as ADRs
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_003
+      - foundation::DIRECTIVE_003
   - id: write-plan
     description: Write plan.md to kitty-specs/{mission_slug}/
     command: Write plan.md in kitty-specs/{mission_slug}/
@@ -148,8 +148,8 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_029
-      - DIRECTIVE_033
+      - foundation::DIRECTIVE_029
+      - foundation::DIRECTIVE_033
 - id: gathering
   title: Source Gathering
   description: Register sources with citations and emit source_documented events.
@@ -174,27 +174,27 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
+      - foundation::DIRECTIVE_010
   - id: collect-sources
     description: Collect, register, and cite research sources; emit source_documented events for the run engine
     delegates_to:
       kind: tactic
       candidates:
-      - requirements-validation-workflow
+      - foundation::requirements-validation-workflow
     guidance: Each accepted source must be appended to source-register.csv and the run engine must observe a `source_documented` event for it. The minimum-source threshold is enforced by the runtime's `event_count("source_documented", 3)` guard, not by this substep.
   - id: validate-sources
     description: Verify each row in source-register.csv has citation, retrieval evidence, and trust grading
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
+      - foundation::DIRECTIVE_010
   - id: commit-register
     description: Commit source-register.csv updates with co-author attribution
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_029
-      - DIRECTIVE_033
+      - foundation::DIRECTIVE_029
+      - foundation::DIRECTIVE_033
 - id: synthesis
   title: Findings Synthesis
   description: Synthesize evidence into findings, tracing each conclusion to documented sources.
@@ -219,21 +219,21 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
+      - foundation::DIRECTIVE_010
   - id: synthesize-findings
     description: Synthesize documented evidence into findings; trace each conclusion to source rows
     delegates_to:
       kind: tactic
       candidates:
-      - requirements-validation-workflow
-      - adr-drafting-workflow
+      - foundation::requirements-validation-workflow
+      - foundation::adr-drafting-workflow
     guidance: Every claim in findings.md must cite at least one row from source-register.csv. If evidence is insufficient for a conclusion, route back to gathering via the `gather_more` transition rather than weakening the finding.
   - id: document-decisions
     description: Record synthesis decisions, alternative interpretations, and excluded evidence
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_003
+      - foundation::DIRECTIVE_003
   - id: write-findings
     description: Write findings.md to kitty-specs/{mission_slug}/
     command: Write findings.md in kitty-specs/{mission_slug}/
@@ -242,8 +242,8 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_029
-      - DIRECTIVE_033
+      - foundation::DIRECTIVE_029
+      - foundation::DIRECTIVE_033
 - id: output
   title: Publication Output
   description: Prepare findings for publication; verify citation completeness and methodology clarity.
@@ -268,20 +268,20 @@ steps:
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_010
-      - DIRECTIVE_037
+      - foundation::DIRECTIVE_010
+      - foundation::DIRECTIVE_037
   - id: verify-citation-completeness
     description: Confirm every claim in the publication traces to a source-register.csv row and that all sources are cited
     delegates_to:
       kind: tactic
       candidates:
-      - usage-examples-sync
+      - foundation::usage-examples-sync
   - id: assess-publication-readiness
     description: Evaluate clarity, methodology disclosure, and risk of misinterpretation for peer review
     delegates_to:
       kind: tactic
       candidates:
-      - review-intent-and-risk-first
+      - foundation::review-intent-and-risk-first
   - id: write-report
     description: Write report.md to kitty-specs/{mission_slug}/
     command: Write report.md in kitty-specs/{mission_slug}/
@@ -290,16 +290,16 @@ steps:
     delegates_to:
       kind: tactic
       candidates:
-      - quality-gate-verification
-      - stopping-conditions
+      - foundation::quality-gate-verification
+      - foundation::stopping-conditions
     guidance: The runtime guard only checks for the `publication_approved` gate event; it does not create it. The performer, or its harness, records the event once the operator has approved publication. This substep records nothing itself; it exists so reviewers know which gate must pass for the output -> done transition guarded by the runtime.
   - id: commit-report
     description: Commit the published report with co-author attribution
     delegates_to:
       kind: directive
       candidates:
-      - DIRECTIVE_029
-      - DIRECTIVE_033
+      - foundation::DIRECTIVE_029
+      - foundation::DIRECTIVE_033
 - id: accept
   title: Acceptance
   description: Validate research completeness and readiness for publication.

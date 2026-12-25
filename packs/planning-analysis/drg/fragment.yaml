@@ -3,10 +3,6 @@ nodes:
   kind: agent_profiles
   title: Planner Priti
   body_path: agent_profiles/planner-priti.agent.yaml
-- id: researcher-robbie
-  kind: agent_profiles
-  title: Researcher Robbie
-  body_path: agent_profiles/researcher-robbie.agent.yaml
 - id: retrospective-facilitator
   kind: agent_profiles
   title: Retrospective Facilitator
@@ -15,10 +11,6 @@ nodes:
   kind: paradigms
   title: Brownfield Onboarding
   body_path: paradigms/brownfield-onboarding.paradigm.yaml
-- id: domain-aware-decision-interview
-  kind: procedures
-  title: Domain-Aware Decision Interview
-  body_path: procedures/domain-aware-decision-interview.procedure.yaml
 - id: issue-triage-state-machine
   kind: procedures
   title: Issue Triage State Machine
@@ -31,46 +23,26 @@ nodes:
   kind: procedures
   title: Situational Assessment
   body_path: procedures/situational-assessment.procedure.yaml
-- id: spike-timebox-policy
-  kind: procedures
-  title: Spike Timebox Policy
-  body_path: procedures/spike-timebox-policy.procedure.yaml
 - id: planning-and-tracking
   kind: styleguides
   title: Planning & Tracking Styleguide
   body_path: styleguides/planning-and-tracking.styleguide.yaml
-- id: analysis-extract-before-interpret
-  kind: tactics
-  title: Extract Before Interpret
-  body_path: tactics/analysis/analysis-extract-before-interpret.tactic.yaml
 - id: agent-brief-template
   kind: templates
   title: agent-brief-template
-- id: lightweight-prestudy-template
-  kind: templates
-  title: lightweight-prestudy-template
 - id: out-of-scope-record-template
   kind: templates
   title: out-of-scope-record-template
 - id: quality-attribute-assessment-template
   kind: templates
   title: quality-attribute-assessment-template
-- id: risk-identification-assessment-template
-  kind: templates
-  title: risk-identification-assessment-template
 - id: vertical-skeleton-first
   kind: tactics
   title: Vertical Skeleton First
   body_path: tactics/analysis/vertical-skeleton-first.tactic.yaml
-- id: batch-questioning
-  kind: anti_patterns
-  title: Batch questioning
 - id: blocking-on-the-optional-steps
   kind: anti_patterns
   title: Blocking on the optional steps
-- id: budgetless-spike
-  kind: anti_patterns
-  title: Budgetless Spike
 - id: child-ticket-checklist-in-the-epic-body
   kind: anti_patterns
   title: Child-ticket checklist in the epic body
@@ -89,48 +61,72 @@ nodes:
 - id: multiple-active-state-labels
   kind: anti_patterns
   title: Multiple active state labels
-- id: over-interviewing
-  kind: anti_patterns
-  title: Over-interviewing
 - id: over-reading-squash-merged-history
   kind: anti_patterns
   title: Over-reading squash-merged history
-- id: premature-decision-records
-  kind: anti_patterns
-  title: Premature decision records
-- id: rationalised-outcome
-  kind: anti_patterns
-  title: Rationalised Outcome
 - id: skipping-the-exclusion-list
   kind: anti_patterns
   title: Skipping the exclusion list
 - id: substituting-triage-for-deeper-investigation
   kind: anti_patterns
   title: Substituting triage for deeper investigation
-- id: terminology-policing
-  kind: anti_patterns
-  title: Terminology policing
 - id: treating-triage-as-a-verdict
   kind: anti_patterns
   title: Treating triage as a verdict
-- id: unwritten-finding
-  kind: anti_patterns
-  title: Unwritten Finding
 - id: vague-needs-info-questions
   kind: anti_patterns
   title: Vague needs-info questions
+- id: research/accept
+  kind: actions
+  title: accept
+- id: research/gathering
+  kind: actions
+  title: gathering
+- id: research/methodology
+  kind: actions
+  title: methodology
+- id: research/output
+  kind: actions
+  title: output
+- id: research/retrospect
+  kind: actions
+  title: retrospect
+- id: research/scoping
+  kind: actions
+  title: scoping
+- id: research/synthesis
+  kind: actions
+  title: synthesis
+- id: research
+  kind: mission_types
+  title: Research
+  body_path: missions/research/research.mission-type.yaml
+- id: research/research-plan-template.md
+  kind: templates
+  title: research/research-plan-template.md
+- id: research/research-spec-template.md
+  kind: templates
+  title: research/research-spec-template.md
+- id: reviewer-renata-software
+  kind: agent_profiles
+  title: Reviewer Renata (code)
+  body_path: agent_profiles/reviewer-renata-software.agent.yaml
+- id: researcher-robbie-software
+  kind: agent_profiles
+  title: Researcher Robbie (code)
+  body_path: agent_profiles/researcher-robbie-software.agent.yaml
 edges:
 - source: writing::action:documentation/retrospect
   target: agent_profile:retrospective-facilitator
   relation: scope
-- source: foundation::action:research/retrospect
+- source: action:research/retrospect
   target: agent_profile:retrospective-facilitator
   relation: scope
 - source: foundation::action:software-dev/implement
   target: procedure:legacy-codebase-triage
   relation: scope
 - source: foundation::action:software-dev/plan
-  target: procedure:domain-aware-decision-interview
+  target: analysis-research::procedure:domain-aware-decision-interview
   relation: scope
 - source: foundation::action:software-dev/retrospect
   target: agent_profile:retrospective-facilitator
@@ -150,12 +146,6 @@ edges:
 - source: agent_profile:planner-priti
   target: foundation::procedure:adversarial-squad-deployment
   relation: requires
-- source: agent_profile:researcher-robbie
-  target: foundation::directive:DIRECTIVE_003
-  relation: requires
-- source: agent_profile:researcher-robbie
-  target: procedure:spike-timebox-policy
-  relation: requires
 - source: agent_profile:retrospective-facilitator
   target: foundation::directive:DIRECTIVE_003
   relation: requires
@@ -174,14 +164,14 @@ edges:
 - source: foundation::mission_type:plan
   target: styleguide:planning-and-tracking
   relation: scope
-- source: foundation::mission_type:research
-  target: procedure:domain-aware-decision-interview
+- source: mission_type:research
+  target: analysis-research::procedure:domain-aware-decision-interview
   relation: scope
-- source: foundation::mission_type:research
+- source: mission_type:research
   target: procedure:situational-assessment
   relation: scope
-- source: foundation::mission_type:research
-  target: procedure:spike-timebox-policy
+- source: mission_type:research
+  target: analysis-research::procedure:spike-timebox-policy
   relation: scope
 - source: paradigm:brownfield-onboarding
   target: foundation::directive:DIRECTIVE_001
@@ -214,22 +204,6 @@ edges:
   relation: suggests
   when: scoring how effectively a legacy system's tests serve as executable specifications, identifying where they fail to communicate behavioural, architectural, or operational intent
   reason: Brownfield onboarding suggests test-to-system reconstruction as the scored dual-agent validation of a legacy suite's specification quality; the `when` is the tactic's own stated purpose. Delivered at d=2.
-- source: procedure:domain-aware-decision-interview
-  target: procedure:situational-assessment
-  relation: requires
-  reason: Use when the interview reveals that the broader context is not yet understood.
-- source: procedure:domain-aware-decision-interview
-  target: foundation::tactic:adr-drafting-workflow
-  relation: suggests
-  reason: Use when the interview crystallizes a durable architectural decision.
-- source: procedure:domain-aware-decision-interview
-  target: foundation::tactic:glossary-curation-interview
-  relation: suggests
-  reason: Use when the interview resolves a new or ambiguous domain term.
-- source: procedure:domain-aware-decision-interview
-  target: foundation::tactic:language-driven-design
-  relation: suggests
-  reason: Use for detecting architectural significance in terminology conflicts.
 - source: procedure:issue-triage-state-machine
   target: testing::procedure:disciplined-defect-diagnosis
   relation: requires
@@ -304,19 +278,11 @@ edges:
   target: writing::tactic:stakeholder-alignment
   relation: requires
 - source: procedure:situational-assessment
-  target: template:lightweight-prestudy-template
+  target: analysis-research::template:lightweight-prestudy-template.md
   relation: suggests
 - source: procedure:situational-assessment
   target: template:quality-attribute-assessment-template
   relation: suggests
-- source: procedure:spike-timebox-policy
-  target: foundation::directive:DIRECTIVE_003
-  relation: requires
-  reason: The spike terminates in a documented decision-or-abandon outcome; the decision-documentation requirement governs how that finding is recorded.
-- source: procedure:spike-timebox-policy
-  target: foundation::tactic:safe-to-fail-experiment
-  relation: requires
-  reason: 'A timeboxed spike is a safe-to-fail experiment: bounded, reversible, and run in a throwaway space so a failed hypothesis costs only the budget.'
 - source: styleguide:planning-and-tracking
   target: foundation::tactic:ownership-map-leeway
   relation: suggests
@@ -328,20 +294,12 @@ edges:
 - source: styleguide:planning-and-tracking
   target: foundation::toolguide:github-tracker
   relation: suggests
-- source: tactic:analysis-extract-before-interpret
-  target: foundation::tactic:acceptance-test-first
-  relation: suggests
-  when: Extracting observable acceptance criteria before interpreting implementation requirements
-- source: tactic:analysis-extract-before-interpret
-  target: foundation::tactic:review-intent-and-risk-first
-  relation: suggests
-  when: The intent-first review tactic applies extraction-before-interpretation to the review context
 - source: foundation::tactic:premortem-risk-identification
-  target: template:risk-identification-assessment-template
+  target: analysis-research::template:risk-identification-assessment-template.md
   relation: suggests
   when: When recording the premortem assessment as a durable artifact.
 - source: foundation::tactic:problem-decomposition
-  target: template:lightweight-prestudy-template
+  target: analysis-research::template:lightweight-prestudy-template.md
   relation: suggests
   when: When recording the decomposition as part of a prestudy or design document.
 - source: writing::tactic:terminology-extraction-mapping
@@ -377,18 +335,10 @@ edges:
   target: foundation::directive:DIRECTIVE_036
   relation: suggests
   when: the composed smoke exercises the system through its external interfaces
-- source: procedure:domain-aware-decision-interview
-  target: anti_pattern:batch-questioning
-  relation: rejects
-  reason: the procedure domain-aware-decision-interview names this anti-pattern
 - source: procedure:legacy-codebase-triage
   target: anti_pattern:blocking-on-the-optional-steps
   relation: rejects
   reason: the procedure legacy-codebase-triage names this anti-pattern
-- source: procedure:spike-timebox-policy
-  target: anti_pattern:budgetless-spike
-  relation: rejects
-  reason: the procedure spike-timebox-policy names this anti-pattern
 - source: styleguide:planning-and-tracking
   target: anti_pattern:child-ticket-checklist-in-the-epic-body
   relation: rejects
@@ -413,22 +363,10 @@ edges:
   target: anti_pattern:multiple-active-state-labels
   relation: rejects
   reason: the procedure issue-triage-state-machine names this anti-pattern
-- source: procedure:domain-aware-decision-interview
-  target: anti_pattern:over-interviewing
-  relation: rejects
-  reason: the procedure domain-aware-decision-interview names this anti-pattern
 - source: procedure:legacy-codebase-triage
   target: anti_pattern:over-reading-squash-merged-history
   relation: rejects
   reason: the procedure legacy-codebase-triage names this anti-pattern
-- source: procedure:domain-aware-decision-interview
-  target: anti_pattern:premature-decision-records
-  relation: rejects
-  reason: the procedure domain-aware-decision-interview names this anti-pattern
-- source: procedure:spike-timebox-policy
-  target: anti_pattern:rationalised-outcome
-  relation: rejects
-  reason: the procedure spike-timebox-policy names this anti-pattern
 - source: procedure:legacy-codebase-triage
   target: anti_pattern:skipping-the-exclusion-list
   relation: rejects
@@ -437,19 +375,269 @@ edges:
   target: anti_pattern:substituting-triage-for-deeper-investigation
   relation: rejects
   reason: the procedure legacy-codebase-triage names this anti-pattern
-- source: procedure:domain-aware-decision-interview
-  target: anti_pattern:terminology-policing
-  relation: rejects
-  reason: the procedure domain-aware-decision-interview names this anti-pattern
 - source: procedure:legacy-codebase-triage
   target: anti_pattern:treating-triage-as-a-verdict
   relation: rejects
   reason: the procedure legacy-codebase-triage names this anti-pattern
-- source: procedure:spike-timebox-policy
-  target: anti_pattern:unwritten-finding
-  relation: rejects
-  reason: the procedure spike-timebox-policy names this anti-pattern
 - source: procedure:issue-triage-state-machine
   target: anti_pattern:vague-needs-info-questions
   relation: rejects
   reason: the procedure issue-triage-state-machine names this anti-pattern
+- source: analysis-research::procedure:domain-aware-decision-interview
+  target: procedure:situational-assessment
+  relation: requires
+  reason: Use when the interview reveals that the broader context is not yet understood.
+- source: action:research/gathering
+  target: foundation::directive:DIRECTIVE_003
+  relation: scope
+- source: action:research/gathering
+  target: foundation::directive:DIRECTIVE_037
+  relation: scope
+- source: action:research/gathering
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/gathering
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/gathering
+  target: foundation::directive:DIRECTIVE_029
+  relation: scope
+- source: action:research/gathering
+  target: foundation::directive:DIRECTIVE_033
+  relation: scope
+- source: action:research/methodology
+  target: foundation::directive:DIRECTIVE_003
+  relation: scope
+- source: action:research/methodology
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/methodology
+  target: foundation::tactic:adr-drafting-workflow
+  relation: scope
+- source: action:research/methodology
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/methodology
+  target: template:research/research-plan-template.md
+  relation: instantiates
+- source: action:research/methodology
+  target: foundation::directive:DIRECTIVE_029
+  relation: scope
+- source: action:research/methodology
+  target: foundation::directive:DIRECTIVE_033
+  relation: scope
+- source: action:research/output
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/output
+  target: foundation::directive:DIRECTIVE_037
+  relation: scope
+- source: action:research/output
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/output
+  target: foundation::tactic:usage-examples-sync
+  relation: scope
+- source: action:research/output
+  target: foundation::tactic:review-intent-and-risk-first
+  relation: scope
+- source: action:research/output
+  target: foundation::tactic:quality-gate-verification
+  relation: scope
+- source: action:research/output
+  target: foundation::tactic:stopping-conditions
+  relation: scope
+- source: action:research/output
+  target: foundation::directive:DIRECTIVE_029
+  relation: scope
+- source: action:research/output
+  target: foundation::directive:DIRECTIVE_033
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::directive:DIRECTIVE_003
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::directive:DIRECTIVE_018
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::tactic:autonomous-operation-protocol
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::tactic:glossary-curation-interview
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/retrospect
+  target: foundation::tactic:stopping-conditions
+  relation: scope
+- source: action:research/scoping
+  target: foundation::directive:DIRECTIVE_003
+  relation: scope
+- source: action:research/scoping
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/scoping
+  target: foundation::tactic:premortem-risk-identification
+  relation: scope
+- source: action:research/scoping
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/scoping
+  target: template:research/research-spec-template.md
+  relation: instantiates
+- source: action:research/scoping
+  target: foundation::directive:DIRECTIVE_037
+  relation: scope
+- source: action:research/scoping
+  target: foundation::directive:DIRECTIVE_029
+  relation: scope
+- source: action:research/scoping
+  target: foundation::directive:DIRECTIVE_033
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::directive:DIRECTIVE_003
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::directive:DIRECTIVE_010
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::tactic:premortem-risk-identification
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::tactic:requirements-validation-workflow
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::tactic:adr-drafting-workflow
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::directive:DIRECTIVE_029
+  relation: scope
+- source: action:research/synthesis
+  target: foundation::directive:DIRECTIVE_033
+  relation: scope
+- source: mission_type:research
+  target: action:research/accept
+  relation: requires
+- source: mission_type:research
+  target: action:research/gathering
+  relation: requires
+- source: mission_type:research
+  target: action:research/methodology
+  relation: requires
+- source: mission_type:research
+  target: action:research/output
+  relation: requires
+- source: mission_type:research
+  target: action:research/retrospect
+  relation: requires
+- source: mission_type:research
+  target: action:research/scoping
+  relation: requires
+- source: mission_type:research
+  target: action:research/synthesis
+  relation: requires
+- source: mission_type:research
+  target: foundation::tactic:dialectic-research
+  relation: scope
+- source: mission_type:research
+  target: foundation::tactic:forensic-repository-audit
+  relation: scope
+- source: mission_type:research
+  target: foundation::tactic:reverse-speccing
+  relation: scope
+- source: mission_type:research
+  target: foundation::tactic:safe-to-fail-experiment
+  relation: scope
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_001
+  relation: requires
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_024
+  relation: requires
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_030
+  relation: requires
+  when: when assessing the quality of the tests under review
+  reason: 'The reviewer profile should reach the test-quality-gate hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_032
+  relation: requires
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_034
+  relation: requires
+  when: when assessing whether a test-first claim or its stated exemption holds for the change under review
+  reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run or gate evidence and the configuration carve-out.
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_041
+  relation: requires
+  when: when assessing whether the tests under review are a clear scaffold rather than friction
+  reason: 'The reviewer profile should reach the tests-as-scaffold hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_054
+  relation: requires
+  when: when assessing whether the tests under review substitute only at the responsibility boundary
+  reason: The reviewer profile should reach the mock-boundary directive when assessing the doubles in the tests under review.
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_051
+  relation: requires
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:code-review-incremental
+  relation: requires
+  reason: Structured review discipline — read intent first, identify risks by category, formulate observations not instructions
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:delete-the-assertion-not-the-test
+  relation: requires
+  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:language-driven-design
+  relation: requires
+  reason: Detect terminology conflicts in diffs as early signals of architectural problems or missing bounded context boundaries
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:reverse-speccing
+  relation: requires
+  reason: Validate that tests serve as executable specifications by reconstructing system understanding from test code alone
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:supply-chain-install-safety
+  relation: requires
+  reason: Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped silently.
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:test-readability-clarity-check
+  relation: requires
+  reason: 'Apply the dual-perspective reconstruction check during review: read only the test suite and attempt to reconstruct system behavior, then compare against the specification. Tests that fail reconstruction are documentation gaps.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:test-scaffolding-as-design-smell
+  relation: requires
+  reason: Treat heavy test setup or many doubles, or any double of owned logic (DIRECTIVE_054), in a diff as a design smell to flag, not accept — request a pure boundary/seam instead of more doubles.
+- source: agent_profile:reviewer-renata-software
+  target: foundation::procedure:adversarial-squad-deployment
+  relation: requires
+- source: mission_type:research
+  target: architecture::procedure:event-storming-discovery
+  relation: scope
+- source: action:research/retrospect
+  target: writing::styleguide:kitty-glossary-writing
+  relation: scope
+- source: mission_type:research
+  target: writing::styleguide:research-citation-discipline
+  relation: scope
+- source: agent_profile:reviewer-renata-software
+  target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
+  relation: suggests
+  when: when assessing whether the tests under review actually constrain behaviour
+  reason: 'The reviewer profile should reach the mutation hub when assessing test quality under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+- source: agent_profile:reviewer-renata-software
+  target: analysis-research::agent_profile:reviewer-renata
+  relation: specializes_from
+- source: agent_profile:researcher-robbie-software
+  target: analysis-research::agent_profile:researcher-robbie
+  relation: specializes_from
+- source: agent_profile:researcher-robbie-software
+  target: foundation::directive:DIRECTIVE_003
+  relation: requires
+- source: agent_profile:researcher-robbie-software
+  target: analysis-research::procedure:spike-timebox-policy
+  relation: requires
