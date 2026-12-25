@@ -3,18 +3,20 @@
 Protocol, as ADR-0054 decision 4 states it: one JSON object on stdin; exit 0 pass, 1 fail, 2 could not evaluate;
 ``{verdict, findings: [{message, path?}]}`` on stdout.
 
-Input keys, each ASSUMED until spec-kitty-charter #879 publishes them: ``repository_root`` (absolute),
-``work_package_id`` (the line of inquiry), and ``details.inquiry_workspace``, the Mission's directory inside the
-repository (a generic key-value field, Operator ruling of 25 Dec 2026; the key is this pack's own). Any missing,
-ill-typed or unsafe value is exit 2: the guard fails closed.
+Input keys, each PROVISIONAL until spec-kitty-charter #879 publishes guard/1 inputs: ``repository_root``
+(absolute), ``work_package_id`` (the line of inquiry), and ``details.inquiry_workspace``, the Mission's directory
+inside the repository (a generic key-value field, Operator ruling of 25 Dec 2026; the key is this pack's own). Any
+missing, ill-typed or unsafe value is exit 2: the guard fails closed. So until a client passes these keys, every move
+this guard protects blocks.
 
 What it checks: ``<inquiry_workspace>/evidence/<work_package_id>.md`` exists and holds at least one line
-``source: <citation>`` with a non-empty citation on that same line. It is a presence check (Operator, 25 Dec), not a
-judgement of adequacy, which the opposed review makes.
+``source: <citation>`` whose citation, on that same line, contains at least one letter or digit. It is a presence check
+(Operator, 25 Dec), not a judgement of adequacy, which the opposed review makes.
 
 Bounded and deterministic: a request of at most MAX_STDIN characters; one file of at most MAX_BYTES, opened once
-without following a link, with no link on any component of the workspace path; no network. Its verdict is a function
-of the request and that file.
+without following a link and without blocking, and refused unless a regular file with a single link. The workspace
+path is resolved, and containment in repository_root is checked on the resolved path; below the workspace no component
+may be a symbolic link. No network, no subprocess. Its verdict is a function of the request and that file.
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ import stat
 import sys
 from pathlib import Path
 
+# --- shared guard/1 block: begin (byte-identical in both guard assets; tests check it) ---
 DETAILS = "details"  # ASSUMED field name (#879)
 WORKSPACE_KEY = "inquiry_workspace"  # published by this pack
 MAX_STDIN = 65_536
@@ -108,7 +111,7 @@ def no_link_between(top: Path, target: Path) -> None:
 def read_file(top: Path, path: Path) -> bytes | None:
     """The file's bytes, at most MAX_BYTES, opened once without following a link; None when it does not exist."""
     no_link_between(top, path.parent)
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
         fd = os.open(path, flags)
     except FileNotFoundError:
@@ -116,8 +119,11 @@ def read_file(top: Path, path: Path) -> bytes | None:
     except OSError as error:
         raise GuardError(f"cannot open {path.name}: {error}") from error
     try:
-        if not stat.S_ISREG(os.fstat(fd).st_mode):
+        status = os.fstat(fd)
+        if not stat.S_ISREG(status.st_mode):
             raise GuardError(f"{path.name} is not a regular file")
+        if status.st_nlink > 1:
+            raise GuardError(f"{path.name} has more than one hard link")
         data = os.read(fd, MAX_BYTES + 1)
     finally:
         os.close(fd)
@@ -144,9 +150,10 @@ def lines(text: str) -> list[str]:
 
 def shown(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
+# --- shared guard/1 block: end ---
 
 
-SOURCE_LINE = re.compile(r"^[ \t]*source:[ \t]*\S")
+SOURCE_LINE = re.compile(r"^[ \t]*source:.*?[^\W_]")  # a citation holds at least one letter or digit
 
 
 def main() -> None:
@@ -164,7 +171,7 @@ def main() -> None:
         finish(1, f"no evidence note for {unit}", where)
     if any(SOURCE_LINE.match(line) for line in lines(text)):
         finish(0, f"the evidence note for {unit} cites a source", where)
-    finish(1, f"the evidence note for {unit} cites no source (no non-empty 'source:' line)", where)
+    finish(1, f"the evidence note for {unit} cites no source (no 'source:' line with a letter or digit)", where)
 
 
 if __name__ == "__main__":

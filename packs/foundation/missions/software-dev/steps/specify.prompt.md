@@ -79,8 +79,9 @@ So resolve and freeze the activated Mission type before creating the Mission.
 
 2. Infer the type from the initial invocation text, an available brief, or an
    explicit user selection. Building or changing software normally selects
-   `software-dev`; investigation or analysis may select `research`. Never
-   select a type that is not activated for the project.
+   `software-dev`; investigation or analysis may select `research`, or
+   `research-inquiry` (from analysis-research). Never select a type that is
+   not activated for the project.
 3. If the type is genuinely ambiguous, ask one short Mission-type selection
    question before creation. This is immutable lifecycle bootstrap and
    operational preflight, not a discovery interview; do not open a Decision

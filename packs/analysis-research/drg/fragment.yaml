@@ -109,8 +109,7 @@ edges:
 - source: procedure:spike-timebox-policy
   target: foundation::tactic:safe-to-fail-experiment
   relation: requires
-  reason: 'A timeboxed investigation is a safe-to-fail experiment: bounded, reversible, and run in a scratch space so a failed hypothesis
-    costs only the budget.'
+  reason: 'A timeboxed investigation is a safe-to-fail experiment: bounded, reversible, and run in a scratch space so a failed hypothesis costs only the budget.'
 - source: tactic:analysis-extract-before-interpret
   target: foundation::tactic:review-intent-and-risk-first
   relation: suggests
@@ -146,8 +145,7 @@ edges:
 - source: agent_profile:reviewer-renata
   target: foundation::directive:DIRECTIVE_056
   relation: requires
-  reason: Judge whether the work achieves its purpose on real evidence; observable adherence to a procedure, or a document
-    that merely exists, is not evidence that the work is right
+  reason: Judge whether the work achieves its purpose on real evidence; observable adherence to a procedure, or a document that merely exists, is not evidence that the work is right
 - source: agent_profile:reviewer-renata
   target: foundation::tactic:review-intent-and-risk-first
   relation: requires
@@ -169,14 +167,12 @@ edges:
 - source: agent_profile:researcher-robbie
   target: tactic:analysis-extract-before-interpret
   relation: requires
-  reason: Extract what the sources state before interpreting them, so evidence stays apart from interpretation and can be
-    reviewed on its own
+  reason: Extract what the sources state before interpreting them, so evidence stays apart from interpretation and can be reviewed on its own
 - source: agent_profile:researcher-robbie
   target: foundation::tactic:dialectic-research
   relation: suggests
   when: when a claim is consequential or a finding is contested
-  reason: Challenge a consequential or contested claim by pairing a corroborating and a refuting investigation and reconciling
-    them into a revised position
+  reason: Challenge a consequential or contested claim by pairing a corroborating and a refuting investigation and reconciling them into a revised position
 - source: tactic:opposed-review
   target: foundation::tactic:dialectic-research
   relation: suggests
@@ -192,13 +188,11 @@ edges:
 - source: action:research-inquiry/challenge-findings
   target: tactic:opposed-review
   relation: scope
-  reason: The challenge-findings step is an opposed review of each challenged finding (stance against, sources checked, alternatives
-    sought, verdict recorded).
+  reason: The challenge-findings step is an opposed review of each challenged finding (stance against, sources checked, alternatives sought, verdict recorded).
 - source: procedure:spike-timebox-policy
   target: template:lightweight-prestudy-template.md
   relation: suggests
-  when: the uncertainty is not yet sharp enough for one hypothesis and needs framing (question, options, evidence standard,
-    budget, exit criteria) first
+  when: the uncertainty is not yet sharp enough for one hypothesis and needs framing (question, options, evidence standard, budget, exit criteria) first
 - source: action:research-inquiry/frame-question
   target: template:lightweight-prestudy-template.md
   relation: instantiates

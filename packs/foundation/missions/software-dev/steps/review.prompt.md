@@ -55,7 +55,7 @@ define none of these, or name them differently; do not assume a section exists):
 - The project's guard against terminology and structural drift; apply it when
   the diff renames or introduces identifier-bearing terms.
 - The directives and tactics of the reviewer profile loaded for the WP's
-  `reviewer` role, cited by id (for example, `reviewer-renata` cites
+  `reviewer` role, cited by id (for example, `reviewer-renata-software` cites
   `DIRECTIVE_032` - Conceptual Alignment, and the `language-driven-design`
   tactic).
 - Authority paths the governance names, each with when to consult it (for

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -103,8 +105,9 @@ class MissionTypeTest(unittest.TestCase):
         })
         self.assertEqual(self.steps["challenge-findings"]["role"], "reviewer")
 
-    def test_only_the_question_and_the_findings_block(self) -> None:
-        # A Mission with no lines of inquiry, or whose every line is out of scope, must still complete.
+    def test_the_question_at_least_one_line_and_the_findings_block(self) -> None:
+        # Every inquiry frames at least one line (Operator ruling: require a line), so no finding is published
+        # without an opposed challenge; a Mission whose every line is out of scope must still complete.
         blocking = sorted(
             a["path_pattern"]
             for step in self.steps.values()
@@ -112,7 +115,7 @@ class MissionTypeTest(unittest.TestCase):
             for a in step.get(key, [])
             if a.get("blocking")
         )
-        self.assertEqual(set(blocking), {"question.md", "findings.md"})
+        self.assertEqual(set(blocking), {"question.md", "inquiries/*.md", "findings.md"})
 
     def test_every_prompt_exists(self) -> None:
         for step in self.steps.values():
@@ -134,10 +137,10 @@ class GuardFilesTest(unittest.TestCase):
             self.assertTrue((ASSETS / executable["entry"]).is_file())
 
 
-def _run(script: str, request) -> tuple[int, dict]:
+def _run(script: str, request, timeout: float = 30) -> tuple[int, dict]:
     stdin = request if isinstance(request, str) else json.dumps(request)
     done = subprocess.run([sys.executable, str(ASSETS / script)], input=stdin, capture_output=True, text=True,
-                          timeout=30, check=False)
+                          timeout=timeout, check=False)
     verdict = json.loads(done.stdout)
     return done.returncode, verdict
 
@@ -200,12 +203,16 @@ class GuardBehaviourTest(unittest.TestCase):
         self.review("r-2", "reject")
         self.assertVerdict(_run(script, self.request()), 1)  # opposed, but the wrong verdict for accepting
         self.assertVerdict(_run(script, self.request(config={"min_opposed": 1, "verdict": "reject"})), 0)
+        (self.space / "challenges" / "WP01" / "r-2.review.md").unlink()
         self.review("r-3", "accept")
         self.assertVerdict(_run(script, self.request()), 0)
         self.assertVerdict(_run(script, self.request(config={"min_opposed": 2, "verdict": "accept"})), 1)
+        earlier = self.evidence_hash()
         self.write("evidence/WP01.md", "source: a\nsource: b, new evidence\n")
         self.assertVerdict(_run(script, self.request()), 1)  # the reviews are of earlier evidence
         self.review("r-4", "accept")
+        self.assertVerdict(_run(script, self.request()), 0)
+        self.review("r-5", "reject", digest=earlier)  # a different verdict on earlier evidence is no conflict
         self.assertVerdict(_run(script, self.request()), 0)
 
     def test_both_fail_closed_on_an_unreadable_or_unsafe_request(self) -> None:
@@ -244,6 +251,142 @@ class GuardBehaviourTest(unittest.TestCase):
         linked.mkdir()
         (linked / "evidence").symlink_to(outside, target_is_directory=True)
         self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP03", details={"inquiry_workspace": "kitty-specs/n"})), 2)
+
+    def test_conflicting_opposed_verdicts_on_the_current_evidence_block_every_move(self) -> None:
+        script = "opposed_review_guard.py"
+        self.write("evidence/WP01.md", "source: a\n")
+        self.review("r-1", "accept")
+        self.review("r-2", "reject")
+        for verdict in ("accept", "reject", "more-evidence"):
+            with self.subTest(verdict=verdict):
+                code, outcome = _run(script, self.request(config={"min_opposed": 1, "verdict": verdict}))
+                self.assertVerdict((code, outcome), 1)
+                self.assertIn("conflict", outcome["findings"][0]["message"])
+        (self.space / "challenges" / "WP01" / "r-2.review.md").unlink()
+        self.assertVerdict(_run(script, self.request()), 0)  # resolved
+
+    def test_a_review_counts_only_with_the_opposed_stance_alone(self) -> None:
+        script = "opposed_review_guard.py"
+        self.write("evidence/WP01.md", "source: a\n")
+        self.write("challenges/WP01/r-1.review.md",
+                   f"stance: supportive\nstance: opposed\nverdict: accept\nevidence-sha256: {self.evidence_hash()}\n")
+        self.assertVerdict(_run(script, self.request()), 1)
+        self.write("challenges/WP01/r-1.review.md",
+                   f"stance: opposed\nverdict: accept\nevidence-sha256: {self.evidence_hash()}\n")
+        self.assertVerdict(_run(script, self.request()), 0)
+
+    def test_min_opposed_accepts_a_whole_float_only(self) -> None:
+        script = "opposed_review_guard.py"
+        self.write("evidence/WP01.md", "source: a\n")
+        self.review("r-1", "accept")
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": 1.0, "verdict": "accept"})), 0)
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": 2.0, "verdict": "accept"})), 1)
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": 1.5, "verdict": "accept"})), 2)
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": True, "verdict": "accept"})), 2)
+
+    def test_a_source_needs_a_letter_or_digit(self) -> None:
+        script = "evidence_cited_guard.py"
+        self.write("evidence/WP01.md", "source: \u200b\n")
+        self.assertVerdict(_run(script, self.request()), 1)  # a zero-width space alone cites nothing
+        self.write("evidence/WP01.md", "source: _-- \u200b\n")
+        self.assertVerdict(_run(script, self.request()), 1)
+        self.write("evidence/WP01.md", "source: \u2014 Smith 2024\n")
+        self.assertVerdict(_run(script, self.request()), 0)
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "needs FIFOs")
+    def test_a_fifo_is_refused_without_hanging(self) -> None:
+        (self.space / "evidence").mkdir()
+        os.mkfifo(self.space / "evidence" / "WP01.md")
+        for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
+            with self.subTest(script=script):
+                self.assertVerdict(_run(script, self.request(), timeout=10), 2)
+        os.unlink(self.space / "evidence" / "WP01.md")
+        self.write("evidence/WP01.md", "source: a\n")
+        (self.space / "challenges" / "WP01").mkdir(parents=True)
+        os.mkfifo(self.space / "challenges" / "WP01" / "r-1.review.md")
+        self.assertVerdict(_run("opposed_review_guard.py", self.request(), timeout=10), 2)
+
+    def test_a_hard_linked_file_is_refused(self) -> None:
+        outside = Path(tempfile.mkdtemp(dir=self.root))  # same filesystem, outside the workspace
+        evidence = self.write("evidence/WP01.md", "source: a\n")
+        digest = self.evidence_hash()
+        os.link(evidence, outside / "copy.md")
+        for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
+            with self.subTest(script=script):
+                self.assertVerdict(_run(script, self.request()), 2)
+        (outside / "copy.md").unlink()
+        self.review("r-1", "accept", digest=digest)
+        os.link(self.space / "challenges" / "WP01" / "r-1.review.md", outside / "review.md")
+        self.assertVerdict(_run("opposed_review_guard.py", self.request()), 2)
+
+    def test_linked_reviews_and_challenge_folders_are_refused(self) -> None:
+        script = "opposed_review_guard.py"
+        self.write("evidence/WP01.md", "source: a\n")
+        outside = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(outside, ignore_errors=True))
+        real = outside / "r.review.md"
+        real.write_text(f"stance: opposed\nverdict: accept\nevidence-sha256: {self.evidence_hash()}\n", encoding="utf-8")
+        folder = self.space / "challenges" / "WP01"
+        folder.mkdir(parents=True)
+        (folder / "r-1.review.md").symlink_to(real)
+        self.assertVerdict(_run(script, self.request()), 2)  # a linked review file
+        (folder / "r-1.review.md").unlink()
+        folder.rmdir()
+        (self.space / "challenges").rmdir()
+        (outside / "WP01").mkdir()
+        real.rename(outside / "WP01" / "r-1.review.md")
+        (self.space / "challenges").symlink_to(outside, target_is_directory=True)
+        self.assertVerdict(_run(script, self.request()), 2)  # a linked challenges folder
+
+    def test_a_review_that_is_not_utf8_cannot_be_evaluated(self) -> None:
+        self.write("evidence/WP01.md", "source: a\n")
+        self.review("r-1", "accept")
+        (self.space / "challenges" / "WP01" / "r-2.review.md").write_bytes(b"stance: opposed\n\xff\xfe\n")
+        self.assertVerdict(_run("opposed_review_guard.py", self.request()), 2)
+
+    def test_the_entry_cap_counts_every_entry(self) -> None:
+        self.write("evidence/WP01.md", "source: a\n")
+        self.review("r-1", "accept")
+        for n in range(200):
+            (self.space / "challenges" / "WP01" / f"note-{n:03}.txt").write_text("x", encoding="utf-8")
+        self.assertVerdict(_run("opposed_review_guard.py", self.request()), 2)
+
+
+SHARED = re.compile(r"^# --- shared guard/1 block: begin.*?^# --- shared guard/1 block: end ---$", re.MULTILINE | re.DOTALL)
+
+
+class SharedBlockTest(unittest.TestCase):
+    def test_the_shared_block_is_byte_identical_in_both_guards(self) -> None:
+        blocks = []
+        for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
+            text = (ASSETS / script).read_bytes().decode("utf-8")
+            found = SHARED.findall(text)
+            self.assertEqual(len(found), 1, f"{script} must hold the shared block exactly once")
+            blocks.append(found[0].encode("utf-8"))
+        self.assertEqual(blocks[0], blocks[1])
+
+
+PACKS = PACK.parent
+
+
+def _references(pack: str, profile: str) -> tuple[set[str], set[str]]:
+    """A profile's directive codes and tactic ids, each qualified with its pack when it is written unqualified."""
+    data = _load(PACKS / pack / "agent_profiles" / f"{profile}.agent.yaml")
+    def qualified(ref: str) -> str:
+        return ref if "::" in ref else f"{pack}::{ref}"
+    return ({qualified(d["code"]) for d in data.get("directive-references") or []},
+            {qualified(t["id"]) for t in data.get("tactic-references") or []})
+
+
+class ProfileSpecialisationTest(unittest.TestCase):
+    def test_each_software_profile_keeps_its_generic_roots_references(self) -> None:
+        pairs = {"reviewer-renata-software": "reviewer-renata", "researcher-robbie-software": "researcher-robbie"}
+        for software, root in pairs.items():
+            with self.subTest(profile=software):
+                root_directives, root_tactics = _references("analysis-research", root)
+                directives, tactics = _references("planning-analysis", software)
+                self.assertLessEqual(root_directives, directives, f"{software} drops directives of {root}")
+                self.assertLessEqual(root_tactics, tactics, f"{software} drops tactics of {root}")
 
 
 if __name__ == "__main__":

@@ -1,15 +1,19 @@
 schema_version: '1.0'
 id: research-inquiry
 title: Research inquiry
-description: Frame a question into lines of inquiry, investigate each, have an opposed reviewer challenge each finding, and
-  publish what held and what did not.
-content: "A research inquiry answers one framed question through lines of inquiry. Each line is a Work Package on the\nresearch-inquiry\
-  \ lifecycle: proposed, investigating, challenged, then accepted or rejected.\n\n- The question states the objective and\
-  \ the evidential standard an answer must meet. The route and the\n  conclusion are the researcher's.\n- Every finding cites\
-  \ its sources in its evidence note, and keeps evidence apart from interpretation.\n- An opposed reviewer attacks each finding\
-  \ before it is accepted or rejected, and may send it back for more\n  evidence.\n- A refuted line is a finding too: publish\
-  \ what was rejected, and why, beside what was accepted.\n- A question may need no separate lines of inquiry, and every line\
-  \ may turn out out of scope: the inquiry still\n  completes, and publishes what it found."
+description: Frame a question into lines of inquiry, investigate each, have an opposed reviewer challenge each finding, and publish what held and what did not.
+content: |-
+  A research inquiry answers one framed question through lines of inquiry. Each line is a Work Package on the
+  research-inquiry lifecycle: proposed, investigating, challenged, then accepted or rejected.
+
+  - The question states the objective and the evidential standard an answer must meet. The route and the
+    conclusion are the researcher's.
+  - Every finding cites its sources in its evidence note, and keeps evidence apart from interpretation.
+  - An opposed reviewer attacks each finding before it is accepted or rejected, and may send it back for more
+    evidence.
+  - A refuted line is a finding too: publish what was rejected, and why, beside what was accepted.
+  - Every inquiry frames at least one line: a question with no sub-questions is framed as a single line.
+    Every line may turn out to be out of scope: the inquiry still completes, and publishes what it found.
 work_package_lifecycle:
   lifecycle: research-inquiry
 expected_output_artifacts:
@@ -31,6 +35,7 @@ steps:
   - artifact_key: output.inquiries.per_line
     artifact_class: output
     path_pattern: inquiries/*.md
+    blocking: true
 - id: investigate
   title: Investigate
   description: Gather evidence for each open line of inquiry, record what it shows with its sources, and submit it.

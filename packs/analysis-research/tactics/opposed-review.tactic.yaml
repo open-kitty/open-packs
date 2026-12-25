@@ -32,9 +32,11 @@ steps:
   - |
     stance: opposed
     reviewer: second reviewer
+    evidence-sha256: 3f5a0c9e7b1d2a4c6e8f0a1b3c5d7e9f2a4b6c8d0e1f3a5b7c9d1e3f5a7b9c0d
     objection 1: the cited table covers eight years, not five (source 2, table 3)
     objection 2: the regional trend was not ruled out as the cause
-    verdict: more evidence — a comparison with schools outside the programme is needed
+    verdict: more-evidence
+    needed: a comparison with schools outside the programme
 failure_modes:
 - 'Friendly review: the reviewer looks for reasons to agree, or softens objections, so the stance is opposed in name only.'
 - 'Self-review: the person who produced the finding reviews it, and sees only the gaps they already knew of.'
@@ -44,4 +46,4 @@ failure_modes:
 - 'Verdict without objections: recording accept or reject with no objection written down, so nothing shows the challenge was made.'
 - 'Several findings at once: reviewing a batch of findings together, so each one gets a shallower challenge.'
 notes: |
-  The research-inquiry Mission of this pack applies this tactic in its challenge-findings step, where the review is stored as a file and the guard opposed-review-recorded checks that a review holding a line `stance: opposed` exists before a finding is accepted or rejected. That guard cannot yet check that the reviewer differs from the investigator; the tactic asks for it all the same. Pairs well with: dialectic-research (run both passes when the claim has no supporting case yet), analysis-extract-before-interpret (extract what each source says before judging the claim made from it), review-intent-and-risk-first (summarise the finding's intent before attacking it).
+  The research-inquiry Mission of this pack applies this tactic in its challenge-findings step, where the review is stored as a file. Its guard opposed-review-recorded guards every move out of challenged (to accepted, to rejected, and back to investigating): it passes only when enough reviews each hold, each alone on its own line, `stance: opposed`, the matching `verdict:` (accept, reject or more-evidence) and `evidence-sha256:` equal to the SHA-256 of the line's current evidence note. Opposed reviews of the current evidence that record conflicting verdicts block the move until the conflict is resolved. That guard cannot yet check that the reviewer differs from the investigator; the tactic asks for it all the same. Pairs well with: dialectic-research (run both passes when the claim has no supporting case yet), analysis-extract-before-interpret (extract what each source says before judging the claim made from it), review-intent-and-risk-first (summarise the finding's intent before attacking it).
