@@ -11,7 +11,9 @@ You open a research inquiry. The question you frame here is what every later ste
   - the question, in one or two sentences;
   - why it is asked, and what decision or work the answer serves;
   - the **evidential standard**: what kind of evidence would answer it, and what would count against an answer;
-  - what is out of scope.
+  - what is out of scope;
+  - the **budget** for the inquiry (time or effort), and the **exit criteria**: what ends it early, with what
+    record, if the standard cannot be met within the budget.
 - **One file per line of inquiry**, `inquiries/<work-package-id>.md`, each stating the hypothesis or sub-question
   the line pursues and what evidence would settle it.
 
@@ -26,4 +28,5 @@ file after the Work Package's id: the guards of later steps find a line's files 
 - Prefer a few sharp lines to many vague ones. A line that turns out out of scope is rejected in the investigate
   step, with the reason.
 
-The step is complete when `question.md` and the inquiry files exist.
+A question that needs no separate lines of inquiry opens none; that is legitimate, and the later steps then complete
+at once. The step is complete when `question.md` exists, with an inquiry file for each line opened.

@@ -81,7 +81,7 @@ What ships for an organisation to start from:
 
 | Provisioning | Where | What it gives |
 | --- | --- | --- |
-| `general-purpose` `default` preset | `packs/general-purpose/presets/default.yaml` | Every artefact of the general-purpose packs (`foundation`, `writing` and the four bundles) effective; activates the `software-dev`, `documentation`, `research` and `plan` Mission types. |
+| `general-purpose` `default` preset | `packs/general-purpose/presets/default.yaml` | Every artefact of the general-purpose packs (`foundation`, `writing` and the five bundles) effective; activates the `software-dev`, `documentation`, `research` and `plan` Mission types. |
 | `general-purpose` `minimal` preset | `packs/general-purpose/presets/minimal.yaml` | A small curated baseline of foundational directives and tactics for `software-dev`. |
 | `event-driven` preset | `packs/event-driven/presets/` | The event-sourced design paradigm, its directives, tactics and naming styleguide. |
 | Opt-in packs | `packs/quality-assurance`, `packs/event-driven`, `packs/cave-kitty`, and the opt-in bundles carved from the former `built-in` pack (`packs/pack-authoring`, `packs/python`, `packs/java`, …) | Domain slices you activate artefact by artefact. |

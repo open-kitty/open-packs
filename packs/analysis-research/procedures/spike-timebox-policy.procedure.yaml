@@ -1,34 +1,34 @@
 schema_version: '1.0'
 id: spike-timebox-policy
-title: Spike Timebox Policy
+title: Timeboxed Investigation Policy
 description: |
-  Keep an investigative spike — a short, timeboxed investigation of one falsifiable hypothesis — bounded and decision-driven. A spike exists to buy down a specific uncertainty, not to produce the final work product or drift into open-ended exploration. This policy frames every spike around a written hypothesis, a fixed time budget, explicit exit criteria, and a decision-or-abandon outcome so that the investment is proportionate to the risk it retires and the finding is captured whether the spike succeeds or fails.
+  Keep an timeboxed investigation — a short investigation of one falsifiable hypothesis — bounded and decision-driven. A timeboxed investigation exists to buy down a specific uncertainty, not to produce the final work product or drift into open-ended exploration. This policy frames every timeboxed investigation around a written hypothesis, a fixed time budget, explicit exit criteria, and a decision-or-abandon outcome so that the investment is proportionate to the risk it retires and the finding is captured whether the timeboxed investigation succeeds or fails.
 entry_condition: |
   A research or investigation mission has surfaced a specific, high-risk uncertainty (whether a method or intervention will work in this setting, a feasibility question, an unknown behaviour of the people or system under study, or a hazard where two parts of a plan meet) that cannot be resolved by reasoning or existing evidence alone, and the team is tempted to start acting or investigating without a stated hypothesis or a stop rule.
 exit_condition: |
-  The spike has produced a written finding that either confirms or refutes the hypothesis, or a documented decision to abandon the line of investigation because the budget was exhausted without a conclusive result. In every case the outcome — decision, remaining uncertainty, and follow-up — is recorded as evidence so the next mission step can proceed on a documented basis rather than on recollection.
+  The timeboxed investigation has produced a written finding that either confirms or refutes the hypothesis, or a documented decision to abandon the line of investigation because the budget was exhausted without a conclusive result. In every case the outcome — decision, remaining uncertainty, and follow-up — is recorded as evidence so the next mission step can proceed on a documented basis rather than on recollection.
 steps:
 - title: State the hypothesis
   description: |
-    Write a single falsifiable hypothesis the spike will test — a claim that a concrete observation could confirm or refute. Name the specific uncertainty being retired and why it matters to the mission. A spike without a written hypothesis is exploration, not a spike; do not proceed until the hypothesis is stated in one or two sentences.
+    Write a single falsifiable hypothesis the timeboxed investigation will test — a claim that a concrete observation could confirm or refute. Name the specific uncertainty being retired and why it matters to the mission. A timeboxed investigation without a written hypothesis is exploration, not a timeboxed investigation; do not proceed until the hypothesis is stated in one or two sentences.
   on_failure: |
-    If the uncertainty cannot be phrased as a falsifiable hypothesis, the question is not yet ready for a spike. Return to scoping and decompose it into a sharper question before allocating any budget.
+    If the uncertainty cannot be phrased as a falsifiable hypothesis, the question is not yet ready for a timeboxed investigation. Return to scoping and decompose it into a sharper question before allocating any budget.
 - title: Fix the time budget
   description: |
-    Agree an explicit, small time budget (hours or a single day, not open ended) proportionate to the risk the hypothesis retires. Record the budget and its start time. The budget is a hard stop, not a target — a spike that overruns has already produced its most important finding: that the question is larger than assumed.
+    Agree an explicit, small time budget (hours or a single day, not open ended) proportionate to the risk the hypothesis retires. Record the budget and its start time. The budget is a hard stop, not a target — a timeboxed investigation that overruns has already produced its most important finding: that the question is larger than assumed.
   role: operator
   on_failure: |
-    If no bounded budget can be agreed because the risk feels unbounded, escalate the uncertainty to the decision authority as a named risk rather than opening an unbounded spike.
+    If no bounded budget can be agreed because the risk feels unbounded, escalate the uncertainty to the decision authority as a named risk rather than opening an unbounded timeboxed investigation.
 - title: Define the exit criteria
   description: |
-    Before starting, write down what observation will count as confirming the hypothesis, what will count as refuting it, and what will count as inconclusive. Exit criteria are set in advance so the outcome cannot be rationalised after the fact. Keep the spike safe-to-fail: run it in a scratch space, on a small sample, or as a limited pilot, never against live operations or the people the eventual decision will affect.
-- title: Run the spike within the budget
+    Before starting, write down what observation will count as confirming the hypothesis, what will count as refuting it, and what will count as inconclusive. Exit criteria are set in advance so the outcome cannot be rationalised after the fact. Keep the timeboxed investigation safe-to-fail: run it in a scratch space, on a small sample, or as a limited pilot, never against live operations or the people the eventual decision will affect.
+- title: Run the timeboxed investigation within the budget
   description: |
     Investigate against the exit criteria and stop when either an exit criterion is met or the time budget is exhausted, whichever comes first. Do not extend the budget silently mid-run; capture observations as they accumulate so a partial result is still usable if the budget expires.
   on_failure: |
     If the budget expires before any exit criterion is met, stop anyway and record the result as inconclusive. Do not roll the budget forward on the same hypothesis without an explicit new decision.
 - title: Decide or abandon and record the finding
   description: |
-    Convert the spike into a documented decision: confirmed, refuted, or abandoned as inconclusive. Record the hypothesis, the budget spent, the observations, the decision, any residual uncertainty, and the recommended follow-up as evidence. A spike whose finding is not written down has not retired its uncertainty for anyone but its author.
+    Convert the timeboxed investigation into a documented decision: confirmed, refuted, or abandoned as inconclusive. Record the hypothesis, the budget spent, the observations, the decision, any residual uncertainty, and the recommended follow-up as evidence. A timeboxed investigation whose finding is not written down has not retired its uncertainty for anyone but its author.
   on_success: |
     The finding is captured as evidence and linked from the mission's research output. The retired (or explicitly deferred) uncertainty feeds the next scoping, synthesis, or decision step.

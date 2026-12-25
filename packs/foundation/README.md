@@ -21,7 +21,7 @@ glossary.
 
 ## Adopt
 
-Build on it from another pack with `depends_on` (`range: ">=1.0,<2"`) and reference its artifacts
+Build on it from another pack with `depends_on` (`range: ">=5.0,<6"`) and reference its artifacts
 as `foundation::<kind>:<id>`. Mission roles no installed profile fills (for example `researcher`
 or `reviewer` without the `analysis-research` pack) go to a profile that lists the role as an alt-role (for
 example `comms-cleo` or `synthesizer-sam` in `writing`, for `researcher`), else to Generic Giannis.

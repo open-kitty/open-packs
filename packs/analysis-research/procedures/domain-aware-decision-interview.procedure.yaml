@@ -2,15 +2,15 @@ schema_version: '1.0'
 id: domain-aware-decision-interview
 title: Domain-Aware Decision Interview
 description: |
-  Stress-test a plan or design through a one-question-at-a-time interview that uses the glossary, charter, doctrine, prior decision records, and source evidence as the shared source of truth. The procedure resolves the decision tree without over-interviewing and records durable terminology or decision updates only when they have long-term value.
+  Stress-test a plan or design through a one-question-at-a-time interview that uses the glossary, the governing rules, prior decision records, and source evidence as the shared source of truth. The procedure resolves the decision tree without over-interviewing and records durable terminology or decision updates only when they have long-term value.
 entry_condition: |
   A plan, design, policy, proposal, or course of action is put forward but contains unresolved terminology, hidden assumptions, trade-offs, or domain boundary questions.
 exit_condition: |
-  The relevant decision branches are resolved, remaining unknowns are explicit, glossary or decision updates have been recorded when warranted, and the plan can move to specification, planning, execution, or rejection with clear rationale.
+  The relevant decision branches are resolved, remaining unknowns are explicit, glossary or decision updates have been recorded when warranted, and the plan can move on to further definition, planning, execution, or rejection with clear rationale.
 steps:
 - title: Load local language and decisions
   description: |
-    Read the relevant glossary, active charter, doctrine context, prior decision records, and nearby working documents before asking questions. If the answer can be discovered from the available sources, inspect them instead of asking the human.
+    Read the relevant glossary, the governing rules in force, prior decision records, and nearby working documents before asking questions. If the answer can be discovered from the available sources, inspect them instead of asking the human.
 - title: Ask one decision question at a time
   description: |
     Walk the decision tree one branch at a time. Each question should include a recommended answer and the reason for that recommendation. Wait for the human's response before opening the next branch.
@@ -22,7 +22,7 @@ steps:
     Convert vague claims into specific examples that test boundaries, lifecycle rules, failure paths, and ownership. Prefer examples involving real actors, states, and transitions over abstract discussion.
 - title: Cross-check claims against sources
   description: |
-    If the human states how something works or what is the case, verify whether the sources (records, documents, data, prior decisions, or existing specifications) agree. Surface contradictions as decision points rather than silently accepting either side.
+    If the human states how something works or what is the case, verify whether the sources (records, documents, data, prior decisions, or existing definitions) agree. Surface contradictions as decision points rather than silently accepting either side.
 - title: Record durable outcomes inline
   description: |
     Propose a glossary update when a canonical term is created or clarified. Propose a decision record only when the choice is hard to reverse, surprising without context, and the result of a real trade-off.
@@ -30,4 +30,5 @@ steps:
   description: |
     Summarize decisions, rejected alternatives, updated terminology, open questions, and the next artifact that should consume the result.
 notes: |
-  Adapted from the mattpocock/skills grill-with-docs and grill-me workflows at commit 49cec7be019bc408e87b77670f3d442f536da254. Spec Kitty uses its glossary, DRG, charter, and decision-record surfaces rather than the upstream CONTEXT.md convention.
+  Adapted from published interview workflows ("grill-with-docs" and "grill-me"); the glossary and decision records
+  stand in for a single shared context document.

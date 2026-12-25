@@ -716,12 +716,12 @@ class RealPackDoctor(unittest.TestCase):
     def test_every_invalid_fixture_is_refused_as_its_expected_code_says(self) -> None:
         # Every fixture (case_variant and pack_version_invalid since #343; the two redefinitions since #459), beside one
         # valid pack so the set passes, and the packs the redefinition fixtures build on, which the gate gives each of
-        # them as its dependency closure: general-purpose and its six members.
+        # them as its dependency closure: general-purpose and its seven members.
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             shutil.copytree(ROOT / "tests" / "fixtures" / "valid" / "example-pack", repo / "packs" / "example-pack")
             for name in ("general-purpose", "foundation", "writing", "testing", "refactoring", "architecture",
-                         "planning-analysis"):
+                         "analysis-research", "planning-analysis"):
                 shutil.copytree(ROOT / "packs" / name, repo / "packs" / name)
             shutil.copytree(ROOT / "tests" / "fixtures" / "invalid", repo / "tests" / "fixtures" / "invalid")
             done = self.gate(repo)

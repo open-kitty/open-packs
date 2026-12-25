@@ -17,4 +17,5 @@ Every line of inquiry is now `accepted` or `rejected`. Write `findings.md` in th
 
 Keep evidence apart from interpretation, and cite every claim back to an evidence note or a review.
 
-The Mission ends when `findings.md` is written: take **published**.
+The Mission ends when `findings.md` is written: take **published**. If a line turns out not to be decided after all
+(it is still `investigating`), take **reinvestigate** instead: the Mission returns to investigate.
