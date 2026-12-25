@@ -1,8 +1,8 @@
 # General-purpose Charter Pack
 
 The **general-purpose** pack brings together the packs that serve any project, whatever its stack or domain:
-`foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`. It holds no artifacts of its
-own: it depends on those six members, each pinned exactly (`==`) and released in lockstep with it, keeps the
+`foundation`, `writing`, `testing`, `refactoring`, `architecture`, `analysis-research` and `planning-analysis`. It holds
+no artifacts of its own: it depends on those seven members, each pinned exactly (`==`) and released in lockstep with it, keeps the
 `default` and `minimal` presets and declares the fallback profile. The stacks (`python`, `javascript`, `drupal`,
 `java`, `go`, `rust`), `pack-authoring` and the topical and process packs (`quality-assurance`, `event-driven`,
 `spdd`, `cave-kitty`, `spec-kitty-internal`) are not members: a project adds them beside this pack when it wants

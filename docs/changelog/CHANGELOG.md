@@ -16,26 +16,88 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 💥 Breaking
+
+`analysis-research` is a new generic base under the software packs, and three things move into it or out of
+foundation. The lockstep members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+`analysis-research`, `planning-analysis`) are **5.0.0**, and `general-purpose` is **7.0.0**, with `analysis-research`
+as its eighth member. Every other pack takes a minor bump and widens its ranges to `>=5.0,<6`.
+
+- **A new pack, `analysis-research`, depends on `foundation`, and `planning-analysis` depends on it.**
+  **What to do:** if you take `general-purpose`, register `analysis-research` with the other members. Otherwise,
+  register it after `foundation` and before `planning-analysis`.
+- **`reviewer-renata` moves from `foundation`, and `researcher-robbie` from `planning-analysis`, to
+  `analysis-research`, in generic form with their ids kept.**
+  - Their code-review and technology-evaluation content is now in `planning-analysis`'s specializations
+    `reviewer-renata-software` and `researcher-robbie-software`, which apply only where the environment states
+    `foundation::medium` `source-code`.
+  - **Risk to know:** until a project or its client states `medium: source-code`, role `reviewer` and role
+    `researcher` answer the generic profiles in software work too, not the code reviewer they answered before. Spec
+    Kitty Core has been asked to state `medium: source-code` on software-dev steps.
+  - **What to do:**
+    - a software project sets `environment.facts` `medium: [source-code]` in its activation, or its client states it
+      per request;
+    - replace `foundation::agent_profile:reviewer-renata` and `planning-analysis::agent_profile:researcher-robbie` with
+      `analysis-research::...` for the generic profile, or with the `-software` id in `planning-analysis` for the
+      code one;
+    - foundation alone no longer ships a reviewer.
+- **Foundation's `research` Mission Type moves to `planning-analysis`,** with its id kept.
+  - `general-purpose`'s `default` preset still activates it, now from `planning-analysis`.
+  - A research Mission already in flight keeps its type id, `research`. Its steps, prompts and templates are
+    unchanged, apart from re-qualified references, so it continues once `planning-analysis` 5.0.0 is in its
+    closure. Inference: Core resolves the type by id, not by pack. No Core run has checked this.
+  - **What to do:** re-qualify `foundation::mission_type:research` and `foundation::action:research/<step>` as
+    `planning-analysis::...`. A closure that took `research` from `foundation` alone must now include
+    `planning-analysis`.
+- **These ids move from `planning-analysis` to `analysis-research`,** with their ids kept:
+  - procedures: `spike-timebox-policy` and `domain-aware-decision-interview`;
+  - tactic: `analysis-extract-before-interpret`;
+  - anti-patterns: `budgetless-spike`, `rationalised-outcome`, `unwritten-finding`, `batch-questioning`,
+    `over-interviewing`, `terminology-policing` and `premature-decision-records`.
+
+  The two template nodes `lightweight-prestudy-template` and `risk-identification-assessment-template`, which had no
+  files, are now `lightweight-prestudy-template.md` and `risk-identification-assessment-template.md` in
+  `analysis-research`.
+  **What to do:** replace `planning-analysis::<kind>:<id>` with `analysis-research::<kind>:<id>` for these ids.
+- **Ranges:** every pack depending on a `general-purpose` member moves to `>=5.0,<6`. **What to do:** widen your own
+  packs' ranges the same way.
+
 ### ✨ Added
 
-- **A new opt-in pack, `research-inquiry`: research as a runnable Mission Type** (Operator decision of 25 Dec;
-  source: Operation Crossroads' research-inquiry specimen, Wayfinder `3e3f779`). It builds on `foundation` and is not
-  a member of `general-purpose`.
-  - The Mission Type `research-inquiry` has four steps: frame the question, investigate, challenge the findings
-    (role `reviewer`, with a back-edge to investigate) and publish them.
-  - Each line of inquiry is a Work Package on the new `research-inquiry` lifecycle: `proposed`, `investigating`,
-    `challenged`, then `accepted` (outcome `complete`) or `rejected` (outcome `complete-negative`).
-  - The steps declare their `work_package_moves` and `completes_when` (Charter ADR-0089).
-  - Two asset-backed `guard/1` guards are the first executable assets Open Packs ships:
-    - `evidence-cited` guards submitting a line for challenge; it checks that a citation is present, not that the
-      evidence is adequate;
-    - `opposed-review-recorded` guards accepting and rejecting it.
-    - They read `guard/1` input keys that are not yet published (spec-kitty-charter #879) and fail closed without
-      them.
+- **A new pack, `analysis-research`: research and analysis for any undertaking** (Mission
+  `analysis-research-generic-base-01MAP5BT`; Operator rulings of 25 Dec). It depends on `foundation`, is the eighth
+  member of `general-purpose`, and assumes nothing about software development.
+  - **The runnable `research-inquiry` Mission Type.** It has four steps: frame the question, investigate, challenge
+    the findings (role `reviewer`, with a back-edge to investigate) and publish them.
+    - Each line of inquiry is a Work Package on the `research-inquiry` lifecycle: `proposed`, `investigating`,
+      `challenged`, then `accepted` (outcome `complete`) or `rejected` (outcome `complete-negative`).
+    - The steps declare their `work_package_moves` and `completes_when` (Charter ADR-0089). The source is Operation
+      Crossroads' research-inquiry specimen (Wayfinder `3e3f779`).
+  - **Two asset-backed `guard/1` guards,** the first executable assets Open Packs ships:
+    - `evidence-cited` checks that a citation is present, not that the evidence is adequate;
+    - `opposed-review-recorded` checks that at least `min_opposed` opposed reviews are recorded;
+    - both read `guard/1` input keys that are not published yet (spec-kitty-charter #879), take the pack's own key
+      `details.inquiry_workspace`, and fail closed without them.
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
-    `service-v0.1.0-rc.10` accept it. No Core release runs it yet.
-  - What the contract cannot express is left out and listed in the pack's README: #881, #882 and #883,
-    decomposition, and transition actions.
+    `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. What the contract cannot express is left out:
+    #880, #881, #882, #883 and transition actions.
+  - **Generic profiles:**
+    - `researcher-robbie` investigates against sources and synthesises with cited evidence.
+    - `reviewer-renata` reviews any work product. In an opposed review it takes the stance against one finding and
+      records a verdict. It never reviews work it produced.
+  - **The research method,** with software examples replaced:
+    - `spike-timebox-policy`, `domain-aware-decision-interview`, `analysis-extract-before-interpret` and seven
+      anti-patterns, moved from `planning-analysis`;
+    - a new `opposed-review` tactic;
+    - the `lightweight-prestudy-template.md` and `risk-identification-assessment-template.md` templates, now real
+      files.
+- **Code specializations of the researcher and reviewer** in `planning-analysis`:
+  - `reviewer-renata-software` and `researcher-robbie-software` specialize the generic profiles (`specializes_from`).
+  - They carry today's code-review and technology-evaluation content verbatim.
+  - They apply only where the environment states `foundation::medium` `source-code`. Elsewhere the generic profiles
+    answer.
+- **`review-intent-and-risk-first` (foundation) is generalised** to any work product. Its risk categories are
+  Correctness, Durability (formerly Maintainability), Impact and Misuse.
 
 - **`software-dev` names its work-package lifecycle** (#502; Core Mission `definition-driven-work-package-execution-01MAMCBB`,
   slice S0; Charter ADR-0089 decisions 1, 4 and 5). The mission type references the foundation `work-package` lifecycle

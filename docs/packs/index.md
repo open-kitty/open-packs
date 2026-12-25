@@ -12,6 +12,7 @@ related:
 - packs/testing
 - packs/refactoring
 - packs/architecture
+- packs/analysis-research
 - packs/planning-analysis
 - packs/pack-authoring
 - packs/python
@@ -24,7 +25,6 @@ related:
 - packs/event-driven
 - packs/quality-assurance
 - packs/spdd
-- packs/research-inquiry
 - packs/spec-kitty-internal
 - guides/use-a-charter-pack
 - guides/compose-packs
@@ -79,13 +79,14 @@ this table are authored **here**.
 
 | Pack | Purpose | Reference |
 | --- | --- | --- |
-| `general-purpose` | Gathers the general-purpose packs, those that serve any project whatever its stack or domain: holds no artifacts of its own, depends on `foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`, pinned exactly, and keeps the `default` and `minimal` presets (#73; named `built-in` until #459). | [general-purpose reference](general-purpose.md) |
-| `foundation` | The basis every project builds on: Generic Giannis and the implementer, reviewer, analyst and human-in-charge profiles; the software-dev, plan and research missions; every cross-cutting directive with its how-to procedures, tactics and toolguides, including the adversarial-review squad practice. A member of general-purpose. | [foundation reference](foundation.md) |
+| `general-purpose` | Gathers the general-purpose packs, those that serve any project whatever its stack or domain: holds no artifacts of its own, depends on `foundation`, `writing`, `testing`, `refactoring`, `architecture`, `analysis-research` and `planning-analysis`, pinned exactly, and keeps the `default` and `minimal` presets (#73; named `built-in` until #459). | [general-purpose reference](general-purpose.md) |
+| `foundation` | The basis every project builds on: Generic Giannis and the implementer, analyst and human-in-charge profiles; the software-dev and plan missions; every cross-cutting directive with its how-to procedures, tactics and toolguides, including the adversarial-review squad practice. A member of general-purpose. | [foundation reference](foundation.md) |
 | `writing` | Documentation, communication and glossary doctrine, and the documentation mission. A member of general-purpose. | [writing reference](writing.md) |
 | `testing` | Test design, BDD and mutation testing, and debugger-debbie; the base for the stack packs. A member of general-purpose. | [testing reference](testing.md) |
 | `refactoring` | Refactoring catalogue, semantic compression and code-smell anti-patterns. A member of general-purpose. | [refactoring reference](refactoring.md) |
 | `architecture` | Domain-driven design and C4 modelling, with architect-alphonso and paula-patterns. A member of general-purpose. | [architecture reference](architecture.md) |
-| `planning-analysis` | Planning, research, operator-led retrospectives and brownfield analysis. A member of general-purpose. | [planning-analysis reference](planning-analysis.md) |
+| `analysis-research` | Research and analysis for any undertaking: the generic researcher and reviewer, the runnable `research-inquiry` Mission Type with two executable `guard/1` guards (authored and validated on Charter rc.10, not yet executed by Core), and the research method. A member of general-purpose. | [analysis-research reference](analysis-research.md) |
+| `planning-analysis` | The software extension of analysis-research: planning, tracking, operator-led retrospectives, brownfield analysis, the code researcher and reviewer specializations, and the `research` Mission Type. A member of general-purpose. | [planning-analysis reference](planning-analysis.md) |
 | `pack-authoring` | Opt-in doctrine and Charter Pack authoring, with doctrine-daphne. | [pack-authoring reference](pack-authoring.md) |
 | `python` | The opt-in Python stack. | [python reference](python.md) |
 | `javascript` | The opt-in JavaScript, TypeScript and frontend stack. | [javascript reference](javascript.md) |
@@ -97,7 +98,6 @@ this table are authored **here**.
 | `event-driven` | Event-sourced design guidance: a schema version on every event, one canonical writer behind an event-bridge port, projections and replay, upcasting, and idempotent consumers. | [event-driven reference](event-driven.md) |
 | `quality-assurance` | Quality assurance as governed work: a `qa` mission type and a description-to-acceptance CI loop that keeps acceptance tests tied to the product's promises. | [quality-assurance reference](quality-assurance.md) |
 | `spdd` | Opt-in Structured-Prompt-Driven Development and REASONS canvas guidance, including step-specific prompt fragments for `software-dev`. | [spdd reference](spdd.md) |
-| `research-inquiry` | Opt-in research by lines of inquiry, each a Work Package that is investigated, challenged by an opposed reviewer and accepted or rejected, behind two executable `guard/1` guards. Authored and validated on Charter rc.10; not yet executed by Core. | [research-inquiry reference](research-inquiry.md) |
 | `spec-kitty-internal` | Spec Kitty's own maintainer pack — the dogfooded charter that governs how the project's contributors and maintainers land PRs, process the tracker, and keep main honest. Not shipped to consumers. | [spec-kitty-internal reference](spec-kitty-internal.md) |
 
 ## The forward-looking catalog

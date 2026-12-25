@@ -36,7 +36,7 @@ is the project's business, not a level: the `pack_level` label in a `pack.yaml` 
 
 ```mermaid
 flowchart TB
-  GP["general-purpose"] --> M["its six members<br/>foundation, testing, planning-analysis, …"]
+  GP["general-purpose"] --> M["its seven members<br/>foundation, testing, planning-analysis, …"]
   O["your-company pack"] --> GP
   Q["quality-assurance (opt-in)"] -->|"foundation, testing,<br/>planning-analysis"| M
   P["a project's own pack<br/>depends on your-company"] --> O

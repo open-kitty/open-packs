@@ -11,7 +11,6 @@ bundles that build on this pack (#73). A role no installed profile fills falls b
 |------|------------|------|
 | `generic-agent.agent.yaml` | `generic-agent` (Generic Giannis) | generic (fallback) |
 | `implementer-ivan.agent.yaml` | `implementer-ivan` | implementer |
-| `reviewer-renata.agent.yaml` | `reviewer-renata` | reviewer |
 | `analyst-annie.agent.yaml` | `analyst-annie` | analyst |
 | `human-in-charge.agent.yaml` | `human-in-charge` (human-performed: `performer: human`) | operator |
 

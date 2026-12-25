@@ -4,14 +4,13 @@ This directory holds the materialized Charter Packs:
 
 - the general-purpose packs, gathered by [`general-purpose/`](general-purpose/README.md):
   [`foundation/`](foundation/README.md), [`writing/`](writing/README.md) and the bundles [`testing/`](testing/README.md),
-  [`refactoring/`](refactoring/README.md), [`architecture/`](architecture/README.md) and
-  [`planning-analysis/`](planning-analysis/README.md);
+  [`refactoring/`](refactoring/README.md), [`architecture/`](architecture/README.md),
+  [`analysis-research/`](analysis-research/README.md) and [`planning-analysis/`](planning-analysis/README.md);
 - the opt-in bundles carved from the former `built-in` pack by #73: [`pack-authoring/`](pack-authoring/README.md), [`python/`](python/README.md),
   [`javascript/`](javascript/README.md), [`drupal/`](drupal/README.md) and [`java/`](java/README.md);
 - the opt-in stack packs [`rust/`](rust/README.md) and [`go/`](go/README.md);
 - the topical packs [`cave-kitty/`](cave-kitty/README.md), [`event-driven/`](event-driven/README.md),
-  [`quality-assurance/`](quality-assurance/README.md), [`spdd/`](spdd/README.md) and
-  [`research-inquiry/`](research-inquiry/README.md), and the maintainer pack
+  [`quality-assurance/`](quality-assurance/README.md) and [`spdd/`](spdd/README.md), and the maintainer pack
   [`spec-kitty-internal/`](spec-kitty-internal/README.md).
 
 Each directory is named after the `name` its `pack.yaml` declares, so a release archive unpacks to the directory a

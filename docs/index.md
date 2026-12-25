@@ -41,7 +41,7 @@ belongs to the charter.
 ```mermaid
 flowchart LR
   subgraph OP["spec-kitty-open-packs"]
-    GP["packs/general-purpose/<br/>and its six members"]
+    GP["packs/general-purpose/<br/>and its seven members"]
     PK["packs/* (opt-in)"]
   end
   subgraph CH["Charter (Brain Kitty)"]

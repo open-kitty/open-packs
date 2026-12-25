@@ -13,7 +13,8 @@ seeded_from:
   commit: f166339300dfe207ea7635a285e498beb877f1a0
   date: '2026-10-19'
 # Since #73 the pack holds no artifacts, only its descriptor, README.md, presets and an empty manifest, and
-# depends on its six members: foundation, writing, testing, refactoring, architecture and planning-analysis.
+# depends on its seven members: foundation, writing, testing, refactoring, architecture, analysis-research and
+# planning-analysis.
 # A consumer that takes packs/general-purpose/ alone gets no doctrine; take its members at the same release.
 # Each member has its own sidecar, packs/<member>.source.yaml, to check its tree against.
 # snapshot_sha256 (scripts/ci/pack_digest.py, core's algorithm; scripts/ci/built_in_digest.py stays, under its

@@ -8,7 +8,7 @@ built-in `research` action. It has no bound template and no required output arti
 ## Requested role
 
 This step asks for the `researcher` role. The pack's `qa` preset activates no profile for it. A
-researcher profile such as `researcher-robbie` (from the `planning-analysis` pack) fills it when
+researcher profile such as `researcher-robbie` (from the `analysis-research` pack) fills it when
 the operator activates one.
 
 ## Directive citations

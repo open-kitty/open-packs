@@ -244,8 +244,8 @@ Each pack's `pack_version`, in its `pack.yaml`, versions that pack on its own, u
 - **Minor**: an artifact or id added, none removed or renamed.
 - **Patch**: a wording change, with no id added, removed or renamed.
 
-`general-purpose` and its six members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`
-and `planning-analysis`) move in lockstep: a bump to one is the same bump to all seven, and `general-purpose`
+`general-purpose` and its seven members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+`analysis-research` and `planning-analysis`) move in lockstep: a bump to one is the same bump to all eight, and `general-purpose`
 pins each member exactly (`==`; see [general-purpose](../packs/general-purpose.md)). Until `0.4.0` the aggregator
 was named `built-in`. The changelog entry that changes a
 pack records its new version.
