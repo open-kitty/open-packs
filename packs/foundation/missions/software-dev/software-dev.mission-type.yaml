@@ -363,7 +363,7 @@ steps:
   - id: status-transition
     description: Move WP to approved or request changes
     command: spec-kitty agent tasks move-task {wp_id} --to approved --mission {mission_slug}
-    guidance: If changes are needed, move to in_progress with a reason. If review passes, move to approved with evidence. Consolidate later records done.
+    guidance: If changes are needed, move to in_progress with a reason. If review passes, move to approved with evidence. The executor later takes approved -> done, which invokes its landing.
   work_package_moves:
   - transition:
       from: for_review
@@ -371,9 +371,6 @@ steps:
   - transition:
       from: in_review
       to: approved
-  - transition:
-      from: in_review
-      to: done
   - transition:
       from: in_review
       to: in_progress

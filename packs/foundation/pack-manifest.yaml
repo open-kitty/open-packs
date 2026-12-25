@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 7f41e2a332e473fe9701b8ecb2efcea31ac4ad8de8ce79ab9261a3f30ebb36e2
+manifest_hash: ba242fb17e1b13739fc9f0144711aa021f630ca41f02e866199c37a45bef0e8c
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -312,7 +312,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: 53ef6a5d9a5061127395ed8fdcdd2fa13575fcfb4acbbc62082ab2f0bf03ab48
+  content_hash: b1575345169dc27b4e7598764ec011ae8a0ada8defe25153fbd86abf31ade02e
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml
@@ -328,7 +328,7 @@ constituents:
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
-  content_hash: 825f44e4049c170b107eb4b420141e4150b8f8986b589d9800f905d6e4e6a431
+  content_hash: b11c0f2da6ecf69854209cc763d5b804f839948904eb7a649c8bd4b320c766a1
 - kind: template
   id: software-dev/plan-template.md
   path: missions/software-dev/templates/plan-template.md

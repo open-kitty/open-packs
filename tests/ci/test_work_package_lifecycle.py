@@ -30,7 +30,6 @@ EXPECTED_EDGES: dict[tuple[str, str], tuple[str | None, list[str]]] = {
     ("for_review", "in_review"): ("start_review", []),
     ("in_progress", "approved"): ("approve", ["review-approved"]),
     ("in_review", "approved"): ("approve", ["review-approved"]),
-    ("in_review", "done"): ("complete", ["review-approved"]),
     ("approved", "done"): ("complete", ["review-approved"]),
     ("in_review", "in_progress"): ("changes_requested", ["review-ref"]),
     ("approved", "in_progress"): ("changes_requested", ["review-ref"]),
@@ -78,6 +77,12 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         actual = {edge: (t.get("event"), sorted((g["ref"], g.get("blocking", True)) for g in t.get("guard", []))) for edge, t in self.edges}
         expected = {edge: (event, sorted((ref, True) for ref in refs)) for edge, (event, refs) in EXPECTED_EDGES.items()}
         self.assertEqual(actual, expected)
+
+    def test_only_approved_to_done_invokes_the_executors_landing(self) -> None:
+        # Operator ruling of 25 Dec 2026: "land" is an authored invocation of the executor's landing capability on
+        # approved -> done (on_transition executor_action land, charter ADR-0096), and on no other edge.
+        actions = {key: entry.get("on_transition") for key, entry in self.edges if entry.get("on_transition")}
+        self.assertEqual(actions, {("approved", "done"): [{"executor_action": "land"}]})
 
     def test_every_guard_file_is_the_builtin_it_is_named_for(self) -> None:
         files = {path.name.removesuffix(".guard.yaml"): _load(path) for path in GUARDS.glob("*.guard.yaml")}
