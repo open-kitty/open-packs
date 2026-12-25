@@ -16,44 +16,8 @@ nodes:
   label: publish-findings
 edges:
 - source: action:research-inquiry/frame-question
-  target: foundation::directive:DIRECTIVE_010
-  relation: scope
-- source: action:research-inquiry/frame-question
-  target: foundation::directive:DIRECTIVE_003
-  relation: scope
-- source: action:research-inquiry/frame-question
-  target: foundation::tactic:premortem-risk-identification
-  relation: scope
-- source: action:research-inquiry/investigate
-  target: foundation::directive:DIRECTIVE_003
-  relation: scope
-- source: action:research-inquiry/investigate
-  target: foundation::directive:DIRECTIVE_010
-  relation: scope
-- source: action:research-inquiry/investigate
-  target: foundation::directive:DIRECTIVE_029
-  relation: scope
-- source: action:research-inquiry/investigate
-  target: foundation::directive:DIRECTIVE_033
-  relation: scope
-- source: action:research-inquiry/investigate
-  target: foundation::directive:DIRECTIVE_037
-  relation: scope
-- source: action:research-inquiry/challenge-findings
-  target: foundation::directive:DIRECTIVE_010
-  relation: scope
-- source: action:research-inquiry/challenge-findings
-  target: foundation::tactic:review-intent-and-risk-first
+  target: foundation::tactic:dialectic-research
   relation: scope
 - source: action:research-inquiry/challenge-findings
   target: foundation::tactic:dialectic-research
-  relation: scope
-- source: action:research-inquiry/publish-findings
-  target: foundation::directive:DIRECTIVE_010
-  relation: scope
-- source: action:research-inquiry/publish-findings
-  target: foundation::directive:DIRECTIVE_037
-  relation: scope
-- source: action:research-inquiry/publish-findings
-  target: foundation::tactic:stopping-conditions
   relation: scope
