@@ -35,17 +35,25 @@ It builds on `foundation` and is a member of `general-purpose`. `planning-analys
 
 **Authored and validated, not yet executed.** The pack passes Charter `service-v0.1.0-rc.10`'s pack-doctor, and the running service composes it and serves its definition. No Spec Kitty Core release runs it yet.
 
-- **A client must supply `details.inquiry_workspace`** (below). Without it, every guarded move answers "could not evaluate" and is blocked: no current client can run the guarded moves until it passes that key.
+- **The executor must supply the three `parameters` keys** named below. Without them, every guarded move answers "could not evaluate" and is blocked.
 - **It is opt-in.** `general-purpose`'s `default` preset does not activate it. Activate the mission type `research-inquiry` in a project's activation or preset to use it.
 - **Every Mission frames at least one line of inquiry,** as the Crossroads specimen requires. `question.md`, the inquiry files and `findings.md` are blocking outputs. A question with no sub-questions is framed as a single line.
 
-## What the guards assume
+## What the guards read
 
-`guard/1`'s input keys are not published (spec-kitty-charter #879). The guards read `repository_root`, `work_package_id` and `config`. They also read this pack's own key in a generic key-value field `details`:
+Both guards are run to `guard/1` (Charter ADR-0054 decision 4, as amended on 2026-12-25). Their input is one JSON object, as Charter's `contracts/packs/interfaces/guard-1.input.schema.json` defines it. Of that object they read `interface`, which must be `guard/1`, and these keys of `parameters`, the execution-time input the executor supplies:
 
-- **`details.inquiry_workspace`**: the research-inquiry Mission's directory, absolute or relative to `repository_root`.
+- **`parameters.repository_root`**: the repository the Mission runs in, an absolute path.
+- **`parameters.work_package_id`**: the Work Package being moved, here one line of inquiry.
+- **`parameters.mission_directory`**: the research-inquiry Mission's directory inside that repository, absolute or relative to `parameters.repository_root`.
 
-These names are assumptions until #879 publishes the input shape. A request without them counts as "could not evaluate", so the move is blocked and the guards fail closed. Each guard reads a bounded amount: one file, or at most 200 review files, each of at most 1 MiB.
+The names are generic, not specific to this Mission Type, by the Operator's ruling of 25 Dec 2026 (generic names: `repository_root`, `mission_directory`, `work_package_id` and `workspace`). Under the `guard/1` contract, `parameters` carries no Mission-specific key: this pack's guidance names the keys its guards read, and the executor supplies them.
+
+A request whose top level is not a `guard/1` input (a key other than `interface`, `definition`, `config` and `parameters`, no `definition` object, or a `config` that is not an object) counts as "could not evaluate". Other keys inside `parameters`, such as `workspace`, are allowed and ignored.
+
+`opposed-review-recorded` also reads `config`, the guard entry's authored configuration: `min_opposed` and `verdict`.
+
+A request without one of these keys, or with any unreadable or unsafe value, counts as "could not evaluate", so the move is blocked: the guards fail closed. Each guard reads a bounded amount: one file, or at most 200 review files, each of at most 1 MiB.
 
 The guards look for these files in the Mission's directory, which the step prompts ask performers to write:
 
@@ -57,7 +65,7 @@ The guards look for these files in the Mission's directory, which the step promp
 These parts of the research method have no field in the Charter contract. Each is recorded on its Charter issue. Two are approximated, as marked; the rest are left out:
 
 - **Which transition to take out of challenge** (spec-kitty-charter #881). The method takes `reinvestigate` while a line is `investigating`, and `all_decided` once every line is decided. Nothing states that condition. **Approximated:** if `all_decided` is taken too early, `publish-findings` cannot complete, and its own `reinvestigate` transition returns the Mission to investigate. The specimen has no such edge; this one stands in for the missing condition.
-- **The Mission's workspace.** The Crossroads specimen had a static `path_conventions.workspace`. The workspace differs for each Mission, so the guards take it from the client (`details.inquiry_workspace`) instead.
+- **The Mission's directory.** The Crossroads specimen had a static `path_conventions.workspace`. The directory differs for each Mission, so the guards take it from the executor (`parameters.mission_directory`) instead.
 - **A line of inquiry opened during challenge** (the specimen's "units may be added by challenge-findings", #880). The challenge prompt records it as an open question instead.
 - **Reviewer independence, and what an action is performed for** (#882).
 - **The undertaking's outcome, published or inconclusive, and its `step_reached`** (#883). Its work-unit completion clause is **approximated** by `publish-findings`' `completes_when` (every line `accepted` or `rejected`). Here `rejected` also covers a line that could not meet the evidential standard, wider than the specimen's "refuted or out of scope".
