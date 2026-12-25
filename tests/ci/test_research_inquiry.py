@@ -3,7 +3,7 @@
 The definition is authored from Operation Crossroads' research-inquiry specimen (Wayfinder 3e3f779) in Charter
 rc.10's contract. These tests pin what was authored and how the guard assets behave under guard/1: one JSON object
 on stdin; exit 0 pass, 1 fail, 2 could not evaluate; a {verdict, findings} object on stdout. The stdin keys are
-assumed (spec-kitty-charter #879), the workspace in a generic `details` field under the pack's own key; the guards fail closed without them.
+the published guard/1 input (spec-kitty-charter #886): `interface`, `config` and three keys of `parameters`; the guards fail closed without them.
 """
 
 from __future__ import annotations
@@ -155,9 +155,30 @@ class GuardBehaviourTest(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
+    PARAMETER_KEYS = ("repository_root", "work_package_id", "mission_directory")
+
     def request(self, **over) -> dict:
-        base = {"repository_root": str(self.root), "details": {"inquiry_workspace": "kitty-specs/m"},
-                "work_package_id": "WP01", "config": {"min_opposed": 1, "verdict": "accept"}}
+        """A guard/1 input object (contracts/packs/interfaces/guard-1.input.schema.json); the three parameter keys and
+        config can be overridden, and None removes one."""
+        params = {"repository_root": str(self.root), "work_package_id": "WP01", "mission_directory": "kitty-specs/m"}
+        base = {
+            "interface": "guard/1",
+            "definition": {
+                "guard": {"pack": "analysis-research", "id": "opposed-review-recorded"},
+                "mission_type": {"pack": "analysis-research", "id": "research-inquiry"},
+                "lifecycle": {"pack": "analysis-research", "id": "research-inquiry"},
+                "from": "challenged", "to": "accepted", "event": "sufficient",
+            },
+            "config": {"min_opposed": 1, "verdict": "accept"},
+            "parameters": params,
+        }
+        for key in self.PARAMETER_KEYS:
+            if key in over:
+                value = over.pop(key)
+                if value is None:
+                    params.pop(key)
+                else:
+                    params[key] = value
         base.update(over)
         return {k: v for k, v in base.items() if v is not None}
 
@@ -175,6 +196,18 @@ class GuardBehaviourTest(unittest.TestCase):
         self.write(f"challenges/WP01/{name}.review.md",
                    f"# Review\nstance: {stance}\nverdict: {verdict}\nevidence-sha256: {digest}\nThe source says otherwise.\n")
 
+    def test_the_request_the_guards_read_is_a_guard1_input(self) -> None:
+        # The tests drive the guards with the published guard/1 input (spec-kitty-charter #886). Validate the request
+        # shape against the interface schema when a contract directory holding it is given.
+        contract = os.environ.get("CHARTER_CONTRACT_DIR")
+        schema_path = Path(contract) / "interfaces" / "guard-1.input.schema.json" if contract else None
+        if schema_path is None or not schema_path.is_file():
+            self.skipTest("no guard-1.input schema in CHARTER_CONTRACT_DIR (it arrives with Charter rc.11)")
+        import jsonschema
+
+        validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+        self.assertEqual([e.message for e in validator.iter_errors(self.request())], [])
+
     def assertVerdict(self, outcome, code: int) -> None:  # noqa: N802 - unittest style
         returned, verdict = outcome
         self.assertEqual(returned, code, verdict)
@@ -190,7 +223,7 @@ class GuardBehaviourTest(unittest.TestCase):
         self.assertVerdict(_run(script, self.request()), 1)  # a citation must sit on the source line itself
         self.write("evidence/WP01.md", "# Evidence\nsource: RFC 9110, section 15.5\n")
         self.assertVerdict(_run(script, self.request()), 0)
-        absolute = self.request(details={"inquiry_workspace": str(self.space)})
+        absolute = self.request(mission_directory=str(self.space))
         self.assertVerdict(_run(script, absolute), 0)
 
     def test_opposed_review_recorded(self) -> None:
@@ -222,11 +255,24 @@ class GuardBehaviourTest(unittest.TestCase):
             with self.subTest(script=script):
                 self.assertVerdict(_run(script, "not json"), 2)
                 self.assertVerdict(_run(script, "x" * 70_000), 2)
-                self.assertVerdict(_run(script, self.request(details=None)), 2)
-                self.assertVerdict(_run(script, self.request(details={"other": "x"})), 2)
-                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": ""})), 2)
-                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": "../.."})), 2)
-                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": str(outside)})), 2)
+                self.assertVerdict(_run(script, self.request(mission_directory=None)), 2)
+                self.assertVerdict(_run(script, self.request(mission_directory="")), 2)
+                self.assertVerdict(_run(script, self.request(mission_directory="../..")), 2)
+                self.assertVerdict(_run(script, self.request(mission_directory=str(outside))), 2)
+                self.assertVerdict(_run(script, self.request(parameters=None)), 2)
+                self.assertVerdict(_run(script, self.request(interface="guard/0")), 2)
+                self.assertVerdict(_run(script, self.request(interface=None)), 2)
+                # The pre-#886 shape, with the keys at the top level and the workspace under details, is refused.
+                legacy = {"repository_root": str(self.root), "work_package_id": "WP01",
+                          "details": {"inquiry_workspace": "kitty-specs/m"}, "config": {"min_opposed": 1, "verdict": "accept"}}
+                self.assertVerdict(_run(script, legacy), 2)
+                # The top level must be a guard/1 input: no other key, a definition object, config an object.
+                mixed = self.request()
+                mixed.update({"repository_root": str(self.root), "details": {"inquiry_workspace": "kitty-specs/m"}})
+                self.assertVerdict(_run(script, mixed), 2)
+                self.assertVerdict(_run(script, self.request(definition=None)), 2)
+                self.assertVerdict(_run(script, self.request(definition="guard")), 2)
+                self.assertVerdict(_run(script, self.request(config=["min_opposed", 1])), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id=None)), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id=7)), 2)
                 self.assertVerdict(_run(script, self.request(repository_root=None)), 2)
@@ -234,6 +280,17 @@ class GuardBehaviourTest(unittest.TestCase):
                 self.assertVerdict(_run(script, self.request(work_package_id="../escape")), 2)
         self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 0, "verdict": "accept"})), 2)
         self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 1})), 2)
+
+    def test_both_allow_parameters_they_do_not_read(self) -> None:
+        # The schema allows other parameters (such as workspace); the guards ignore them, and config may be absent.
+        self.write("evidence/WP01.md", "source: a\n")
+        self.review("r-1", "accept")
+        for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
+            with self.subTest(script=script):
+                request = self.request()
+                request["parameters"]["workspace"] = str(self.space)
+                self.assertVerdict(_run(script, request), 0)
+        self.assertVerdict(_run("evidence_cited_guard.py", self.request(config=None)), 0)
 
     def test_both_are_bounded_and_follow_no_link(self) -> None:
         self.write("evidence/WP01.md", "source: x\n" + "y" * 1_048_577)
@@ -250,7 +307,7 @@ class GuardBehaviourTest(unittest.TestCase):
         linked = self.root / "kitty-specs" / "n"
         linked.mkdir()
         (linked / "evidence").symlink_to(outside, target_is_directory=True)
-        self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP03", details={"inquiry_workspace": "kitty-specs/n"})), 2)
+        self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP03", mission_directory="kitty-specs/n")), 2)
 
     def test_conflicting_opposed_verdicts_on_the_current_evidence_block_every_move(self) -> None:
         script = "opposed_review_guard.py"

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: ae13383613fe6d12484da82f9a1ecec3000092a1d760a2d11b3160697e9dc02e
+manifest_hash: deaa36644d626f10b2b1c5a91626d213c7273cdf3c00bf7b63faa32b0b782db9
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -48,11 +48,11 @@ constituents:
 - kind: guard
   id: evidence-cited
   path: guards/evidence-cited.guard.yaml
-  content_hash: 1aab09fbdd2428f8d4da8be92a275a5ebac312ed9fa23de744df7860c21051bc
+  content_hash: 2317c08bd3b7e6d0da1b229bdd62386271e0112404bd7dbd3d86964667aa5a2f
 - kind: guard
   id: opposed-review-recorded
   path: guards/opposed-review-recorded.guard.yaml
-  content_hash: 1995221d96e434c68186c8b9ea44028209dc04d52fbe32d80a3816fdbf579e13
+  content_hash: a95129e57b96da90ddd3e1ea2a51ad6db73a671166bda18a3722a66a9feb0acf
 - kind: lifecycle
   id: research-inquiry
   path: lifecycles/research-inquiry.lifecycle.yaml

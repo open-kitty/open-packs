@@ -3,15 +3,20 @@
 Protocol, as ADR-0054 decision 4 states it: one JSON object on stdin; exit 0 pass, 1 fail, 2 could not evaluate;
 ``{verdict, findings: [{message, path?}]}`` on stdout.
 
-Input keys, each PROVISIONAL until spec-kitty-charter #879 publishes guard/1 inputs: ``repository_root``
-(absolute), ``work_package_id`` (the line of inquiry), ``details.inquiry_workspace`` (the Mission's directory inside
-the repository; a generic key-value field, Operator ruling of 25 Dec 2026) and ``config``, the transition entry's
-configuration, checked at load against the guard's config_schema: ``min_opposed`` (at least 1, default 1; a float
-equal to a whole number is taken as that integer) and ``verdict`` (accept, reject or more-evidence; required). Any
-missing, ill-typed or unsafe value is exit 2: the guard fails closed. So until a client passes these keys, every move
-this guard protects blocks.
+Input: the guard/1 input object (Charter ADR-0054 decision 4, as amended on 2026-12-25; the schema
+contracts/packs/interfaces/guard-1.input.schema.json). It reads ``interface`` (must be ``guard/1``) and three keys of
+``parameters``, the execution-time input the executor supplies, which this pack's guidance names:
+``parameters.repository_root`` (absolute), ``parameters.work_package_id`` (the line of inquiry) and
+``parameters.mission_directory`` (the Mission's directory inside the repository). It also reads ``config``, the
+guard entry's authored configuration, which Charter checked against the guard's config_schema: ``min_opposed`` (at least
+1, default 1; a whole-number float such as 1.0 is taken as that integer) and ``verdict`` (accept, reject or
+more-evidence; required). Any missing, ill-typed or unsafe value is exit 2, and so is a request whose top level is
+not a guard/1 input (a key other than interface, definition, config and parameters, no ``definition`` object, or a
+``config`` that is not an object); the guard does not look inside ``definition``, and ignores ``parameters`` keys it
+does not read. The guard fails closed, so until the
+executor supplies these keys every move this guard protects blocks.
 
-What it checks: at least ``min_opposed`` files ``<inquiry_workspace>/challenges/<work_package_id>/*.review.md`` each
+What it checks: at least ``min_opposed`` files ``<mission_directory>/challenges/<work_package_id>/*.review.md`` each
 hold, each on its own line, ``stance: opposed`` (and no other stance), ``verdict: <config.verdict>`` and
 ``evidence-sha256: <hash>`` equal to the SHA-256 of the line's current evidence note ``evidence/<work_package_id>.md``.
 So a review counts only for the evidence it challenged and only towards the verdict it recorded: a review of earlier
@@ -37,8 +42,8 @@ import sys
 from pathlib import Path
 
 # --- shared guard/1 block: begin (byte-identical in both guard assets; tests check it) ---
-DETAILS = "details"  # ASSUMED field name (#879)
-WORKSPACE_KEY = "inquiry_workspace"  # published by this pack
+PARAMETERS = "parameters"  # the guard/1 input part the executor supplies (ADR-0054 decision 4, amended 2026-12-25)
+MISSION_DIRECTORY_KEY = "mission_directory"  # named by this pack's guidance
 MAX_STDIN = 65_536
 MAX_BYTES = 1_048_576
 MAX_ENTRIES = 200
@@ -68,17 +73,43 @@ def read_request() -> dict:
     return request
 
 
+GUARD1_KEYS = frozenset({"interface", "definition", "config", PARAMETERS})  # guard-1.input: no other top-level key
+
+
+def parameters(request: dict) -> dict:
+    """The executor-supplied parameters of a guard/1 input.
+
+    The request's top level must be a guard/1 input, or the guard cannot evaluate it: ``interface`` is ``guard/1``, no
+    key other than interface, definition, config and parameters, ``definition`` an object and ``config``, when
+    present, an object. The guard does not look inside ``definition``, and keys of ``parameters`` it does not read
+    (such as ``workspace``) are allowed, as the schema allows them.
+    """
+    if request.get("interface") != "guard/1":
+        raise GuardError("the request is not a guard/1 input")
+    extra = sorted(set(request) - GUARD1_KEYS)
+    if extra:
+        raise GuardError(f"the request is not a guard/1 input: unexpected top-level keys {extra}")
+    if not isinstance(request.get("definition"), dict):
+        raise GuardError("definition is missing or not an object")
+    if "config" in request and not isinstance(request["config"], dict):
+        raise GuardError("config is not an object")
+    params = request.get(PARAMETERS)
+    if not isinstance(params, dict):
+        raise GuardError(f"{PARAMETERS} is missing or not an object")
+    return params
+
+
 def _text(request: dict, key: str) -> str:
-    value = request.get(key)
+    value = parameters(request).get(key)
     if not isinstance(value, str) or not value.strip():
-        raise GuardError(f"{key} is missing or not a non-empty string")
+        raise GuardError(f"{PARAMETERS}.{key} is missing or not a non-empty string")
     return value
 
 
 def unit_id(request: dict) -> str:
     unit = _text(request, "work_package_id")
     if not SAFE_ID.match(unit):
-        raise GuardError(f"work_package_id {unit!r} is not a plain id")
+        raise GuardError(f"{PARAMETERS}.work_package_id {unit!r} is not a plain id")
     return unit
 
 
@@ -87,13 +118,8 @@ def workspace(request: dict) -> tuple[Path, Path]:
     root_text = _text(request, "repository_root")
     root = Path(root_text)
     if not root.is_absolute():
-        raise GuardError("repository_root is not an absolute path")
-    details = request.get(DETAILS)
-    if not isinstance(details, dict):
-        raise GuardError(f"{DETAILS} is missing or not an object")
-    space_text = details.get(WORKSPACE_KEY)
-    if not isinstance(space_text, str) or not space_text.strip():
-        raise GuardError(f"{DETAILS}.{WORKSPACE_KEY} is missing or not a non-empty string")
+        raise GuardError(f"{PARAMETERS}.repository_root is not an absolute path")
+    space_text = _text(request, MISSION_DIRECTORY_KEY)
     try:
         real_root = root.resolve(strict=True)
         space = Path(space_text)

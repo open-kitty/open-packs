@@ -106,13 +106,15 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
       reviews of the line's current evidence (by its SHA-256) record the verdict the move needs, and conflicting
       verdicts on the current evidence block the move until resolved. This is stricter than the specimen, by
       Operator confirmation;
-    - both read `guard/1` input keys, `details.inquiry_workspace` among them, that are provisional until
-      spec-kitty-charter #879 publishes them. Until a client passes them, every guarded move is blocked: the guards
-      fail closed.
+    - both read the published `guard/1` input (spec-kitty-charter #886, ADR-0054 decision 4 as amended on 25 Dec):
+      `interface` and the three keys of `parameters` that the pack's guidance names, `parameters.repository_root`,
+      `parameters.work_package_id` and `parameters.mission_directory`; `opposed-review-recorded` also reads
+      `config`. Both refuse input that is not a `guard/1` input as could-not-evaluate (exit 2). Until the executor
+      supplies the three keys, every guarded move is blocked: the guards fail closed.
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
     `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
-    preset does not activate it. A client must pass `details.inquiry_workspace` to its guards, or every guarded move
-    is blocked. What the contract cannot express is left out (#880, #882 and transition actions) or approximated:
+    preset does not activate it. The executor must pass the three `parameters` keys to its guards, or every guarded
+    move is blocked. What the contract cannot express is left out (#880, #882 and transition actions) or approximated:
     #881 by a `reinvestigate` edge from publish to investigate, and #883's work-unit completion clause by
     `publish-findings`' `completes_when`.
   - **Generic profiles:**
