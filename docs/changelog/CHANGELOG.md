@@ -16,6 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`
+Mission Type and the first executable assets Open Packs ships (two `guard/1` guards). `planning-analysis` becomes its
+software extension, so it is a breaking release: the lockstep members are 5.0.0 and `general-purpose` is 7.0.0.
+**Software projects:** state `environment.facts` `medium: [source-code]` in the activation, or the review step
+selects a reviewer with no code-review content (the first item below). The packs are proven against charter service
+`0.1.0-rc.10` (commit `03579a6e8169`) through its schema pass, pack-doctor and the service itself. Consumption through
+Spec Kitty Core is not yet qualified. The entries below cover everything since `0.4.0`.
+
 ### 💥 Breaking
 
 `analysis-research` is a new generic base under the software packs, and three things move into it or out of
@@ -28,8 +38,13 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   answers the generic `reviewer-renata`, which carries no code-review content; role `researcher` likewise answers the
   generic `researcher-robbie`. The `USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY` edge moved to
   `reviewer-renata-software`. Core has been asked to state the medium.
-  **What to do:** state `medium: source-code` in the activation (`environment.facts` `medium: [source-code]`) or in
-  the step's context per request, or select `reviewer-renata-software` (and `researcher-robbie-software`) by id.
+  **What to do:** in a software project's activation, state `environment.facts` `medium: [source-code]`. The
+  reviewer and researcher roles then answer `reviewer-renata-software` and `researcher-robbie-software`. Otherwise,
+  state the medium in the step's context per request, or select those two profiles by id.
+- **Spec Kitty Core up to `4.0.0rc10` refuses the `software-dev` definition** with
+  `MISSION_DEFINITION_UNSUPPORTED_FIELD`, because it now names its `work_package_lifecycle` (#502).
+  **What to do:** a Core that predates the Core release carrying slice S1 keeps an earlier Open Packs release; take
+  this release together with that Core release.
 - **A new pack, `analysis-research`, depends on `foundation`, and `planning-analysis` depends on it.**
   **What to do:** if you take `general-purpose`, register `analysis-research` with the other members. Otherwise,
   register it after `foundation` and before `planning-analysis`.
