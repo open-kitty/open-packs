@@ -20,7 +20,7 @@
   `accept` refuses it as "not the commit that landed mission ...".
 - **Core already tracks the gap:** the error names spec-kitty #4277 (forge commit-list evidence).
 
-The Operator chose not to attest anything false (dispatcher relay, 25 Dec 2026). The work packages therefore stay
+The Lab dispatcher decided not to attest anything false (25 Dec 2026); the Operator has not ruled on it. The work packages therefore stay
 `approved` until Core's `accept` can record a rebase-merged landing whose records come last.
 
 ## Also noted
