@@ -2,7 +2,7 @@
 title: Spec Kitty Open Packs
 description: "Overview of the Brain Kitty home of open Charter Packs, and how packs reach the Spec Kitty CLI through the Charter Offering."
 doc_status: draft
-updated: '2026-12-23'
+updated: '2026-12-25'
 kind: Explanation
 related:
 - architecture/overview

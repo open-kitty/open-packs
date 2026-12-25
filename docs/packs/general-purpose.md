@@ -23,14 +23,14 @@ editUrl: false
 - **Pack directory:** `packs/general-purpose`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `7.0.0`
-- **Content checksum (sha256):** `222eef0255257d4d41fecfcc4b1c7cdbacc73c92ec62ed4800900e6e0cbb19eb`
+- **Content checksum (sha256):** `bb0c0760ddbd9d169af9df132e438243361c8993a2a6450faa77a970e06db4de`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The **general-purpose** pack brings together the packs that serve any project, whatever its stack or domain:
-`foundation`, `writing`, `testing`, `refactoring`, `architecture` and `planning-analysis`. It holds no artifacts of its
-own: it depends on those six members, each pinned exactly (`==`) and released in lockstep with it, keeps the
+`foundation`, `writing`, `testing`, `refactoring`, `architecture`, `analysis-research` and `planning-analysis`. It holds
+no artifacts of its own: it depends on those seven members, each pinned exactly (`==`) and released in lockstep with it, keeps the
 `default` and `minimal` presets and declares the fallback profile. The stacks (`python`, `javascript`, `drupal`,
 `java`, `go`, `rust`), `pack-authoring` and the topical and process packs (`quality-assurance`, `event-driven`,
 `spdd`, `cave-kitty`, `spec-kitty-internal`) are not members: a project adds them beside this pack when it wants

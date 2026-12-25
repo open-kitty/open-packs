@@ -2,7 +2,7 @@
 title: Glossary
 description: "Canonical Charter vocabulary used in these docs, aligned with the Spec Kitty core glossary."
 doc_status: draft
-updated: '2026-12-23'
+updated: '2026-12-25'
 kind: Glossary
 related:
 - architecture/overview

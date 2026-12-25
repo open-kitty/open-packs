@@ -23,15 +23,15 @@ editUrl: false
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.0.0`
-- **Content checksum (sha256):** `b1c01ac2dac51d02bf19f2cd300e7fd51cf6747124a6714acbaa122bc7973700`
+- **Content checksum (sha256):** `eeefb052442ca1e7d1a4809b36166958b850e9afb48d0a523d33e41e851deba6`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The basis of every Spec Kitty project, and a member of the `general-purpose` pack: the fallback
-profile (Generic Giannis), the implementer, reviewer and analyst profiles, and the human-performed
+profile (Generic Giannis), the implementer and analyst profiles, and the human-performed
 `human-in-charge` profile (role `operator`); the
-software-dev, plan and research mission types, with their steps' substeps, and templates; every
+software-dev and plan mission types, with their steps' substeps, and templates; every
 cross-cutting directive with the procedures, tactics and toolguides that make it actionable (git
 workflow, execution lanes and adversarial-review squads included); and the spec-kitty-core
 glossary.

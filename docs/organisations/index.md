@@ -2,7 +2,7 @@
 title: Organisations
 description: "How organisations govern many projects with Charter Packs: dependencies, explicit overrides, governing presets, and the standard provisionings that ship."
 doc_status: draft
-updated: '2026-12-23'
+updated: '2026-12-25'
 kind: Explanation
 related:
 - architecture/overview

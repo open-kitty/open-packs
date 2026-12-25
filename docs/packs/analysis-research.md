@@ -23,15 +23,18 @@ editUrl: false
 - **Pack directory:** `packs/analysis-research`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.0.0`
-- **Content checksum (sha256):** `a16c97482187b2a3f7c724944361a83d7b7b09a5f3d24b779e74eaa9a8b7b8f8`
+- **Content checksum (sha256):** `4e1c4760bd8c9e1dabf64c57e83ec973f72e0420971abeb691d62842d88b2ded`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
-A runnable Mission Type for research by lines of inquiry. Each line is a Work Package that is investigated,
-challenged by an opposed reviewer, and accepted or rejected. Two executable guards check that a finding cites a
-source and that an opposed review is recorded. It builds on `foundation` and is not a member of `general-purpose`:
-a project adopts it, and trusts its executable guards, on purpose.
+Research and analysis for any undertaking, whether a research inquiry, a policy analysis or a planning question, with nothing that assumes software development. It holds:
+
+- the generic researcher and reviewer profiles;
+- the runnable `research-inquiry` Mission Type, with its lifecycle and two executable guards;
+- the research method guidance.
+
+It builds on `foundation` and is a member of `general-purpose`. `planning-analysis` extends it for software work.
 
 **Depends on:** [`foundation`](foundation.md) `==5.0.0`
 
