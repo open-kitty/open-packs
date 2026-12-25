@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 `analysis-research` is a new generic base under the software packs, and three things move into it or out of
 foundation. The lockstep members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
 `analysis-research`, `planning-analysis`) are **5.0.0**, and `general-purpose` is **7.0.0**, with `analysis-research`
-as its eighth member. Every other pack takes a minor bump and widens its ranges to `>=5.0,<6`.
+as its seventh member. Every other pack takes a minor bump and widens its ranges to `>=5.0,<6`.
 
 - **A new pack, `analysis-research`, depends on `foundation`, and `planning-analysis` depends on it.**
   **What to do:** if you take `general-purpose`, register `analysis-research` with the other members. Otherwise,
@@ -40,14 +40,17 @@ as its eighth member. Every other pack takes a minor bump and widens its ranges 
     - replace `foundation::agent_profile:reviewer-renata` and `planning-analysis::agent_profile:researcher-robbie` with
       `analysis-research::...` for the generic profile, or with the `-software` id in `planning-analysis` for the
       code one;
+    - an activation or preset that lists `reviewer-renata` or `researcher-robbie` in its activated agent profiles
+      keeps the id and now gets the generic profile: add `reviewer-renata-software` and
+      `researcher-robbie-software` beside them wherever the code reviewer and researcher are wanted;
     - foundation alone no longer ships a reviewer.
 - **Foundation's `research` Mission Type moves to `planning-analysis`,** with its id kept.
   - `general-purpose`'s `default` preset still activates it, now from `planning-analysis`.
   - A research Mission already in flight keeps its type id, `research`. Its steps, prompts and templates are
     unchanged, apart from re-qualified references, so it continues once `planning-analysis` 5.0.0 is in its
     closure. Inference: Core resolves the type by id, not by pack. No Core run has checked this.
-  - **What to do:** re-qualify `foundation::mission_type:research` and `foundation::action:research/<step>` as
-    `planning-analysis::...`. A closure that took `research` from `foundation` alone must now include
+  - **What to do:** re-qualify `foundation::mission_type:research`, `foundation::action:research/<step>` and
+    `foundation::template:research/<file>` (the nine research templates) as `planning-analysis::...`. A closure that took `research` from `foundation` alone must now include
     `planning-analysis`.
 - **These ids move from `planning-analysis` to `analysis-research`,** with their ids kept:
   - procedures: `spike-timebox-policy` and `domain-aware-decision-interview`;
@@ -58,14 +61,15 @@ as its eighth member. Every other pack takes a minor bump and widens its ranges 
   The two template nodes `lightweight-prestudy-template` and `risk-identification-assessment-template`, which had no
   files, are now `lightweight-prestudy-template.md` and `risk-identification-assessment-template.md` in
   `analysis-research`.
-  **What to do:** replace `planning-analysis::<kind>:<id>` with `analysis-research::<kind>:<id>` for these ids.
-- **Ranges:** every pack depending on a `general-purpose` member moves to `>=5.0,<6`. **What to do:** widen your own
-  packs' ranges the same way.
+  **What to do:** replace `planning-analysis::<kind>:<id>` with `analysis-research::<kind>:<id>` for these ids, and
+  for the two templates also add the `.md` suffix to the id (`analysis-research::template:lightweight-prestudy-template.md`).
+- **Ranges:** every pack depending on a `general-purpose` member moves to `>=5.0,<6`, and a pack depending on
+  `general-purpose` itself to `>=7.0,<8`. **What to do:** widen your own packs' ranges the same way.
 
 ### ✨ Added
 
 - **A new pack, `analysis-research`: research and analysis for any undertaking** (Mission
-  `analysis-research-generic-base-01MAP5BT`; Operator rulings of 25 Dec). It depends on `foundation`, is the eighth
+  `analysis-research-generic-base-01MAP5BT`; Operator rulings of 25 Dec). It depends on `foundation`, is the seventh
   member of `general-purpose`, and assumes nothing about software development.
   - **The runnable `research-inquiry` Mission Type.** It has four steps: frame the question, investigate, challenge
     the findings (role `reviewer`, with a back-edge to investigate) and publish them.
@@ -75,11 +79,14 @@ as its eighth member. Every other pack takes a minor bump and widens its ranges 
       Crossroads' research-inquiry specimen (Wayfinder `3e3f779`).
   - **Two asset-backed `guard/1` guards,** the first executable assets Open Packs ships:
     - `evidence-cited` checks that a citation is present, not that the evidence is adequate;
-    - `opposed-review-recorded` checks that at least `min_opposed` opposed reviews are recorded;
+    - `opposed-review-recorded` guards every move out of `challenged`: it checks that at least `min_opposed` opposed
+      reviews of the line's current evidence (by its SHA-256) record the verdict the move needs;
     - both read `guard/1` input keys that are not published yet (spec-kitty-charter #879), take the pack's own key
       `details.inquiry_workspace`, and fail closed without them.
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
-    `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. What the contract cannot express is left out:
+    `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
+    preset does not activate it. A client must pass `details.inquiry_workspace` to its guards, or every guarded move
+    is blocked. What the contract cannot express is left out:
     #880, #881, #882, #883 and transition actions.
   - **Generic profiles:**
     - `researcher-robbie` investigates against sources and synthesises with cited evidence.

@@ -11,3 +11,5 @@ depends_on:
   range: '>=5.0,<6'
 - pack_id: 01M75PCTC6HS38NX8HJGT26VTP
   range: '>=5.0,<6'
+- pack_id: 01MAP45B6KEBVJZSPGX1Y355KM
+  range: '>=5.0,<6'

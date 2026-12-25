@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/quality-assurance`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `5.5.0`
-- **Content checksum (sha256):** `fcfa862713d689f4260809a593f4a767e54091124e595712e9f3c53cda1db8b4`
+- **Content checksum (sha256):** `6b685962022fa4732b664044b8151fede238edefc6284365bba52d2d443d08a5`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -48,7 +48,7 @@ It does two jobs:
 The pack names no test runner. Your project runs its own tests; the pack governs what they must
 cover and how honestly they report.
 
-**Depends on:** [`foundation`](foundation.md) `>=5.0,<6`, [`planning-analysis`](planning-analysis.md) `>=5.0,<6`, [`testing`](testing.md) `>=5.0,<6`
+**Depends on:** [`foundation`](foundation.md) `>=5.0,<6`, [`planning-analysis`](planning-analysis.md) `>=5.0,<6`, [`testing`](testing.md) `>=5.0,<6`, [`analysis-research`](analysis-research.md) `>=5.0,<6`
 
 ## Artifact inventory
 

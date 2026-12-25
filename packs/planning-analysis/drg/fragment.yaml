@@ -197,13 +197,17 @@ edges:
 - source: paradigm:brownfield-onboarding
   target: foundation::tactic:reverse-speccing
   relation: suggests
-  when: reconstructing system understanding purely from test code and comparing it against the implementation and design docs to reveal under-documented behaviour
-  reason: Brownfield onboarding suggests reverse-speccing as the technique for recovering intent from an existing system's tests; the `when` is the tactic's own stated purpose. Delivered at d=2 per the family-D ACCEPT-DELIVERY ruling.
+  when: reconstructing system understanding purely from test code and comparing it against the implementation and design docs
+    to reveal under-documented behaviour
+  reason: Brownfield onboarding suggests reverse-speccing as the technique for recovering intent from an existing system's
+    tests; the `when` is the tactic's own stated purpose. Delivered at d=2 per the family-D ACCEPT-DELIVERY ruling.
 - source: paradigm:brownfield-onboarding
   target: testing::tactic:test-to-system-reconstruction
   relation: suggests
-  when: scoring how effectively a legacy system's tests serve as executable specifications, identifying where they fail to communicate behavioural, architectural, or operational intent
-  reason: Brownfield onboarding suggests test-to-system reconstruction as the scored dual-agent validation of a legacy suite's specification quality; the `when` is the tactic's own stated purpose. Delivered at d=2.
+  when: scoring how effectively a legacy system's tests serve as executable specifications, identifying where they fail to
+    communicate behavioural, architectural, or operational intent
+  reason: Brownfield onboarding suggests test-to-system reconstruction as the scored dual-agent validation of a legacy suite's
+    specification quality; the `when` is the tactic's own stated purpose. Delivered at d=2.
 - source: procedure:issue-triage-state-machine
   target: testing::procedure:disciplined-defect-diagnosis
   relation: requires
@@ -227,7 +231,8 @@ edges:
 - source: procedure:legacy-codebase-triage
   target: foundation::directive:DIRECTIVE_001
   relation: suggests
-  reason: Triage findings that surface load-bearing complexity or single-author critical modules feed architectural-integrity decisions.
+  reason: Triage findings that surface load-bearing complexity or single-author critical modules feed architectural-integrity
+    decisions.
 - source: procedure:legacy-codebase-triage
   target: foundation::directive:DIRECTIVE_028
   relation: requires
@@ -235,11 +240,13 @@ edges:
 - source: procedure:legacy-codebase-triage
   target: procedure:situational-assessment
   relation: requires
-  reason: When the triage uncovers questions larger than its scope, escalate into a full situational assessment to establish shared context before design.
+  reason: When the triage uncovers questions larger than its scope, escalate into a full situational assessment to establish
+    shared context before design.
 - source: procedure:legacy-codebase-triage
   target: architecture::tactic:connascence-analysis
   relation: suggests
-  reason: After triage identifies refactor priorities, connascence analysis classifies the coupling that drives the hotspot status.
+  reason: After triage identifies refactor priorities, connascence analysis classifies the coupling that drives the hotspot
+    status.
 - source: procedure:legacy-codebase-triage
   target: foundation::tactic:eisenhower-prioritisation
   relation: requires
@@ -286,7 +293,8 @@ edges:
 - source: styleguide:planning-and-tracking
   target: foundation::tactic:ownership-map-leeway
   relation: suggests
-  when: setting up or reviewing task decomposition to understand the ownership-map constraints and leeway principles that govern WP isolation
+  when: setting up or reviewing task decomposition to understand the ownership-map constraints and leeway principles that
+    govern WP isolation
 - source: styleguide:planning-and-tracking
   target: foundation::tactic:reviewer-implementer-role-separation
   relation: suggests
@@ -305,8 +313,12 @@ edges:
 - source: writing::tactic:terminology-extraction-mapping
   target: paradigm:brownfield-onboarding
   relation: suggests
-  when: recovering a shared vocabulary from an existing system's source code and documentation (as a follow-up to code-documentation-analysis) so the terminology latent in the codebase is named before it is changed
-  reason: The tactic's OWN text extracts domain terms from 'source code (class/method names), documentation ... as a follow-up to code-documentation-analysis' -- recovering terminology from an existing system, which is exactly the 'terminology aliases ... inferred from the code' durable artefact brownfield-onboarding's own summary names. INBOUND to the brownfield paradigm from an action-unreachable source, so composition-only under today's traversal.
+  when: recovering a shared vocabulary from an existing system's source code and documentation (as a follow-up to code-documentation-analysis)
+    so the terminology latent in the codebase is named before it is changed
+  reason: The tactic's OWN text extracts domain terms from 'source code (class/method names), documentation ... as a follow-up
+    to code-documentation-analysis' -- recovering terminology from an existing system, which is exactly the 'terminology aliases
+    ... inferred from the code' durable artefact brownfield-onboarding's own summary names. INBOUND to the brownfield paradigm
+    from an action-unreachable source, so composition-only under today's traversal.
 - source: foundation::action:software-dev/plan
   target: tactic:vertical-skeleton-first
   relation: scope
@@ -562,7 +574,8 @@ edges:
   target: foundation::directive:DIRECTIVE_030
   relation: requires
   when: when assessing the quality of the tests under review
-  reason: 'The reviewer profile should reach the test-quality-gate hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+  reason: 'The reviewer profile should reach the test-quality-gate hub when assessing the tests under review. Composition-only
+    in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_032
   relation: requires
@@ -570,12 +583,14 @@ edges:
   target: foundation::directive:DIRECTIVE_034
   relation: requires
   when: when assessing whether a test-first claim or its stated exemption holds for the change under review
-  reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run or gate evidence and the configuration carve-out.
+  reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run
+    or gate evidence and the configuration carve-out.
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_041
   relation: requires
   when: when assessing whether the tests under review are a clear scaffold rather than friction
-  reason: 'The reviewer profile should reach the tests-as-scaffold hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+  reason: 'The reviewer profile should reach the tests-as-scaffold hub when assessing the tests under review. Composition-only
+    in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_054
   relation: requires
@@ -591,7 +606,10 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:delete-the-assertion-not-the-test
   relation: requires
-  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
+  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation
+    detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while preserving
+    the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests —
+    delete the assertion, not the test.
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:language-driven-design
   relation: requires
@@ -603,15 +621,20 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
-  reason: Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped silently.
+  reason: Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition
+    every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment
+    procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped
+    silently.
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:test-readability-clarity-check
   relation: requires
-  reason: 'Apply the dual-perspective reconstruction check during review: read only the test suite and attempt to reconstruct system behavior, then compare against the specification. Tests that fail reconstruction are documentation gaps.'
+  reason: 'Apply the dual-perspective reconstruction check during review: read only the test suite and attempt to reconstruct
+    system behavior, then compare against the specification. Tests that fail reconstruction are documentation gaps.'
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:test-scaffolding-as-design-smell
   relation: requires
-  reason: Treat heavy test setup or many doubles, or any double of owned logic (DIRECTIVE_054), in a diff as a design smell to flag, not accept — request a pure boundary/seam instead of more doubles.
+  reason: Treat heavy test setup or many doubles, or any double of owned logic (DIRECTIVE_054), in a diff as a design smell
+    to flag, not accept — request a pure boundary/seam instead of more doubles.
 - source: agent_profile:reviewer-renata-software
   target: foundation::procedure:adversarial-squad-deployment
   relation: requires
@@ -628,7 +651,8 @@ edges:
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests
   when: when assessing whether the tests under review actually constrain behaviour
-  reason: 'The reviewer profile should reach the mutation hub when assessing test quality under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
+  reason: 'The reviewer profile should reach the mutation hub when assessing test quality under review. Composition-only in
+    the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: analysis-research::agent_profile:reviewer-renata
   relation: specializes_from
@@ -641,3 +665,55 @@ edges:
 - source: agent_profile:researcher-robbie-software
   target: analysis-research::procedure:spike-timebox-policy
   relation: requires
+- source: analysis-research::procedure:domain-aware-decision-interview
+  target: foundation::tactic:adr-drafting-workflow
+  relation: suggests
+  reason: Use when the interview crystallizes a durable architectural decision.
+- source: analysis-research::procedure:domain-aware-decision-interview
+  target: foundation::tactic:language-driven-design
+  relation: suggests
+  reason: Use for detecting architectural significance in terminology conflicts.
+- source: analysis-research::procedure:spike-timebox-policy
+  target: foundation::directive:DIRECTIVE_003
+  relation: requires
+  reason: The spike terminates in a documented decision-or-abandon outcome; the decision-documentation requirement governs
+    how that finding is recorded.
+- source: analysis-research::tactic:analysis-extract-before-interpret
+  target: foundation::tactic:acceptance-test-first
+  relation: suggests
+  when: Extracting observable acceptance criteria before interpreting implementation requirements
+- source: agent_profile:reviewer-renata-software
+  target: analysis-research::tactic:opposed-review
+  relation: requires
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:reviewer-renata-software
+  target: analysis-research::tactic:analysis-extract-before-interpret
+  relation: requires
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::directive:DIRECTIVE_056
+  relation: requires
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:review-intent-and-risk-first
+  relation: requires
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:reviewer-renata-software
+  target: foundation::tactic:dialectic-research
+  relation: suggests
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:researcher-robbie-software
+  target: analysis-research::tactic:analysis-extract-before-interpret
+  relation: requires
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'
+- source: agent_profile:researcher-robbie-software
+  target: foundation::tactic:dialectic-research
+  relation: suggests
+  reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates
+    the generic research and opposed-review method.'

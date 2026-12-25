@@ -17,7 +17,7 @@
 
   When NOT to use:
   - The answer is already known or can be looked up directly
-  - The question is narrow enough for a single timeboxed spike (state the
+  - The question is narrow enough for a single timeboxed timeboxed investigation (state the
     hypothesis and budget there instead)
 
   Provenance: new authoring for the analysis-research pack. The node

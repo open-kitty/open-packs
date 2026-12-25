@@ -8,6 +8,7 @@ assumed (spec-kitty-charter #879), the workspace in a generic `details` field un
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -43,14 +44,15 @@ class LifecycleTest(unittest.TestCase):
             (t["from"], t["to"]): (t.get("event"), [(g["ref"], g.get("config")) for g in t.get("guard", [])])
             for t in self.lifecycle["transitions"]
         }
-        opposed = [("opposed-review-recorded", {"min_opposed": 1})]
+        def opposed(verdict):
+            return [("opposed-review-recorded", {"min_opposed": 1, "verdict": verdict})]
         self.assertEqual(edges, {
             ("proposed", "investigating"): ("start", []),
             ("proposed", "rejected"): ("out_of_scope", []),
             ("investigating", "challenged"): ("submit", [("evidence-cited", None)]),
-            ("challenged", "investigating"): ("more_evidence", []),
-            ("challenged", "accepted"): ("sufficient", opposed),
-            ("challenged", "rejected"): ("refuted", opposed),
+            ("challenged", "investigating"): ("more_evidence", opposed("more-evidence")),
+            ("challenged", "accepted"): ("sufficient", opposed("accept")),
+            ("challenged", "rejected"): ("refuted", opposed("reject")),
         })
 
 
@@ -96,10 +98,21 @@ class MissionTypeTest(unittest.TestCase):
         self.assertEqual(transitions, {
             "frame-question": [],
             "investigate": [],
-            "challenge-findings": [("investigate", "more_evidence"), ("publish-findings", "sufficient")],
-            "publish-findings": [("end", "published")],
+            "challenge-findings": [("investigate", "reinvestigate"), ("publish-findings", "all_decided")],
+            "publish-findings": [("end", "published"), ("investigate", "reinvestigate")],
         })
         self.assertEqual(self.steps["challenge-findings"]["role"], "reviewer")
+
+    def test_only_the_question_and_the_findings_block(self) -> None:
+        # A Mission with no lines of inquiry, or whose every line is out of scope, must still complete.
+        blocking = sorted(
+            a["path_pattern"]
+            for step in self.steps.values()
+            for key in ("expected_output_artifacts", "expected_input_artifacts")
+            for a in step.get(key, [])
+            if a.get("blocking")
+        )
+        self.assertEqual(set(blocking), {"question.md", "findings.md"})
 
     def test_every_prompt_exists(self) -> None:
         for step in self.steps.values():
@@ -114,8 +127,8 @@ class GuardFilesTest(unittest.TestCase):
             guard = _load(PACK / "guards" / f"{guard_id}.guard.yaml")
             self.assertEqual(guard["interface"], "guard/1")
             self.assertEqual(guard["implemented_by"], f"asset:{asset_id}")
-            self.assertNotIn("on_indeterminate", guard, "the guards fail closed")
-            self.assertFalse(guard.get("limits", {}).get("network", False))
+            self.assertEqual(guard.get("on_indeterminate"), "block", "the guards fail closed")
+            self.assertIs(guard["limits"]["network"], False)
             executable = sidecars[asset_id]["executable"]
             self.assertEqual(executable["runtime"], "python")
             self.assertTrue((ASSETS / executable["entry"]).is_file())
@@ -132,7 +145,7 @@ def _run(script: str, request) -> tuple[int, dict]:
 class GuardBehaviourTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self._tmp.name)
+        self.root = Path(self._tmp.name).resolve()
         self.space = self.root / "kitty-specs" / "m"
         self.space.mkdir(parents=True)
 
@@ -141,14 +154,23 @@ class GuardBehaviourTest(unittest.TestCase):
 
     def request(self, **over) -> dict:
         base = {"repository_root": str(self.root), "details": {"inquiry_workspace": "kitty-specs/m"},
-                "work_package_id": "WP01", "config": {}}
+                "work_package_id": "WP01", "config": {"min_opposed": 1, "verdict": "accept"}}
         base.update(over)
         return {k: v for k, v in base.items() if v is not None}
 
-    def write(self, relative: str, text: str) -> None:
+    def write(self, relative: str, text: str) -> Path:
         path = self.space / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+        return path
+
+    def evidence_hash(self) -> str:
+        return hashlib.sha256((self.space / "evidence" / "WP01.md").read_bytes()).hexdigest()
+
+    def review(self, name: str, verdict: str, digest: str | None = None, stance: str = "opposed") -> None:
+        digest = digest or self.evidence_hash()
+        self.write(f"challenges/WP01/{name}.review.md",
+                   f"# Review\nstance: {stance}\nverdict: {verdict}\nevidence-sha256: {digest}\nThe source says otherwise.\n")
 
     def assertVerdict(self, outcome, code: int) -> None:  # noqa: N802 - unittest style
         returned, verdict = outcome
@@ -161,6 +183,8 @@ class GuardBehaviourTest(unittest.TestCase):
         self.assertVerdict(_run(script, self.request()), 1)  # no note
         self.write("evidence/WP01.md", "# Evidence\nThe source says so.\nsource:\n")
         self.assertVerdict(_run(script, self.request()), 1)  # an empty source line cites nothing
+        self.write("evidence/WP01.md", "# Evidence\nsource:\n\nRFC 9110\n")
+        self.assertVerdict(_run(script, self.request()), 1)  # a citation must sit on the source line itself
         self.write("evidence/WP01.md", "# Evidence\nsource: RFC 9110, section 15.5\n")
         self.assertVerdict(_run(script, self.request()), 0)
         absolute = self.request(details={"inquiry_workspace": str(self.space)})
@@ -168,34 +192,58 @@ class GuardBehaviourTest(unittest.TestCase):
 
     def test_opposed_review_recorded(self) -> None:
         script = "opposed_review_guard.py"
+        self.assertVerdict(_run(script, self.request()), 1)  # no evidence, no reviews
+        self.write("evidence/WP01.md", "source: a\n")
         self.assertVerdict(_run(script, self.request()), 1)  # no reviews
-        self.write("challenges/WP01/r-1.review.md", "stance: supportive\n")
-        self.assertVerdict(_run(script, self.request()), 1)
-        self.write("challenges/WP01/r-2.review.md", "# Review\nstance: opposed\nThe cited RFC says otherwise.\n")
-        self.assertVerdict(_run(script, self.request(config={"min_opposed": 1})), 0)
-        self.assertVerdict(_run(script, self.request(config={"min_opposed": 2})), 1)
-        self.assertVerdict(_run(script, self.request(config=None)), 0)  # min_opposed defaults to 1
+        self.review("r-1", "accept", stance="supportive")
+        self.assertVerdict(_run(script, self.request()), 1)  # not opposed
+        self.review("r-2", "reject")
+        self.assertVerdict(_run(script, self.request()), 1)  # opposed, but the wrong verdict for accepting
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": 1, "verdict": "reject"})), 0)
+        self.review("r-3", "accept")
+        self.assertVerdict(_run(script, self.request()), 0)
+        self.assertVerdict(_run(script, self.request(config={"min_opposed": 2, "verdict": "accept"})), 1)
+        self.write("evidence/WP01.md", "source: a\nsource: b, new evidence\n")
+        self.assertVerdict(_run(script, self.request()), 1)  # the reviews are of earlier evidence
+        self.review("r-4", "accept")
+        self.assertVerdict(_run(script, self.request()), 0)
 
-    def test_both_fail_closed_on_an_unreadable_request(self) -> None:
+    def test_both_fail_closed_on_an_unreadable_or_unsafe_request(self) -> None:
+        outside = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(outside, ignore_errors=True))
         for script in ("evidence_cited_guard.py", "opposed_review_guard.py"):
             with self.subTest(script=script):
                 self.assertVerdict(_run(script, "not json"), 2)
+                self.assertVerdict(_run(script, "x" * 70_000), 2)
                 self.assertVerdict(_run(script, self.request(details=None)), 2)
                 self.assertVerdict(_run(script, self.request(details={"other": "x"})), 2)
+                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": ""})), 2)
+                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": "../.."})), 2)
+                self.assertVerdict(_run(script, self.request(details={"inquiry_workspace": str(outside)})), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id=None)), 2)
+                self.assertVerdict(_run(script, self.request(work_package_id=7)), 2)
                 self.assertVerdict(_run(script, self.request(repository_root=None)), 2)
                 self.assertVerdict(_run(script, self.request(repository_root="relative/root")), 2)
                 self.assertVerdict(_run(script, self.request(work_package_id="../escape")), 2)
-        self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 0})), 2)
+        self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 0, "verdict": "accept"})), 2)
+        self.assertVerdict(_run("opposed_review_guard.py", self.request(config={"min_opposed": 1})), 2)
 
-    def test_both_are_bounded(self) -> None:
+    def test_both_are_bounded_and_follow_no_link(self) -> None:
         self.write("evidence/WP01.md", "source: x\n" + "y" * 1_048_577)
         self.assertVerdict(_run("evidence_cited_guard.py", self.request()), 2)
+        self.write("evidence/WP01.md", "source: x\n")
         for n in range(201):
-            self.write(f"challenges/WP01/r-{n:03}.review.md", "stance: opposed\n")
+            self.review(f"r-{n:03}", "accept")
         self.assertVerdict(_run("opposed_review_guard.py", self.request()), 2)
         (self.space / "evidence" / "WP02.md").symlink_to(self.space / "evidence" / "WP01.md")
         self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP02")), 2)
+        outside = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(outside, ignore_errors=True))
+        (outside / "WP03.md").write_text("source: x\n", encoding="utf-8")
+        linked = self.root / "kitty-specs" / "n"
+        linked.mkdir()
+        (linked / "evidence").symlink_to(outside, target_is_directory=True)
+        self.assertVerdict(_run("evidence_cited_guard.py", self.request(work_package_id="WP03", details={"inquiry_workspace": "kitty-specs/n"})), 2)
 
 
 if __name__ == "__main__":
