@@ -1,0 +1,29 @@
+schema_version: '1.0'
+generated_at: STATIC
+generated_by: drg-migration-v1
+nodes:
+- urn: mission_type:research-inquiry
+  kind: mission_type
+  label: Research inquiry
+edges:
+- source: mission_type:research-inquiry
+  target: action:research-inquiry/frame-question
+  relation: requires
+- source: mission_type:research-inquiry
+  target: action:research-inquiry/investigate
+  relation: requires
+- source: mission_type:research-inquiry
+  target: action:research-inquiry/challenge-findings
+  relation: requires
+- source: mission_type:research-inquiry
+  target: action:research-inquiry/publish-findings
+  relation: requires
+- source: mission_type:research-inquiry
+  target: foundation::directive:DIRECTIVE_056
+  relation: scope
+- source: mission_type:research-inquiry
+  target: foundation::tactic:dialectic-research
+  relation: scope
+- source: mission_type:research-inquiry
+  target: foundation::tactic:safe-to-fail-experiment
+  relation: scope

@@ -18,6 +18,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **A new opt-in pack, `research-inquiry`: research as a runnable Mission Type** (Operator decision of 25 Dec;
+  source: Operation Crossroads' research-inquiry specimen, Wayfinder `3e3f779`). It builds on `foundation` and is not
+  a member of `general-purpose`.
+  - The Mission Type `research-inquiry` has four steps: frame the question, investigate, challenge the findings
+    (role `reviewer`, with a back-edge to investigate) and publish them.
+  - Each line of inquiry is a Work Package on the new `research-inquiry` lifecycle: `proposed`, `investigating`,
+    `challenged`, then `accepted` (outcome `complete`) or `rejected` (outcome `complete-negative`).
+  - The steps declare their `work_package_moves` and `completes_when` (Charter ADR-0089).
+  - Two asset-backed `guard/1` guards are the first executable assets Open Packs ships:
+    - `evidence-cited` guards submitting a line for challenge; it checks that a citation is present, not that the
+      evidence is adequate;
+    - `opposed-review-recorded` guards accepting and rejecting it.
+    - They read `guard/1` input keys that are not yet published (spec-kitty-charter #879) and fail closed without
+      them.
+  - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
+    `service-v0.1.0-rc.10` accept it. No Core release runs it yet.
+  - What the contract cannot express is left out and listed in the pack's README: #881, #882 and #883,
+    decomposition, and transition actions.
+
 - **`software-dev` names its work-package lifecycle** (#502; Core Mission `definition-driven-work-package-execution-01MAMCBB`,
   slice S0; Charter ADR-0089 decisions 1, 4 and 5). The mission type references the foundation `work-package` lifecycle
   with `work_package_lifecycle`, and declares what its steps do to Work Packages:

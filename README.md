@@ -74,6 +74,7 @@ and packaging**, pinned to a charter release (`service-v*`) by default.
 | [`quality-assurance`](packs/quality-assurance/) | org | Opt-in. QA and promise traceability. |
 | [`event-driven`](packs/event-driven/) | org | Opt-in. Event-sourced design: versioned events, projections, idempotent consumers. |
 | [`cave-kitty`](packs/cave-kitty/) | org | Opt-in. A terse, outcome-first communication voice. |
+| [`research-inquiry`](packs/research-inquiry/) | org | Opt-in. Research by lines of inquiry: investigate, opposed challenge, accept or reject; ships the first executable guards. Authored and validated, not yet executed by Core. |
 | [`spec-kitty-internal`](packs/spec-kitty-internal/) | org | For maintainers: Spec Kitty's own maintainer pack; not meant for consumers. |
 
 Generated per-pack reference: [Packs](https://open-kitty.github.io/open-packs/packs/).
@@ -142,7 +143,7 @@ The docsite is built with [doc-kitty](https://github.com/open-kitty/doc-kitty) f
 
 | Aspect | State |
 | --- | --- |
-| Packs | `general-purpose` (gathering `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from the former `built-in` pack (#73), the `rust` and `go` stack packs, and `quality-assurance`, `event-driven`, `cave-kitty`, `spdd`, `spec-kitty-internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
+| Packs | `general-purpose` (gathering `foundation`, `writing` and the `testing`, `refactoring`, `architecture` and `planning-analysis` bundles), five opt-in bundles (`pack-authoring`, `python`, `javascript`, `drupal`, `java`) carved from the former `built-in` pack (#73), the `rust` and `go` stack packs, and `quality-assurance`, `event-driven`, `cave-kitty`, `spdd`, `research-inquiry`, `spec-kitty-internal` exist; the wider [catalog](docs/packs/catalog-proposal.md) is proposed. |
 | Validation | CI validates every pack against the [spec-kitty-charter pack schemas](https://github.com/open-kitty/spec-kitty-charter/tree/main/contracts/packs), not against the core CLI. |
 | Compound packs (`depends_on`) | Planned ([spec-kitty#2467](https://github.com/open-kitty/spec-kitty/issues/2467)). |
 | Trust / verified distribution | Planned ([spec-kitty#2539](https://github.com/open-kitty/spec-kitty/issues/2539)). |

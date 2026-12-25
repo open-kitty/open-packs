@@ -10,7 +10,8 @@ This directory holds the materialized Charter Packs:
   [`javascript/`](javascript/README.md), [`drupal/`](drupal/README.md) and [`java/`](java/README.md);
 - the opt-in stack packs [`rust/`](rust/README.md) and [`go/`](go/README.md);
 - the topical packs [`cave-kitty/`](cave-kitty/README.md), [`event-driven/`](event-driven/README.md),
-  [`quality-assurance/`](quality-assurance/README.md) and [`spdd/`](spdd/README.md), and the maintainer pack
+  [`quality-assurance/`](quality-assurance/README.md), [`spdd/`](spdd/README.md) and
+  [`research-inquiry/`](research-inquiry/README.md), and the maintainer pack
   [`spec-kitty-internal/`](spec-kitty-internal/README.md).
 
 Each directory is named after the `name` its `pack.yaml` declares, so a release archive unpacks to the directory a
