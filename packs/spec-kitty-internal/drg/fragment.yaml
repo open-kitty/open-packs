@@ -47,13 +47,13 @@ nodes:
   kind: procedures
   title: Spec Kitty Common Docs Layout
   body_path: procedures/spec-kitty-common-docs-layout.procedure.yaml
-- id: spec-kitty-branded-pdf
+- id: open-kitty-branded-pdf
   kind: assets
-  title: Spec Kitty branded PDF generator (Markdown to WeasyPrint)
-  body_path: assets/spec-kitty-branded-pdf.py
+  title: Open Kitty branded PDF generator (Markdown to WeasyPrint)
+  body_path: assets/open-kitty-branded-pdf.py
 - id: branded-document-generation
   kind: toolguides
-  title: Branded Document Generation (Spec Kitty PDF pipeline)
+  title: Branded Document Generation (Open Kitty PDF pipeline)
   body_path: toolguides/branded-document-generation.toolguide.yaml
 - id: branded-deliverable
   kind: tactics
@@ -448,7 +448,7 @@ edges:
   target: toolguide:branded-document-generation
   relation: requires
 - source: toolguide:branded-document-generation
-  target: asset:spec-kitty-branded-pdf
+  target: asset:open-kitty-branded-pdf
   relation: requires
 - source: procedure:spec-kitty-arch-gate-adjudication
   target: foundation::procedure:post-merge-arch-gate-adjudication
@@ -754,7 +754,7 @@ edges:
   target: asset:debrief-renderer
   relation: suggests
 - source: procedure:executive-debrief-generation
-  target: asset:spec-kitty-branded-pdf
+  target: asset:open-kitty-branded-pdf
   relation: suggests
 - source: asset:debrief-renderer
   target: asset:debrief-template
@@ -784,7 +784,7 @@ edges:
   target: asset:debrief-renderer
   relation: suggests
 - source: skill:report-debrief
-  target: asset:spec-kitty-branded-pdf
+  target: asset:open-kitty-branded-pdf
   relation: suggests
 - source: styleguide:executive-debrief
   target: tactic:branded-deliverable

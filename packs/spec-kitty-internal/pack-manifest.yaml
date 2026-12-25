@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d4263ff91695c353fff64b1e90cb4ad3331110ac10d179bbfdda6b296d68c76c
+manifest_hash: 7a80ca33acec92367465c3b4f988307c5e463afeb90f3162738b7ae0823cdd17
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -84,7 +84,7 @@ constituents:
 - kind: anti_pattern
   id: hand-built-chrome
   path: anti_patterns/hand-built-chrome.anti-pattern.yaml
-  content_hash: 20409fe5a1a353d762f5571d8ed51632d814a325eff9899c55b49cc4a12a3f08
+  content_hash: 9fb16ee149003fc0852e61bf91e0fc36bca4d1f65569569a551ed0042ec76f44
 - kind: anti_pattern
   id: hand-counted-or-invented-figures
   path: anti_patterns/hand-counted-or-invented-figures.anti-pattern.yaml
@@ -262,9 +262,9 @@ constituents:
   path: assets/debrief/render-debrief.py.asset.yaml
   content_hash: a85599a59564156d38ff29722b30560c275cbadfc0fed0262a7b3375c43f322a
 - kind: asset
-  id: spec-kitty-branded-pdf
-  path: assets/spec-kitty-branded-pdf.py.asset.yaml
-  content_hash: 4ebb51eb688fea9c563c2ac003671bdb26e2678f1032952f74832b2dcd265aee
+  id: open-kitty-branded-pdf
+  path: assets/open-kitty-branded-pdf.py.asset.yaml
+  content_hash: d5fa34ed49c1419a298cb3fbbf6083102feb072ec9540ac466805a4978562e44
 - kind: asset
   id: test-quality-scan
   path: assets/test-quality-scan.py.asset.yaml
@@ -312,7 +312,7 @@ constituents:
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml
-  content_hash: 3e00d87bd9491f2a92678d7b684581ae7e93b3fdca23f75c175869fe1328367e
+  content_hash: e31b7ca2d4a36cd8c1870376fb7029f270bd0f02c244d485d4c5a3836a055bf9
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml
@@ -400,7 +400,7 @@ constituents:
 - kind: styleguide
   id: executive-debrief
   path: styleguides/executive-debrief.styleguide.yaml
-  content_hash: 7c9020361a748075ba4398ac454805b21b3d6eecec85a75e39756fa1497da098
+  content_hash: c2f121019c06560d0c82ecac7ed5ce5448c448db218b1f32d27f0e1c1c202207
 - kind: styleguide
   id: feature-and-scenario-authoring
   path: styleguides/feature-and-scenario-authoring.styleguide.yaml
@@ -428,7 +428,7 @@ constituents:
 - kind: tactic
   id: branded-deliverable
   path: tactics/branded-deliverable.tactic.yaml
-  content_hash: 839dacb7be5d32400413585715d0b0c071c9a57c2a982be058d7b1793c3e645c
+  content_hash: a716090a993753ce9a6e4778499ed96f92024dcbd3474364d9368fc38de3165f
 - kind: tactic
   id: spec-kitty-ci-workflow-evidence-exemplar
   path: tactics/spec-kitty-ci-workflow-evidence-exemplar.tactic.yaml
@@ -456,7 +456,7 @@ constituents:
 - kind: toolguide
   id: branded-document-generation
   path: toolguides/branded-document-generation.toolguide.yaml
-  content_hash: 04c0c93306ee2be4fac62e89c212940909b5d4ac3e6d8a02c670bbb0b900466e
+  content_hash: ef38e7dccc54c525feabfef70d01f1082dab430881501cb023c9152b7c3bfbc3
 - kind: toolguide
   id: terminology-guard
   path: toolguides/terminology-guard.toolguide.yaml
