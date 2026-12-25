@@ -42,14 +42,14 @@ depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3   # foundation
   range: '>=5.0,<6'
 - pack_id: 01ARWG13C000000000000000FG   # general-purpose
-  range: '>=6.0,<7'
+  range: '>=7.0,<8'
 overrides:
 - artifact: tactic:acceptance-test-first          # acme's own tactics/…/acceptance-test-first.tactic.yaml
   replaces: 01M75HSYR9S9KPA372PHGT0EX3
-  version: 4.0.0
+  version: 5.0.0
 - preset: default                                 # acme's own presets/default.yaml
   replaces: 01ARWG13C000000000000000FG
-  version: 6.0.0
+  version: 7.0.0
 ```
 
 - An artefact replacement needs the replaced copy to be `open`, which is the default when the pack's `policy.yaml`
@@ -62,7 +62,7 @@ overrides:
   ```text
   pack `acme` (01MYORGPACK0000000000000AA) redefines the preset `default` of pack `general-purpose`
   (01ARWG13C000000000000000FG), a pack it builds on, without a preset replacement entry; declare an overrides entry
-  {preset: default, replaces: 01ARWG13C000000000000000FG, version: 6.0.0}
+  {preset: default, replaces: 01ARWG13C000000000000000FG, version: 7.0.0}
   ```
 
   This repository keeps a witness of each: the invalid fixtures `bare-redefinition` and `preset-redefinition`

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 296e33a0ba9d9da388a956434329511b7480eacfc2326071c6dd02ec96244e28
+manifest_hash: e9b258a5a17183ca6a2641df78838b2b53d27669f519bbd8499b6411e63ecbbd
 constituents:
 - kind: agent_profile
   id: planner-priti
@@ -8,7 +8,7 @@ constituents:
 - kind: agent_profile
   id: researcher-robbie-software
   path: agent_profiles/researcher-robbie-software.agent.yaml
-  content_hash: 71b151bcaeacc221ea7760bafbf6b479723683133172522d04325e8c560fdf7c
+  content_hash: cfd8ac5cd83845b24137fc355b3a1b0c51d64a21e723bba9d36faf337dbc5a6a
 - kind: agent_profile
   id: retrospective-facilitator
   path: agent_profiles/retrospective-facilitator.agent.yaml
@@ -16,7 +16,7 @@ constituents:
 - kind: agent_profile
   id: reviewer-renata-software
   path: agent_profiles/reviewer-renata-software.agent.yaml
-  content_hash: d5e28f130063a36302b9b8686d0c8f6b49cddf0f9a059235e99bb422114a2d76
+  content_hash: 3d97d1d7298aefdb8ae13f70333d86fb0af7ca8037a613480bdf7968b91bf53a
 - kind: anti_pattern
   id: blocking-on-the-optional-steps
   path: anti_patterns/blocking-on-the-optional-steps.anti-pattern.yaml

@@ -1,6 +1,6 @@
 # Security Position: Spec Kitty Open Packs
 
-**Last updated**: 2026-07-12
+**Last updated**: 2026-12-25
 **Status**: Work in progress — this repository is an early, evolving product direction (see [README](README.md)).
 
 ## What this repository is
@@ -8,7 +8,12 @@
 `spec-kitty-open-packs` distributes **charter content** — YAML artifacts (directives,
 tactics, styleguides, paradigms, procedures, toolguides, agent profiles) plus, over time,
 shared **pack-validation code** that pack authors can reuse. Charter content is data that
-Spec Kitty resolves into agent context; it does not, by itself, execute.
+Spec Kitty resolves into agent context. Open Packs now also ships **executable guard
+assets**: the `analysis-research` pack's two `guard/1` Python assets
+(`evidence_cited_guard.py` and `opposed_review_guard.py`). They use no network and no
+subprocess, are bounded in input, files read and time, and fail closed; each is declared
+in the `executable` block of its asset sidecar. Warning at activation time that a pack
+carries executable assets remains the consuming client's responsibility.
 
 ## Trust surface
 

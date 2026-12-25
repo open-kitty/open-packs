@@ -3,23 +3,28 @@
 Protocol, as ADR-0054 decision 4 states it: one JSON object on stdin; exit 0 pass, 1 fail, 2 could not evaluate;
 ``{verdict, findings: [{message, path?}]}`` on stdout.
 
-Input keys, each ASSUMED until spec-kitty-charter #879 publishes them: ``repository_root`` (absolute),
-``work_package_id`` (the line of inquiry), ``details.inquiry_workspace`` (the Mission's directory inside the
-repository; a generic key-value field, Operator ruling of 25 Dec 2026) and ``config``, the transition entry's
-configuration, checked at load against the guard's config_schema: ``min_opposed`` (at least 1, default 1) and
-``verdict`` (accept, reject or more-evidence; required). Any missing, ill-typed or unsafe value is exit 2: the guard
-fails closed.
+Input keys, each PROVISIONAL until spec-kitty-charter #879 publishes guard/1 inputs: ``repository_root``
+(absolute), ``work_package_id`` (the line of inquiry), ``details.inquiry_workspace`` (the Mission's directory inside
+the repository; a generic key-value field, Operator ruling of 25 Dec 2026) and ``config``, the transition entry's
+configuration, checked at load against the guard's config_schema: ``min_opposed`` (at least 1, default 1; a float
+equal to a whole number is taken as that integer) and ``verdict`` (accept, reject or more-evidence; required). Any
+missing, ill-typed or unsafe value is exit 2: the guard fails closed. So until a client passes these keys, every move
+this guard protects blocks.
 
 What it checks: at least ``min_opposed`` files ``<inquiry_workspace>/challenges/<work_package_id>/*.review.md`` each
-hold, each on its own line, ``stance: opposed``, ``verdict: <config.verdict>`` and ``evidence-sha256: <hash>`` equal
-to the SHA-256 of the line's current evidence note ``evidence/<work_package_id>.md``. So a review counts only for the
-evidence it challenged and only towards the verdict it recorded: a review of earlier evidence does not let revised
-evidence through unchallenged. It cannot check that the reviewer is not the investigator: no published guard/1 input
-carries the performers (spec-kitty-charter #882).
+hold, each on its own line, ``stance: opposed`` (and no other stance), ``verdict: <config.verdict>`` and
+``evidence-sha256: <hash>`` equal to the SHA-256 of the line's current evidence note ``evidence/<work_package_id>.md``.
+So a review counts only for the evidence it challenged and only towards the verdict it recorded: a review of earlier
+evidence does not let revised evidence through unchallenged. If opposed reviews of the current evidence record
+different verdicts, the guard fails for every verdict until the conflict is resolved (Operator ruling). It cannot
+check that the reviewer is not the investigator: no published guard/1 input carries the performers
+(spec-kitty-charter #882).
 
-Bounded and deterministic: a request of at most MAX_STDIN characters; at most MAX_ENTRIES review files, listed with a
-cap and read in sorted order, each of at most MAX_BYTES and opened once without following a link; no link on any
-component of the workspace path; no network.
+Bounded and deterministic: a request of at most MAX_STDIN characters; at most MAX_ENTRIES directory entries of any
+kind in the challenges folder; review files read in sorted order, each of at most MAX_BYTES, opened once without
+following a link and without blocking, and refused unless a regular file with a single link. The workspace path is
+resolved, and containment in repository_root is checked on the resolved path; below the workspace no component may be
+a symbolic link. No network, no subprocess.
 """
 from __future__ import annotations
 
@@ -31,6 +36,7 @@ import stat
 import sys
 from pathlib import Path
 
+# --- shared guard/1 block: begin (byte-identical in both guard assets; tests check it) ---
 DETAILS = "details"  # ASSUMED field name (#879)
 WORKSPACE_KEY = "inquiry_workspace"  # published by this pack
 MAX_STDIN = 65_536
@@ -113,7 +119,7 @@ def no_link_between(top: Path, target: Path) -> None:
 def read_file(top: Path, path: Path) -> bytes | None:
     """The file's bytes, at most MAX_BYTES, opened once without following a link; None when it does not exist."""
     no_link_between(top, path.parent)
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
         fd = os.open(path, flags)
     except FileNotFoundError:
@@ -121,8 +127,11 @@ def read_file(top: Path, path: Path) -> bytes | None:
     except OSError as error:
         raise GuardError(f"cannot open {path.name}: {error}") from error
     try:
-        if not stat.S_ISREG(os.fstat(fd).st_mode):
+        status = os.fstat(fd)
+        if not stat.S_ISREG(status.st_mode):
             raise GuardError(f"{path.name} is not a regular file")
+        if status.st_nlink > 1:
+            raise GuardError(f"{path.name} has more than one hard link")
         data = os.read(fd, MAX_BYTES + 1)
     finally:
         os.close(fd)
@@ -149,9 +158,10 @@ def lines(text: str) -> list[str]:
 
 def shown(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
+# --- shared guard/1 block: end ---
 
 
-STANCE = re.compile(r"^[ \t]*stance:[ \t]*opposed[ \t]*$")
+STANCE = re.compile(r"^[ \t]*stance:[ \t]*(.*?)[ \t]*$")
 VERDICT = re.compile(r"^[ \t]*verdict:[ \t]*(accept|reject|more-evidence)[ \t]*$")
 EVIDENCE = re.compile(r"^[ \t]*evidence-sha256:[ \t]*([0-9a-f]{64})[ \t]*$")
 VERDICTS = ("accept", "reject", "more-evidence")
@@ -164,12 +174,14 @@ def reviews(space: Path, folder: Path) -> list[Path]:
     if not folder.is_dir():
         raise GuardError(f"{folder.name} is not a directory")
     names = []
+    seen = 0
     with os.scandir(folder) as entries:
         for entry in entries:
+            seen += 1
+            if seen > MAX_ENTRIES:
+                raise GuardError(f"more than {MAX_ENTRIES} entries in {folder.name}")
             if entry.name.endswith(".review.md"):
                 names.append(entry.name)
-                if len(names) > MAX_ENTRIES:
-                    raise GuardError(f"more than {MAX_ENTRIES} review files")
     return [folder / name for name in sorted(names)]
 
 
@@ -182,6 +194,8 @@ def main() -> None:
         if not isinstance(config, dict):
             raise GuardError("config is not an object")
         needed = config.get("min_opposed", 1)
+        if isinstance(needed, float) and needed.is_integer():
+            needed = int(needed)
         if not isinstance(needed, int) or isinstance(needed, bool) or needed < 1:
             raise GuardError(f"config.min_opposed {needed!r} is not an integer of at least 1")
         wanted = config.get("verdict")
@@ -191,21 +205,27 @@ def main() -> None:
         current = None if evidence is None else sha256(evidence)
         folder = space / "challenges" / unit
         counted = 0
+        recorded: set[str] = set()  # verdicts of opposed reviews of the current evidence
         for review in reviews(space, folder):
             data = read_file(space, review)
             if data is None:
                 raise GuardError(f"{review.name} vanished while being read")
             text = lines(text_of(data, review.name))
-            stance = any(STANCE.match(line) for line in text)
+            stances = {m.group(1) for line in text if (m := STANCE.match(line))}
             verdicts = {m.group(1) for line in text if (m := VERDICT.match(line))}
             hashes = {m.group(1) for line in text if (m := EVIDENCE.match(line))}
-            if stance and verdicts == {wanted} and current is not None and hashes == {current}:
-                counted += 1
+            if stances == {"opposed"} and current is not None and hashes == {current}:
+                recorded |= verdicts
+                if verdicts == {wanted}:
+                    counted += 1
     except Exception as error:  # noqa: BLE001 - anything unreadable is "could not evaluate"
         finish(2, f"could not evaluate: {error}")
     where = shown(root, folder)
     if current is None:
         finish(1, f"no evidence note for {unit}, so no review can be of it", where)
+    if len(recorded) > 1:
+        finish(1, f"opposed reviews of the current evidence of {unit} conflict (verdicts {', '.join(sorted(recorded))});"
+                  " the conflict must be resolved before any move", where)
     if counted >= needed:
         finish(0, f"{counted} opposed review(s) with verdict {wanted} recorded for the current evidence of {unit}", where)
     finish(1, f"{counted} opposed review(s) with verdict {wanted} for the current evidence of {unit}; {needed} needed", where)

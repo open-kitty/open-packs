@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-24'
+updated: '2026-12-25'
 kind: Changelog
 ---
 # Changelog
@@ -23,6 +23,13 @@ foundation. The lockstep members (`foundation`, `writing`, `testing`, `refactori
 `analysis-research`, `planning-analysis`) are **5.0.0**, and `general-purpose` is **7.0.0**, with `analysis-research`
 as its seventh member. Every other pack takes a minor bump and widens its ranges to `>=5.0,<6`.
 
+- **Required for software projects: `software-dev/review` now selects a reviewer with no code-review content.** The
+  step selects role `reviewer`. Until Spec Kitty Core states `medium: source-code` on software-dev steps, that role
+  answers the generic `reviewer-renata`, which carries no code-review content; role `researcher` likewise answers the
+  generic `researcher-robbie`. The `USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY` edge moved to
+  `reviewer-renata-software`. Core has been asked to state the medium.
+  **What to do:** state `medium: source-code` in the activation (`environment.facts` `medium: [source-code]`) or in
+  the step's context per request, or select `reviewer-renata-software` (and `researcher-robbie-software`) by id.
 - **A new pack, `analysis-research`, depends on `foundation`, and `planning-analysis` depends on it.**
   **What to do:** if you take `general-purpose`, register `analysis-research` with the other members. Otherwise,
   register it after `foundation` and before `planning-analysis`.
@@ -31,12 +38,8 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   - Their code-review and technology-evaluation content is now in `planning-analysis`'s specializations
     `reviewer-renata-software` and `researcher-robbie-software`, which apply only where the environment states
     `foundation::medium` `source-code`.
-  - **Risk to know:** until a project or its client states `medium: source-code`, role `reviewer` and role
-    `researcher` answer the generic profiles in software work too, not the code reviewer they answered before. Spec
-    Kitty Core has been asked to state `medium: source-code` on software-dev steps.
+  - Until `medium: source-code` is stated, software work gets the generic profiles: see the first item.
   - **What to do:**
-    - a software project sets `environment.facts` `medium: [source-code]` in its activation, or its client states it
-      per request;
     - replace `foundation::agent_profile:reviewer-renata` and `planning-analysis::agent_profile:researcher-robbie` with
       `analysis-research::...` for the generic profile, or with the `-software` id in `planning-analysis` for the
       code one;
@@ -50,8 +53,9 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
     unchanged, apart from re-qualified references, so it continues once `planning-analysis` 5.0.0 is in its
     closure. Inference: Core resolves the type by id, not by pack. No Core run has checked this.
   - **What to do:** re-qualify `foundation::mission_type:research`, `foundation::action:research/<step>` and
-    `foundation::template:research/<file>` (the nine research templates) as `planning-analysis::...`. A closure that took `research` from `foundation` alone must now include
-    `planning-analysis`.
+    `foundation::template:research/<file>` (the two research templates the graph names,
+    `research-plan-template.md` and `research-spec-template.md`) as `planning-analysis::...`. A closure that took
+    `research` from `foundation` alone must now include `planning-analysis`.
 - **These ids move from `planning-analysis` to `analysis-research`,** with their ids kept:
   - procedures: `spike-timebox-policy` and `domain-aware-decision-interview`;
   - tactic: `analysis-extract-before-interpret`;
@@ -65,6 +69,8 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   for the two templates also add the `.md` suffix to the id (`analysis-research::template:lightweight-prestudy-template.md`).
 - **Ranges:** every pack depending on a `general-purpose` member moves to `>=5.0,<6`, and a pack depending on
   `general-purpose` itself to `>=7.0,<8`. **What to do:** widen your own packs' ranges the same way.
+- **`quality-assurance` gains a direct `analysis-research` dependency** (`>=5.0,<6`). **What to do:** register
+  `analysis-research` before `quality-assurance`.
 
 ### ✨ Added
 
@@ -75,23 +81,29 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
     the findings (role `reviewer`, with a back-edge to investigate) and publish them.
     - Each line of inquiry is a Work Package on the `research-inquiry` lifecycle: `proposed`, `investigating`,
       `challenged`, then `accepted` (outcome `complete`) or `rejected` (outcome `complete-negative`).
+    - Every Mission frames at least one line of inquiry, as the specimen requires (Operator ruling of 25 Dec): the
+      per-line inquiry files are a blocking output, and a question with no sub-questions is framed as a single line.
     - The steps declare their `work_package_moves` and `completes_when` (Charter ADR-0089). The source is Operation
       Crossroads' research-inquiry specimen (Wayfinder `3e3f779`).
   - **Two asset-backed `guard/1` guards,** the first executable assets Open Packs ships:
     - `evidence-cited` checks that a citation is present, not that the evidence is adequate;
     - `opposed-review-recorded` guards every move out of `challenged`: it checks that at least `min_opposed` opposed
-      reviews of the line's current evidence (by its SHA-256) record the verdict the move needs;
-    - both read `guard/1` input keys that are not published yet (spec-kitty-charter #879), take the pack's own key
-      `details.inquiry_workspace`, and fail closed without them.
+      reviews of the line's current evidence (by its SHA-256) record the verdict the move needs, and conflicting
+      verdicts on the current evidence block the move until resolved. This is stricter than the specimen, by
+      Operator confirmation;
+    - both read `guard/1` input keys, `details.inquiry_workspace` among them, that are provisional until
+      spec-kitty-charter #879 publishes them. Until a client passes them, every guarded move is blocked: the guards
+      fail closed.
   - **Authored and validated, not yet executed:** pack-doctor and the running service of Charter
     `service-v0.1.0-rc.10` accept it, and no Core release runs it yet. It is opt-in: `general-purpose`'s `default`
     preset does not activate it. A client must pass `details.inquiry_workspace` to its guards, or every guarded move
-    is blocked. What the contract cannot express is left out:
-    #880, #881, #882, #883 and transition actions.
+    is blocked. What the contract cannot express is left out (#880, #882 and transition actions) or approximated:
+    #881 by a `reinvestigate` edge from publish to investigate, and #883's work-unit completion clause by
+    `publish-findings`' `completes_when`.
   - **Generic profiles:**
     - `researcher-robbie` investigates against sources and synthesises with cited evidence.
-    - `reviewer-renata` reviews any work product. In an opposed review it takes the stance against one finding and
-      records a verdict. It never reviews work it produced.
+    - `reviewer-renata` reviews any work product. In an opposed review she takes the stance against one finding and
+      records a verdict. She never reviews work she produced.
   - **The research method,** with software examples replaced:
     - `spike-timebox-policy`, `domain-aware-decision-interview`, `analysis-extract-before-interpret` and seven
       anti-patterns, moved from `planning-analysis`;
@@ -103,9 +115,6 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   - They carry today's code-review and technology-evaluation content verbatim.
   - They apply only where the environment states `foundation::medium` `source-code`. Elsewhere the generic profiles
     answer.
-- **`review-intent-and-risk-first` (foundation) is generalised** to any work product. Its risk categories are
-  Correctness, Durability (formerly Maintainability), Impact and Misuse.
-
 - **`software-dev` names its work-package lifecycle** (#502; Core Mission `definition-driven-work-package-execution-01MAMCBB`,
   slice S0; Charter ADR-0089 decisions 1, 4 and 5). The mission type references the foundation `work-package` lifecycle
   with `work_package_lifecycle`, and declares what its steps do to Work Packages:
@@ -142,6 +151,11 @@ as its seventh member. Every other pack takes a minor bump and widens its ranges
   states are those of Charter `service-v0.1.0-rc.10`.
   **Versions:** two ids added to the released `foundation` 4.0.0, so the lockstep minor: `foundation`, `writing`,
   `testing`, `refactoring`, `architecture` and `planning-analysis` 4.1.0, `general-purpose` 6.1.0 with its exact pins.
+
+### 🔄 Changed
+
+- **`review-intent-and-risk-first` (foundation) is generalised** to any work product. Its risk category
+  Maintainability is renamed Durability; the categories are Correctness, Durability, Impact and Misuse.
 
 ## [0.4.0] - 2026-12-24
 

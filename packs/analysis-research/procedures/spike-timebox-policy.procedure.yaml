@@ -2,7 +2,7 @@ schema_version: '1.0'
 id: spike-timebox-policy
 title: Timeboxed Investigation Policy
 description: |
-  Keep an timeboxed investigation — a short investigation of one falsifiable hypothesis — bounded and decision-driven. A timeboxed investigation exists to buy down a specific uncertainty, not to produce the final work product or drift into open-ended exploration. This policy frames every timeboxed investigation around a written hypothesis, a fixed time budget, explicit exit criteria, and a decision-or-abandon outcome so that the investment is proportionate to the risk it retires and the finding is captured whether the timeboxed investigation succeeds or fails.
+  Keep a timeboxed investigation — a short investigation of one falsifiable hypothesis — bounded and decision-driven. A timeboxed investigation exists to buy down a specific uncertainty, not to produce the final work product or drift into open-ended exploration. This policy frames every timeboxed investigation around a written hypothesis, a fixed time budget, explicit exit criteria, and a decision-or-abandon outcome so that the investment is proportionate to the risk it retires and the finding is captured whether the timeboxed investigation succeeds or fails.
 entry_condition: |
   A research or investigation mission has surfaced a specific, high-risk uncertainty (whether a method or intervention will work in this setting, a feasibility question, an unknown behaviour of the people or system under study, or a hazard where two parts of a plan meet) that cannot be resolved by reasoning or existing evidence alone, and the team is tempted to start acting or investigating without a stated hypothesis or a stop rule.
 exit_condition: |

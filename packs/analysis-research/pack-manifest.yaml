@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: fcf8123dbc2f65804bba91bfd2fe667d5fe3dfc54fa3d0df7dcf6e42d264c5fd
+manifest_hash: ae13383613fe6d12484da82f9a1ecec3000092a1d760a2d11b3160697e9dc02e
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -48,19 +48,19 @@ constituents:
 - kind: guard
   id: evidence-cited
   path: guards/evidence-cited.guard.yaml
-  content_hash: 318be77b69a3e582ac2fabe043bd94e7b26a8f78807dd49d6cda0ffcab083fb7
+  content_hash: 1aab09fbdd2428f8d4da8be92a275a5ebac312ed9fa23de744df7860c21051bc
 - kind: guard
   id: opposed-review-recorded
   path: guards/opposed-review-recorded.guard.yaml
-  content_hash: d2a5749161aac11cfa69304483c741a401a2c59c42a25964687563a8f09c4347
+  content_hash: 1995221d96e434c68186c8b9ea44028209dc04d52fbe32d80a3816fdbf579e13
 - kind: lifecycle
   id: research-inquiry
   path: lifecycles/research-inquiry.lifecycle.yaml
-  content_hash: 36698abd831b303033083cd2d1e02630f171a87940dacda1861b7b96b87f5641
+  content_hash: 7f0c9e66cae45862267feb3701a27b708ba9a07a751e04b8a76c88c212d27070
 - kind: mission_type
   id: research-inquiry
   path: missions/research-inquiry/research-inquiry.mission-type.yaml
-  content_hash: 772024e2014fa361d2a64eedcaa37f343901ba2136011c81e712ac1c793e54dc
+  content_hash: 4aee0b1049f3647e49028cd018060eb432dac7e6931d321d4e9a5f58328cc9e1
 - kind: procedure
   id: domain-aware-decision-interview
   path: procedures/domain-aware-decision-interview.procedure.yaml
@@ -68,7 +68,7 @@ constituents:
 - kind: procedure
   id: spike-timebox-policy
   path: procedures/spike-timebox-policy.procedure.yaml
-  content_hash: 4594b731f52fbb0cd8670f60c554c39da9a24d25a639701f004245433de111ea
+  content_hash: 142b1e498e317f00ded394f0566230e9a7ebc14b112856da82d36bd3c7759da1
 - kind: tactic
   id: analysis-extract-before-interpret
   path: tactics/analysis/analysis-extract-before-interpret.tactic.yaml
@@ -76,11 +76,11 @@ constituents:
 - kind: tactic
   id: opposed-review
   path: tactics/opposed-review.tactic.yaml
-  content_hash: 34117e5514e40150416ec4e54a7f8e485b83c8bc79f3ca645511239da2ee28a9
+  content_hash: a86f0ba272878b987963b597388aba752ffa0d18dde6f613162b353a5a7fbb18
 - kind: template
   id: lightweight-prestudy-template.md
   path: templates/lightweight-prestudy-template.md
-  content_hash: 5efa92cab46c3a3d7fca0500ff56cf10038958f0158b0c1184519c8a644e9ead
+  content_hash: 3ba164891250dd993ff8a698fb28c89d4f2edc7f86f21686bcaef9fb6d4827b6
 - kind: template
   id: risk-identification-assessment-template.md
   path: templates/risk-identification-assessment-template.md
