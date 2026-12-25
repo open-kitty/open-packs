@@ -16,6 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 💥 Breaking
+
+- **`spec-kitty-internal` 6.0.0: the branded-PDF generator takes the Open Kitty identity.** The
+  `spec-kitty-branded-pdf` asset is replaced by `open-kitty-branded-pdf`, which takes its fonts (DINish, JetBrains
+  Mono, loaded locally), shield and colour tokens from `open-kitty/open-kitty-design` instead of `spec-kitty-design`.
+  That repository is not incorporated, pending rights clarification (Wayfinder #155). The generator keeps the
+  executive-debrief layout and adds a `wtf` cover (`--cover wtf`, `--stamp`, `--note`). The styleguide, procedure,
+  skill, tactic, toolguide and anti-pattern that named the old asset now name the new one. The one-pager debrief
+  template still carries the Spec Kitty logo and Falling Sky fonts; moving it is a follow-up.
+  **What to do:** look the generator up as `open-kitty-branded-pdf` (`spec-kitty charter pack asset path
+  open-kitty-branded-pdf`), and point `--design-repo` at an `open-kitty-design` checkout.
+
 ## [0.5.0] - 2026-12-25
 
 The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`

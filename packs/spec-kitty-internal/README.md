@@ -82,8 +82,8 @@ packs/spec-kitty-internal/
 │   ├── test-quality-triage.toolguide.yaml           # how to run the test-quality scanner
 │   └── test-quality-triage.guide.md                 # its how-to guide (flag codes, outputs, false positives)
 └── assets/
-    ├── spec-kitty-branded-pdf.py                    # the Markdown -> branded-PDF generator
-    ├── spec-kitty-branded-pdf.py.asset.yaml         # its asset sidecar
+    ├── open-kitty-branded-pdf.py                    # the Markdown -> branded-PDF generator (open-kitty-design identity)
+    ├── open-kitty-branded-pdf.py.asset.yaml         # its asset sidecar
     ├── test-quality-scan.py                         # Python/pytest and Java/JUnit static triage (runs no tests)
     ├── test-quality-scan.py.asset.yaml              # its asset sidecar
     ├── validate-pr-body.py                          # PR-body contract validator (five sections, advisory closes link, git-grep discovery check)
@@ -106,7 +106,7 @@ to the logo and fonts keep working.
 The `project-evolution-postmortem` procedure `suggests` the `report-writing`
 styleguide and the `branded-deliverable` tactic; the tactic `requires` the
 `branded-document-generation` toolguide, which `requires` the
-`spec-kitty-branded-pdf` asset — one authoring chain, wired in `drg/fragment.yaml`.
+`open-kitty-branded-pdf` asset — one authoring chain, wired in `drg/fragment.yaml`.
 
 The `test-suite-quality-assessment` procedure `requires` the
 `test-quality-triage` toolguide, which `requires` the `test-quality-scan`

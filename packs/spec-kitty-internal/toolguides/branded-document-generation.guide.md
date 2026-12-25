@@ -2,15 +2,18 @@
 
 ## Overview
 
-Maintainer tooling for turning a Markdown source into a Spec Kitty branded PDF.
+Maintainer tooling for turning a Markdown source into an Open Kitty branded PDF.
 The pipeline is a two-stage render: `pandoc` converts Markdown to HTML, then
 WeasyPrint converts that HTML to a print-ready PDF that honours the brand's
 `@page`, `@font-face`, and local-file rules. The generator script lives beside
-this guide in the internal pack at `assets/spec-kitty-branded-pdf.py`.
+this guide in the internal pack at `assets/open-kitty-branded-pdf.py`.
+It replaces the former `spec-kitty-branded-pdf` generator, which took its fonts
+and logo from `spec-kitty-design`; that repository is not incorporated, pending
+rights clarification.
 
 ## When to use
 
-Use this tool when a deliverable is audience-facing and warrants the Spec Kitty
+Use this tool when a deliverable is audience-facing and warrants the Open Kitty
 brand: release reports, development-cycle postmortems, announcements, and other
 documents that leave the maintainer team. It first served the 3.2.6
 development-cycle postmortem.
@@ -25,9 +28,9 @@ around it, belong to the `branded-deliverable` tactic; this guide is the *how*.
 - **WeasyPrint** importable by the Python you run the generator with, or
   `weasyprint` on PATH — HTML to PDF. The generator prefers the importable
   library and falls back to the CLI.
-- **The sibling `spec-kitty-design` repo** — supplies the brand fonts
-  (`packages/tokens/dist/fonts`) and the logo
-  (`packages/tokens/assets/logo.png`). If the fonts are absent, WeasyPrint
+- **A checkout of `open-kitty/open-kitty-design`** — supplies the fonts
+  (`fonts/dinish/`, `fonts/jetbrains-mono/`) and the shield
+  (`assets/shield/open-kitty-shield.svg`). If the fonts are absent, WeasyPrint
   falls back to system faces and the PDF renders off-brand.
 
 Install the Python dependencies into an environment that also has WeasyPrint's
@@ -50,58 +53,76 @@ running-footer metadata. A `--title` produces a full branded cover page; omit
 it for a bare content render.
 
 ```bash
-python assets/spec-kitty-branded-pdf.py \
+python assets/open-kitty-branded-pdf.py \
   --input report.md \
   --output report.pdf \
   --title "3.2.6 Cycle Report" \
   --subtitle "Development-cycle postmortem" \
   --lede "What shipped, what slipped, and what the team changed." \
-  --eyebrow "Spec Kitty · Release Report" \
+  --eyebrow "Open Kitty · Release Report" \
   --footer-center "3.2.6 CYCLE REPORT" \
   --meta "DATE=2026-09-04" \
   --meta "AUTHOR=Maintainer team" \
-  --design-repo /path/to/spec-kitty-design
+  --design-repo /path/to/open-kitty-design
+```
+
+An executive debrief ("WTF happened with X") can take the WTF cover: the same
+cover elements on a dark panel under a large "WTF?!", with a rotated stamp and
+a pinned note for the one-line answer:
+
+```bash
+python assets/open-kitty-branded-pdf.py --input debrief.md --output debrief.pdf \
+  --cover wtf --title "happened with the release" \
+  --stamp "Intermittent report" \
+  --note "<b>Did it ship? Not yet.</b> One sentence of why." \
+  --meta "AS OF=2026-12-25 22:00 UTC" --meta "SCOPE=..." --meta "FOR=..."
 ```
 
 Flags:
 
 - `--input` / `--output` — required source Markdown and destination PDF.
-- `--title` — cover title; omit for no cover page.
+- `--title` — cover title (HTML allowed for line breaks); omit for no cover page.
+  With `--cover wtf` the title follows the "WTF?!" art, so start it with
+  "happened".
 - `--subtitle`, `--lede`, `--eyebrow` — cover copy. The eyebrow renders in
   ALL-CAPS monospace with wide tracking.
 - `--footer-center` — the centred running-footer label on every non-cover page.
 - `--meta "LABEL=value"` — repeatable cover meta chip.
-- `--design-repo` — path to the `spec-kitty-design` repo. See the auto-detect
+- `--cover plain|wtf` — cover style (default `plain`).
+- `--stamp`, `--note` — the WTF cover's stamp text and pinned note (HTML
+  allowed in the note).
+- `--html-title` — the document title; defaults to the input file name.
+- `--keep-html` — keep the intermediate HTML beside the PDF.
+- `--design-repo` — path to the `open-kitty-design` repo. See the auto-detect
   note below.
 
 ## What the pipeline enforces
 
-The generator bakes the Spec Kitty print identity into the output. These are
-constraints, not suggestions:
+The generator bakes the Open Kitty print identity into the output, from the
+tokens in `open-kitty-design` (`tokens/tokens.json`). These are constraints,
+not suggestions:
 
-- **Print treatment is light cream/paper.** The page surface is
-  `--sk-surface-page` in its print form, `#F8F5EC` (warm cream), with white
-  cards. This is deliberately NOT the dark-mode website surface (`#0D0E11`).
-- **Signature yellow leads.** `#F5C518` carries the top rule, heading
-  underlines and left-rules, table headers, and list markers. It is the lead
-  brand colour and is used with intent, never as body text.
-- **Dark ink for headings and body.** Headings and prose sit in `#231D12` ink
-  with a softer `#5A5342` for secondary text.
-- **Sage green is never a lead colour.** `--sk-color-sage` (`#4F8F4F`) is
-  reserved by the design system for light-mode *headings* only; the print
-  pipeline does not promote it to a lead or accent role. Do not reintroduce it.
-- **Typefaces.** Falling Sky for display and headings, Swansea for body,
-  JetBrains Mono for code, labels, and the eyebrow. Falling Sky and Swansea are
-  loaded as local `@font-face` files from the sibling `spec-kitty-design` repo;
-  JetBrains Mono is pulled over the network via a Google Fonts `@import`, so an
-  offline run falls back to the platform monospace face for those spans.
+- **Print treatment is light cream.** The page is the light `bg` token,
+  `#FBF8F1`, with `#FFFDF8` cards and `#F3EDE0` shaded rows.
+- **Gold leads, purple accents.** The gold fill `#F6C12B` carries the cover
+  band, heading underlines and left-rules, and table headers; the Open Kitty
+  purple `#74127F` carries list markers, part-title marks, quote rules and
+  links. Neither is used as body text on cream.
+- **Dark ink for headings and body.** Headings in `#170E10`, prose in
+  `#2B2028`, secondary text in `#65565F`.
+- **The WTF cover is the dark surface.** `#1B1218` with a gold dot field, a
+  purple glow, a gold stamp and a gold note with a purple shadow.
+- **Typefaces.** DINish for display, headings and body; JetBrains Mono for
+  code, labels and the eyebrow. Both are loaded as local `@font-face` files from
+  `open-kitty-design`, so an offline run stays on-brand.
+- **No Spec Kitty brand assets.** The generator uses nothing from
+  `spec-kitty-design` (logo, Falling Sky, Swansea, the Spec Kitty yellow).
 - **Voice.** Composed, direct, concrete. Sentence case. No emoji. No
   exclamation marks. Source prose you feed the generator must already comply —
   the tool renders what you give it.
 
-The brand authority for these values is the `spec-kitty-design` repo:
-`docs/design-system/brand-guidelines.md` and
-`packages/tokens/dist/tokens.css`.
+The brand authority for these values is the `open-kitty-design` repo:
+`tokens/tokens.json` and `assets/INVENTORY.yaml`.
 
 ## Verifying the output
 
@@ -130,9 +151,9 @@ Markdown.
   interpreter that has `weasyprint` importable so the in-process path is taken,
   rather than relying on a shimmed CLI on PATH.
 - **The design-repo auto-detect only finds a sibling checkout.** The generator
-  walks parent directories looking for a `spec-kitty-design` sibling. When you
-  run it from elsewhere, pass `--design-repo` explicitly, or the fonts and logo
-  will be missing and the PDF renders off-brand.
+  walks parent directories looking for an `open-kitty-design` sibling. When you
+  run it from elsewhere, pass `--design-repo` explicitly, or the fonts and shield
+  or shield will be missing and the PDF renders off-brand.
 - **pandoc GFM breaks a bold span that starts with `~`.** A `**~...**` bold span
   placed immediately after another bold span on the same line can be
   mis-parsed by pandoc's GFM reader (the `~` is read as strikethrough). Reword

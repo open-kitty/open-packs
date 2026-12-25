@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `5.2.0`
-- **Content checksum (sha256):** `451da9dd7b5e62f1ccd32ce470903d5b4ee25fe676e3586800005821cc0bcc54`
+- **Declared version:** `6.0.0`
+- **Content checksum (sha256):** `b7af867963cf2da23409efaeba19db018dfa430498f981404ca61c4ddcdce899`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -213,8 +213,8 @@ consumer's project.
 - `debrief/logo.png.asset.yaml`
 - `debrief/render-debrief.py`
 - `debrief/render-debrief.py.asset.yaml`
-- `spec-kitty-branded-pdf.py`
-- `spec-kitty-branded-pdf.py.asset.yaml`
+- `open-kitty-branded-pdf.py`
+- `open-kitty-branded-pdf.py.asset.yaml`
 - `test-quality-scan.py`
 - `test-quality-scan.py.asset.yaml`
 - `validate-pr-body.py`
