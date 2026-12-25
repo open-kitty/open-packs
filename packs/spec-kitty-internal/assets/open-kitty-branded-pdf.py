@@ -19,10 +19,19 @@ Two covers:
 Requirements
 ------------
 - ``pandoc`` on PATH (Markdown -> HTML)
-- ``weasyprint`` importable or on PATH (HTML -> PDF)
+- ``weasyprint`` importable by the Python that runs this script (HTML -> PDF). The
+  CLI is not used: only the library takes the URL fetcher that confines what the
+  render may read (see below).
 - a checkout of ``open-kitty/open-kitty-design`` (``--design-repo``); it supplies
   ``fonts/dinish``, ``fonts/jetbrains-mono`` and ``assets/shield/open-kitty-shield.svg``.
   Without it WeasyPrint falls back to system faces and the cover has no shield.
+
+Input safety
+------------
+Raw HTML in the Markdown is not passed through (it renders as literal text), and
+WeasyPrint may only read ``file:`` URLs inside the design repo and the output
+directory (plus ``data:`` URLs); network URLs and other local files are refused, so
+a source cannot embed ``/etc/...`` as a PDF attachment or fetch a remote image.
 
 Usage
 -----
@@ -38,12 +47,19 @@ from __future__ import annotations
 
 import argparse
 import html as _html
-import shutil
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
+from urllib.parse import unquote, urlparse
+from urllib.request import url2pathname
 
 DESIGN_REPO_NAME = "open-kitty-design"
+# The shield is CC BY 4.0; this is its attribution as open-kitty-design's
+# assets/INVENTORY.yaml gives it. Printed on the cover whenever the shield is used.
+SHIELD_ATTRIBUTION = "Open Kitty shield, by the Open Kitty contributors, CC BY 4.0"
 
 
 def _default_design_repo() -> Path:
@@ -145,6 +161,8 @@ body { font-family:var(--body); color:var(--ink); background:var(--page); line-h
 .cover.wtf .note b { font-size:11.5pt; }
 .cover.wtf .meta { color:var(--night-muted); border-top-color:var(--gold); }
 .cover.wtf .meta b { color:var(--cream); }
+.cover .credit { position:absolute; bottom:10mm; left:24mm; right:24mm; font-family:var(--mono); font-size:6pt; color:var(--ink-soft); letter-spacing:.04em; }
+.cover.wtf .credit { left:22mm; color:var(--night-muted); }
 
 .content { padding:0; }
 h1, h2, h3, h4 { font-family:var(--display); color:var(--ink-strong); line-height:1.15; }
@@ -181,11 +199,87 @@ tbody code { font-size:7.6pt; }
     )
 
 
+def _css_string(text: str) -> str:
+    """Escape ``text`` for a double-quoted CSS string inside a <style> element.
+
+    HTML entities are not decoded there, so escape for CSS: backslash and quote,
+    drop line breaks, and write ``<`` as a CSS escape so ``</style>`` cannot occur.
+    """
+    text = " ".join(text.splitlines())
+    return text.replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3c ")
+
+
+def _plain_title(title: str) -> str:
+    """The cover title as plain text: tags stripped, entities decoded, spaces collapsed."""
+    return " ".join(_html.unescape(re.sub(r"<[^>]*>", " ", title)).split())
+
+
+def _guarded_url_fetcher(weasyprint: Any, roots: list[Path]) -> Any:
+    """A WeasyPrint URL fetcher that reads only ``data:`` and ``file:`` URLs under ``roots``."""
+
+    def check(url: str) -> None:
+        parsed = urlparse(url)
+        if parsed.scheme == "data":
+            return
+        if parsed.scheme == "file" and parsed.netloc in ("", "localhost"):
+            path = Path(url2pathname(unquote(parsed.path))).resolve()
+            if any(path.is_relative_to(root) for root in roots):
+                return
+        raise ValueError(f"refused to fetch {url!r}: only data: and file: URLs under {', '.join(map(str, roots))}")
+
+    fetcher_class = getattr(weasyprint, "URLFetcher", None)
+    if fetcher_class is not None:  # WeasyPrint 67+: a URLFetcher subclass
+
+        class GuardedFetcher(fetcher_class):  # type: ignore[misc, valid-type]
+            def fetch(self, url: str, headers: Any = None) -> Any:
+                check(url)
+                return super().fetch(url, headers)
+
+        return GuardedFetcher(allowed_protocols=("file", "data"))
+
+    default = weasyprint.default_url_fetcher  # older WeasyPrint: a plain function
+
+    def fetch(url: str, *args: Any, **kwargs: Any) -> Any:
+        check(url)
+        return default(url, *args, **kwargs)
+
+    return fetch
+
+
+def _raw_to_text(node: Any) -> Any:
+    """Turn every raw (HTML) node of a pandoc JSON AST into literal text."""
+    if isinstance(node, list):
+        return [_raw_to_text(n) for n in node]
+    if not isinstance(node, dict):
+        return node
+    if node.get("t") == "RawInline":
+        return {"t": "Str", "c": node["c"][1]}
+    if node.get("t") == "RawBlock":
+        return {"t": "Para", "c": [{"t": "Str", "c": node["c"][1].rstrip("\n")}]}
+    return {k: _raw_to_text(v) for k, v in node.items()}
+
+
+def _markdown_to_html(source: Path) -> str:
+    """GFM to an HTML fragment, with raw HTML in the source rendered as text.
+
+    ``-f gfm-raw_html`` asks pandoc not to pass raw HTML through, but some pandoc
+    releases (3.1.x) still emit it from the gfm reader, so the AST is also filtered:
+    any raw node that survives becomes literal text.
+    """
+
+    def pandoc(*args: str, stdin: str | None = None) -> str:
+        return subprocess.run(["pandoc", *args], input=stdin, check=True, capture_output=True, text=True).stdout
+
+    ast = json.loads(pandoc("-f", "gfm-raw_html", "-t", "json", str(source)))
+    return pandoc("-f", "json", "-t", "html5", stdin=json.dumps(_raw_to_text(ast)))
+
+
 def _cover(args: argparse.Namespace, logo: Path) -> str:
     if not args.title:
         return ""
     meta = "".join(f"<span>{_html.escape(k)}<b>{_html.escape(v)}</b></span>" for k, v in (args.meta or []))
     logo_tag = f'<img class="logo" src="{logo.as_uri()}" alt="Open Kitty">' if logo.is_file() else ""
+    credit = f'<div class="credit">{_html.escape(SHIELD_ATTRIBUTION)}</div>' if logo_tag else ""
     eyebrow = f'<div class="eyebrow">{_html.escape(args.eyebrow)}</div>'
     tail = (
         f'<h1 class="title">{args.title}</h1>'
@@ -199,29 +293,42 @@ def _cover(args: argparse.Namespace, logo: Path) -> str:
             '<section class="cover wtf"><div class="dots"></div><div class="glow"></div><div class="rule-top"></div>'
             f'<div class="head">{logo_tag}{eyebrow}</div>{stamp}'
             '<div class="wtf-art">W<span class="t">T</span>F<span class="q">?!</span></div>'
-            f'{tail}{note}<div class="meta">{meta}</div></section>'
+            f'{tail}{note}<div class="meta">{meta}</div>{credit}</section>'
         )
-    return f'<section class="cover"><div class="rule-top"></div>{logo_tag}{eyebrow}{tail}<div class="meta">{meta}</div></section>'
+    return (
+        f'<section class="cover"><div class="rule-top"></div>{logo_tag}{eyebrow}{tail}'
+        f'<div class="meta">{meta}</div>{credit}</section>'
+    )
 
 
 def build(args: argparse.Namespace) -> int:
+    if args.cover == "wtf" and not args.title:
+        print("error: --cover wtf needs --title (without a title there is no cover)", file=sys.stderr)
+        return 2
+    try:
+        import weasyprint  # type: ignore  # optional runtime dependency without stubs
+    except ImportError:
+        print(
+            "error: weasyprint is not importable; install it (pip install weasyprint) or run this "
+            "with a Python that has it (the weasyprint CLI is not used)",
+            file=sys.stderr,
+        )
+        return 1
     design = Path(args.design_repo).resolve()
     fonts = design / "fonts"
     logo = design / "assets/shield/open-kitty-shield.svg"
     if not fonts.is_dir():
         print(f"warning: Open Kitty fonts not found under {fonts}; PDF will use fallback faces", file=sys.stderr)
 
-    body = subprocess.run(
-        ["pandoc", "-f", "gfm", "-t", "html5", str(Path(args.input).resolve())],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
+    body = _markdown_to_html(Path(args.input).resolve())
 
-    css = _css(fonts).replace("__FOOTER__", _html.escape(args.footer_center))
+    css = _css(fonts).replace("__FOOTER__", _css_string(args.footer_center))
+    title = args.html_title or _plain_title(args.title) or Path(args.input).stem
+    if not args.html_title and args.title and args.cover == "wtf":
+        title = f"WTF {title}"  # the cover reads "WTF?!" then the title
     doc = (
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-        f"<title>{_html.escape(args.html_title or Path(args.input).stem)}</title>"
+        f"<title>{_html.escape(title)}</title>"
         f"<style>{css}</style></head><body>{_cover(args, logo)}"
         f'<section class="content">{body}</section></body></html>'
     )
@@ -229,18 +336,12 @@ def build(args: argparse.Namespace) -> int:
     out = Path(args.output).resolve()
     tmp_html = out.with_suffix(".build.html")
     tmp_html.write_text(doc, encoding="utf-8")
+    fetcher = _guarded_url_fetcher(weasyprint, [design, tmp_html.parent])
     try:
-        import weasyprint  # type: ignore  # optional runtime dependency without stubs
-
-        weasyprint.HTML(filename=str(tmp_html)).write_pdf(str(out))
-    except ImportError:
-        wp = shutil.which("weasyprint")
-        if not wp:
-            print("error: weasyprint not importable and not on PATH; install it (pip install weasyprint)", file=sys.stderr)
-            return 1
-        subprocess.run([wp, str(tmp_html), str(out)], check=True)
-    if not args.keep_html:
-        tmp_html.unlink(missing_ok=True)
+        weasyprint.HTML(filename=str(tmp_html), url_fetcher=fetcher).write_pdf(str(out))
+    finally:
+        if not args.keep_html:
+            tmp_html.unlink(missing_ok=True)
     print(f"wrote {out}")
     return 0
 
@@ -255,13 +356,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--input", required=True, help="source Markdown file")
     p.add_argument("--output", required=True, help="destination PDF path")
     p.add_argument("--title", default="", help="cover title (HTML allowed for line breaks); omit for no cover")
-    p.add_argument("--html-title", default="", help="document <title>; defaults to the input file name")
+    p.add_argument("--html-title", default="", help="document <title>; defaults to the cover title as plain text (prefixed 'WTF' on the wtf cover), else the input file name")
     p.add_argument("--subtitle", default="")
     p.add_argument("--lede", default="")
     p.add_argument("--eyebrow", default="Open Kitty · Executive Debrief")
     p.add_argument("--footer-center", default="OPEN KITTY", help="centred running-footer label")
     p.add_argument("--meta", type=_meta_pair, action="append", help="cover meta chip 'LABEL=value' (repeatable)")
-    p.add_argument("--cover", choices=("plain", "wtf"), default="plain", help="cover style")
+    p.add_argument("--cover", choices=("plain", "wtf"), default="plain", help="cover style; wtf needs --title")
     p.add_argument("--stamp", default="", help="wtf cover: text of the rotated stamp")
     p.add_argument("--note", default="", help="wtf cover: pinned note (HTML allowed), e.g. the one-line answer")
     p.add_argument("--design-repo", default=str(_default_design_repo()), help="path to the open-kitty-design repo (fonts and shield)")

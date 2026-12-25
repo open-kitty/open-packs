@@ -36,11 +36,11 @@ Follow the `executive-debrief-generation` procedure. It carries the rules and th
 1. Fix the scope, the mode (a time window or a milestone/label scope), the repositories, the readers and the layout. Convert a local time to UTC. Open the work as a dispatch Op, not a Mission.
 2. Collect the facts with the debrief collector asset. It owns every count and every `#ref`; you never count by hand.
 3. Synthesize under the `executive-debrief` styleguide. Read only the collected files, and save any extra fact you need from `gh` or `git` to a file next to the collector output.
-4. Render: the one-pager through the debrief renderer asset, the long form through the `spec-kitty-branded-pdf` asset. Never hand-build a cover or stylesheet.
+4. Render: the one-pager through the debrief renderer asset, the long form through the `open-kitty-branded-pdf` asset. Never hand-build a cover or stylesheet.
 5. Verify every page of the result, review it, and fix faults at the source, never in the PDF.
 6. Place the output as the hand-off rule below says.
 
-Find the asset paths with `spec-kitty charter pack asset path <id>` (ids: `debrief-collector`, `debrief-renderer`, `spec-kitty-branded-pdf`).
+Find the asset paths with `spec-kitty charter pack asset path <id>` (ids: `debrief-collector`, `debrief-renderer`, `open-kitty-branded-pdf`).
 
 ## The reference check (non-negotiable)
 

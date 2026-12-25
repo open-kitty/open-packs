@@ -25,9 +25,9 @@ around it, belong to the `branded-deliverable` tactic; this guide is the *how*.
 ## Setup
 
 - **`pandoc`** on PATH — Markdown (GFM) to HTML.
-- **WeasyPrint** importable by the Python you run the generator with, or
-  `weasyprint` on PATH — HTML to PDF. The generator prefers the importable
-  library and falls back to the CLI.
+- **WeasyPrint** importable by the Python you run the generator with — HTML
+  to PDF. A `weasyprint` CLI on PATH is not used: only the library takes the
+  URL fetcher that confines what the render may read (see the cautions).
 - **A checkout of `open-kitty/open-kitty-design`** — supplies the fonts
   (`fonts/dinish/`, `fonts/jetbrains-mono/`) and the shield
   (`assets/shield/open-kitty-shield.svg`). If the fonts are absent, WeasyPrint
@@ -83,7 +83,7 @@ Flags:
 - `--input` / `--output` — required source Markdown and destination PDF.
 - `--title` — cover title (HTML allowed for line breaks); omit for no cover page.
   With `--cover wtf` the title follows the "WTF?!" art, so start it with
-  "happened".
+  "happened"; `--cover wtf` without a `--title` is an error.
 - `--subtitle`, `--lede`, `--eyebrow` — cover copy. The eyebrow renders in
   ALL-CAPS monospace with wide tracking.
 - `--footer-center` — the centred running-footer label on every non-cover page.
@@ -91,7 +91,8 @@ Flags:
 - `--cover plain|wtf` — cover style (default `plain`).
 - `--stamp`, `--note` — the WTF cover's stamp text and pinned note (HTML
   allowed in the note).
-- `--html-title` — the document title; defaults to the input file name.
+- `--html-title` — the document title; defaults to the cover title as plain
+  text (with "WTF" in front on the WTF cover), else the input file name.
 - `--keep-html` — keep the intermediate HTML beside the PDF.
 - `--design-repo` — path to the `open-kitty-design` repo. See the auto-detect
   note below.
@@ -145,15 +146,24 @@ Markdown.
 
 ## Cautions
 
-- **WeasyPrint under a pyenv shim fails with exit 127 in a subprocess.** If the
-  generator falls back to the `weasyprint` CLI and that CLI is a pyenv shim, the
-  subprocess can fail to resolve (`127`). Run the generator with a Python
-  interpreter that has `weasyprint` importable so the in-process path is taken,
-  rather than relying on a shimmed CLI on PATH.
+- **WeasyPrint must be importable; the CLI is not a fallback.** The generator
+  renders in-process so it can confine what WeasyPrint reads, and stops with an
+  error if `weasyprint` is not importable. A `weasyprint` CLI on PATH (often a
+  pyenv shim) does not help: run the generator with the Python interpreter
+  that has WeasyPrint installed.
+- **Raw HTML in the source is not passed through.** It renders as literal
+  text, and WeasyPrint may read only `file:` URLs inside the design repo and the
+  output directory (plus `data:` URLs). A source cannot attach a local file
+  (`<a rel="attachment">`) or fetch a remote image; network images and links to
+  files elsewhere are skipped with a warning. Put a figure you need beside the
+  output PDF and reference it with Markdown image syntax.
+- **The shield carries an attribution.** It is CC BY 4.0; whenever the cover
+  shows it, the generator prints its attribution from `assets/INVENTORY.yaml`
+  in small type at the foot of the cover. Do not remove that line.
 - **The design-repo auto-detect only finds a sibling checkout.** The generator
   walks parent directories looking for an `open-kitty-design` sibling. When you
   run it from elsewhere, pass `--design-repo` explicitly, or the fonts and shield
-  or shield will be missing and the PDF renders off-brand.
+  will be missing and the PDF renders off-brand.
 - **pandoc GFM breaks a bold span that starts with `~`.** A `**~...**` bold span
   placed immediately after another bold span on the same line can be
   mis-parsed by pandoc's GFM reader (the `~` is read as strikethrough). Reword
