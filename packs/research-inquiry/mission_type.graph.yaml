@@ -24,6 +24,3 @@ edges:
 - source: mission_type:research-inquiry
   target: foundation::tactic:dialectic-research
   relation: scope
-- source: mission_type:research-inquiry
-  target: foundation::tactic:safe-to-fail-experiment
-  relation: scope
