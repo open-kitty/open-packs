@@ -18,14 +18,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.0] - 2026-12-25
 
-The release that adds `analysis-research`, a generic Analysis and research base, with the runnable `research-inquiry`
-Mission Type and the first executable assets Open Packs ships (two `guard/1` guards). `planning-analysis` becomes its
-software extension, so it is a breaking release: the lockstep members are 5.0.0 and `general-purpose` is 7.0.0;
-`spec-kitty-internal` is 6.0.0. **Software projects:** state `environment.facts` `medium: [source-code]` in the
-activation, or the review step selects a reviewer with no code-review content (the first item below). The packs are
-proven against charter service `0.1.0-rc.11` (commit `1f4775e9f60f`) through its schema pass, pack-doctor and the
-service itself. Consumption through Spec Kitty Core is not yet qualified. The entries below cover everything since
-`0.4.0`.
+Open Packs 0.5.0 makes research a first-class, general-purpose undertaking. The new `analysis-research` pack brings
+the runnable `research-inquiry` Mission Type: you frame a question as lines of inquiry, investigate each one, put every
+finding through an opposed review, and publish only what survives. Two deterministic guards enforce the method, the
+first executable checks Open Packs ships. The software-specific reviewer and researcher become specializations that
+apply when your project works on source code. Work packages now reach `done` only through `approved`, and taking that
+move asks the executor to land the work.
+
+This is a **breaking release**. The packs are proven against Charter service `0.1.0-rc.11` (commit `1f4775e9f60f`)
+through its schema pass, pack-doctor and the running service. Consumption through Spec Kitty Core is not yet
+qualified.
+
+**Before you upgrade, check:**
+
+1. **Charter:** register on Charter service `0.1.0-rc.11` or later. rc.10 refuses `foundation` 5.0.0, and with it
+   every pack.
+2. **Spec Kitty Core:** use a Core release that runs `software-dev`'s work-package lifecycle (slice S1) and implements
+   the `land` action. Core up to `4.0.0rc10` refuses the definition. If your Core is not there yet, stay on 0.4.0.
+3. **Software projects:** state `environment.facts` `medium: [source-code]` in your activation. Without it, the review
+   step gets the generic reviewer, which carries no code-review content.
+4. **New pack:** register `analysis-research` with the other `general-purpose` members, or after `foundation` and
+   before `planning-analysis`.
+5. **Versions and ranges:** the lockstep members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+   `analysis-research`, `planning-analysis`) are 5.0.0, `general-purpose` is 7.0.0, `spec-kitty-internal` is 6.0.0,
+   and every other pack takes a minor bump. Widen your own packs' ranges to `>=5.0,<6` (or `>=7.0,<8` on
+   `general-purpose`).
+6. **Moved ids:** `reviewer-renata`, `researcher-robbie`, the `research` Mission Type and seven research-method
+   artifacts changed packs. Their ids are kept, but qualified references must change.
+7. **Work packages in flight:** move a work package in `in_review` to `approved` first. `in_review -> done` no longer
+   exists.
+
+Each item has its details and "What to do" below. The entries cover everything since `0.4.0`.
 
 ### 💥 Breaking
 
