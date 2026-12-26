@@ -28,12 +28,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **What to do:** keep an `open-kitty-design` checkout beside this repository, or pass `render-debrief.py
   --design-repo <path>`; without one the renderer warns and the page uses fallback faces and shows no shield.
 
+- **Every approving move of a work package requires its implementation, and the built-in guards read their states
+  from config** (#531; packs contract `contract-packs-v0.1.0-rc.7`).
+  - `foundation`'s `work-package` lifecycle guards `in_progress`/`in_review → approved` and `approved → done` with
+    `implementation-ready` beside `review-approved`, so a work package that produced nothing cannot be approved.
+  - `dependency-ready` and `review-approved` declare a `config_schema`, and the lifecycle's entries name the states:
+    `satisfied_by: [approved, done]` and `satisfied_with_operator_reason: [canceled]` for `dependency-ready`, and
+    `review_states: [in_review]` for `review-approved` on the approve edge. A `dependency-ready` config must name
+    `satisfied_by`. The guards no longer depend on state names; Core's built-ins align on the charter service.
+  - Reopening an approved work package (`approved → planned`, `reset`) now also requires `authority: operator`,
+    beside its `review-ref`; `done` and `canceled` stay terminal, so no edge leaves them (Operator ruling of 26 Dec 2026).
+  - Review independence is not declared yet. It waits for Charter's built-in independence guard
+    (open-kitty/spec-kitty-charter#897), and Core keeps its interim `REVIEW_NOT_INDEPENDENT` check until then.
+  - **What to do:** a lifecycle in another pack that names `foundation::guard:dependency-ready` adds a `config` with
+    `satisfied_by`, or executors refuse its claims; one that names `foundation::guard:review-approved` on a move out
+    of review adds `review_states`, or the review result is not checked. Reopening an approved work package needs the
+    operator authority where an activation names an `authoritySource`. Versions stay at 5.1.0: the Operator ruled
+    no major bump while recording the change as breaking (26 Dec 2026).
+
 ### ✨ Added
+
+- **An operator can withdraw a work package from review** (packs contract `contract-packs-v0.1.0-rc.7`).
+  - `foundation`'s `work-package` lifecycle adds `for_review → in_progress` (`withdraw`), which declares
+    `authority: operator` and cites the operator's reason (`review-ref`). It comes from S1b-α's request, as the
+    Operator confirmed. The other overrides S1b-α asked for, reopening `done` and un-canceling, stay out: both
+    states are terminal.
+  - **What to do:** nothing; adding an edge leaves conforming lifecycles and moves conforming.
 
 - **Canceling a work package declares the operator authority** (Charter ADR-0097 decision 6; packs contract
   `contract-packs-v0.1.0-rc.7`, pinned below).
   - `foundation`'s `work-package` lifecycle declares `authority: operator` on its `cancel` edge, from every
-    non-terminal state to `canceled`; no other edge declares an authority. It names a kind, never a holder.
+    non-terminal state to `canceled`; the only other edges that declare one are `withdraw` (above) and the reopen
+    from `approved` (under 💥 Breaking). It names a kind, never a holder.
   - The `implement` and `review` guidelines cite it, and keep the instruction to cancel only on the Operator's word,
     recorded as the reason (Operator ruling of 26 Dec 2026).
   - **What to do:** packs need nothing. An activation that names an `authoritySource` must grant `operator` to
