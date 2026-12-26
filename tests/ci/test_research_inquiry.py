@@ -198,11 +198,14 @@ class GuardBehaviourTest(unittest.TestCase):
 
     def test_the_request_the_guards_read_is_a_guard1_input(self) -> None:
         # The tests drive the guards with the published guard/1 input (spec-kitty-charter #886). Validate the request
-        # shape against the interface schema when a contract directory holding it is given.
-        contract = os.environ.get("CHARTER_CONTRACT_DIR")
-        schema_path = Path(contract) / "interfaces" / "guard-1.input.schema.json" if contract else None
-        if schema_path is None or not schema_path.is_file():
-            self.skipTest("no guard-1.input schema in CHARTER_CONTRACT_DIR (it arrives with Charter rc.11)")
+        # shape against the interface schema of the pinned contract, resolved as every other contract reader does it
+        # ($CHARTER_CONTRACT_DIR in CI, scripts/ci/charter_contract.sh otherwise, #519).
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "ci"))
+        import validate_pack_schemas
+
+        schema_path = validate_pack_schemas.pinned_contract_dir() / "interfaces" / "guard-1.input.schema.json"
+        if not schema_path.is_file():
+            self.skipTest("no guard-1.input schema in the pinned contract (it arrives with Charter rc.11)")
         import jsonschema
 
         validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
