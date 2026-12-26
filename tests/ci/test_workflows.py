@@ -1661,5 +1661,93 @@ class EvaluatorSemantics(unittest.TestCase):
                                                                      "cancelled": False}))
 
 
+class CharterContractResolvedOnce(unittest.TestCase):
+    """#519: each check job resolves the pinned charter contract once, from a cache keyed by the pin read after the move,
+    and every later step reads it through CHARTER_CONTRACT_DIR. No file here fetches the contract from raw."""
+
+    CACHE = "caa296126883cff596d87d8935842f9db880ef25"  # actions/cache v5.1.0, on Node 24
+    KEY = "charter-contract-v1-${{ steps.pin.outputs.commit }}"
+    CONSUMERS = ("validate-packs.sh", "unittest discover -s tests/ci", "run_unskipped_tests.py",
+                 "charter_pack_doctor.py", "charter_service_check.py")
+    GUARD_1 = "tests.ci.test_research_inquiry.GuardBehaviourTest.test_the_request_the_guards_read_is_a_guard1_input"
+
+    def setUp(self) -> None:
+        self.jobs = load(WORKFLOW)["jobs"]
+
+    def index(self, steps: list[dict[str, Any]], predicate: Any) -> list[int]:
+        return [i for i, step in enumerate(steps) if predicate(step)]
+
+    def test_each_check_job_resolves_it_after_the_move_and_before_every_consumer(self) -> None:
+        for job_id in ("validate", "charter-service"):
+            steps = self.jobs[job_id]["steps"]
+            run = lambda step: str(step.get("run", ""))  # noqa: E731
+            move = self.index(steps, lambda s: "charter_pin.py apply" in run(s))
+            pin = self.index(steps, lambda s: s.get("id") == "pin")
+            restore = self.index(steps, lambda s: str(s.get("uses", "")).startswith("actions/cache/restore@"))
+            resolve = self.index(steps, lambda s: "charter_contract.sh" in run(s))
+            save = self.index(steps, lambda s: str(s.get("uses", "")).startswith("actions/cache/save@"))
+            consumers = self.index(steps, lambda s: any(c in run(s) for c in self.CONSUMERS))
+            with self.subTest(job=job_id):
+                for found in (move, pin, restore, resolve, save):
+                    self.assertEqual(len(found), 1)
+                self.assertIn("charter_lock.py commit", run(steps[pin[0]]))
+                self.assertTrue(consumers)
+                self.assertLess(move[0], pin[0])
+                self.assertLess(pin[0], restore[0])
+                self.assertLess(restore[0], resolve[0])
+                self.assertLess(resolve[0], save[0])
+                self.assertLess(save[0], min(consumers))
+
+    def test_the_cache_is_keyed_by_the_pin_pinned_by_sha_and_saved_only_on_a_miss(self) -> None:
+        for job_id in ("validate", "charter-service"):
+            steps = self.jobs[job_id]["steps"]
+            restore = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/restore@"))
+            save = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/save@"))
+            with self.subTest(job=job_id):
+                for step in (restore, save):
+                    self.assertEqual(step["uses"].split("@")[1], self.CACHE)
+                    self.assertEqual(step["with"], {"path": "${{ runner.temp }}/charter-contract", "key": self.KEY})
+                self.assertNotIn("restore-keys", restore["with"])  # never another pin's contract
+                self.assertEqual(save["if"], "${{ steps.%s.outputs.cache-hit != 'true' }}" % restore["id"])
+                ctx = contexts(pr_event())
+                for hit, expected in (("true", False), ("false", True), ("", True)):
+                    ctx["steps"] = {restore["id"]: {"outputs": {"cache-hit": hit}}}
+                    self.assertEqual(gh_expr.evaluate_if(save["if"], ctx), expected)
+
+    def test_only_the_resolver_step_names_the_contract_directory(self) -> None:
+        for job_id in ("validate", "charter-service"):
+            steps = self.jobs[job_id]["steps"]
+            naming = [s for s in steps if "CHARTER_CONTRACT_DIR" in yaml.safe_dump(s)]
+            outside = {key: value for key, value in self.jobs[job_id].items() if key != "steps"}
+            with self.subTest(job=job_id):
+                self.assertNotIn("CHARTER_CONTRACT_DIR", yaml.safe_dump(outside))
+                self.assertEqual(len(naming), 1)
+                self.assertIn('scripts/ci/charter_contract.sh "$RUNNER_TEMP/charter-contract"', naming[0]["run"])
+                self.assertIn('echo "CHARTER_CONTRACT_DIR=$dir" >> "$GITHUB_ENV"', naming[0]["run"])
+
+    def test_no_workflow_level_setting_names_the_contract_directory(self) -> None:
+        workflow = load(WORKFLOW)
+        self.assertNotIn("CHARTER_CONTRACT_DIR", yaml.safe_dump({k: v for k, v in workflow.items() if k != "jobs"}))
+
+    def test_no_workflow_or_script_fetches_from_raw(self) -> None:
+        host = "raw." + "githubusercontent.com"
+        files = [*WORKFLOWS.glob("*.yml"), *(ROOT / "scripts").rglob("*.py"), *(ROOT / "scripts").rglob("*.sh"),
+                 *(ROOT / "tests").rglob("*.py")]
+        self.assertTrue(files)
+        for path in files:
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assertNotIn(host, path.read_text(encoding="utf-8"))
+
+    def test_the_guard_1_proof_runs_where_a_skip_fails(self) -> None:
+        steps = self.jobs["validate"]["steps"]
+        proof = [s for s in steps if self.GUARD_1 in str(s.get("run", ""))]
+        self.assertEqual(len(proof), 1)
+        self.assertTrue(proof[0]["run"].startswith("python3 scripts/ci/run_unskipped_tests.py "))
+        self.assertEqual(proof[0]["if"], "${{ !cancelled() && steps.move.outcome != 'failure' }}")
+        resolve = next(i for i, s in enumerate(steps) if "charter_contract.sh" in str(s.get("run", "")))
+        self.assertLess(resolve, steps.index(proof[0]))
+        self.assertTrue(unittest.TestLoader().loadTestsFromName(self.GUARD_1).countTestCases())
+
+
 if __name__ == "__main__":
     unittest.main()
