@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
-import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import { openKittyTheme } from '@open-kitty/design/doc-kitty';
 
 // The docs tree lives at the repository root (../docs); this site/ project only
 // renders it. GitHub Pages serves a project site under /<repo>, so BASE is that
@@ -20,12 +20,8 @@ export default defineConfig({
     // MUST equal the loader `base` in src/content.config.ts. Without it the toolkit
     // looks for site/docs, ignores docs/_meta/sections.yaml and lists drafts in the sitemap.
     docsDir: '../docs',
-    // Brain Kitty brand mark (olive bow tie) and olive colourway over the Spec Kitty theme.
-    theme: {
-      extends: specKittyTheme,
-      assets: { logo: './src/assets/brain-kitty.png' },
-      customCss: ['./src/styles/brain-kitty.css'],
-    },
+    // The Open Kitty look (@open-kitty/design): the shield as logo and favicon, and its typefaces.
+    theme: openKittyTheme,
     markua: true,
     // Mermaid fences render in the browser (doc-kitty's client renderer); no PlantUML
     // or Chromium is needed at build time. PlantUML diagrams are committed as SVGs.
