@@ -121,7 +121,9 @@ There is no merge queue: in core it duplicated CI runs rather than avoiding reru
   - the generated-pack-page drift check;
   - the tooling tests;
   - the workflow lint: actionlint, with its shellcheck pass, over every file in `.github/workflows/`; any
-    finding fails the check (#353).
+    finding fails the check (#353). Before you push a workflow change, run the versions the gate pins:
+    actionlint 1.7.12 with shellcheck 0.12.0 on your `PATH` (`actionlint -shellcheck "$(command -v shellcheck)"`
+    from the repository root). Another shellcheck may report other findings.
 - **`Charter track`** (`.github/workflows/charter-track.yml`, #253) follows the charter: daily, it
   checks the newest charter service release and, from `main`, opens one bump pull request when the
   packs pass against it, or one `charter:release-red` issue when they do not. Dispatched with

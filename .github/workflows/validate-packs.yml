@@ -117,27 +117,11 @@ jobs:
           commit="$(python3 scripts/ci/charter_lock.py commit)"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       # The pinned charter's pack contract (contracts/packs/ at `commit`), resolved once for every later step through
-      # CHARTER_CONTRACT_DIR (#519). The cache is keyed by the pin read after the move, and only saves time: a restored
-      # clone is checked against the pin before use (scripts/ci/charter_contract.sh), and a miss is one git fetch,
-      # retried, that fails the job when it cannot be had. A later step that runs anyway (`!cancelled()`) has no
-      # CHARTER_CONTRACT_DIR then and resolves the contract itself, with the same checks; the job stays red.
-      - name: Restore the charter contract
-        id: contract_cache
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ${{ runner.temp }}/charter-contract
-          key: charter-contract-v1-${{ steps.pin.outputs.commit }}
+      # CHARTER_CONTRACT_DIR (#519), from a cache keyed by the pin read after the move and checked against it before use.
       - name: Resolve the charter contract
-        run: |
-          set -euo pipefail
-          dir="$(scripts/ci/charter_contract.sh "$RUNNER_TEMP/charter-contract")"
-          echo "CHARTER_CONTRACT_DIR=$dir" >> "$GITHUB_ENV"
-      - name: Save the charter contract
-        if: ${{ steps.contract_cache.outputs.cache-hit != 'true' }}
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        uses: ./.github/actions/charter-contract
         with:
-          path: ${{ runner.temp }}/charter-contract
-          key: charter-contract-v1-${{ steps.pin.outputs.commit }}
+          commit: ${{ steps.pin.outputs.commit }}
       # Packs validate against the spec-kitty-charter pack schemas, pinned by commit in
       # charter.lock.yaml, not against the spec-kitty core CLI. This is the fast per-pack pre-check;
       # the Charter service validation job asks the charter service itself.
@@ -278,27 +262,11 @@ jobs:
           jar="$(scripts/ci/charter_service_jar.sh "$RUNNER_TEMP/charter-service")"
           echo "jar=$jar" >> "$GITHUB_OUTPUT"
       # The pinned charter's pack contract (contracts/packs/ at `commit`), resolved once for every later step through
-      # CHARTER_CONTRACT_DIR (#519). The cache is keyed by the pin read after the move, and only saves time: a restored
-      # clone is checked against the pin before use (scripts/ci/charter_contract.sh), and a miss is one git fetch,
-      # retried, that fails the job when it cannot be had. A later step that runs anyway (`!cancelled()`) has no
-      # CHARTER_CONTRACT_DIR then and resolves the contract itself, with the same checks; the job stays red.
-      - name: Restore the charter contract
-        id: contract_cache
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ${{ runner.temp }}/charter-contract
-          key: charter-contract-v1-${{ steps.pin.outputs.commit }}
+      # CHARTER_CONTRACT_DIR (#519), from a cache keyed by the pin read after the move and checked against it before use.
       - name: Resolve the charter contract
-        run: |
-          set -euo pipefail
-          dir="$(scripts/ci/charter_contract.sh "$RUNNER_TEMP/charter-contract")"
-          echo "CHARTER_CONTRACT_DIR=$dir" >> "$GITHUB_ENV"
-      - name: Save the charter contract
-        if: ${{ steps.contract_cache.outputs.cache-hit != 'true' }}
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        uses: ./.github/actions/charter-contract
         with:
-          path: ${{ runner.temp }}/charter-contract
-          key: charter-contract-v1-${{ steps.pin.outputs.commit }}
+          commit: ${{ steps.pin.outputs.commit }}
       # The charter's whole-pack check over every pack (#345; charter ADR-0075 decision 9,
       # ADR-0083, ADR-0070 decision 4 as amended 2026-11-13): `pack-doctor validate --round-trip --full`, each pack, the
       # closure of the set, the references over depends_on, the relations of each root's closure, and the round trip by

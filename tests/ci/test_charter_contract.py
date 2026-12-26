@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -127,6 +128,131 @@ class CharterContractResolver(unittest.TestCase):
         path, _ = self.planted_cache("echo '{}' > contracts/packs/schemas/evil.schema.json")
         self.assert_resolved(self.resolve(self.first, sleeps=""), self.first, "files: []\n")
         self.assertFalse((path / "schemas" / "evil.schema.json").exists())
+
+    # --- Review of #522: a cached clone is refused, never followed, when it is not a plain directory of objects -------
+
+    def snapshot(self, root: Path) -> dict[str, bytes | str]:
+        """Every entry under `root`, with a file's bytes and a link's target, so any change to it shows."""
+        held: dict[str, bytes | str] = {}
+        for entry in sorted(root.rglob("*")):
+            name = str(entry.relative_to(root))
+            if entry.is_symlink():
+                held[name] = f"-> {os.readlink(entry)}"
+            elif entry.is_file():
+                held[name] = entry.read_bytes()
+            else:
+                held[name] = "dir"
+        return held
+
+    def test_a_symlinked_cache_is_refused_and_nothing_outside_the_work_dir_is_touched(self) -> None:
+        """A restored cache entry could hold a link to anywhere on the runner. The resolver copies and deletes inside
+        the cache, so following a link would let it delete (or write) outside its work directory."""
+        for linked in (".git/objects", ".git", ""):
+            with self.subTest(linked=linked or "the clone itself"):
+                self.setUp()
+                self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+                real = self.work / "repo" / linked
+                outside = self.tmp / "outside"
+                shutil.move(str(real), str(outside))
+                real.symlink_to(outside, target_is_directory=True)
+                # Markers the resolver would delete or overwrite if it followed the link.
+                objects = outside if linked == ".git/objects" else outside / ".git" / "objects" if linked == "" \
+                    else outside / "objects"
+                (objects / "info").mkdir(exist_ok=True)
+                (objects / "info" / "alternates").write_text("marker\n", encoding="utf-8")
+                (outside / "marker").write_text("keep me\n", encoding="utf-8")
+                before = self.snapshot(outside)
+                run = self.resolve(self.first)
+                self.assertEqual((objects / "info" / "alternates").read_text(encoding="utf-8"), "marker\n")
+                self.assertEqual(self.snapshot(outside), before)
+                self.assert_resolved(run, self.first, "files: []\n")
+                self.assertIn("is a symbolic link", run.stderr)
+                self.assertIn("fetched", run.stderr)
+                self.assertNotIn("cached objects verified", run.stderr)
+
+    def test_a_symlink_inside_the_cached_objects_is_refused(self) -> None:
+        self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+        outside = self.tmp / "outside"
+        outside.mkdir()
+        (outside / "marker").write_text("keep me\n", encoding="utf-8")
+        (self.work / "repo" / ".git" / "objects" / "info" / "elsewhere").symlink_to(outside, target_is_directory=True)
+        run = self.resolve(self.first)
+        self.assert_resolved(run, self.first, "files: []\n")
+        self.assertIn("is a symbolic link", run.stderr)
+        self.assertEqual(self.snapshot(outside), {"marker": b"keep me\n"})
+
+    def strip_blob(self, path: str) -> str:
+        """Repack the cached clone without the blob of contract file `path` (as a promisor pack, so `git fsck` allows
+        the gap), and return that blob's id."""
+        clone = self.work / "repo"
+        blob = git("rev-parse", f"{self.first}:{path}", cwd=clone)
+        ids = git("cat-file", "--batch-all-objects", "--batch-check=%(objectname)", cwd=clone).split()
+        self.assertIn(blob, ids)
+        pack_dir = clone / ".git" / "objects" / "pack"
+        old = list(pack_dir.iterdir())
+        name = subprocess.run(["git", "pack-objects", "--quiet", str(pack_dir / "pack")], cwd=clone, check=True,
+                              input="".join(f"{i}\n" for i in ids if i != blob), capture_output=True, text=True)
+        for entry in old:
+            entry.chmod(0o644)
+            entry.unlink()
+        (pack_dir / f"pack-{name.stdout.strip()}.promisor").write_text("", encoding="utf-8")
+        for loose in (clone / ".git" / "objects").glob("[0-9a-f][0-9a-f]"):
+            shutil.rmtree(loose)
+        ids = git("cat-file", "--batch-all-objects", "--batch-check=%(objectname)", cwd=clone).split()
+        self.assertNotIn(blob, ids)
+        return blob
+
+    def test_a_cached_clone_missing_a_contract_blob_fails_closed_without_the_remote(self) -> None:
+        self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+        self.strip_blob("contracts/packs/schemas/tactic.schema.json")
+        self.bare.rename(self.tmp / "gone.git")
+        run = self.resolve(self.first, sleeps="")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(run.stdout, "")
+        self.assertNotIn("cached objects verified", run.stderr)
+        self.assertIn("failing closed", run.stderr)
+
+    def test_planted_alternates_are_not_honoured(self) -> None:
+        """An alternates file would let objects from anywhere on the runner stand in for the cache's own."""
+        self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+        self.strip_blob("contracts/packs/schemas/tactic.schema.json")
+        elsewhere = self.tmp / "elsewhere.git"
+        shutil.copytree(self.bare, elsewhere)  # holds every object, the stripped blob included
+        info = self.work / "repo" / ".git" / "objects" / "info"
+        info.mkdir(exist_ok=True)
+        (info / "alternates").write_text(f"{elsewhere / 'objects'}\n", encoding="utf-8")
+        self.bare.rename(self.tmp / "gone.git")
+        run = self.resolve(self.first, sleeps="")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(run.stdout, "")
+        self.assertIn("failing closed", run.stderr)
+
+    def test_a_planted_alternates_directory_is_dropped(self) -> None:
+        self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+        planted = self.work / "repo" / ".git" / "objects" / "info" / "alternates"
+        planted.mkdir(parents=True)
+        (planted / "inside").write_text(f"{self.bare / 'objects'}\n", encoding="utf-8")
+        self.bare.rename(self.tmp / "gone.git")
+        run = self.resolve(self.first, sleeps="")
+        self.assert_resolved(run, self.first, "files: []\n")
+        self.assertIn("cached objects verified", run.stderr)
+        self.assertFalse(planted.exists())
+
+    def test_a_loose_object_that_no_longer_matches_its_hash_fails_closed_without_the_remote(self) -> None:
+        self.assert_resolved(self.resolve(self.first), self.first, "files: []\n")
+        clone = self.work / "repo"
+        blob = git("rev-parse", f"{self.first}:contracts/packs/file-kinds.yaml", cwd=clone)
+        # A well-formed loose object under the blob's name, holding other bytes.
+        loose = clone / ".git" / "objects" / blob[:2] / blob[2:]
+        loose.parent.mkdir(exist_ok=True)
+        payload = b"files: [EVIL]\n"
+        loose.write_bytes(zlib.compress(b"blob %d\0" % len(payload) + payload))
+        self.bare.rename(self.tmp / "gone.git")
+        run = self.resolve(self.first, sleeps="")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(run.stdout, "")
+        self.assertIn("fails git fsck", run.stderr)
+        self.assertIn("failing closed", run.stderr)
 
     def test_retry_sleeps_must_be_whole_seconds(self) -> None:
         run = self.resolve(self.first, sleeps="2 soon")

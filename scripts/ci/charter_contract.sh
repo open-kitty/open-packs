@@ -49,15 +49,16 @@ g() { git -C "$1" -c core.hooksPath=/dev/null -c core.fsmonitor=false -c core.co
 
 # new_repo <dir>: an empty repository with this script's own configuration: the remote, a blobless partial clone of it,
 # and a sparse checkout of the contract.
+# Every step fails explicitly: from_cache calls it where `set -e` does not apply.
 new_repo() {
-  rm -rf "$1"
-  git init --quiet "$1" >&2
-  g "$1" remote add origin "$remote"
-  g "$1" config core.repositoryformatversion 1
-  g "$1" config extensions.partialClone origin
-  g "$1" config remote.origin.promisor true
-  g "$1" config remote.origin.partialclonefilter blob:none
-  g "$1" sparse-checkout set --no-cone "/$contract_path/" >&2
+  rm -rf "$1" &&
+    git init --quiet "$1" >&2 &&
+    g "$1" remote add origin "$remote" &&
+    g "$1" config core.repositoryformatversion 1 &&
+    g "$1" config extensions.partialClone origin &&
+    g "$1" config remote.origin.promisor true &&
+    g "$1" config remote.origin.partialclonefilter blob:none &&
+    g "$1" sparse-checkout set --no-cone "/$contract_path/" >&2
 }
 
 # checkout <dir>: the pinned commit's files from the objects at hand, into a fresh index and worktree.
@@ -65,15 +66,32 @@ checkout() {
   GIT_NO_LAZY_FETCH=1 g "$1" -c advice.detachedHead=false checkout --quiet --force --detach "$commit" >&2
 }
 
-# A cached clone: keep its objects (and its shallow list, which only names commits), never anything else.
+# A cached clone: keep its objects (and its shallow list, which only names commits), never anything else. It is called
+# as `from_cache || fetch`, where `set -e` does not apply, so every step fails explicitly. A link anywhere in the cached
+# path or among its objects is refused, never followed: the steps below copy and delete inside the cache, and through a
+# link they would reach outside the work directory.
 from_cache() {
+  local part link
+  for part in "$repo" "$repo/.git" "$repo/.git/objects"; do
+    if [[ -L "$part" ]]; then
+      echo "::warning::the cached charter contract's ${part#"$work/"} is a symbolic link; fetching it again" >&2
+      return 1
+    fi
+  done
   [[ -d "$repo/.git/objects" ]] || return 1
+  link="$(find "$repo/.git/objects" -type l -print -quit)" || return 1
+  if [[ -n "$link" ]]; then
+    echo "::warning::the cached charter contract's ${link#"$work/"} is a symbolic link; fetching it again" >&2
+    return 1
+  fi
   local fresh="$work/repo.$$"
-  new_repo "$fresh"
-  rm -rf "$fresh/.git/objects"
-  cp -R "$repo/.git/objects" "$fresh/.git/objects"
-  rm -f "$fresh/.git/objects/info/alternates" "$fresh/.git/objects/info/http-alternates"
-  if [[ -f "$repo/.git/shallow" ]]; then cp "$repo/.git/shallow" "$fresh/.git/shallow"; fi
+  new_repo "$fresh" || return 1
+  rm -rf "$fresh/.git/objects" || return 1
+  cp -RP "$repo/.git/objects" "$fresh/.git/objects" || return 1
+  rm -rf "$fresh/.git/objects/info/alternates" "$fresh/.git/objects/info/http-alternates" || return 1
+  if [[ -f "$repo/.git/shallow" && ! -L "$repo/.git/shallow" ]]; then
+    cp -P "$repo/.git/shallow" "$fresh/.git/shallow" || return 1
+  fi
   local why=""
   if ! GIT_NO_LAZY_FETCH=1 g "$fresh" cat-file -e "$commit^{commit}" 2>/dev/null; then
     why="does not hold $commit"
