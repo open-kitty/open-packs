@@ -385,7 +385,8 @@ def assert_java_before_apply(case: unittest.TestCase, steps: list) -> None:
 
 TRACK = "charter-track.yml"
 TARGET = {"charter_commit": "d" * 40, "charter_release_tag": "service-v9.0.0", "charter_jar_sha256": "e" * 64,
-          "charter_pack_doctor_sha256": "f" * 64}
+          "charter_pack_doctor_sha256": "f" * 64, "charter_contract_tag": "contract-packs-v9.0.0",
+          "charter_contract_sha256": "a" * 64}
 
 
 RELEASE_CRON = "41 5 * * *"
@@ -665,6 +666,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                    "REPO": "open-kitty/open-packs", "BRANCH": branch,
                    "RELEASE_TAG": "service-v2.0.0", "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0",
                    "JAR_SHA256": "d" * 64, "PACK_DOCTOR_SHA256": "e" * 64, "RED": "12",
+                   "CONTRACT_TAG": "contract-packs-v2.0.0", "CONTRACT_SHA256": "9" * 64,
                    "RUN_URL": "https://example.invalid/run/1", "ATTEST_SERVICE": states[0],
                    "ATTEST_PACK_DOCTOR": states[1]}
             done = subprocess.run(["bash", "-c", self.build["run"]], env=env, capture_output=True, text=True, cwd=tmp)
@@ -677,7 +679,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
     #: The lock a real bump of service-v2.0.0 writes (the stand-in resolve outputs below), comments and all.
     LOCK_TEXT = ("# The charter this repository's packs are proven against.\n"
                  f"commit: {'c' * 40}\nrelease_tag: service-v2.0.0\njar_sha256: {'d' * 64}\n"
-                 f"pack_doctor_sha256: {'e' * 64}\n")
+                 f"pack_doctor_sha256: {'e' * 64}\ncontract_tag: contract-packs-v2.0.0\ncontract_sha256: {'9' * 64}\n")
     LOCK = base64.b64encode(LOCK_TEXT.encode()).decode()
 
     REAL = ["charter.lock.yaml", "docs/changelog/CHANGELOG.md", "packs/foundation.source.yaml",
@@ -747,7 +749,11 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                  "another release": self.LOCK_TEXT.replace("service-v2.0.0", "service-v1.0.0"),
                  "another commit": self.LOCK_TEXT.replace("c" * 40, "b" * 40),
                  "a value missing": self.LOCK_TEXT.replace(f"jar_sha256: {'d' * 64}\n", ""),
-                 "a value twice": self.LOCK_TEXT + f"jar_sha256: {'f' * 64}\n"}
+                 "a value twice": self.LOCK_TEXT + f"jar_sha256: {'f' * 64}\n",
+                 # #524: the contract release and its digest are pinned exactly too.
+                 "another contract release": self.LOCK_TEXT.replace("contract-packs-v2.0.0", "contract-packs-v1.0.0"),
+                 "another contract digest": self.LOCK_TEXT.replace("9" * 64, "f" * 64),
+                 "no contract digest": self.LOCK_TEXT.replace(f"contract_sha256: {'9' * 64}\n", "")}
         for name, text in cases.items():
             with self.subTest(case=name):
                 code, output, request, _ = lock_with(text)
@@ -782,7 +788,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                 self.assertIn("::error::", output)
         self.assertEqual(self.build_request(self.REAL, raw=good)[0], 0)
 
-    def test_the_lock_holds_only_comments_blank_lines_and_the_four_pins(self) -> None:
+    def test_the_lock_holds_only_comments_blank_lines_and_the_six_pins(self) -> None:
         # Tier R review, N1: anything else in the lock is refused before it is pushed, including what a YAML reader
         # could take for another line (a NUL, NEL or line separator) that jq's split does not see.
         cases = {"a quoted key": self.LOCK_TEXT + f'"jar_sha256": {"f" * 64}\n',
@@ -884,6 +890,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                      "BRANCH": "charter/service-release-service-v2.0.0", "RELEASE_TAG": "service-v2.0.0",
                      "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0", "JAR_SHA256": "d" * 64,
                      "PACK_DOCTOR_SHA256": "e" * 64, "RED": "", "RUN_URL": "https://example.invalid/run/1",
+                     "CONTRACT_TAG": "contract-packs-v2.0.0", "CONTRACT_SHA256": "9" * 64,
                      "ATTEST_SERVICE": "verified", "ATTEST_PACK_DOCTOR": "verified",
                      "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(work / "summary.md")}
             env = {**os.environ, **given, "PATH": f"{work / 'bin'}:{os.environ['PATH']}"}
@@ -948,6 +955,8 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             "RELEASE_TAG": "${{ needs.resolve.outputs.release_tag }}",
             "JAR_SHA256": "${{ needs.resolve.outputs.jar_sha256 }}",
             "PACK_DOCTOR_SHA256": "${{ needs.resolve.outputs.pack_doctor_sha256 }}",
+            "CONTRACT_TAG": "${{ needs.resolve.outputs.contract_tag }}",
+            "CONTRACT_SHA256": "${{ needs.resolve.outputs.contract_sha256 }}",
             "CURRENT": "${{ needs.resolve.outputs.current }}",
             "ATTEST_SERVICE": "${{ needs.provenance.outputs.service }}",
             "ATTEST_PACK_DOCTOR": "${{ needs.provenance.outputs.pack_doctor }}"})
@@ -994,6 +1003,9 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                 self.assertEqual(body.count("verified against `open-kitty/spec-kitty-charter`"), verified)
                 self.assertEqual(body.count("**not verified**"), unverified)
                 self.assertEqual("by hand" in body, by_hand)
+                # #524: the contract release and the digest the bump pins are stated for the reviewer to check.
+                self.assertIn("`contract_tag`: `contract-packs-v2.0.0`", body)
+                self.assertIn(f"`contract_sha256`: `{'9' * 64}`", body)
         code, _, request, _ = self.build_request(self.REAL, states=("mismatch", "verified"))
         self.assertNotEqual(code, 0)  # never reached in a run (the bump needs a green provenance job), refused anyway
         self.assertIsNone(request)
@@ -1605,7 +1617,7 @@ class ActionsArePinned(unittest.TestCase):
     def test_every_external_action_is_pinned_to_a_full_commit_sha(self) -> None:
         # A tag can be moved to other code; a full commit SHA cannot. Local composite actions' steps included.
         found = every_uses()
-        self.assertTrue(any(where.startswith(".github/actions/") for where, _ in found))
+        self.assertTrue(list(ACTIONS.glob("*/action.yml")))  # the local composite actions are read too
         for where, uses in found:
             if uses.startswith(("./", "docker://")):
                 continue
@@ -1695,13 +1707,15 @@ def every_uses() -> list[tuple[str, str]]:
 
 
 class CharterContractResolvedOnce(unittest.TestCase):
-    """#519: each check job resolves the pinned charter contract once, from a cache keyed by the pin read after the move,
-    and every later step reads it through CHARTER_CONTRACT_DIR. No file here fetches the contract from raw."""
+    """#519, #524: each check job resolves the pinned charter contract once, after the move, and every later step reads
+    it through CHARTER_CONTRACT_DIR. The contract is the charter's versioned release artifact, verified by its digest:
+    nothing caches it, and no file here fetches it from raw."""
 
     CONSUMERS = ("validate-packs.sh", "unittest discover -s tests/ci", "run_unskipped_tests.py",
                  "charter_pack_doctor.py", "charter_service_check.py")
     GUARD_1 = "tests.ci.test_research_inquiry.GuardBehaviourTest.test_the_request_the_guards_read_is_a_guard1_input"
     JOBS = ("validate", "charter-service")
+    WORK = "$RUNNER_TEMP/charter-contract"
 
     def setUp(self) -> None:
         self.jobs = load(WORKFLOW)["jobs"]
@@ -1712,82 +1726,53 @@ class CharterContractResolvedOnce(unittest.TestCase):
     def index(self, steps: list[dict[str, Any]], predicate: Any) -> list[int]:
         return [i for i, step in enumerate(steps) if predicate(step)]
 
-    def cache_steps(self, steps: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
-        restore = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/restore@"))
-        save = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/save@"))
-        return restore, save
-
-    def rendered(self, step: dict[str, Any], pinned: str) -> dict[str, Any]:
-        """The step's `with` as the runner sees it when the pin step read `pinned`."""
-        ctx = contexts(pr_event())
-        ctx["steps"] = {"pin": {"outputs": {"commit": pinned}}}
-        ctx["inputs"] = {k: gh_expr.render(v, ctx) for k, v in step.get("_with", {}).items()}
-        ctx["runner"] = {"temp": "/runner/temp"}
-        return {k: gh_expr.render(v, ctx) for k, v in step["with"].items()}
-
     def test_each_check_job_resolves_it_after_the_move_and_before_every_consumer(self) -> None:
         for job_id in self.JOBS:
             steps = self.steps(job_id)
             run = lambda step: str(step.get("run", ""))  # noqa: E731
             move = self.index(steps, lambda s: "charter_pin.py apply" in run(s))
-            pin = self.index(steps, lambda s: s.get("id") == "pin")
-            restore = self.index(steps, lambda s: str(s.get("uses", "")).startswith("actions/cache/restore@"))
             resolve = self.index(steps, lambda s: "charter_contract.sh" in run(s))
-            save = self.index(steps, lambda s: str(s.get("uses", "")).startswith("actions/cache/save@"))
             consumers = self.index(steps, lambda s: any(c in run(s) for c in self.CONSUMERS))
             with self.subTest(job=job_id):
-                for found in (move, pin, restore, resolve, save):
+                for found in (move, resolve):
                     self.assertEqual(len(found), 1)
                     self.assertIn(steps[found[0]].get("continue-on-error"), (None, False))
                 for call in self.jobs[job_id]["steps"]:  # a failing resolution must fail the job
                     self.assertIn(call.get("continue-on-error"), (None, False))
-                self.assertIn("charter_lock.py commit", run(steps[pin[0]]))
                 self.assertTrue(consumers)
-                self.assertLess(move[0], pin[0])
-                self.assertLess(pin[0], restore[0])
-                self.assertLess(restore[0], resolve[0])
-                self.assertLess(resolve[0], save[0])
-                self.assertLess(save[0], min(consumers))
+                self.assertLess(move[0], resolve[0])
+                self.assertLess(resolve[0], min(consumers))
 
-    def test_the_cache_is_keyed_by_the_pin_and_saved_only_on_a_miss(self) -> None:
-        one, other = "1" * 40, "2" * 40
+    def test_nothing_caches_the_contract(self) -> None:
+        # A verified 72 KB download per job needs no cache, and a cache is one more thing that could hand a job a
+        # contract the pin does not name (#524).
+        for where, uses in every_uses():
+            with self.subTest(where=where, uses=uses):
+                self.assertFalse(uses.startswith("actions/cache"), "the contract is downloaded and verified, not cached")
         for job_id in self.JOBS:
-            restore, save = self.cache_steps(self.steps(job_id))
             with self.subTest(job=job_id):
-                self.assertNotIn("restore-keys", restore["with"])  # never another pin's contract
-                for pinned in (one, other):
-                    restored, saved = self.rendered(restore, pinned), self.rendered(save, pinned)
-                    self.assertEqual(restored, saved)  # what is saved is what is restored
-                    self.assertIn(pinned, restored["key"])
-                    self.assertTrue(restored["path"].startswith("/runner/temp/"))
-                self.assertNotEqual(self.rendered(restore, one)["key"], self.rendered(restore, other)["key"])
-                ctx = contexts(pr_event())
-                for hit, expected in (("true", False), ("false", True), ("", True)):
-                    ctx["steps"] = {restore["id"]: {"outputs": {"cache-hit": hit}}}
-                    self.assertEqual(gh_expr.evaluate_if(save["if"], ctx), expected)
+                self.assertNotIn("charter-contract-v1", yaml.safe_dump(self.jobs[job_id]))
 
-    def test_the_resolver_step_hands_every_later_step_the_cached_directory_or_fails(self) -> None:
+    def test_the_resolver_step_hands_every_later_step_the_checked_directory_or_fails(self) -> None:
         for job_id in self.JOBS:
             steps = self.steps(job_id)
             naming = [s for s in steps if "CHARTER_CONTRACT_DIR" in yaml.safe_dump(s)]
             outside = {key: value for key, value in self.jobs[job_id].items() if key != "steps"}
-            restore, _ = self.cache_steps(steps)
             with self.subTest(job=job_id):
                 self.assertNotIn("CHARTER_CONTRACT_DIR", yaml.safe_dump(outside))
                 self.assertEqual(len(naming), 1)
-                cached = self.rendered(restore, "1" * 40)["path"].replace("/runner/temp", "$RUNNER_TEMP")
                 for status in (0, 1):
-                    self.assert_resolver_runs(naming[0], cached, status)
+                    self.assert_resolver_runs(naming[0], self.WORK, status)
 
-    def assert_resolver_runs(self, step: dict[str, Any], cached: str, status: int) -> None:
-        """Run the step's script with a stand-in resolver: it must resolve the directory the cache holds and pass the
-        printed path on through $GITHUB_ENV, and set nothing when the resolver fails."""
+    def assert_resolver_runs(self, step: dict[str, Any], work_dir: str, status: int) -> None:
+        """Run the step's script with a stand-in resolver: it must resolve into its work directory and pass the printed
+        path on through $GITHUB_ENV, and set nothing when the resolver fails."""
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             stub = work / "scripts" / "ci" / "charter_contract.sh"
             stub.parent.mkdir(parents=True)
             stub.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$ARGS"\necho progress >&2\n'
-                            f'echo /resolved/contracts/packs\nexit {status}\n', encoding="utf-8")
+                            f'echo /resolved/contract\nexit {status}\n', encoding="utf-8")
             stub.chmod(0o755)
             env = {**os.environ, "RUNNER_TEMP": str(work / "temp"), "ARGS": str(work / "args"),
                    "GITHUB_ENV": str(work / "env"), "GITHUB_OUTPUT": str(work / "output")}
@@ -1796,14 +1781,13 @@ class CharterContractResolvedOnce(unittest.TestCase):
             done = subprocess.run(["bash", "-c", step["run"]], env=env, cwd=work, capture_output=True, text=True,
                                   check=False)
             self.assertEqual((work / "args").read_text(encoding="utf-8"),
-                             cached.replace("$RUNNER_TEMP", str(work / "temp")) + "\n")
+                             work_dir.replace("$RUNNER_TEMP", str(work / "temp")) + "\n")
             if status:
                 self.assertNotEqual(done.returncode, 0)
                 self.assertEqual((work / "env").read_text(encoding="utf-8"), "")
             else:
                 self.assertEqual(done.returncode, 0, done.stderr)
-                self.assertEqual((work / "env").read_text(encoding="utf-8"),
-                                 "CHARTER_CONTRACT_DIR=/resolved/contracts/packs\n")
+                self.assertEqual((work / "env").read_text(encoding="utf-8"), "CHARTER_CONTRACT_DIR=/resolved/contract\n")
 
     def test_no_workflow_level_setting_names_the_contract_directory(self) -> None:
         workflow = load(WORKFLOW)

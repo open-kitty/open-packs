@@ -41,6 +41,14 @@ on:
         description: "The SHA-256 the release's pack-doctor jar must have; set with charter_release_tag"
         type: string
         default: ""
+      charter_contract_tag:
+        description: "The contract-packs-v* release at charter_commit (#524); set with charter_release_tag"
+        type: string
+        default: ""
+      charter_contract_sha256:
+        description: "The SHA-256 its packs-contract.tar.gz must have; set with charter_release_tag"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -96,9 +104,11 @@ jobs:
           RELEASE_TAG: ${{ inputs.charter_release_tag }}
           JAR_SHA256: ${{ inputs.charter_jar_sha256 }}
           PACK_DOCTOR_SHA256: ${{ inputs.charter_pack_doctor_sha256 }}
+          CONTRACT_TAG: ${{ inputs.charter_contract_tag }}
+          CONTRACT_SHA256: ${{ inputs.charter_contract_sha256 }}
         run: |
           set -euo pipefail
-          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256" --allow-red
+          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256" --contract-tag "$CONTRACT_TAG" --contract-sha256 "$CONTRACT_SHA256" --allow-red
           {
             echo "### The pin moved to the charter target"
             echo
@@ -116,12 +126,10 @@ jobs:
           set -euo pipefail
           commit="$(python3 scripts/ci/charter_lock.py commit)"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
-      # The pinned charter's pack contract (contracts/packs/ at `commit`), resolved once for every later step through
-      # CHARTER_CONTRACT_DIR (#519), from a cache keyed by the pin read after the move and checked against it before use.
+      # The pinned charter's pack contract, resolved once for every later step through CHARTER_CONTRACT_DIR (#519), after
+      # the move: the contract release's archive, checked against contract_sha256 and the release's published sums (#524).
       - name: Resolve the charter contract
         uses: ./.github/actions/charter-contract
-        with:
-          commit: ${{ steps.pin.outputs.commit }}
       # Packs validate against the spec-kitty-charter pack schemas, pinned by commit in
       # charter.lock.yaml, not against the spec-kitty core CLI. This is the fast per-pack pre-check;
       # the Charter service validation job asks the charter service itself.
@@ -238,7 +246,9 @@ jobs:
           RELEASE_TAG: ${{ inputs.charter_release_tag }}
           JAR_SHA256: ${{ inputs.charter_jar_sha256 }}
           PACK_DOCTOR_SHA256: ${{ inputs.charter_pack_doctor_sha256 }}
-        run: python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256" --allow-red
+          CONTRACT_TAG: ${{ inputs.charter_contract_tag }}
+          CONTRACT_SHA256: ${{ inputs.charter_contract_sha256 }}
+        run: python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256" --contract-tag "$CONTRACT_TAG" --contract-sha256 "$CONTRACT_SHA256" --allow-red
       # Fails closed unless the pin is a full commit (never a branch) and a release pin has its digest.
       - name: Read the charter pin
         id: pin
@@ -261,12 +271,10 @@ jobs:
           set -euo pipefail
           jar="$(scripts/ci/charter_service_jar.sh "$RUNNER_TEMP/charter-service")"
           echo "jar=$jar" >> "$GITHUB_OUTPUT"
-      # The pinned charter's pack contract (contracts/packs/ at `commit`), resolved once for every later step through
-      # CHARTER_CONTRACT_DIR (#519), from a cache keyed by the pin read after the move and checked against it before use.
+      # The pinned charter's pack contract, resolved once for every later step through CHARTER_CONTRACT_DIR (#519), after
+      # the move: the contract release's archive, checked against contract_sha256 and the release's published sums (#524).
       - name: Resolve the charter contract
         uses: ./.github/actions/charter-contract
-        with:
-          commit: ${{ steps.pin.outputs.commit }}
       # The charter's whole-pack check over every pack (#345; charter ADR-0075 decision 9,
       # ADR-0083, ADR-0070 decision 4 as amended 2026-11-13): `pack-doctor validate --round-trip --full`, each pack, the
       # closure of the set, the references over depends_on, the relations of each root's closure, and the round trip by

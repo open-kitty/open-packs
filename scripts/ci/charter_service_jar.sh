@@ -39,14 +39,7 @@ if [[ -n "$tag" ]]; then
 fi
 
 source_dir="$work/spec-kitty-charter"
-if [[ ! -d "$source_dir/.git" ]]; then
-  git init --quiet "$source_dir" >&2
-  git -C "$source_dir" remote add origin "https://github.com/$repository.git"
-fi
-echo "fetching $repository at $commit" >&2
-git -C "$source_dir" fetch --quiet --depth 1 origin "$commit" >&2
-git -C "$source_dir" checkout --quiet --detach FETCH_HEAD >&2
-[[ "$(git -C "$source_dir" rev-parse HEAD)" == "$commit" ]] || { echo "::error::the checkout is not at the pinned commit $commit" >&2; exit 1; }
+fetch_pinned_commit "$source_dir" "https://github.com/$repository.git" "$commit"
 
 echo "building the service jar (./gradlew :deployable:bootJar)" >&2
 (cd "$source_dir" && ./gradlew --console=plain --no-daemon :deployable:bootJar >&2)

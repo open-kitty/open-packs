@@ -471,7 +471,7 @@ class ValidatorExitCodes(unittest.TestCase):
 
     def test_a_contract_stamped_for_another_commit_is_refused(self) -> None:
         """#519: the resolver stamps the directory it prints with the commit it holds. A directory stamped for any commit
-        but the pin (a cache restored for an earlier pin, or exported before the pin moved) cannot judge the packs."""
+        but the pin (a contract resolved for an earlier pin, or exported before the pin moved) cannot judge the packs."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.write_contract(root)

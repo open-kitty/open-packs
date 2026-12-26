@@ -588,7 +588,8 @@ class JarScript(unittest.TestCase):
         digests = {"pack_doctor_sha256": "a" * 64, "jar_sha256": "a" * 64, key: digest}
         (self.repo / "charter.lock.yaml").write_text(
             f"commit: {self.COMMIT}\nrelease_tag: service-v1.0.0\njar_sha256: {digests['jar_sha256']}\n"
-            f"pack_doctor_sha256: {digests['pack_doctor_sha256']}\n")
+            f"pack_doctor_sha256: {digests['pack_doctor_sha256']}\ncontract_tag: contract-packs-v1.0.0\n"
+            f"contract_sha256: {'b' * 64}\n")
         env = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ['PATH']}", TAGGED=tagged, TAG_OBJECT=tag_object,
                    SERVED=served.decode(), URL_LOG=str(self.tmp / "url"), CURL_EXIT=str(curl_exit or ""),
                    GIT_FAILS=str(git_fails or ""), CHARTER_LS_REMOTE_RETRY_SLEEPS="0 0 0")
@@ -613,6 +614,31 @@ class JarScript(unittest.TestCase):
                 self.assertEqual(done.stdout, "")
                 self.assertIn("cannot list the tags of open-kitty/spec-kitty-charter after 4 attempts", done.stderr)
                 self.assertNotIn("points at", done.stderr)
+
+    def test_a_main_pin_fetches_the_commit_through_the_retried_helper(self) -> None:
+        # #523: on a main pin both scripts fetch the pinned commit with fetch_pinned_commit: a failed fetch is retried with
+        # backoff, then fails closed before anything is built.
+        git = self.tmp / "bin" / "git"
+        git.write_text(
+            "#!/bin/sh\nwhile [ \"$1\" = -C ] || [ \"$1\" = -c ]; do shift 2; done\n"
+            "case \"$1\" in\n  init) mkdir -p \"$2/.git\" ;;\n  rev-parse) exit 1 ;;\n"
+            "  fetch) n=$(cat \"$URL_LOG.fetch\" 2>/dev/null || echo 0); echo $((n + 1)) > \"$URL_LOG.fetch\"; "
+            "echo 'fatal: unable to access' >&2; exit 128 ;;\nesac\nexit 0\n")
+        for script, _key, _jar in self.SCRIPTS:
+            with self.subTest(script=script):
+                (self.tmp / "url.fetch").unlink(missing_ok=True)
+                shutil.rmtree(self.tmp / "work", ignore_errors=True)
+                (self.repo / "charter.lock.yaml").write_text(f"commit: {self.COMMIT}\n")
+                env = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ['PATH']}", URL_LOG=str(self.tmp / "url"),
+                           CHARTER_FETCH_RETRY_SLEEPS="0 0")
+                done = subprocess.run(["bash", str(self.repo / "scripts" / "ci" / script), str(self.tmp / "work")],
+                                      capture_output=True, text=True, env=env, check=False)
+                self.assertEqual(done.returncode, 1, done.stderr)
+                self.assertEqual(done.stdout, "")
+                self.assertEqual((self.tmp / "url.fetch").read_text().strip(), "3")
+                self.assertEqual(done.stderr.count("retrying in 0s"), 2)
+                self.assertIn(f"at {self.COMMIT} after 3 attempts; failing closed", done.stderr)
+                self.assertNotIn("building", done.stderr)
 
     def test_the_pinned_jar_is_printed(self) -> None:
         for script, key, jar in self.SCRIPTS:

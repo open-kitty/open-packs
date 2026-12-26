@@ -20,6 +20,7 @@ import validate_pack_schemas as validator  # noqa: E402
 COMMIT = "f4acac975522e4bf8d423d552672f9d1d78e8186"
 DIGEST = "a" * 64
 PACK_DOCTOR = "b" * 64
+CONTRACT = "c" * 64
 
 
 class CharterLock(unittest.TestCase):
@@ -36,17 +37,30 @@ class CharterLock(unittest.TestCase):
 
     def test_a_commit_pin_reads_with_its_comments_and_empty_release_keys(self) -> None:
         pin = self.read(f"# why\ncommit: {COMMIT}  # the pin\nrelease_tag:\njar_sha256: ''\n")
-        self.assertEqual(pin, {"commit": COMMIT, "release_tag": "", "jar_sha256": "", "pack_doctor_sha256": ""})
+        self.assertEqual(pin, {"commit": COMMIT, "release_tag": "", "jar_sha256": "", "pack_doctor_sha256": "",
+                               "contract_tag": "", "contract_sha256": ""})
 
-    def test_a_release_pin_needs_its_tag_and_both_digests_together(self) -> None:
+    def test_a_release_pin_needs_its_tag_both_digests_and_its_contract_release_together(self) -> None:
+        contract = f"contract_tag: contract-packs-v1.0.0\ncontract_sha256: {CONTRACT}\n"
         both = f"jar_sha256: {DIGEST}\npack_doctor_sha256: {PACK_DOCTOR}\n"
-        pin = self.read(f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}")
-        self.assertEqual((pin["release_tag"], pin["pack_doctor_sha256"]), ("service-v1.2.3", PACK_DOCTOR))
-        self.read(f"commit: {COMMIT}\nrelease_tag: service-v1.2.3-rc.1\n{both}")
+        pin = self.read(f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}{contract}")
+        self.assertEqual((pin["release_tag"], pin["pack_doctor_sha256"], pin["contract_tag"], pin["contract_sha256"]),
+                         ("service-v1.2.3", PACK_DOCTOR, "contract-packs-v1.0.0", CONTRACT))
+        self.read(f"commit: {COMMIT}\nrelease_tag: service-v1.2.3-rc.1\n{both}"
+                  f"contract_tag: contract-packs-v1.0.0-rc.7\ncontract_sha256: {CONTRACT}\n")
         for text in (f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n", f"commit: {COMMIT}\njar_sha256: {DIGEST}\n",
                      # #252, #345: a release pin without the pack-doctor digest cannot verify the gate's jar.
-                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\njar_sha256: {DIGEST}\n",
-                     f"commit: {COMMIT}\npack_doctor_sha256: {PACK_DOCTOR}\n"):
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\njar_sha256: {DIGEST}\n{contract}",
+                     f"commit: {COMMIT}\npack_doctor_sha256: {PACK_DOCTOR}\n",
+                     # #524: a release pin reads its contract from the contract release, verified by its digest.
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}",
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}contract_tag: contract-packs-v1.0.0\n",
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}contract_sha256: {CONTRACT}\n",
+                     f"commit: {COMMIT}\n{contract}",
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}contract_tag: service-v1.0.0\n"
+                     f"contract_sha256: {CONTRACT}\n",
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}contract_tag: contract-packs-v1.0.0\n"
+                     f"contract_sha256: {'C' * 64}\n"):
             with self.subTest(text=text), self.assertRaises(lock.LockError):
                 self.read(text)
 
