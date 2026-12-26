@@ -182,21 +182,31 @@ jobs:
         run: python3 -m unittest discover -s tests/assets
       # Every workflow, linted with actionlint and its shellcheck pass (#353): any finding fails the gate. A workflow
       # error on a path a pull request does not run (a push to main, a release, a charter-track call) shows here first.
+      # Both tools are pinned and digest-checked, so a runner image that ships another shellcheck cannot turn the gate
+      # red on its own. shellcheck publishes no checksum file: its digest was taken from the release's archive.
       - name: Lint the workflows
         if: ${{ !cancelled() && steps.move.outcome != 'failure' }}
         env:
           ACTIONLINT_VERSION: "1.7.12"
           ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          SHELLCHECK_VERSION: "0.12.0"
+          SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
         run: |
           set -euo pipefail
-          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
-            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$archive"
-          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check --strict
-          mkdir -p "$RUNNER_TEMP/actionlint"
-          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/actionlint" actionlint
-          command -v shellcheck
-          "$RUNNER_TEMP/actionlint/actionlint" -color
+          tools="$RUNNER_TEMP/workflow-lint"
+          mkdir -p "$tools"
+          actionlint="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 --retry-all-errors -o "$tools/$actionlint" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$actionlint"
+          echo "$ACTIONLINT_SHA256  $tools/$actionlint" | sha256sum --check --strict
+          tar -xzf "$tools/$actionlint" -C "$tools" actionlint
+          shellcheck="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -fsSL --retry 3 --retry-all-errors -o "$tools/$shellcheck" \
+            "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/$shellcheck"
+          echo "$SHELLCHECK_SHA256  $tools/$shellcheck" | sha256sum --check --strict
+          tar -xJf "$tools/$shellcheck" -C "$tools" --strip-components 1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          "$tools/shellcheck" --version
+          "$tools/actionlint" -color -shellcheck "$tools/shellcheck"
 
   # The charter service is the authority on composition and on whole-pack registration (charter
   # ADR-0070): this job starts it at the commit pinned in charter.lock.yaml and asks it to compose every
