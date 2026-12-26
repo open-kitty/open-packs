@@ -65,7 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The required check lints the workflows** (#353). actionlint 1.7.12 with shellcheck 0.12.0, both pinned and
   digest-checked, runs over every file in `.github/workflows/`; any finding, at any severity, fails the check. The
   eight shellcheck findings in `release.yml` are fixed without changing what its steps do.
-  - **What to do:** before pushing a workflow change, run actionlint with shellcheck on your `PATH`.
+  - **What to do:** before pushing a workflow change, run actionlint 1.7.12 with shellcheck 0.12.0 on your `PATH`
+    (another shellcheck may report other findings).
 - **`actions/setup-python` runs on Node 24** (#501): every use is pinned to v6.3.0 (`ece7cb06`).
 
 ## [0.5.0] - 2026-12-25

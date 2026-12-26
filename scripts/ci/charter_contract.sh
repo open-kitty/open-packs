@@ -7,8 +7,9 @@
 # The one way this repository reads the contract (#519): the schema pass, the service check and the tests all take the
 # directory this prints, through $CHARTER_CONTRACT_DIR or validate_pack_schemas.pinned_contract_dir().
 #
-# - Miss (no clone in <work-dir>): a sparse, blobless git fetch of the pinned `commit` from github.com, then the blobs of
-#   contracts/packs/ alone as the checkout asks for them; both retried with backoff on any failure (sleeps $CHARTER_CONTRACT_RETRY_SLEEPS, default "2 8 30"), then fail closed.
+# - Miss (no clone in <work-dir>): a sparse, blobless git fetch of the pinned `commit` from github.com, then the
+#   blobs of contracts/packs/ alone as the checkout asks for them; both retried with backoff on any failure (sleeps
+#   $CHARTER_CONTRACT_RETRY_SLEEPS, default "2 8 30"), then fail closed.
 # - Hit (<work-dir> holds a clone, for example restored by actions/cache): nothing of the cached clone is trusted but its
 #   objects, which git addresses by their hash. A fresh repository is built around them, with configuration, refs, index
 #   and worktree written here (so no cached hook, filter, replace ref or fsmonitor setting can take part); it must hold
