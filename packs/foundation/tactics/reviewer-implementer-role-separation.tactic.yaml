@@ -18,7 +18,7 @@ steps:
     A separate session separates working context, not judgement: a reviewer running the same model on the same briefing can share the implementer's blind spots. Scrutiny comes from what the review does: deriving conclusions from the evidence, reproducing the behaviour, challenging the implementer's assumptions. A separately reproduced behavioural result is useful corroboration even when the same model family ran both. When reporting a review, describe what it did and disclose limitations that materially affect confidence; do not call it independent unqualified, and do not require a different model or profile merely to satisfy that label (DIRECTIVE_056).
 - title: Switch the WP's role in the frontmatter before handoff
   description: |
-    Before moving a WP to for_review, set role to reviewer in the WP prompt frontmatter and clear any agent_profile override, so the reviewing agent selects a reviewer profile and loads the right governance context. Before moving a WP back to in_progress after a rejection, set role back to implementer. Name the role, never a profile id: which profile fills the role is the preset's choice.
+    Before moving a WP to for_review, set role to reviewer in the WP prompt frontmatter and clear any agent_profile override, so the reviewing agent selects a reviewer profile and loads the right governance context. Before moving a WP back to in_progress after a rejection or a withdrawal from review, set role back to implementer. Name the role, never a profile id: which profile fills the role is the preset's choice.
   examples:
   - 'Pre-review handoff: set role: reviewer and an empty agent_profile in the WP frontmatter.'
   - 'Post-rejection: set role: implementer and an empty agent_profile in the WP frontmatter.'

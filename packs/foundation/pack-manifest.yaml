@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9cdd63d7847c676b5c5d6d0c6366c98aea60f671f71464775753d731d5580cdf
+manifest_hash: 7f70882f8651951f9887a884cb63843d2f9b64b4fa25cf8d653e1b4fd7b749b7
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -292,19 +292,19 @@ constituents:
 - kind: guard
   id: dependency-ready
   path: guards/dependency-ready.guard.yaml
-  content_hash: 9693f2a7c12f6427a0e11ade29a8611976781b9e067c0e01cbaf116c37912ea2
+  content_hash: cf22c99b34320dce050736f38d2445cb833e8aa35e6fbe343333088dba0944c7
 - kind: guard
   id: implementation-ready
   path: guards/implementation-ready.guard.yaml
-  content_hash: 22798edc7747e61663e3db11400dc044201b53b9e353a9c099575b5355480055
+  content_hash: 081ab8e7cde0e6044534b6fc70cfa08bac9e24a60567f90881b6c419a66c523f
 - kind: guard
   id: review-approved
   path: guards/review-approved.guard.yaml
-  content_hash: f426893fff49977bbc43a84ef7cf51d8b3cc2572e30254364cfd4526294d58e6
+  content_hash: 2d3de47002c79fd9b43e05dc89c283070e56ab9a603406a19ad21770c7137164
 - kind: guard
   id: review-ref
   path: guards/review-ref.guard.yaml
-  content_hash: c52767f636253c0026f3380a2383aa2429fbcb2939b51a3ea4afb4a3c68cf276
+  content_hash: cbce65667d1cc09ac62c0e3a59341ff75a70fd5baea602a73a9695158324d0be
 - kind: guard
   id: spec-kitty-pre-review
   path: guards/spec-kitty-pre-review.guard.yaml
@@ -312,7 +312,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: 9fc3ac3764d1f0fe3a8b0088561541201075fbbf05af0f55558740f11c9ba6da
+  content_hash: eb2a5d22b4b7b9bc8438320c8ee511689ab216f39c392839a26daa89fae7674b
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml
@@ -728,7 +728,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: a51e219148e633dd9826cb48fa868403324be2012da3dd999a4fe4a080c6bceb
+  content_hash: cac21cd2b6b9092edb5e760a66779357ee45fb1354978ac5b06b546b1070b7a3
 - kind: tactic
   id: secure-design-checklist
   path: tactics/secure-design-checklist.tactic.yaml

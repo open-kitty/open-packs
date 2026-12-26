@@ -28,9 +28,10 @@ EXPECTED_EDGES: dict[tuple[str, str], tuple[str | None, list[str]]] = {
     ("blocked", "in_progress"): ("start", []),
     ("in_progress", "for_review"): (None, ["implementation-ready", "spec-kitty-pre-review"]),
     ("for_review", "in_review"): ("start_review", []),
-    ("in_progress", "approved"): ("approve", ["review-approved"]),
-    ("in_review", "approved"): ("approve", ["review-approved"]),
-    ("approved", "done"): ("complete", ["review-approved"]),
+    ("in_progress", "approved"): ("approve", ["implementation-ready", "review-approved"]),
+    ("in_review", "approved"): ("approve", ["implementation-ready", "review-approved"]),
+    ("approved", "done"): ("complete", ["implementation-ready", "review-approved"]),
+    ("for_review", "in_progress"): ("withdraw", ["review-ref"]),
     ("in_review", "in_progress"): ("changes_requested", ["review-ref"]),
     ("approved", "in_progress"): ("changes_requested", ["review-ref"]),
     ("in_progress", "planned"): ("reset", []),
@@ -84,11 +85,30 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         actions = {key: entry.get("on_transition") for key, entry in self.edges if entry.get("on_transition")}
         self.assertEqual(actions, {("approved", "done"): [{"executor_action": "land"}]})
 
-    def test_only_the_cancel_edges_declare_the_operator_authority(self) -> None:
+    def test_only_cancel_withdraw_and_reopen_declare_the_operator_authority(self) -> None:
         # Charter ADR-0097 decision 6: canceling a work package is an authored edge with its authority. The edge
-        # names the kind (operator), never a holder; no other edge of this lifecycle declares one.
+        # names the kind (operator), never a holder; no edge but cancel, withdraw and the reopen from approved declares one.
+        # Withdrawing a work package from for_review is an override too (S1b-α's request, as the Operator confirmed).
         authorities = {key: entry["authority"] for key, entry in self.edges if "authority" in entry}
-        self.assertEqual(authorities, {(lane, "canceled"): "operator" for lane in NON_TERMINAL})
+        expected = {(lane, "canceled"): "operator" for lane in NON_TERMINAL}
+        expected[("for_review", "in_progress")] = "operator"
+        # Reopening an accepted work package is on operator authority (Operator ruling of 26 Dec 2026).
+        expected[("approved", "planned")] = "operator"
+        self.assertEqual(authorities, expected)
+
+    def test_every_approving_edge_requires_the_implementation(self) -> None:
+        # #531: a work package that was claimed and produced nothing must not be approved.
+        for (source, target), entry in self.edges:
+            if target in ("approved", "done"):
+                with self.subTest(edge=(source, target)):
+                    self.assertIn("implementation-ready", [g["ref"] for g in entry.get("guard", [])])
+
+    def test_both_dependency_ready_edges_carry_the_same_config(self) -> None:
+        # #531: the claim and the start from claimed judge dependencies alike.
+        configs = [g.get("config") for edge, t in self.edges for g in t.get("guard", []) if g["ref"] == "dependency-ready"]
+        self.assertEqual(len(configs), 2)
+        self.assertIsNotNone(configs[0])
+        self.assertEqual(configs[0], configs[1])
 
     def test_every_guard_file_is_the_builtin_it_is_named_for(self) -> None:
         files = {path.name.removesuffix(".guard.yaml"): _load(path) for path in GUARDS.glob("*.guard.yaml")}
@@ -97,6 +117,52 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
             guard = files[guard_id]
             self.assertEqual(guard["implemented_by"], implemented_by, guard_id)
             self.assertEqual(guard.get("on_indeterminate", "block"), on_indeterminate, guard_id)
+
+
+class GuardConfigNamesLifecycleStatesTest(unittest.TestCase):
+    """Every state a name-free built-in guard's config names is a state of that lifecycle, in every pack (#531).
+
+    Charter checks the config's shape, not that its states exist; a misspelled state would silently block claims.
+    """
+
+    STATE_LISTS = {"dependency-ready": ("satisfied_by", "satisfied_with_operator_reason"), "review-approved": ("review_states",)}
+
+    def test_every_configured_state_exists_and_the_dependency_lists_do_not_overlap(self) -> None:
+        for path in sorted(FOUNDATION.parent.glob("*/lifecycles/*.lifecycle.yaml")):
+            lifecycle = _load(path)
+            states = {state["id"] for state in lifecycle["states"]}
+            for edge, transition in _edges(lifecycle):
+                for entry in transition.get("guard", []):
+                    keys = self.STATE_LISTS.get(entry["ref"].rsplit(":", 1)[-1])
+                    if not keys or "config" not in entry:
+                        continue
+                    with self.subTest(lifecycle=path.name, edge=edge, guard=entry["ref"]):
+                        lists = [entry["config"].get(key, []) for key in keys]
+                        for named in lists:
+                            self.assertLessEqual(set(named), states)
+                        if len(lists) == 2:
+                            self.assertFalse(set(lists[0]) & set(lists[1]))
+                        if entry["ref"].endswith("dependency-ready"):
+                            self.assertIn("satisfied_by", entry["config"])
+
+
+class GuardConfigRefusesYamlWordsTest(unittest.TestCase):
+    """A state a guard's config names cannot be a word a YAML 1.1 reader takes for a boolean or null (#532)."""
+
+    STATE_LISTS = GuardConfigNamesLifecycleStatesTest.STATE_LISTS
+
+    def test_yaml_words_are_refused_and_a_state_id_is_accepted(self) -> None:
+        import jsonschema
+
+        for guard_id, keys in self.STATE_LISTS.items():
+            schema = _load(GUARDS / f"{guard_id}.guard.yaml")["config_schema"]
+            validator = jsonschema.Draft202012Validator(schema)
+            for key in keys:
+                base = {"satisfied_by": ["approved"]} if guard_id == "dependency-ready" else {}
+                with self.subTest(guard=guard_id, key=key):
+                    self.assertTrue(validator.is_valid({**base, key: ["approved"]}))
+                    for word in ("true", "false", "null", "yes", "off"):
+                        self.assertFalse(validator.is_valid({**base, key: [word]}), word)
 
 
 if __name__ == "__main__":
