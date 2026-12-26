@@ -257,10 +257,11 @@ def contract_for(contract_dir: Path | None) -> Contract:
 
 
 def contract_provenance(contract_dir: Path | None) -> str:
-    """What the log names the contract by: the pinned commit, and whether the directory was stamped for it."""
+    """What the log names the contract by: the pin it was stamped for, or a hand-made copy the resolver never checked."""
     chosen = contract_dir or pinned_contract_dir()
-    stamped = "stamped for the pin" if contract_stamp(chosen) == charter_commit() else f"unstamped copy at {chosen}"
-    return f"charter {charter_commit()} ({stamped})"
+    if contract_stamp(chosen) == charter_commit():
+        return f"charter {charter_commit()} (stamped for the pin)"
+    return f"unverified copy at {chosen}; the pin is charter {charter_commit()}"
 
 
 # --------------------------------------------------------------------------- YAML
