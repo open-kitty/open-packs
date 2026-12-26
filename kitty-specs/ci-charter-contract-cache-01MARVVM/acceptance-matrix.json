@@ -1,0 +1,119 @@
+{
+  "mission_slug": "ci-charter-contract-cache-01MARVVM",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "One resolver prints contracts/packs at the pinned commit",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_charter_contract.py::CharterContractResolver.test_a_miss_fetches_only_the_contract_at_the_commit; real pin 96419b48 resolved cold and warm",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "A miss is one git fetch, retried with backoff, failing closed",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_charter_contract.py::CharterContractResolver.test_an_unreachable_remote_fails_closed_after_the_bounded_retries, test_a_commit_the_remote_does_not_have_fails_closed",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "A hit trusts only the cached objects, verified against the pin; a failing clone is refetched",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_charter_contract.py::CharterContractResolver.test_nothing_in_a_cached_git_directory_but_its_objects_is_used (hook, replace ref, smudge filter, fsmonitor), test_a_corrupt_cached_clone_is_discarded_and_fetched_again, test_a_cached_clone_of_another_commit_is_fetched_again, test_a_planted_file_beside_the_contract_is_removed",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "A directory stamped for another commit is refused (exit 2); unstamped allowed",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_validate_pack_schemas.py::ValidatorExitCodes.test_a_contract_stamped_for_another_commit_is_refused, test_a_contract_stamped_for_the_pin_or_unstamped_is_read, test_a_resolver_failure_cannot_judge",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "No code fetches from raw; every consumer reads the resolved directory",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_workflows.py::CharterContractResolvedOnce.test_no_workflow_or_script_fetches_from_raw; ClassifierConformance reads pinned_contract_dir()",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Both jobs restore, resolve, export and save after the move, keyed by the pin, SHA-pinned",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_workflows.py::CharterContractResolvedOnce (order, key, save-on-miss, only the resolver names the directory)",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "The guard-1 test runs where a skip fails",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_workflows.py::CharterContractResolvedOnce.test_the_guard_1_proof_runs_where_a_skip_fails; run_unskipped_tests passes against the real pin",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "The release-tag listing is retried and reports a listing failure as such",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_charter_pack_doctor.py::JarScript.test_a_tag_listing_that_fails_is_retried_then_fails_closed",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "actionlint with shellcheck lints every workflow; any finding fails; main's 8 fixed",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_workflows.py::WorkflowLint.test_actionlint_is_pinned_digest_checked_and_runs_with_shellcheck; actionlint 1.7.12 + shellcheck 0.12.0: 0 findings",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Every setup-python on v6.3.0 (Node 24)",
+      "proof_type": "automated_test",
+      "evidence": "tests/ci/test_workflows.py::WorkflowLint.test_no_action_runs_on_the_node_20_setup_python",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "Prose next to the change is true",
+      "proof_type": "automated_test",
+      "evidence": "lock header, validate-a-pack.md, contributing.md, docstrings, CHANGELOG [Unreleased]; reviewed in WP01-WP03 reviews",
+      "pass_fail": "pass",
+      "verified_by": "claude (implementer) + reviewer-renata subagents",
+      "verified_at": "2026-12-26T10:19:10+00:00",
+      "notes": ""
+    }
+  ],
+  "negative_invariants": []
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "mission_slug": "ci-charter-contract-cache-01MARVVM",
+  "mission_id": "01MARVVMPZFWSY4DZN9FV0VZQC",
+  "mission_branch": "kitty/mission-ci-charter-contract-cache-01MARVVM",
+  "target_branch": "main",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02",
+        "WP03"
+      ],
+      "write_scope": [
+        ".github/workflows/charter-track.yml",
+        ".github/workflows/docs-site.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/validate-packs.yml",
+        "charter.lock.yaml",
+        "docs/guides/contributing.md",
+        "docs/guides/validate-a-pack.md",
+        "scripts/ci/charter_contract.sh",
+        "scripts/ci/charter_release_asset.sh",
+        "scripts/ci/validate_pack_schemas.py",
+        "tests/ci/test_charter_contract.py",
+        "tests/ci/test_charter_pack_doctor.py",
+        "tests/ci/test_validate_pack_schemas.py",
+        "tests/ci/test_workflows.py"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-26T09:50:40.054266+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "bbaadf30552a30780637955c897e0ea3597306e5"
+}
