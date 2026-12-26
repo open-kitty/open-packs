@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 05a5785b3c6486cd193cd96c72806dcbfed8fae8ed3f9b7cbfa031d39b0fa6ca
+manifest_hash: e69900e21d18bb1b3afff9a8a2c26164bf66ff0d72133a23d06daddbfc8a4821
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -184,11 +184,11 @@ constituents:
 - kind: directive
   id: DIRECTIVE_031
   path: directives/031-context-aware-design.directive.yaml
-  content_hash: d715d3f7da5d33a4ffa980f327dff339b40fbe42e239a1a265355361acfc4ff9
+  content_hash: 5267ae09cca0d44211a318e80a5e40d29020771968fd8d2c0ef67c908a2d1cc2
 - kind: directive
   id: DIRECTIVE_032
   path: directives/032-conceptual-alignment.directive.yaml
-  content_hash: 771b72d09709842cb5925432359766237aa98aae80d838fa4658ab23a5589763
+  content_hash: 67871d7c9ff5c43f6370128242618a7386e38cc711e11e0a21c37d697cf94af0
 - kind: directive
   id: DIRECTIVE_033
   path: directives/033-targeted-staging-policy.directive.yaml
@@ -288,7 +288,7 @@ constituents:
 - kind: glossary
   id: spec-kitty-core
   path: glossaries/spec-kitty-core.glossary.yaml
-  content_hash: 87ec45e5727c08a5b46f66b50702eb1caefffd34d8698be3ab3cdd4133fb73dc
+  content_hash: 43bd7883136f0481fb0fe4b9c820f0030df6c2c11a7bef9b06ec9dde047e31ae
 - kind: guard
   id: dependency-ready
   path: guards/dependency-ready.guard.yaml
@@ -536,7 +536,7 @@ constituents:
 - kind: skill
   id: administer-charter
   path: skills/administer-charter.skill.yaml
-  content_hash: 0f3fa281a59ee6aa7fdcb7712070e154f42719e5e8b6f45c80962a446c0c1545
+  content_hash: 8cbd2c9d9e2c8255a294c38f0bf986311123b9fc62075e7396e323da0f758a70
 - kind: styleguide
   id: boring-code-review
   path: styleguides/boring-code-review.styleguide.yaml
@@ -564,7 +564,7 @@ constituents:
 - kind: tactic
   id: premortem-risk-identification
   path: tactics/analysis/premortem-risk-identification.tactic.yaml
-  content_hash: 8a3f28138449195e596899faa5f12adec7776cc25b3c398fad00718ad3be6e32
+  content_hash: 525820bcc582774253224a841e6521565c01b74443572d09b4def3c5f56cad53
 - kind: tactic
   id: product-coherence-review
   path: tactics/analysis/product-coherence-review.tactic.yaml
@@ -580,11 +580,11 @@ constituents:
 - kind: tactic
   id: reverse-speccing
   path: tactics/analysis/reverse-speccing.tactic.yaml
-  content_hash: 822404ba0dfb58ae6c5a88423cae571ad9f16cb5d1af207522ac54c6ad340fd7
+  content_hash: 441a7b429eb5bfaeff6bd0c70d30015e22d7d09c9439939117202464e57cbae2
 - kind: tactic
   id: safe-to-fail-experiment
   path: tactics/analysis/safe-to-fail-experiment.tactic.yaml
-  content_hash: 73c0b706a5ed231108967cc3f48db312013f8a8922d384ff68191c64738f7520
+  content_hash: f2e4c5e1cd704435cbce507ef0cb23f496dd894a8f433f810edb4cde79c1b67f
 - kind: tactic
   id: split-brain-authority-detection
   path: tactics/analysis/split-brain-authority-detection.tactic.yaml
@@ -612,7 +612,7 @@ constituents:
 - kind: tactic
   id: language-driven-design
   path: tactics/architecture/language-driven-design.tactic.yaml
-  content_hash: d7a3db8219f9d8ec5e67046fe96916c1d9a2cf3af869ffe0a9cbd827b3cfc399
+  content_hash: 4c81bd3b319bdf1d64cef2c92a2a0753dea0a44c413d22762bca77cd1dff9809
 - kind: tactic
   id: problem-decomposition
   path: tactics/architecture/problem-decomposition.tactic.yaml
@@ -624,7 +624,7 @@ constituents:
 - kind: tactic
   id: avoid-gold-plating
   path: tactics/avoid-gold-plating.tactic.yaml
-  content_hash: 18569d389360fef3b4cead513a7f11ba6e188c0806aa68ae0b936eabcedd6785
+  content_hash: 63ceb7d3210f4c3804ec6080c3f697420d592734f50d899c8dba0073b714cdf7
 - kind: tactic
   id: build-identity-stamp-verify-guard
   path: tactics/build-identity-stamp-verify-guard.tactic.yaml
@@ -644,7 +644,7 @@ constituents:
 - kind: tactic
   id: code-review-incremental
   path: tactics/code-review-incremental.tactic.yaml
-  content_hash: 572f84ef0b6d1c7aed25c4611c0e9d96baa8092a7d3a5d53643ce9e2a8230cbf
+  content_hash: 1a49663defda555ed43e408676e427485e7225a0a7e9b7a3b1a1eb0b8070a89e
 - kind: tactic
   id: adr-drafting-workflow
   path: tactics/communication/adr-drafting-workflow.tactic.yaml
@@ -668,11 +668,11 @@ constituents:
 - kind: tactic
   id: easy-to-change
   path: tactics/easy-to-change.tactic.yaml
-  content_hash: 0ab906f2b0aa94452a69831bb47212eade0368be5fa92d2dd4c738d024f2373c
+  content_hash: b4d73d014473c707d5c69d121c4a16568eb3d22788bab7983b8b6c4346dadbcf
 - kind: tactic
   id: eisenhower-prioritisation
   path: tactics/eisenhower-prioritisation.tactic.yaml
-  content_hash: f492281f24a4fa8ce24917e0828e82cd85dbd46f786475f7c837c4ed06a828c9
+  content_hash: 43f0cbd649806590f14f4583ff1b60287dea46d201fed10fbc95926c8dd5708d
 - kind: tactic
   id: five-paradigm-parallel-debugging
   path: tactics/five-paradigm-parallel-debugging.tactic.yaml
@@ -692,7 +692,7 @@ constituents:
 - kind: tactic
   id: input-validation-fail-fast
   path: tactics/input-validation-fail-fast.tactic.yaml
-  content_hash: 1d343c605326adddeb0d7c48de8f1eef783e7d300c4cd6598a1d509d01238ddf
+  content_hash: 9c69f2199afdd6c21616910968c19cda31359b3d870ef09120aa93e0ce935d9d
 - kind: tactic
   id: lane-recovery
   path: tactics/lane-recovery.tactic.yaml
@@ -752,7 +752,7 @@ constituents:
 - kind: tactic
   id: acceptance-test-first
   path: tactics/testing/acceptance-test-first.tactic.yaml
-  content_hash: 930308494c27600b55bf1d1479fe3adf765dd2b0cedb84d07ed3f91cd093b4c7
+  content_hash: 17352a849f81b792444397f96f43be296686ef6f524a45794b763bbfc911f338
 - kind: tactic
   id: black-box-integration-testing
   path: tactics/testing/black-box-integration-testing.tactic.yaml
@@ -772,11 +772,11 @@ constituents:
 - kind: tactic
   id: tdd-red-green-refactor
   path: tactics/testing/tdd-red-green-refactor.tactic.yaml
-  content_hash: e6242899cd430becb82f8639693ac7a4a0e45ab05ad2b4b271a8a66aadf0b193
+  content_hash: bb734719abbf66735ce9b5223727b4b420069db4d296443712541100f828de22
 - kind: tactic
   id: test-boundaries-by-responsibility
   path: tactics/testing/test-boundaries-by-responsibility.tactic.yaml
-  content_hash: f2a2a72b86a5f6dab5bedc1e2715a1ecfe9af3b07efec6c2bc1197acbed9d6e2
+  content_hash: 7b20048c759290bbacf01d7ce388a06e9f6ec3f01e83b40bb73300ed18459e6f
 - kind: tactic
   id: test-readability-clarity-check
   path: tactics/testing/test-readability-clarity-check.tactic.yaml
@@ -788,7 +788,7 @@ constituents:
 - kind: tactic
   id: testing-select-appropriate-level
   path: tactics/testing/testing-select-appropriate-level.tactic.yaml
-  content_hash: 65cdb5d2e390642328c09bee16c0f1e1b19b4ba030d1241bdb6b7476ee7c64bd
+  content_hash: b6d117987aa2dc8ed39ab455cc4f7f3c141f0b48834075ce62b5b96ee8051aa1
 - kind: tactic
   id: work-package-completion-validation
   path: tactics/work-package-completion-validation.tactic.yaml

@@ -1130,7 +1130,7 @@ class RealPackDoctor(unittest.TestCase):
                                                     f"({PARENT_ID}) is outside its depends_on closure")),
             ("not-held-by-the-named-pack", "directive-references", ("base::B_404",),
              artifact_missing("base::directive:B_404")),
-            # FR-008, spec-kitty/spec-kitty-charter#685: a bare reference no pack holds, and a reference qualified with
+            # FR-008, open-kitty/spec-kitty-charter#685: a bare reference no pack holds, and a reference qualified with
             # the profile's own pack, are accepted (the house rules that refused them retire by operator ruling
             # 01M8M3NHYPEKR3B1NMKQ0C0SPE). The sibling base::B_404 on the same profile is refused, and it is the only
             # problem, so the reference under test is judged and accepted. A REFERENCES problem carries no pointer at
@@ -1140,7 +1140,7 @@ class RealPackDoctor(unittest.TestCase):
             ("own-pack-qualifier", "directive-references", ("top::T_001", "base::B_404"),
              artifact_missing("base::directive:B_404")),
             # The same acceptance for a bare reference held only by a pack outside top's depends_on closure: O_001 is
-            # held by other, which top does not depend on, and the jar accepts it (spec-kitty/spec-kitty-charter#685;
+            # held by other, which top does not depend on, and the jar accepts it (open-kitty/spec-kitty-charter#685;
             # ruling 01M8SJ36Y18B648M35W63E3MEB extends 01M8M3NHYPEKR3B1NMKQ0C0SPE to this case). The sibling
             # base::B_404 is again the only problem.
             ("held-only-outside-the-closure", "directive-references", ("O_001", "base::B_404"),
@@ -1225,7 +1225,7 @@ class RealPackDoctor(unittest.TestCase):
                             "specializes_from edges among agent profiles form a cycle: amy -> bob -> amy")
 
     def test_a_specializes_from_cycle_across_closures_passes_because_an_unheld_bare_endpoint_does(self) -> None:
-        # US4 scenario 7, citing spec-kitty/spec-kitty-charter#685. Packs a and b are never in one closure; their
+        # US4 scenario 7, citing open-kitty/spec-kitty-charter#685. Packs a and b are never in one closure; their
         # profiles specialize each other with bare endpoints, a cycle only when ids are pooled unqualified. The set
         # passes with RELATIONS run, but not because the charter judged a cycle and tolerated it: from each root the
         # other pack's profile is not in the closure, so the bare endpoint names nothing that root holds, and the pinned

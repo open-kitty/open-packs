@@ -89,7 +89,7 @@ nodes:
   body_path: assets/debrief/debrief-template.html
 - id: debrief-logo
   kind: assets
-  title: Spec Kitty logo for the one-pager debrief template
+  title: Spec Kitty logo; used with permission of Spec Kitty, Inc.
   body_path: assets/debrief/logo.png
 - id: memory-curation-and-escalation
   kind: procedures
@@ -790,7 +790,7 @@ edges:
   target: foundation::directive:DIRECTIVE_055
   relation: refines
   when: when a Spec Kitty product stamps, reports or guards its build identity, or reads a peer's
-  reason: Names the analyzer's build object as the reference shape, the CLI's human line and JSON surface, and the SaaS sync aggregate and the two build_id identifiers the build object must not be confused with.
+  reason: Names DIRECTIVE_055's build object as the reference shape, the CLI's human line and JSON surface, and the SaaS sync aggregate and the two build_id identifiers the build object must not be confused with.
 - source: directive:SPEC_KITTY_DOCS_CONVENTIONS
   target: writing::directive:DIRECTIVE_042
   relation: refines

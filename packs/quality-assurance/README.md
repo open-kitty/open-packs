@@ -125,9 +125,9 @@ the pack.
 
 ## Provenance
 
-This pack is a port of [`spec-kitty/spec-kitty-qa-pack`](https://github.com/spec-kitty/spec-kitty-qa-pack)
-at commit `e9ed31c` (2026-09-02), authored almost entirely by MOES-Media through eleven Spec Kitty
-missions. It was first ported to `spec-kitty/private-packs` (draft PR #1, commit `e1aadcb`), which
+This pack is a port of the `spec-kitty-qa-pack` repository at commit `e9ed31c`
+(2026-09-02), authored almost entirely by MOES-Media through eleven Spec Kitty
+missions. It was first ported to a private staging repository (commit `e1aadcb`), which
 added the promise layer, and then moved here: the source pack was prepared for donation upstream
 (its `pack-donation-readiness` mission), and this repository is its public home. The source
 repository carries no licence. **The author, MOES-Media, agreed on 2026-10-10 to distribute the pack

@@ -46,6 +46,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Live references to the former `spec-kitty` GitHub organisation move to `open-kitty`** (Operator commission,
+  26 Dec 2026). History is not rewritten: ADR bodies, earlier changelog entries, Mission and Op records and research
+  keep what they said.
+  - Commit-pinned provenance in twenty artifacts of `foundation`, `testing` and `architecture` now reads
+    `open-kitty/spec-kitty@623057f97` (the same commit, in the transferred repository). `check_source_repo_citations.py`
+    still accepts the former `spec-kitty/<repo>@<sha>` form. `general-purpose`'s `seeded_from.repository` names
+    `github.com/open-kitty/spec-kitty`.
+  - Issue references in the guides, `SECURITY.md`, the pack proposal template, CI comments, scripts and tests name
+    `open-kitty/<repo>`; the charter release attestation command in *Validate a pack* names
+    `open-kitty/spec-kitty-charter`, as `charter-track.yml` already did.
+  - Skills no longer name the `@spec-kitty/core` GitHub team as maintainer (`administer-charter` in `foundation`, and
+    five `spec-kitty-internal` skills); `maintainers` is optional and the field is dropped, not replaced.
+  - `go` and `rust` keep their seed credit to Spec Kitty's `charter-cobol-migrations` repository, as plain text without
+    the link. `quality-assurance` keeps its credit to MOES-Media and drops the links to the source and staging
+    repositories, which are not public.
+  - `spec-kitty-internal`: `SPEC_KITTY_BUILD_IDENTITY` takes DIRECTIVE_055's own build object as the reference shape
+    instead of a product in a repository that is not public, and drops the rule and open question about the retired
+    hosted service; the `team-kitty` glossary entry no longer points at a repository that is not public. The pack
+    document and the `debrief-logo` asset's title and DRG node record that the Spec Kitty logo is used with
+    permission of Spec Kitty, Inc.; the basis is held in restricted records.
+  - `LICENSE` keeps `Copyright (c) 2026 Spec Kitty, Inc.` for historical attribution, with Open Kitty Community, the
+    current holder, below it.
+  - **Versions** (DIRECTIVE_018): the lockstep members' changes fold into the unreleased 5.1.0 (wording only).
+    `go` and `rust` move to 2.2.1 and `quality-assurance` to 5.5.1 (patch: wording only). `spec-kitty-internal`'s
+    changes (a directive rule is restated and one is dropped; work that followed it still conforms) fold into its
+    unreleased 7.0.0.
+  - **What to do:** nothing, unless you verify charter release attestations by hand: use the `open-kitty` command.
 - **The charter pin moves to `service-v0.1.0-rc.12`** (packs contract `contract-packs-v0.1.0-rc.7`, charter contract
   `contract-charter-v0.2.0-rc.12`, commit `96419b48`).
   - The packs contract rc.7 is additive: a lifecycle transition may declare the authority kind taking it requires

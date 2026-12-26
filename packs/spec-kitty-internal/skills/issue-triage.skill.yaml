@@ -17,5 +17,3 @@ invocation:
   side_effects:
   - gh-write
 version: 1.0.0
-maintainers:
-- '@spec-kitty/core'

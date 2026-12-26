@@ -8,7 +8,7 @@
 # name and path of the time; it is history, not a re-seed instruction. Edit packs/general-purpose/ here and
 # run `python3 scripts/ci/pack_digest.py --update`; scripts/ci/check-pack-digests.sh enforces it.
 seeded_from:
-  repository: https://github.com/spec-kitty/spec-kitty
+  repository: https://github.com/open-kitty/spec-kitty
   path: packs/built-in
   commit: f166339300dfe207ea7635a285e498beb877f1a0
   date: '2026-10-19'

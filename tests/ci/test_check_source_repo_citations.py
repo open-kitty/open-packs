@@ -72,6 +72,7 @@ class CitationCheckTest(unittest.TestCase):
         self.assertEqual(citations.check(self.packs, allowed=frozenset()), [])
 
     def test_commit_pinned_provenance_is_not_a_citation(self) -> None:
+        # The former spec-kitty/<repo>@<sha> form stays accepted beside open-kitty/<repo>@<sha>.
         _write(
             self.packs,
             "qa/tactics/x.tactic.yaml",

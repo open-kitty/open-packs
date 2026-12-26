@@ -41,7 +41,7 @@ Reference existing artifacts of the packs here by ID where possible; note anythi
 
 ## Cross-references
 
-- **Core epic / issue:** e.g. spec-kitty/spec-kitty#2466
+- **Core epic / issue:** e.g. open-kitty/spec-kitty#2466
 - **Related open-packs issues:**
 
 ## Notes

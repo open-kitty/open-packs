@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Vocabulary guard for pack content: retired names stay out of every pack.
 
-Core (``spec-kitty/spec-kitty``) checks the same rules, but only after a pin bump,
+Core (``open-kitty/spec-kitty``) checks the same rules, but only after a pin bump,
 over the trees it syncs from this repository
-(spec-kitty/spec-kitty#6553). This script runs them here, on every pack, before a
+(open-kitty/spec-kitty#6553). This script runs them here, on every pack, before a
 change can reach a pin. Keep the rules in step with core's guards:
 
 * retired doctrine ids -- ``tests/charter_offering/test_retired_ids_absent.py``;
@@ -12,13 +12,13 @@ change can reach a pin. Keep the rules in step with core's guards:
 * the retired governing glossary surface --
   ``tests/architectural/test_transition_guard_shrink_only.py``.
 
-Two rules are this repository's own. The first (spec-kitty/spec-kitty-open-packs#202): a
+Two rules are this repository's own. The first (open-kitty/open-packs#202): a
 language value names a language, never a runtime or platform family such as ``jvm``. It
 applies to the values of a ``language`` facet and to applicability conditions on one
 (charter I-1, A1). The charter compares facet values as plain ids with no family alias, so
 a ``jvm`` value would never match a project that states ``language: java``.
 
-The second (spec-kitty/spec-kitty-open-packs#233): pack prose never states how strictly a
+The second (open-kitty/open-packs#233): pack prose never states how strictly a
 directive binds ("advisory in v1", "this is advisory guidance", "binding charter content").
 The level is the directive's ``enforcement:`` field, read as the pack-supplied default, and
 the adopting charter decides the level that applies (core spec-kitty#5207)
@@ -98,7 +98,7 @@ PROVENANCE_PHRASES: tuple[tuple[str, str, str], ...] = (
 #: The lane-consolidation command was renamed to ``consolidate``; the old name only
 #: reaches a migration-error stub. A real command name is never followed by ``-``
 #: or a word character, so ``merge-driver-*`` and prose such as "merges" or
-#: "merged" are not matched (spec-kitty/spec-kitty#6570). No baseline: zero today.
+#: "merged" are not matched (open-kitty/spec-kitty#6570). No baseline: zero today.
 #: Identical to core's ``_COMMAND_SURFACE_PHRASE_PATTERN`` on purpose: a looser rule
 #: here would pass content that core then fails after a pin bump.
 RETIRED_COMMAND = re.compile(r"spec-kitty merge(?![\w-])", re.IGNORECASE)

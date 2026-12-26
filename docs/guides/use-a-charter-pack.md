@@ -2,7 +2,7 @@
 title: Use a Charter Pack
 description: Configure a Spec Kitty 4.x consumer project to fetch an open Charter Pack, activate it, and confirm it participates in context resolution.
 doc_status: wip
-updated: '2026-12-23'
+updated: '2026-12-26'
 kind: How-To
 related:
 - guides/compose-packs
@@ -115,7 +115,7 @@ Four artifacts changed kind or were folded into another artifact. Update `select
 - **Pin versions** so a moving `main` doesn't silently change behaviour for every consumer on
   every fetch. Each `vX.Y.Z` release also publishes every pack as a reproducible
   `<pack>-vX.Y.Z.tar.gz` with a `.sha256`. Once core can fetch release archives
-  ([spec-kitty/spec-kitty#6492](https://github.com/open-kitty/spec-kitty/issues/6492)), you
+  ([open-kitty/spec-kitty#6492](https://github.com/open-kitty/spec-kitty/issues/6492)), you
   will be able to pin and verify the archive digest instead of fetching the repository.
   Release tags are never moved.
 - **Opt in deliberately.** The point of packs is to *avoid* loading charter artefacts you don't need.
