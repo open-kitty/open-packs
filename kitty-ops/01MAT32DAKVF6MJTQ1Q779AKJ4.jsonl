@@ -1,0 +1,3 @@
+{"event": "started", "invocation_id": "01MAT32DAKVF6MJTQ1Q779AKJ4", "profile_id": "designer-dagmar", "action": "synthesize", "request_text": "Remove the Brain Kitty logo and its olive colourway from the Open Packs docsite: product-line logos are no longer used (Operator, 26 Dec, in session)", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "27363d6ec27bc3ea", "governance_context_available": true, "started_at": "2026-12-26T21:10:57.043957+00:00"}
+{"event": "completed", "invocation_id": "01MAT32DAKVF6MJTQ1Q779AKJ4", "completed_at": "2026-12-26T21:11:11.386194+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "commit_link", "invocation_id": "01MAT32DAKVF6MJTQ1Q779AKJ4", "at": "2026-12-26T21:11:11.391355+00:00", "sha": "0812eee"}
