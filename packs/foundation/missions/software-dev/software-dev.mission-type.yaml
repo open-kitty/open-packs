@@ -30,7 +30,6 @@ requirement_kinds:
 path_conventions:
   workspace: src/
   tests: tests/
-  deliverables: contracts/
   documentation: docs/
 work_package_lifecycle:
   lifecycle: work-package

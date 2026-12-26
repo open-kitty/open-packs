@@ -163,7 +163,7 @@ This step does **not** update agent-specific context files.
   - `plan.md`
   - `research.md`
   - `data-model.md`
-  - `contracts/`
+  - `contracts/` (if any)
   - `quickstart.md`
   - `occurrence_map.yaml` when bulk-edit planning applies
 
@@ -338,7 +338,7 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    - Fill the Charter Check section from the governance that applies to this step and challenge any conflicts directly with the user. How a conflict is weighed comes from that governance, not from this prompt. If no governance applies, mark the section as skipped and say so.
    - Evaluate gates: stop on an unjustified violation or an unanswered question; do not proceed past it
    - Phase 0: Generate research.md - extend it if the discovery step already created one; do not replace existing content (commission research to resolve every outstanding clarification, prioritizing unresolved domain rules, lifecycle questions, and event/integration behavior before generic tech comparisons)
-   - Phase 1: Generate data-model.md, contracts/, quickstart.md based on confirmed intent; when applicable, capture entities/value objects, invariants, state transitions, and externally visible events in the design artifacts
+   - Phase 1: Generate data-model.md, contracts/ (if any), quickstart.md based on confirmed intent; when applicable, capture entities/value objects, invariants, state transitions, and externally visible events in the design artifacts
    - Re-evaluate Charter Check post-design, asking the user to resolve new gaps before proceeding
 
 6. **STOP and report**: This step ends after Phase 1 planning. Report branch, plan path, and generated artifacts (including the Implementation Concern Map if present).
@@ -387,14 +387,12 @@ Apply this section whenever the plan adds, upgrades, or removes a dependency, in
    - For each externally visible event, webhook, or integration callback -> contract or payload shape when applicable
    - Use standard REST/GraphQL patterns
    - Output OpenAPI/GraphQL schema to `/contracts/`
-   - If the Mission defines no interfaces (test remediation, refactor), do not
-     create an empty `contracts/`. Instead record that the Mission has no
-     contracts, with a reason, in the Mission metadata, so acceptance waives the
-     `contracts/` requirement. With Spec Kitty, add `"contracts": "none"` and a
-     non-empty `"contracts_rationale"` to the Mission's `meta.json`, and strict
-     `spec-kitty accept` waives it.
+   - `contracts/` is required only when the Mission defines interfaces. If it
+     defines none (test remediation, a refactor), create no `contracts/`, not
+     even an empty one, and say so in `plan.md`, with the reason, where the
+     later steps read the plan. No metadata records it.
 
-**Output**: data-model.md, /contracts/*, quickstart.md
+**Output**: data-model.md, /contracts/* (if any), quickstart.md
 
 ## Key rules
 

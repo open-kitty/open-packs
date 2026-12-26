@@ -83,6 +83,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **`software-dev` states one intent for `contracts/`** (#521; Operator ruling of 26 Dec 2026). `contracts/` is
+  non-blocking `evidence.contracts`, produced only when a Mission defines interfaces; it is no longer also named as
+  `path_conventions.deliverables`, which Core required to exist and so refused every Mission with no interfaces. The
+  plan step no longer asks for a `meta.json` waiver: a Mission with no interfaces says so in `plan.md`.
+  **What to do:** nothing; an existing `"contracts": "none"` still works. **Versions:** a loosened requirement, in the
+  unreleased `foundation` 5.1.0.
+
 - **The gate no longer fails when raw.githubusercontent.com does** (#519; the nightly symptom #497). Each check
   fetched the pinned Charter contract file by file from `raw.githubusercontent.com`, about 150 requests a run, with no
   retry, so a 503, a 429 or a dropped connection failed the gate on changes it had nothing to do with (9 runs from
