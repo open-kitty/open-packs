@@ -16,6 +16,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Canceling a work package declares the operator authority** (Charter ADR-0097 decision 6; packs contract
+  `contract-packs-v0.1.0-rc.7`, pinned below).
+  - `foundation`'s `work-package` lifecycle declares `authority: operator` on its `cancel` edge, from every
+    non-terminal state to `canceled`; no other edge declares an authority. It names a kind, never a holder.
+  - The `implement` and `review` guidelines cite it, and keep the instruction to cancel only on the Operator's word,
+    recorded as the reason (Operator ruling of 26 Dec 2026).
+  - **What to do:** packs need nothing. An activation that names an `authoritySource` must grant `operator` to
+    whoever cancels, or cancels are refused; with none named, cancellation stays available and is recorded as
+    asserted (charter ADR-0097 decision 5, Keystone D7).
+- **Versions.** The declaration states what the guidance already required, so work that followed the guidance still
+  conforms: a minor change (DIRECTIVE_018; Operator ruling of 26 Dec 2026). The lockstep members (`foundation`,
+  `writing`, `testing`, `refactoring`, `architecture`, `analysis-research`, `planning-analysis`) are **5.1.0** and
+  `general-purpose` is **7.1.0**. Other packs' ranges (`>=5.0,<6`, `>=7.0,<8`) already admit them.
+
 ### 🔄 Changed
 
 - **The charter pin moves to `service-v0.1.0-rc.12`** (packs contract `contract-packs-v0.1.0-rc.7`, charter contract
@@ -23,8 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The packs contract rc.7 is additive: a lifecycle transition may declare the authority kind taking it requires
     (`authority`, a role token such as `operator`; charter ADR-0097, charter #893). The charter contract rc.12 is
     breaking for clients (`MissionLifecycleTransition.authority`, `ActivationConfig.authoritySource`), not for packs.
-  - Every pack is accepted unchanged by rc.12's schema pass, its pack-doctor and its service; no pack declares
-    `authority` yet.
+  - Every pack is accepted unchanged by rc.12's schema pass, its pack-doctor and its service; `foundation`'s
+    `cancel` edge is the first to declare `authority` (above).
 
 ## [0.5.0] - 2026-12-25
 

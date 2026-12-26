@@ -56,4 +56,8 @@ If a file or path is uncertain, verify with `ls` or `test -f` before reading it.
 
 ## Canceling a Work Package
 
-- Cancel a WP (move to `canceled`) only when the Operator tells you to, and record their instruction as the reason. A canceled WP counts as finished for implement, review and accept, so canceling work you cannot finish would hide it.
+- Canceling a WP (moving it to `canceled`) requires the operator authority: the lifecycle's `cancel` edge declares
+  it. Where the activation names an authority source, the move is refused unless you hold that authority; ask the
+  Operator to take it. Where it names none, nothing checks it, so cancel only when the Operator tells you to, and
+  record their instruction as the reason. A canceled WP counts as finished for implement, review and accept, so
+  canceling work you cannot finish would hide it.

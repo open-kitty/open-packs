@@ -84,6 +84,12 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         actions = {key: entry.get("on_transition") for key, entry in self.edges if entry.get("on_transition")}
         self.assertEqual(actions, {("approved", "done"): [{"executor_action": "land"}]})
 
+    def test_only_the_cancel_edges_declare_the_operator_authority(self) -> None:
+        # Charter ADR-0097 decision 6: canceling a work package is an authored edge with its authority. The edge
+        # names the kind (operator), never a holder; no other edge of this lifecycle declares one.
+        authorities = {key: entry["authority"] for key, entry in self.edges if "authority" in entry}
+        self.assertEqual(authorities, {(lane, "canceled"): "operator" for lane in NON_TERMINAL})
+
     def test_every_guard_file_is_the_builtin_it_is_named_for(self) -> None:
         files = {path.name.removesuffix(".guard.yaml"): _load(path) for path in GUARDS.glob("*.guard.yaml")}
         self.assertEqual(set(files), set(EXPECTED_GUARD_FILES))
