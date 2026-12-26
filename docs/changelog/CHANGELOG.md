@@ -42,6 +42,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Every pack is accepted unchanged by rc.12's schema pass, its pack-doctor and its service; `foundation`'s
     `cancel` edge is the first to declare `authority` (above).
 
+### 🐛 Fixed
+
+- **The gate no longer fails when raw.githubusercontent.com does** (#519; the nightly symptom #497). Each check
+  fetched the pinned Charter contract file by file from `raw.githubusercontent.com`, about 150 requests a run, with no
+  retry, so a 503, a 429 or a dropped connection failed the gate on changes it had nothing to do with (9 runs from
+  16 to 26 Dec 2026).
+  - `scripts/ci/charter_contract.sh` is now the one resolver of `contracts/packs` at the pinned `commit`: one sparse
+    `git` fetch from github.com, retried with backoff and then failing closed. Git checks every object against the
+    commit, and every file is checked against the pinned tree. The directory carries a stamp naming the commit, and
+    the schema pass refuses a directory stamped for another commit (exit 2).
+  - Each job of the required check restores the contract from an `actions/cache` entry keyed
+    `charter-contract-v1-<commit>` (read after any move of the pin), or fetches it once, and every later step reads it
+    through `$CHARTER_CONTRACT_DIR`. A restored entry is trusted for its objects only: the resolver rebuilds the
+    repository around them and checks them against the pin before any step uses them.
+  - The guard-1 interface test, which skipped in CI for want of the contract, now runs through
+    `scripts/ci/run_unskipped_tests.py`, so a skip fails the gate. The classifier conformance cases come from the same
+    directory instead of a fetch of their own.
+  - The release-tag listing (`git ls-remote`) is retried the same way, and a listing that fails says so.
+  - **What to do:** nothing in a pack. A local run without `--contract` needs `git` and keeps the contract under
+    `~/.cache/open-packs/charter-contract/`.
+- **The required check lints the workflows** (#353). actionlint 1.7.12 (digest-checked) with its shellcheck pass runs
+  over every file in `.github/workflows/`; any finding fails the check. The eight shellcheck findings in `release.yml`
+  are fixed without changing what its steps do.
+- **`actions/setup-python` runs on Node 24** (#501): every use is pinned to v6.3.0 (`ece7cb06`).
+
 ## [0.5.0] - 2026-12-25
 
 Open Packs 0.5.0 makes research a first-class, general-purpose undertaking. The new `analysis-research` pack brings
