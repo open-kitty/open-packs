@@ -1,8 +1,10 @@
 # The charter this repository's packs are proven against (charter ADR-0070).
 #
 # One pin, read by every check that needs the charter:
-#   - scripts/ci/charter_contract.sh fetches the pack contract (contracts/packs/) at `commit` by git and checks it
-#     against `commit`; scripts/ci/validate_pack_schemas.py and the tests read it from there (CI caches it per pin, #519);
+#   - scripts/ci/charter_contract.sh obtains the pack contract: on a release pin, the `contract_tag` release's
+#     packs-contract.tar.gz, refused unless its SHA-256 is `contract_sha256` and every file matches the release's
+#     published sums (#524); on a main pin, contracts/packs/ at `commit` by git. scripts/ci/validate_pack_schemas.py
+#     and the tests read it from there;
 #   - the "Charter service validation" job builds, or downloads, the charter service for the same
 #     `commit` and asks it to compose and register every pack (scripts/ci/charter_service_check.py).
 #   - the same job gates every pack on the charter's whole-pack check, pack-doctor (`validate --round-trip --full`:
@@ -47,7 +49,16 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
+# contract_tag the `contract-packs-v<version>` release of the same `commit`: the packs contract the charter
+#              publishes as a versioned artifact (#524). Set with `release_tag`, empty while it is; the job
+#              refuses a tag that points at another commit.
+# contract_sha256
+#              the SHA-256 of that release's `packs-contract.tar.gz`, as its `.sha256` asset states it; set
+#              with `contract_tag`. The job refuses an archive with any other digest, and any file the
+#              release's `packs-contract.sha256` does not list with its digest.
 commit: 96419b488428c960ecf6d66f830d0c11a9babdf3
 release_tag: service-v0.1.0-rc.12
 jar_sha256: 55365a5570d5d6c989ffc358409a501e88aefda96205ee01333cc6b18c8844d9
 pack_doctor_sha256: 7f05d4f990b2869897966433a5ee444134c8392ed9c80e3ec05323e9d6ef809c
+contract_tag: contract-packs-v0.1.0-rc.7
+contract_sha256: c13f0263ad3cc2b54c07880f269415bbd0ce94c86c6d3b0bc841651cbf9dc5cf

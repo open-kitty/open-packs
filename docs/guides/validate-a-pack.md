@@ -24,14 +24,22 @@ pip install pyyaml jsonschema
 python3 scripts/ci/validate_pack_schemas.py ./packs/my-pack
 ```
 
-The script reads the charter's pack contract (`contracts/packs`) at the commit it pins (`commit` in
-[`charter.lock.yaml`](../../charter.lock.yaml), see [The charter pin](#the-charter-pin)).
-`scripts/ci/charter_contract.sh` fetches it once per pin with `git` from github.com, checks it against the
-commit, and keeps it under `~/.cache/open-packs/charter-contract/<commit>` (or `$XDG_CACHE_HOME`). So with no
-contract directory given, the first run for a pin needs `git` and network access to github.com; later runs check
-the cached copy and work offline. On a fresh machine with no network, the schema tests and the guard-1 test error
-(they cannot obtain the contract); they do not skip. Point `--contract DIR` (or `$CHARTER_CONTRACT_DIR`) at a local
-copy of `contracts/packs` to work without git; a copy the resolver stamped for another commit is refused. Name several directories to check
+The script reads the charter's pack contract at the pin in
+[`charter.lock.yaml`](../../charter.lock.yaml) (see [The charter pin](#the-charter-pin)).
+`scripts/ci/charter_contract.sh` obtains it under `~/.cache/open-packs/charter-contract/<commit>` (or
+`$XDG_CACHE_HOME`), once per run:
+
+- **On a release pin**, it uses the versioned artifact the charter publishes (#524): the `contract_tag` release's
+  `packs-contract.tar.gz`. The archive is refused unless its SHA-256 is `contract_sha256`, and the release's
+  published sums must agree. `packs-contract.tar.gz.sha256` must state the same digest, and every file of the archive
+  must match `packs-contract.sha256`, with nothing missing or extra. The archive's `RELEASE.json` must name the pinned
+  tag and commit.
+- **On a main pin**, it fetches `contracts/packs` at `commit` with one `git` fetch, retried.
+
+So with no contract directory given, a run needs network access to github.com. Without it, the schema tests and the
+guard-1 test error, because they cannot obtain the contract; they do not skip. Point `--contract DIR` (or
+`$CHARTER_CONTRACT_DIR`) at a local copy of the contract to work offline; a copy the resolver stamped for another
+commit is refused. Name several directories to check
 several packs in one run.
 
 Exit codes:
@@ -109,13 +117,10 @@ Every pull request runs two jobs of `.github/workflows/validate-packs.yml`, and 
 check, `Validate packs gate`, needs both.
 
 Each job reads the charter's pack contract once (#519), through the local action
-[`.github/actions/charter-contract`](../../.github/actions/charter-contract/action.yml). After any move of the
-pin, it restores
-`contracts/packs` from an `actions/cache` entry keyed `charter-contract-v1-<commit>`, or fetches it
-with one `git` fetch on a miss, and
-[`scripts/ci/charter_contract.sh`](../../scripts/ci/charter_contract.sh) checks it against the pinned
-commit before any step uses it. Every later step reads it through `$CHARTER_CONTRACT_DIR`. A contract
-that cannot be had or checked fails the job; the cache only saves the fetch. With the contract present,
+[`.github/actions/charter-contract`](../../.github/actions/charter-contract/action.yml), after any move of the
+pin. [`scripts/ci/charter_contract.sh`](../../scripts/ci/charter_contract.sh) downloads the pinned contract release
+and verifies it, as above; nothing caches it. Every later step reads it through `$CHARTER_CONTRACT_DIR`. A contract
+that cannot be had or checked fails the job. With the contract present,
 the guard-1 interface test runs through `scripts/ci/run_unskipped_tests.py`, so a skip fails the gate.
 
 **`Charter Pack validation`** is the fast pre-check. It runs
@@ -181,7 +186,9 @@ python3 scripts/ci/charter_pin.py apply \
   --commit "$(python3 scripts/ci/charter_lock.py commit)" \
   --release-tag "$(python3 scripts/ci/charter_lock.py release_tag)" \
   --jar-sha256 "$(python3 scripts/ci/charter_lock.py jar_sha256)" \
-  --pack-doctor-sha256 "$(python3 scripts/ci/charter_lock.py pack_doctor_sha256)"
+  --pack-doctor-sha256 "$(python3 scripts/ci/charter_lock.py pack_doctor_sha256)" \
+  --contract-tag "$(python3 scripts/ci/charter_lock.py contract_tag)" \
+  --contract-sha256 "$(python3 scripts/ci/charter_lock.py contract_sha256)"
 ```
 
 This leaves the lock's values as they are. It gets the jar of the pin with
@@ -516,20 +523,24 @@ commit: 96419b488428c960ecf6d66f830d0c11a9babdf3   # 40 lowercase hex characters
 release_tag: service-v0.1.0-rc.12   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
 jar_sha256: 55365a5570d5d6c989ffc358409a501e88aefda96205ee01333cc6b18c8844d9           # the service jar's SHA-256; required with release_tag
 pack_doctor_sha256: 7f05d4f990b2869897966433a5ee444134c8392ed9c80e3ec05323e9d6ef809c   # the pack-doctor jar's SHA-256; required with release_tag
+contract_tag: contract-packs-v0.1.0-rc.7   # the contract-packs-vX.Y.Z[-pre] release at `commit`; required with release_tag
+contract_sha256: c13f0263ad3cc2b54c07880f269415bbd0ce94c86c6d3b0bc841651cbf9dc5cf   # its packs-contract.tar.gz's SHA-256
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
 by default (operator ruling, 2026-11-18). For a release pin, set:
 - `release_tag`;
 - `jar_sha256` and `pack_doctor_sha256`, from the release's two `.sha256` assets;
-- `commit`, the commit the tag points at.
+- `contract_tag`, the `contract-packs-v*` release at the same commit, and `contract_sha256`, from its
+  `packs-contract.tar.gz.sha256` asset (#524);
+- `commit`, the commit the tags point at.
 
-The job then downloads both jars and refuses any other digest. A bump takes those digests from the release's
+The job then downloads both jars and the contract archive, and refuses any other digest. A bump takes those digests from the release's
 own `.sha256` assets, so a tampered release would carry matching ones. Two checks stand apart from those
 assets: the build attestation of each jar, which the release track verifies before a bump, and the
-reviewer of the bump pull request, who confirms both digests against the release page. No Gradle build runs. Pin a `main` HEAD
-commit, with the three release keys empty, only on demand: the job then builds the service and pack-doctor
-from `commit`.
+reviewer of the bump pull request, who confirms the digests against the release pages. No Gradle build runs. Pin a `main` HEAD
+commit, with the five release keys empty, only on demand: the job then builds the service and pack-doctor
+from `commit`, and fetches the contract from it by git.
 
 The pin is on charter release `service-v0.1.0-rc.12` (packs contract `contract-packs-v0.1.0-rc.7`), which lets a
 lifecycle transition declare the authority kind taking it requires (`authority`, ADR-0097, charter #893). Before, it was
@@ -561,13 +572,13 @@ manifest, digest and pack page at the target (`scripts/ci/charter_pin.py apply -
   service and pack-doctor jars, each checked against its `.sha256` asset, and with `commit` set to the tag's
   commit. Only a run on
   `main` acts on the verdict:
-  - green: it opens one pull request, from `charter/service-release-<tag>`, that bumps the four pin
+  - green: it opens one pull request, from `charter/service-release-<tag>`, that bumps the six pin
     values and carries the re-derived files and a changelog entry. An open bump pull request for an
     older release is closed in its favour. Before that, both jars are checked once more (see *Release
     provenance* below): a jar that is not the file the pin names stops the bump;
   - red: it opens one issue labelled `charter:release-red`, or rewrites the open one, naming the
     release and the errors of the failing jobs. A scheduled run that cannot resolve the release (the
-    listing, the tag or one of its two `.sha256` assets) says so on the same issue. A release without a
+    listing, the tag, one of its `.sha256` assets or its packs contract release) says so on the same issue. A release without a
     pack-doctor asset cannot resolve: the gate needs both jars.
 
   While the bump pull request of the newest release is open, the track does not check that release again.
@@ -628,8 +639,8 @@ create pull requests):
 
 - A jar that is not the file the pin names (another SHA-256) is an error, and nothing is derived or
   opened.
-- Each jar's build attestation is verified against the charter's release workflow and the tag, as the
-  charter's release notes prescribe:
+- Each jar's build attestation is verified against the charter's release workflow and the tag, under the
+  charter's current release identity, `open-kitty/spec-kitty-charter` (the `service-v0.1.0-rc.12` jars verify so):
 
   ```bash
   gh attestation verify <jar> --repo open-kitty/spec-kitty-charter \
@@ -652,9 +663,9 @@ manifest restamped at the new pin (see [Pack manifests](#pack-manifests)).
 To move the pin by hand, the same tool resolves and applies a target:
 
 ```bash
-python3 scripts/ci/charter_pin.py resolve-release service-v<version>   # commit=, release_tag=, jar_sha256=, pack_doctor_sha256=
+python3 scripts/ci/charter_pin.py resolve-release service-v<version>   # commit=, release_tag=, the four digests and tags
 python3 scripts/ci/charter_pin.py apply --commit <commit> --release-tag <tag> \
-  --jar-sha256 <digest> --pack-doctor-sha256 <digest>
+  --jar-sha256 <digest> --pack-doctor-sha256 <digest> --contract-tag <contract tag> --contract-sha256 <digest>
 ```
 
 `apply` needs Java 25 to run `remediate`. It stops when `remediate` refuses a pack or leaves the tree red;

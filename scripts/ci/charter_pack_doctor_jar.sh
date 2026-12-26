@@ -40,17 +40,7 @@ if [[ -n "$tag" ]]; then
 fi
 
 source_dir="$work/spec-kitty-charter"
-if [[ "$(git -C "$source_dir" rev-parse HEAD 2>/dev/null || true)" != "$commit" ]] \
-   || [[ -n "$(git -C "$source_dir" status --porcelain --untracked-files=no 2>/dev/null)" ]]; then
-  if [[ ! -d "$source_dir/.git" ]]; then
-    git init --quiet "$source_dir" >&2
-    git -C "$source_dir" remote add origin "https://github.com/$repository.git"
-  fi
-  echo "fetching $repository at $commit" >&2
-  git -C "$source_dir" fetch --quiet --depth 1 origin "$commit" >&2
-  git -C "$source_dir" checkout --quiet --force --detach FETCH_HEAD >&2  # a reused checkout runs the pin, never local edits
-fi
-[[ "$(git -C "$source_dir" rev-parse HEAD)" == "$commit" ]] || { echo "::error::the checkout is not at the pinned commit $commit" >&2; exit 1; }
+fetch_pinned_commit "$source_dir" "https://github.com/$repository.git" "$commit"
 
 echo "building the pack-doctor jar (./gradlew :pack-doctor:packDoctorJar)" >&2
 (cd "$source_dir" && ./gradlew --console=plain --no-daemon :pack-doctor:packDoctorJar >&2)

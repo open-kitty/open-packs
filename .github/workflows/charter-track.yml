@@ -14,7 +14,7 @@ name: Charter track
 #   runs the checks with that release's service and pack-doctor jars (each checked against its .sha256 asset) and
 #   commit set to the tag's commit. Only a run on main of this repository acts on the verdict:
 #     green: opens ONE pull request (branch charter/service-release-<tag>) that bumps release_tag, jar_sha256,
-#            pack_doctor_sha256 and commit with the re-derived files; an open bump pull request of an older release is closed;
+#            pack_doctor_sha256, contract_tag, contract_sha256 and commit with the re-derived files; an open bump pull request of an older release is closed;
 #     red:   opens ONE issue labelled charter:release-red, or rewrites the open one, naming the release and
 #            the errors of the failing jobs. A scheduled run that cannot resolve the release says so there too.
 #   While a bump pull request for the newest release is open, or after one was closed unmerged, the track does
@@ -125,6 +125,8 @@ jobs:
       release_tag: ${{ steps.target.outputs.release_tag }}
       jar_sha256: ${{ steps.target.outputs.jar_sha256 }}
       pack_doctor_sha256: ${{ steps.target.outputs.pack_doctor_sha256 }}
+      contract_tag: ${{ steps.target.outputs.contract_tag }}
+      contract_sha256: ${{ steps.target.outputs.contract_sha256 }}
       current: ${{ steps.target.outputs.current }}
       ref: ${{ steps.target.outputs.ref }}
     steps:
@@ -230,6 +232,8 @@ jobs:
       charter_release_tag: ${{ needs.resolve.outputs.release_tag }}
       charter_jar_sha256: ${{ needs.resolve.outputs.jar_sha256 }}
       charter_pack_doctor_sha256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
+      charter_contract_tag: ${{ needs.resolve.outputs.contract_tag }}
+      charter_contract_sha256: ${{ needs.resolve.outputs.contract_sha256 }}
 
   report:
     name: Report
@@ -373,10 +377,12 @@ jobs:
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
           PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
+          CONTRACT_TAG: ${{ needs.resolve.outputs.contract_tag }}
+          CONTRACT_SHA256: ${{ needs.resolve.outputs.contract_sha256 }}
           CURRENT: ${{ needs.resolve.outputs.current }}
         run: |
           set -euo pipefail
-          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256"
+          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256" --contract-tag "$CONTRACT_TAG" --contract-sha256 "$CONTRACT_SHA256"
           python3 scripts/ci/charter_pin.py changelog --release-tag "$RELEASE_TAG" --commit "$COMMIT" --previous "$CURRENT" --date "$(date -u +%F)"
           # Only the file changes travel on: the bump job builds the commit request itself, from fixed text.
           mkdir -p "$RUNNER_TEMP/charter-bump"
@@ -474,6 +480,8 @@ jobs:
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
           PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
+          CONTRACT_TAG: ${{ needs.resolve.outputs.contract_tag }}
+          CONTRACT_SHA256: ${{ needs.resolve.outputs.contract_sha256 }}
           CURRENT: ${{ needs.resolve.outputs.current }}
           ATTEST_SERVICE: ${{ needs.provenance.outputs.service }}
           ATTEST_PACK_DOCTOR: ${{ needs.provenance.outputs.pack_doctor }}
@@ -529,8 +537,10 @@ jobs:
             exit 1
           fi
           # The lock the commit carries must pin exactly what the gate checked and the provenance job re-checked:
-          # this release, its commit and both digests. The artifact cannot pin anything else.
-          if ! jq -e --arg commit "$COMMIT" --arg tag "$RELEASE_TAG" --arg jar "$JAR_SHA256" --arg doctor "$PACK_DOCTOR_SHA256" '
+          # this release, its commit, both jar digests and its packs contract release with its digest. The artifact cannot
+          # pin anything else.
+          if ! jq -e --arg commit "$COMMIT" --arg tag "$RELEASE_TAG" --arg jar "$JAR_SHA256" --arg doctor "$PACK_DOCTOR_SHA256" \
+              --arg contract_tag "$CONTRACT_TAG" --arg contract "$CONTRACT_SHA256" '
               [.additions[] | select(.path == "charter.lock.yaml")] as $locks
               | if ($locks | length) != 1 then false
                 # Only canonical base64: jq stops decoding at the first padding, GitHub may not, so the check and
@@ -538,13 +548,14 @@ jobs:
                 elif $locks[0].contents != ($locks[0].contents | @base64d | @base64) then false
                 else
                   ($locks[0].contents | @base64d | split("\n")) as $lines
-                  # Only blank lines, comments and exactly the four pins; no control or line-separator character,
+                  # Only blank lines, comments and exactly the six pins; no control or line-separator character,
                   # which a YAML reader could take for a line break that split does not see.
                   | if any($lines[]; test("[[:cntrl:]\u0085\u2028\u2029]")) then false
                     else
                       ([$lines[] | select(. != "" and (startswith("#") | not))] | sort)
                       == (["commit: " + $commit, "release_tag: " + $tag, "jar_sha256: " + $jar,
-                           "pack_doctor_sha256: " + $doctor] | sort)
+                           "pack_doctor_sha256: " + $doctor, "contract_tag: " + $contract_tag,
+                           "contract_sha256: " + $contract] | sort)
                     end
                 end
             ' "$changes" > /dev/null; then
@@ -575,6 +586,8 @@ jobs:
             echo "- \`commit\`: \`$COMMIT\` (the tag's commit)"
             echo "- \`jar_sha256\`: \`$JAR_SHA256\` (the release's service \`.sha256\` asset)"
             echo "- \`pack_doctor_sha256\`: \`$PACK_DOCTOR_SHA256\` (the release's pack-doctor \`.sha256\` asset)"
+            echo "- \`contract_tag\`: \`$CONTRACT_TAG\` (the packs contract release at the same commit)"
+            echo "- \`contract_sha256\`: \`$CONTRACT_SHA256\` (its \`packs-contract.tar.gz.sha256\` asset)"
             echo
             echo "The required checks ran both jars, each refused unless it matches its digest, and the commit pins"
             echo "exactly these values. Their build provenance (#310; a missing attestation warns, it does not block):"
@@ -583,7 +596,7 @@ jobs:
             attested "the pack-doctor jar" "$ATTEST_PACK_DOCTOR"
             if [[ "$ATTEST_SERVICE" != verified || "$ATTEST_PACK_DOCTOR" != verified ]]; then
               echo
-              echo "**Check both digests by hand before merging:** compare them with the release page and its assets."
+              echo "**Check the digests by hand before merging:** compare them with the release pages and their assets."
             fi
             echo
             echo "Every pack manifest, digest and pack page is re-derived at the new pin, and a changelog entry is added."

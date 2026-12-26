@@ -73,6 +73,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     changes (a directive rule is restated and one is dropped; work that followed it still conforms) fold into its
     unreleased 7.0.0.
   - **What to do:** nothing, unless you verify charter release attestations by hand: use the `open-kitty` command.
+- **The pinned charter's pack contract is the versioned artifact Charter publishes** (#524, #523; Operator ruling of
+  26 Dec 2026: "Consume the versioned contract artefact published by Charter and verify it against the corresponding
+  published SHA256SUMS").
+  - `scripts/ci/charter_contract.sh` downloads the `contract-packs-v*` release's `packs-contract.tar.gz` on a release
+    pin. It is refused unless its SHA-256 is the lock's new `contract_sha256` and the release's published sums agree:
+    - `packs-contract.tar.gz.sha256` must state the same digest;
+    - every file must match `packs-contract.sha256`, with nothing missing or extra;
+    - the archive may hold only files and directories under `packs-contract/`;
+    - its `RELEASE.json` must name the pinned tag and commit.
+  - The download is 72 KB and verified on every run, so nothing caches it.
+  - `charter.lock.yaml` gains `contract_tag` and `contract_sha256`, set with `release_tag`: today
+    `contract-packs-v0.1.0-rc.7` at the pinned commit. `charter_pin.py resolve-release` finds the contract release at
+    the service release's commit, and the charter track carries both keys into the bump and its pull request body.
+  - A main pin still fetches `contracts/packs` at `commit` by git. That fetch, and the jar scripts' main-pin fetch, go
+    through one retried helper (`fetch_pinned_commit`), and `charter_pin.py`'s `git ls-remote` retries too (#523).
+  - **What to do:** a hand-made pin sets the two new keys with `release_tag` (see *The charter pin* in
+    [Validate a pack](../guides/validate-a-pack.md)).
+  - No pack changes; no pack version moves.
+
 - **The charter pin moves to `service-v0.1.0-rc.12`** (packs contract `contract-packs-v0.1.0-rc.7`, charter contract
   `contract-charter-v0.2.0-rc.12`, commit `96419b48`).
   - The packs contract rc.7 is additive: a lifecycle transition may declare the authority kind taking it requires
@@ -94,20 +113,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fetched the pinned Charter contract file by file from `raw.githubusercontent.com`, about 150 requests a run, with no
   retry, so a 503, a 429 or a dropped connection failed the gate on changes it had nothing to do with (9 runs from
   16 to 26 Dec 2026).
-  - `scripts/ci/charter_contract.sh` is now the one resolver of `contracts/packs` at the pinned `commit`: a sparse,
-    blobless `git` fetch from github.com of that directory alone, retried with backoff and then failing closed. Git checks every object against the
-    commit, and every file is checked against the pinned tree. The directory carries a stamp naming the commit, and
-    the schema pass refuses a directory stamped for another commit (exit 2).
-  - Each job of the required check restores the contract from an `actions/cache` entry keyed
-    `charter-contract-v1-<commit>` (read after any move of the pin), or fetches it once, and every later step reads it
-    through `$CHARTER_CONTRACT_DIR`. A restored entry is trusted for its objects only: the resolver rebuilds the
-    repository around them and checks them against the pin before any step uses them.
+  - Every check reads the pinned contract through one resolver, `scripts/ci/charter_contract.sh`, once per job; later
+    steps read it through `$CHARTER_CONTRACT_DIR`. How the resolver obtains and verifies it is the pinned-contract entry
+    under 🔄 Changed. The directory carries a stamp naming the commit, and the schema pass refuses a directory stamped
+    for another commit (exit 2).
   - The guard-1 interface test, which skipped in CI for want of the contract, now runs through
     `scripts/ci/run_unskipped_tests.py`, so a skip fails the gate. The classifier conformance cases come from the same
     directory instead of a fetch of their own.
   - The jar scripts' release-tag listing (`git ls-remote`) is retried the same way, and a listing that fails says so.
-  - **What to do:** nothing in a pack. A local run without `--contract` needs `git` and keeps the contract under
-    `~/.cache/open-packs/charter-contract/`.
+  - **What to do:** nothing in a pack. A local run without `--contract` resolves the contract itself and keeps it
+    under `~/.cache/open-packs/charter-contract/`.
 - **The required check lints the workflows** (#353). actionlint 1.7.12 with shellcheck 0.12.0, both pinned and
   digest-checked, runs over every file in `.github/workflows/`; any finding, at any severity, fails the check. The
   eight shellcheck findings in `release.yml` are fixed without changing what its steps do.

@@ -5,9 +5,10 @@ The PR gate, the scheduled release run and the on-demand run share this tool and
 (``.github/workflows/validate-packs.yml``); only the target differs::
 
     python3 scripts/ci/charter_pin.py newest-release        # the newest service-v* release or pre-release
-    python3 scripts/ci/charter_pin.py resolve-release TAG   # its commit and the digests its two .sha256 assets state
+    python3 scripts/ci/charter_pin.py resolve-release TAG   # its commit, its jars' digests and its packs contract release
     python3 scripts/ci/charter_pin.py resolve-ref REF       # a branch, tag, pull/N/head or commit of the charter
-    python3 scripts/ci/charter_pin.py apply --commit C [--release-tag T --jar-sha256 S --pack-doctor-sha256 P] [--allow-red]
+    python3 scripts/ci/charter_pin.py apply --commit C [--release-tag T --jar-sha256 S --pack-doctor-sha256 P
+                                            --contract-tag K --contract-sha256 D] [--allow-red]
     python3 scripts/ci/charter_pin.py at-or-past TAG        # exit 0 when the lock's release_tag is TAG or later
     python3 scripts/ci/charter_pin.py changelog --release-tag T --commit C --previous P --date YYYY-MM-DD
     python3 scripts/ci/charter_pin.py commit-payload --branch B --head-oid OID --headline TEXT
@@ -18,7 +19,10 @@ pre-releases, which count here. It prints ``newer=true`` only when the newest ta
 version precedence, than the lock's ``release_tag``; a lock without one (a charter ``main`` pin, taken on
 demand) is left alone, ``newer=false``, so the scheduled run never replaces a deliberate main pin.
 
-``apply`` writes the four pin values into the lock (comments kept), then re-derives what the pin decides
+``resolve-release`` also names the ``contract-packs-v*`` release at the same commit and the digest its
+``packs-contract.tar.gz.sha256`` asset states (#524): the packs contract is read from that versioned artifact.
+
+``apply`` writes the six pin values into the lock (comments kept), then re-derives what the pin decides
 here: every pack, restamped by the pinned charter's ``pack-doctor remediate`` (#347), which writes each pack's
 ``pack-manifest.yaml`` (the membership and hashes) and rewrites every modelled file of the pack in canonical form,
 dropping comments and null or empty defaults (operator ruling 01M8A5ZNJTETCBFCC4H5G0VHQ6); every
@@ -41,6 +45,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -52,6 +57,7 @@ REPOSITORY = "open-kitty/spec-kitty-charter"
 GIT_URL = f"https://github.com/{REPOSITORY}.git"
 API = f"https://api.github.com/repos/{REPOSITORY}"
 VERSION = re.compile(r"service-v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
+CONTRACT_VERSION = re.compile(r"contract-packs-v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 #: A ref the on-demand run accepts: a branch or tag name, ``pull/<n>/head``, or a full commit.
 REF = re.compile(r"[0-9A-Za-z][0-9A-Za-z._/-]{0,199}")
 PULL_REF = re.compile(r"pull/\d+/head")
@@ -115,10 +121,25 @@ def release_tags() -> list[str]:
     raise PinError("more than 5000 releases; refusing to judge a partial listing")
 
 
+def _retry_sleeps() -> list[int]:
+    """The pauses between attempts of a failed listing, as the shell scripts take them (#523)."""
+    text = os.environ.get("CHARTER_LS_REMOTE_RETRY_SLEEPS", "2 8 30")
+    if not all(part.isdigit() for part in text.split()):
+        raise PinError(f"CHARTER_LS_REMOTE_RETRY_SLEEPS must be whole seconds: {text!r}")
+    return [int(part) for part in text.split()]
+
+
 def ls_remote(*patterns: str) -> dict[str, str]:
-    done = subprocess.run(["git", "ls-remote", GIT_URL, *patterns], capture_output=True, text=True, check=False)
-    if done.returncode != 0:
-        raise PinError(f"git ls-remote {GIT_URL} failed: {done.stderr.strip()}")
+    """The refs ``git ls-remote`` lists. A failed listing is retried with backoff, then fails closed (#523)."""
+    sleeps = _retry_sleeps()
+    for attempt in range(len(sleeps) + 1):
+        done = subprocess.run(["git", "ls-remote", GIT_URL, *patterns], capture_output=True, text=True, check=False)
+        if done.returncode == 0:
+            break
+        if attempt == len(sleeps):
+            raise PinError(f"git ls-remote {GIT_URL} failed after {attempt + 1} attempts: {done.stderr.strip()}")
+        print(f"git ls-remote {GIT_URL} failed (attempt {attempt + 1}); retrying in {sleeps[attempt]}s", file=sys.stderr)
+        time.sleep(sleeps[attempt])
     refs: dict[str, str] = {}
     for line in done.stdout.splitlines():
         sha, _, name = line.partition("\t")
@@ -152,6 +173,34 @@ def jar_digest(tag: str, jar: str = SERVICE_JAR) -> str:
     return fields[0]
 
 
+#: The packs contract a ``contract-packs-v<version>`` release publishes (#524), beside its ``.sha256`` asset.
+CONTRACT_ARCHIVE = "packs-contract.tar.gz"
+
+
+def contract_release(commit: str) -> tuple[str, str]:
+    """The ``contract-packs-v*`` release at ``commit`` (the newest, if more than one) and the SHA-256 its
+    ``packs-contract.tar.gz.sha256`` asset states. A service release whose commit has no packs contract release
+    cannot be pinned: the contract is read from that artifact."""
+    refs = ls_remote("refs/tags/contract-packs-v*")
+    tags: dict[str, str] = {}
+    for name, sha in refs.items():
+        tag = name.removeprefix("refs/tags/").removesuffix("^{}")
+        if CONTRACT_VERSION.fullmatch(tag) and (name.endswith("^{}") or tag not in tags):
+            tags[tag] = sha  # an annotated tag peels to its commit
+    at_commit = [tag for tag, sha in tags.items() if sha == commit]
+    if not at_commit:
+        raise PinError(f"{REPOSITORY} has no contract-packs-v* release at {commit}; its packs contract cannot be read")
+    tag = max(at_commit, key=lambda t: precedence(t.replace("contract-packs-v", "service-v", 1)))
+    text = _request(f"https://github.com/{REPOSITORY}/releases/download/{tag}/{CONTRACT_ARCHIVE}.sha256",
+                    api=False).decode("utf-8")
+    fields = text.split()
+    if not fields or not charter_lock.SHA256.fullmatch(fields[0]):
+        raise PinError(f"{CONTRACT_ARCHIVE}.sha256 of {tag} does not start with a 64-hex SHA-256: {text[:200]!r}")
+    if len(fields) > 1 and fields[1].lstrip("*") != CONTRACT_ARCHIVE:
+        raise PinError(f"{CONTRACT_ARCHIVE}.sha256 of {tag} names {fields[1]!r}, not the archive")
+    return tag, fields[0]
+
+
 def resolve_ref(ref: str) -> str:
     """The commit a charter ref names now. Branches win over tags, as git resolves a bare name."""
     if charter_lock.COMMIT.fullmatch(ref):
@@ -172,8 +221,9 @@ def resolve_ref(ref: str) -> str:
 
 # ------------------------------------------------------------------------------------------------ apply
 
-def write_lock(commit: str, release_tag: str, jar_sha256: str, pack_doctor_sha256: str = "") -> None:
-    """Set the four pin values in ``charter.lock.yaml``, comments kept. The new text is checked with the lock's own
+def write_lock(commit: str, release_tag: str, jar_sha256: str, pack_doctor_sha256: str = "", contract_tag: str = "",
+               contract_sha256: str = "") -> None:
+    """Set the six pin values in ``charter.lock.yaml``, comments kept. The new text is checked with the lock's own
     rules before it is written, so a refused pin leaves the lock as it was."""
     if not charter_lock.COMMIT.fullmatch(commit):
         raise PinError(f"commit must be 40 lowercase hex characters, got {commit!r}")
@@ -183,13 +233,17 @@ def write_lock(commit: str, release_tag: str, jar_sha256: str, pack_doctor_sha25
         raise PinError(f"jar_sha256 must be empty or 64 lowercase hex characters, got {jar_sha256!r}")
     if pack_doctor_sha256 and not charter_lock.SHA256.fullmatch(pack_doctor_sha256):
         raise PinError(f"pack_doctor_sha256 must be empty or 64 lowercase hex characters, got {pack_doctor_sha256!r}")
+    if contract_tag and not charter_lock.CONTRACT_TAG.fullmatch(contract_tag):
+        raise PinError(f"contract_tag must be empty or contract-packs-vX.Y.Z[-pre], got {contract_tag!r}")
+    if contract_sha256 and not charter_lock.SHA256.fullmatch(contract_sha256):
+        raise PinError(f"contract_sha256 must be empty or 64 lowercase hex characters, got {contract_sha256!r}")
     values = {"commit": commit, "release_tag": release_tag, "jar_sha256": jar_sha256,
-              "pack_doctor_sha256": pack_doctor_sha256}
+              "pack_doctor_sha256": pack_doctor_sha256, "contract_tag": contract_tag, "contract_sha256": contract_sha256}
     lock_file = charter_lock.LOCK_FILE
     lines = lock_file.read_text(encoding="utf-8").splitlines(keepends=True)
     seen: set[str] = set()
     for index, line in enumerate(lines):
-        match = re.match(r"(commit|release_tag|jar_sha256|pack_doctor_sha256):", line)
+        match = re.match(r"(commit|release_tag|jar_sha256|pack_doctor_sha256|contract_tag|contract_sha256):", line)
         if match:
             key = match.group(1)
             seen.add(key)
@@ -328,8 +382,9 @@ def changelog_entry(release_tag: str, commit: str, previous: str, date: str, pat
     entry = [
         f"- **The packs are pinned to charter release `{release_tag}`** (#253, opened by `charter-track.yml`).",
         f"  `charter.lock.yaml` moves from `{previous or 'a main pin'}` to `{release_tag}`, its commit",
-        f"  `{commit}` and the digests its service and pack-doctor `.sha256` assets state. Every pack manifest, digest and pack",
-        "  page is re-derived at the new pin; the scheduled run proved the whole gate green on that tree.",
+        f"  `{commit}`, the digests its service and pack-doctor `.sha256` assets state, and the packs contract release at that",
+        "  commit with its archive's digest. Every pack manifest, digest and pack page is re-derived at the new pin; the",
+        "  scheduled run proved the whole gate green on that tree.",
     ]
     heading = next((i for i in range(start + 1, end) if lines[i] == CHANGED), None)
     if heading is None:
@@ -391,6 +446,8 @@ def main(argv: list[str] | None = None) -> int:
     apply.add_argument("--release-tag", default="")
     apply.add_argument("--jar-sha256", default="")
     apply.add_argument("--pack-doctor-sha256", default="")
+    apply.add_argument("--contract-tag", default="")
+    apply.add_argument("--contract-sha256", default="")
     apply.add_argument("--allow-red", action="store_true",
                        help="go on when remediate leaves a red tree (exit 1), for the gate's own check jobs to judge")
     sub.add_parser("at-or-past", help="exit 0 when the lock's release is TAG or later, 1 when not").add_argument("tag")
@@ -416,12 +473,17 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "resolve-release":
             if not VERSION.fullmatch(args.tag):
                 raise PinError(f"{args.tag!r} is not a service-v* tag")
-            _emit(commit=tag_commit(args.tag), release_tag=args.tag, jar_sha256=jar_digest(args.tag),
-                  pack_doctor_sha256=jar_digest(args.tag, PACK_DOCTOR_JAR))
+            commit = tag_commit(args.tag)
+            contract_tag, contract_sha256 = contract_release(commit)
+            _emit(commit=commit, release_tag=args.tag, jar_sha256=jar_digest(args.tag),
+                  pack_doctor_sha256=jar_digest(args.tag, PACK_DOCTOR_JAR), contract_tag=contract_tag,
+                  contract_sha256=contract_sha256)
         elif args.command == "resolve-ref":
-            _emit(commit=resolve_ref(args.ref), release_tag="", jar_sha256="", pack_doctor_sha256="")
+            _emit(commit=resolve_ref(args.ref), release_tag="", jar_sha256="", pack_doctor_sha256="", contract_tag="",
+                  contract_sha256="")
         elif args.command == "apply":
-            write_lock(args.commit, args.release_tag, args.jar_sha256, args.pack_doctor_sha256)
+            write_lock(args.commit, args.release_tag, args.jar_sha256, args.pack_doctor_sha256, args.contract_tag,
+                       args.contract_sha256)
             rederive(allow_red=args.allow_red)
         elif args.command == "at-or-past":
             current = charter_lock.read()["release_tag"]

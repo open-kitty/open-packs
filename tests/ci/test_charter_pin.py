@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import io
 import shutil
 import subprocess
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "a" * 40
 DIGEST = "b" * 64
 PACK_DIGEST = "c" * 64
+CONTRACT_DIGEST = "d" * 64
 
 
 class ReleaseOrder(unittest.TestCase):
@@ -137,22 +139,97 @@ class ReleaseListing(unittest.TestCase):
         def fake(url: str, *, api: bool) -> bytes:
             if url.endswith("/pack-doctor-1.0.0.jar.sha256"):
                 return f"{PACK_DIGEST}  pack-doctor-1.0.0.jar\n".encode()
+            if url.endswith("/contract-packs-v1.0.0/packs-contract.tar.gz.sha256"):
+                return f"{CONTRACT_DIGEST}  packs-contract.tar.gz\n".encode()
             return f"{DIGEST}  spec-kitty-charter-service-1.0.0.jar\n".encode()
+        contracts = {"refs/tags/contract-packs-v1.0.0": COMMIT}
         out = io.StringIO()
         with mock.patch.object(charter_pin, "_request", side_effect=fake), \
+             mock.patch.object(charter_pin, "ls_remote", return_value=contracts), \
              mock.patch.object(charter_pin, "tag_commit", return_value=COMMIT), redirect_stdout(out):
             self.assertEqual(charter_pin.main(["resolve-release", "service-v1.0.0"]), 0)
         values = dict(line.split("=", 1) for line in out.getvalue().splitlines())
         self.assertEqual(values, {"commit": COMMIT, "release_tag": "service-v1.0.0", "jar_sha256": DIGEST,
-                                  "pack_doctor_sha256": PACK_DIGEST})
+                                  "pack_doctor_sha256": PACK_DIGEST, "contract_tag": "contract-packs-v1.0.0",
+                                  "contract_sha256": CONTRACT_DIGEST})
         def missing(url: str, *, api: bool) -> bytes:
             if "pack-doctor" in url:
                 raise charter_pin.PinError("404")
             return fake(url, api=api)
         with mock.patch.object(charter_pin, "_request", side_effect=missing), \
+             mock.patch.object(charter_pin, "ls_remote", return_value=contracts), \
              mock.patch.object(charter_pin, "tag_commit", return_value=COMMIT), redirect_stdout(io.StringIO()), \
              redirect_stderr(io.StringIO()):
             self.assertEqual(charter_pin.main(["resolve-release", "service-v1.0.0"]), 2)
+
+
+class ContractRelease(unittest.TestCase):
+    """#524: a service release's packs contract is the contract-packs-v* release at the same commit."""
+
+    def fake(self, url: str, *, api: bool) -> bytes:
+        self.urls.append(url)
+        return f"{CONTRACT_DIGEST}  packs-contract.tar.gz\n".encode()
+
+    def setUp(self) -> None:
+        self.urls: list[str] = []
+
+    def test_the_release_at_the_commit_is_chosen_with_the_digest_its_asset_states(self) -> None:
+        refs = {"refs/tags/contract-packs-v0.9.0": "9" * 40,  # another commit
+                "refs/tags/contract-packs-v1.0.0-rc.1": COMMIT,
+                "refs/tags/contract-packs-v1.0.0": "e" * 40, "refs/tags/contract-packs-v1.0.0^{}": COMMIT,  # annotated
+                "refs/tags/contract-packs-vbad": COMMIT}
+        with mock.patch.object(charter_pin, "ls_remote", return_value=refs) as listing, \
+             mock.patch.object(charter_pin, "_request", side_effect=self.fake):
+            self.assertEqual(charter_pin.contract_release(COMMIT), ("contract-packs-v1.0.0", CONTRACT_DIGEST))
+        listing.assert_called_once_with("refs/tags/contract-packs-v*")
+        self.assertEqual(self.urls, ["https://github.com/open-kitty/spec-kitty-charter/releases/download/"
+                                     "contract-packs-v1.0.0/packs-contract.tar.gz.sha256"])
+
+    def test_a_commit_with_no_contract_release_cannot_be_pinned(self) -> None:
+        with mock.patch.object(charter_pin, "ls_remote", return_value={"refs/tags/contract-packs-v1.0.0": "9" * 40}), \
+             mock.patch.object(charter_pin, "_request", side_effect=self.fake), \
+             self.assertRaisesRegex(charter_pin.PinError, "no contract-packs-v\\* release at"):
+            charter_pin.contract_release(COMMIT)
+        self.assertEqual(self.urls, [])
+
+    def test_an_asset_that_is_not_the_archives_digest_is_refused(self) -> None:
+        refs = {"refs/tags/contract-packs-v1.0.0": COMMIT}
+        for text in ("not a digest\n", f"{CONTRACT_DIGEST}  packs-contract.sha256\n", ""):
+            with self.subTest(text=text), mock.patch.object(charter_pin, "ls_remote", return_value=refs), \
+                 mock.patch.object(charter_pin, "_request", return_value=text.encode()), \
+                 self.assertRaises(charter_pin.PinError):
+                charter_pin.contract_release(COMMIT)
+
+
+class LsRemoteRetry(unittest.TestCase):
+    """#523: a failed listing is retried with backoff, then fails closed."""
+
+    def run_listing(self, failures: int, sleeps: str = "0 0 0") -> tuple[object, int]:
+        answers = [subprocess.CompletedProcess([], 128, "", "fatal: unable to access")] * failures + \
+                  [subprocess.CompletedProcess([], 0, f"{COMMIT}\trefs/tags/x\n", "")]
+        with mock.patch.dict(os.environ, {"CHARTER_LS_REMOTE_RETRY_SLEEPS": sleeps}), \
+             mock.patch.object(charter_pin.subprocess, "run", side_effect=answers) as run, \
+             mock.patch.object(charter_pin.time, "sleep") as sleep, redirect_stderr(io.StringIO()):
+            try:
+                result: object = charter_pin.ls_remote("refs/tags/x")
+            except charter_pin.PinError as error:
+                result = error
+        self.assertEqual(sleep.call_count, min(failures, len(sleeps.split())))
+        return result, run.call_count
+
+    def test_a_listing_that_fails_three_times_is_retried_and_answers(self) -> None:
+        self.assertEqual(self.run_listing(3), ({"refs/tags/x": COMMIT}, 4))
+
+    def test_a_listing_that_keeps_failing_fails_closed(self) -> None:
+        result, calls = self.run_listing(4)
+        self.assertIsInstance(result, charter_pin.PinError)
+        self.assertIn("after 4 attempts", str(result))
+        self.assertEqual(calls, 4)
+
+    def test_retry_sleeps_must_be_whole_seconds(self) -> None:
+        with mock.patch.dict(os.environ, {"CHARTER_LS_REMOTE_RETRY_SLEEPS": "2 soon"}), \
+             self.assertRaisesRegex(charter_pin.PinError, "whole seconds"):
+            charter_pin.ls_remote("refs/tags/x")
 
 
 class ResolveRef(unittest.TestCase):
@@ -187,13 +264,16 @@ class WriteLock(unittest.TestCase):
 
     def test_a_release_pin_and_a_main_pin_read_back_and_keep_the_comments(self) -> None:
         comments = [line for line in self.lock.read_text(encoding="utf-8").splitlines() if line.startswith("#")]
-        charter_pin.write_lock(COMMIT, "service-v9.0.0-rc.1", DIGEST, PACK_DIGEST)
+        charter_pin.write_lock(COMMIT, "service-v9.0.0-rc.1", DIGEST, PACK_DIGEST, "contract-packs-v9.0.0-rc.1",
+                               CONTRACT_DIGEST)
         self.assertEqual(charter_lock.read(self.lock),
                          {"commit": COMMIT, "release_tag": "service-v9.0.0-rc.1", "jar_sha256": DIGEST,
-                          "pack_doctor_sha256": PACK_DIGEST})
+                          "pack_doctor_sha256": PACK_DIGEST, "contract_tag": "contract-packs-v9.0.0-rc.1",
+                          "contract_sha256": CONTRACT_DIGEST})
         charter_pin.write_lock(COMMIT, "", "", "")
         self.assertEqual(charter_lock.read(self.lock),
-                         {"commit": COMMIT, "release_tag": "", "jar_sha256": "", "pack_doctor_sha256": ""})
+                         {"commit": COMMIT, "release_tag": "", "jar_sha256": "", "pack_doctor_sha256": "",
+                          "contract_tag": "", "contract_sha256": ""})
         kept = [line for line in self.lock.read_text(encoding="utf-8").splitlines() if line.startswith("#")]
         self.assertEqual(kept, comments)
 

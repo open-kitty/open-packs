@@ -28,8 +28,9 @@ derives its lists from the files a pack holds and so misses such a node. An unli
 ``manifest_membership``'s alone (decision 01M8BMA8).
 
 Needs ``pyyaml`` and ``jsonschema`` (Draft 2020-12). The contract is ``contracts/packs`` at the pinned charter commit
-(``charter.lock.yaml``), resolved by ``scripts/ci/charter_contract.sh`` (git, and github.com, on the first run of a pin)
-unless ``--contract DIR`` (a directory holding ``file-kinds.yaml`` and ``schemas/``) or ``$CHARTER_CONTRACT_DIR`` is
+(``charter.lock.yaml``), resolved by ``scripts/ci/charter_contract.sh`` (on a release pin, the charter's
+``contract-packs-v*`` release archive, verified against the lock's digest and the release's published sums, #524; on a
+main pin, git) unless ``--contract DIR`` (a directory holding ``file-kinds.yaml`` and ``schemas/``) or ``$CHARTER_CONTRACT_DIR`` is
 given. A directory the resolver stamped for another commit is refused (#519).
 """
 
@@ -201,9 +202,10 @@ def load_contract(contract_dir: Path) -> Contract:
 def pinned_contract_dir() -> Path:
     """The pinned contract's directory: ``$CHARTER_CONTRACT_DIR`` when set, else the resolver's (#519).
 
-    ``scripts/ci/charter_contract.sh`` fetches ``contracts/packs`` at the pinned commit by git, verifies it against
-    the commit, and keeps it under ``${XDG_CACHE_HOME:-~/.cache}/open-packs/charter-contract/<commit>``, so a local run
-    fetches once per pin. CI resolves it once per job and exports ``$CHARTER_CONTRACT_DIR``. A resolver failure is a
+    ``scripts/ci/charter_contract.sh`` downloads the pinned contract release (or, on a main pin, fetches
+    ``contracts/packs`` at the commit by git), verifies it, and puts it under
+    ``${XDG_CACHE_HOME:-~/.cache}/open-packs/charter-contract/<commit>``; a run resolves it once per process. CI resolves
+    it once per job and exports ``$CHARTER_CONTRACT_DIR``. A resolver failure is a
     GateError: the gate cannot judge without the contract.
     """
     if local := os.environ.get("CHARTER_CONTRACT_DIR"):

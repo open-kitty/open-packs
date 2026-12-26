@@ -7,11 +7,14 @@ Standard library only, so a CI step reads the pin without installing anything::
     python3 scripts/ci/charter_lock.py release_tag   # service-vX.Y.Z, or empty
     python3 scripts/ci/charter_lock.py jar_sha256    # 64-hex digest, or empty
     python3 scripts/ci/charter_lock.py pack_doctor_sha256  # 64-hex digest of the release's pack-doctor jar, or empty
+    python3 scripts/ci/charter_lock.py contract_tag     # contract-packs-vX.Y.Z at `commit`, or empty
+    python3 scripts/ci/charter_lock.py contract_sha256  # 64-hex digest of its packs-contract.tar.gz, or empty
 
 The file is read fail-closed (exit 2, a message on stderr): ``commit`` must be 40 lowercase hex
 characters, never a branch or a tag; ``release_tag`` is empty or ``service-vX.Y.Z[-pre]``;
-``jar_sha256`` and ``pack_doctor_sha256`` are empty or 64 lowercase hex characters; a release tag needs both
-digests and a digest its release tag; no other key is allowed.
+``jar_sha256``, ``pack_doctor_sha256`` and ``contract_sha256`` are empty or 64 lowercase hex characters;
+``contract_tag`` is empty or ``contract-packs-vX.Y.Z[-pre]``; a release tag needs both jar digests and the contract
+release with its digest, and each of them needs the release tag; no other key is allowed.
 """
 
 from __future__ import annotations
@@ -21,9 +24,12 @@ import sys
 from pathlib import Path
 
 LOCK_FILE = Path(__file__).resolve().parents[2] / "charter.lock.yaml"
-KEYS = ("commit", "release_tag", "jar_sha256", "pack_doctor_sha256")
+KEYS = ("commit", "release_tag", "jar_sha256", "pack_doctor_sha256", "contract_tag", "contract_sha256")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 RELEASE_TAG = re.compile(r"service-v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
+#: The packs contract release the pinned charter publishes at ``commit`` (#524): its ``packs-contract.tar.gz`` is how the
+#: contract is read on a release pin.
+CONTRACT_TAG = re.compile(r"contract-packs-v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -66,13 +72,18 @@ def check(lock: dict[str, str]) -> dict[str, str]:
     pack_doctor = lock.get("pack_doctor_sha256", "")
     if tag and not RELEASE_TAG.fullmatch(tag):
         raise LockError(f"release_tag must be empty or service-vX.Y.Z[-pre], got {tag!r}")
-    for key, value in (("jar_sha256", digest), ("pack_doctor_sha256", pack_doctor)):
+    contract_tag, contract = lock.get("contract_tag", ""), lock.get("contract_sha256", "")
+    if contract_tag and not CONTRACT_TAG.fullmatch(contract_tag):
+        raise LockError(f"contract_tag must be empty or contract-packs-vX.Y.Z[-pre], got {contract_tag!r}")
+    for key, value in (("jar_sha256", digest), ("pack_doctor_sha256", pack_doctor), ("contract_sha256", contract)):
         if value and not SHA256.fullmatch(value):
             raise LockError(f"{key} must be empty or 64 lowercase hex characters, got {value!r}")
-    if not bool(tag) == bool(digest) == bool(pack_doctor):
-        raise LockError("release_tag, jar_sha256 and pack_doctor_sha256 are set together or not at all: each release jar "
-                        "(the service and pack-doctor) is verified by its digest")
-    return {"commit": commit, "release_tag": tag, "jar_sha256": digest, "pack_doctor_sha256": pack_doctor}
+    if not bool(tag) == bool(digest) == bool(pack_doctor) == bool(contract_tag) == bool(contract):
+        raise LockError("release_tag, jar_sha256, pack_doctor_sha256, contract_tag and contract_sha256 are set together "
+                        "or not at all: each release artifact (the service, pack-doctor and the packs contract) is "
+                        "verified by its digest")
+    return {"commit": commit, "release_tag": tag, "jar_sha256": digest, "pack_doctor_sha256": pack_doctor,
+            "contract_tag": contract_tag, "contract_sha256": contract}
 
 
 def main(argv: list[str] | None = None) -> int:
