@@ -1,0 +1,89 @@
+{
+  "rows": {
+    "#353": {
+      "evidence_ref": "WP03: 'Lint the workflows' step in validate-packs.yml; release.yml's 8 shellcheck findings fixed",
+      "fr": "FR-009",
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "CI: lint the workflows with actionlint",
+      "verdict": "fixed",
+      "wp": "WP03"
+    },
+    "#421": {
+      "evidence_ref": "Out of scope (spec Out of scope): exit-status aggregation in validate-packs.sh, another mechanism",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "ci: follow-ups to the pack-content checks (#413)",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#441": {
+      "evidence_ref": "Out of scope: no flake and no shared mechanism (research.md Bundling)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Pin ruamel.yaml in CI and add contract tests for docs_structural_lint",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#487": {
+      "evidence_ref": "Out of scope: real failures, not the fetch (research.md Bundling)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Restamp pack-manifest.yaml hashes without rewriting file bytes",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#497": {
+      "evidence_ref": "Refs only: the nightly symptom of #519 (a raw 503, run 51923484653); the charter-track upkeep closes it on the next green nightly",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Charter main fails the packs",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#501": {
+      "evidence_ref": "WP03: every actions/setup-python pinned to v6.3.0 (ece7cb06)",
+      "fr": "FR-010",
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "ci: move actions/setup-python off its Node 20 release",
+      "verdict": "fixed",
+      "wp": "WP03"
+    },
+    "#519": {
+      "evidence_ref": "WP01 9db3617f, 0cbb346a, 5df9c52e (resolver); WP02 (per-job cache and export)",
+      "fr": "FR-001..FR-006",
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "ci: cache the pinned Charter contract (raw.githubusercontent.com 503s fail the gate)",
+      "verdict": "fixed",
+      "wp": "WP01"
+    }
+  },
+  "schema_version": 1
+}

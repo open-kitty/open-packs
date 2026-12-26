@@ -1,0 +1,47 @@
+{
+  "accept_commit": "29b6fc38bb30bbd54b1c25f03cc37f474e7948b6",
+  "acceptance_history": [
+    {
+      "accept_commit": "29b6fc38bb30bbd54b1c25f03cc37f474e7948b6",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-26T10:19:25.291234+00:00",
+      "accepted_by": "system",
+      "accepted_from_commit": "2210083a474560c226e90a097da64b529c7f32f8"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-26T10:19:25.291234+00:00",
+  "accepted_by": "system",
+  "accepted_from_commit": "2210083a474560c226e90a097da64b529c7f32f8",
+  "baseline_merge_commit": "c7a18c9b01e54d37eff13e8d5809ad846810bae5",
+  "contracts": "none",
+  "contracts_rationale": "The Mission changes CI tooling internal to this repository (a resolver script, workflow steps, tests); it defines no service, API or pack-facing interface.",
+  "create_return_branch": "main",
+  "created_at": "2026-12-26T09:45:38.002619+00:00",
+  "flattened": false,
+  "friendly_name": "ci charter contract cache",
+  "merged_at": "2026-12-26T10:19:38.174588+00:00",
+  "merged_commit": "781267a7f2320e80bd120c718e4f2b0d36ef2172",
+  "mid8": "01MARVVM",
+  "mission_base_sha": "c7a18c9b01e54d37eff13e8d5809ad846810bae5",
+  "mission_id": "01MARVVMPZFWSY4DZN9FV0VZQC",
+  "mission_number": 8,
+  "mission_slug": "ci-charter-contract-cache-01MARVVM",
+  "mission_type": "software-dev",
+  "purpose_context": "This mission advances ci charter contract cache on main so stakeholders can track the work from mission creation onward.",
+  "purpose_tldr": "ci charter contract cache",
+  "slug": "ci-charter-contract-cache-01MARVVM",
+  "status_phase": "1",
+  "target_branch": "main",
+  "topology": "single_branch",
+  "topology_decision": {
+    "code_lane_count": 1,
+    "from": "single_branch",
+    "rule": "code_lanes_le_1",
+    "target_protected": true,
+    "to": "single_branch",
+    "wp_count": 3
+  },
+  "topology_settled": true,
+  "topology_source": "default"
+}
