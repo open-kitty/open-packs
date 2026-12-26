@@ -10,8 +10,8 @@ import shutil
 import sys
 import tempfile
 import unittest
-import urllib.request
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -468,6 +468,45 @@ class ValidatorExitCodes(unittest.TestCase):
             pack.rename(fixture)
             code, output = self.run_validator(root, str(fixture))
             self.assertEqual(code, validator.EXIT_OK, output)
+
+    def test_a_contract_stamped_for_another_commit_is_refused(self) -> None:
+        """#519: the resolver stamps the directory it prints with the commit it holds. A directory stamped for any commit
+        but the pin (a cache restored for an earlier pin, or exported before the pin moved) cannot judge the packs."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_contract(root)
+            other = "0" * 40
+            (root / "contract" / validator.CONTRACT_STAMP).write_text(f"{other}\n", encoding="utf-8")
+            with self.assertRaises(validator.GateError) as raised:
+                validator.contract_for(root / "contract")
+            self.assertIn(other, str(raised.exception))
+            self.assertIn(validator.charter_commit(), str(raised.exception))
+            pack = self.write_pack(root, {"pack.yaml": "id: x\n"})
+            code, output = self.run_validator(root, str(pack))
+            self.assertEqual(code, validator.EXIT_GATE, output)
+
+    def test_a_resolver_failure_cannot_judge(self) -> None:
+        """#519: with no contract given, the resolver's failure (the fetch failed after its retries) is a GateError."""
+        with tempfile.TemporaryDirectory() as tmp:
+            failing = Path(tmp) / "resolver.sh"
+            failing.write_text("echo '::error::cannot fetch' >&2\nexit 1\n", encoding="utf-8")
+            environment = {key: value for key, value in os.environ.items() if key != "CHARTER_CONTRACT_DIR"}
+            environment["XDG_CACHE_HOME"] = tmp
+            validator._resolved_contract_dir.cache_clear()
+            self.addCleanup(validator._resolved_contract_dir.cache_clear)
+            with mock.patch.object(validator, "RESOLVER", failing), mock.patch.dict(os.environ, environment, clear=True):
+                with self.assertRaises(validator.GateError) as raised:
+                    validator.pinned_contract_dir()
+            self.assertIn(validator.charter_commit(), str(raised.exception))
+
+    def test_a_contract_stamped_for_the_pin_or_unstamped_is_read(self) -> None:
+        for stamp in (None, f"{validator.charter_commit()}\n"):
+            with self.subTest(stamp=stamp), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.write_contract(root)
+                if stamp is not None:
+                    (root / "contract" / validator.CONTRACT_STAMP).write_text(stamp, encoding="utf-8")
+                self.assertTrue(validator.contract_for(root / "contract").validators)
 
     def test_without_an_ignored_rule_stray_markdown_is_unmodelled(self) -> None:
         # The function on an empty contract, with no `ignored` rule: the charter's table always has one, so no
@@ -944,14 +983,8 @@ class ClassifierConformance(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.contract = validator.contract_for(None)
-        relative = "conformance/classifier-cases.yaml"
-        if local := os.environ.get("CHARTER_CONTRACT_DIR"):
-            text = (Path(local) / relative).read_text(encoding="utf-8")
-        else:
-            url = (f"https://raw.githubusercontent.com/{validator.CHARTER_REPOSITORY}/{validator.charter_commit()}/"
-                   f"{validator.CONTRACT_PATH}/{relative}")
-            with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 - fixed https URL
-                text = response.read().decode("utf-8")
+        # The cases come from the same resolved contract as the schemas (#519), never from a fetch of their own.
+        text = (validator.pinned_contract_dir() / "conformance" / "classifier-cases.yaml").read_text(encoding="utf-8")
         cls.cases = yaml.safe_load(text)["cases"]
 
     def assert_case(self, case: dict[str, str]) -> None:

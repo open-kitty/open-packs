@@ -1,7 +1,8 @@
 # The charter this repository's packs are proven against (charter ADR-0070).
 #
 # One pin, read by every check that needs the charter:
-#   - scripts/ci/validate_pack_schemas.py fetches the pack schemas (contracts/packs/) at `commit`;
+#   - scripts/ci/charter_contract.sh fetches the pack contract (contracts/packs/) at `commit` by git and checks it
+#     against `commit`; scripts/ci/validate_pack_schemas.py and the tests read it from there (CI caches it per pin, #519);
 #   - the "Charter service validation" job builds, or downloads, the charter service for the same
 #     `commit` and asks it to compose and register every pack (scripts/ci/charter_service_check.py).
 #   - the same job gates every pack on the charter's whole-pack check, pack-doctor (`validate --round-trip --full`:

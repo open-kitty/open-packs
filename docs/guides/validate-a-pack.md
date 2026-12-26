@@ -24,9 +24,13 @@ pip install pyyaml jsonschema
 python3 scripts/ci/validate_pack_schemas.py ./packs/my-pack
 ```
 
-The script fetches the schemas from the charter commit it pins (`commit` in
-[`charter.lock.yaml`](../../charter.lock.yaml), see [The charter pin](#the-charter-pin)). Point `--contract DIR` (or `$CHARTER_CONTRACT_DIR`) at a local copy of
-`contracts/packs` to work offline. Name several directories to check several packs in one run.
+The script reads the charter's pack contract (`contracts/packs`) at the commit it pins (`commit` in
+[`charter.lock.yaml`](../../charter.lock.yaml), see [The charter pin](#the-charter-pin)).
+`scripts/ci/charter_contract.sh` fetches it once per pin with `git` from github.com, checks it against the
+commit, and keeps it under `~/.cache/open-packs/charter-contract/` (or `$XDG_CACHE_HOME`); later runs check
+the copy offline. Point `--contract DIR` (or `$CHARTER_CONTRACT_DIR`) at a local copy of `contracts/packs` to
+work without git; a copy the resolver stamped for another commit is refused. Name several directories to check
+several packs in one run.
 
 Exit codes:
 
@@ -34,8 +38,9 @@ Exit codes:
 - `1` — at least one schema violation or a file in a retired layout. Each is
   printed with the file, and a schema violation with the schema and the location inside the file.
   Fix and re-run.
-- `2` — the validator cannot judge and fails closed: a schema that does not load, a file of a
-  known kind with no schema mapping, or a pack with no file checked.
+- `2` — the validator cannot judge and fails closed: the contract cannot be obtained, a contract
+  directory is stamped for another commit than the pin, a schema does not load, a file of a known
+  kind has no schema mapping, or a pack has no file checked.
 
 Each file is mapped to its schema by name: `*.directive.yaml` to the directive schema,
 `pack.yaml` to the pack descriptor, `presets/<id>.yaml` to the preset schema, `*.mission-type.yaml`
