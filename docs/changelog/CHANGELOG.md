@@ -48,8 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fetched the pinned Charter contract file by file from `raw.githubusercontent.com`, about 150 requests a run, with no
   retry, so a 503, a 429 or a dropped connection failed the gate on changes it had nothing to do with (9 runs from
   16 to 26 Dec 2026).
-  - `scripts/ci/charter_contract.sh` is now the one resolver of `contracts/packs` at the pinned `commit`: one sparse
-    `git` fetch from github.com, retried with backoff and then failing closed. Git checks every object against the
+  - `scripts/ci/charter_contract.sh` is now the one resolver of `contracts/packs` at the pinned `commit`: a sparse,
+    blobless `git` fetch from github.com of that directory alone, retried with backoff and then failing closed. Git checks every object against the
     commit, and every file is checked against the pinned tree. The directory carries a stamp naming the commit, and
     the schema pass refuses a directory stamped for another commit (exit 2).
   - Each job of the required check restores the contract from an `actions/cache` entry keyed
@@ -59,12 +59,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The guard-1 interface test, which skipped in CI for want of the contract, now runs through
     `scripts/ci/run_unskipped_tests.py`, so a skip fails the gate. The classifier conformance cases come from the same
     directory instead of a fetch of their own.
-  - The release-tag listing (`git ls-remote`) is retried the same way, and a listing that fails says so.
+  - The jar scripts' release-tag listing (`git ls-remote`) is retried the same way, and a listing that fails says so.
   - **What to do:** nothing in a pack. A local run without `--contract` needs `git` and keeps the contract under
     `~/.cache/open-packs/charter-contract/`.
-- **The required check lints the workflows** (#353). actionlint 1.7.12 (digest-checked) with its shellcheck pass runs
-  over every file in `.github/workflows/`; any finding fails the check. The eight shellcheck findings in `release.yml`
-  are fixed without changing what its steps do.
+- **The required check lints the workflows** (#353). actionlint 1.7.12 with shellcheck 0.12.0, both pinned and
+  digest-checked, runs over every file in `.github/workflows/`; any finding, at any severity, fails the check. The
+  eight shellcheck findings in `release.yml` are fixed without changing what its steps do.
+  - **What to do:** before pushing a workflow change, run actionlint with shellcheck on your `PATH`.
 - **`actions/setup-python` runs on Node 24** (#501): every use is pinned to v6.3.0 (`ece7cb06`).
 
 ## [0.5.0] - 2026-12-25
