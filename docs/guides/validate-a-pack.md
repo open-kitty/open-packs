@@ -27,9 +27,11 @@ python3 scripts/ci/validate_pack_schemas.py ./packs/my-pack
 The script reads the charter's pack contract (`contracts/packs`) at the commit it pins (`commit` in
 [`charter.lock.yaml`](../../charter.lock.yaml), see [The charter pin](#the-charter-pin)).
 `scripts/ci/charter_contract.sh` fetches it once per pin with `git` from github.com, checks it against the
-commit, and keeps it under `~/.cache/open-packs/charter-contract/` (or `$XDG_CACHE_HOME`); later runs check
-the copy offline. Point `--contract DIR` (or `$CHARTER_CONTRACT_DIR`) at a local copy of `contracts/packs` to
-work without git; a copy the resolver stamped for another commit is refused. Name several directories to check
+commit, and keeps it under `~/.cache/open-packs/charter-contract/<commit>` (or `$XDG_CACHE_HOME`). So with no
+contract directory given, the first run for a pin needs `git` and network access to github.com; later runs check
+the cached copy and work offline. On a fresh machine with no network, the schema tests and the guard-1 test error
+(they cannot obtain the contract); they do not skip. Point `--contract DIR` (or `$CHARTER_CONTRACT_DIR`) at a local
+copy of `contracts/packs` to work without git; a copy the resolver stamped for another commit is refused. Name several directories to check
 several packs in one run.
 
 Exit codes:
@@ -106,7 +108,9 @@ pack-doctor and the charter service judge them, see [The charter service job](#t
 Every pull request runs two jobs of `.github/workflows/validate-packs.yml`, and the one required
 check, `Validate packs gate`, needs both.
 
-Each job reads the charter's pack contract once (#519). After any move of the pin, it restores
+Each job reads the charter's pack contract once (#519), through the local action
+[`.github/actions/charter-contract`](../../.github/actions/charter-contract/action.yml). After any move of the
+pin, it restores
 `contracts/packs` from an `actions/cache` entry keyed `charter-contract-v1-<commit>`, or fetches it
 with one `git` fetch on a miss, and
 [`scripts/ci/charter_contract.sh`](../../scripts/ci/charter_contract.sh) checks it against the pinned

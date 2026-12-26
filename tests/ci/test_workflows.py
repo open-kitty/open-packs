@@ -1603,16 +1603,14 @@ class ReleasePushesPackages(unittest.TestCase):
 
 class ActionsArePinned(unittest.TestCase):
     def test_every_external_action_is_pinned_to_a_full_commit_sha(self) -> None:
-        # A tag can be moved to other code; a full commit SHA cannot.
-        for path in sorted(WORKFLOWS.glob("*.yml")):
-            workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
-            for job_id, job in workflow["jobs"].items():
-                for step in job.get("steps", []):
-                    uses = step.get("uses")
-                    if not uses or uses.startswith(("./", "docker://")):
-                        continue
-                    with self.subTest(workflow=path.name, job=job_id, uses=uses):
-                        self.assertRegex(uses, r"@[0-9a-f]{40}$")
+        # A tag can be moved to other code; a full commit SHA cannot. Local composite actions' steps included.
+        found = every_uses()
+        self.assertTrue(any(where.startswith(".github/actions/") for where, _ in found))
+        for where, uses in found:
+            if uses.startswith(("./", "docker://")):
+                continue
+            with self.subTest(where=where, uses=uses):
+                self.assertRegex(uses, r"@[0-9a-f]{40}$")
 
 
 class WorkflowExpressionsEvaluate(unittest.TestCase):
@@ -1661,25 +1659,75 @@ class EvaluatorSemantics(unittest.TestCase):
                                                                      "cancelled": False}))
 
 
+ACTIONS = ROOT / ".github" / "actions"
+# actions/setup-python v5.6.0, on Node 20: the pin #501 moved every use off (git log -S setup-python).
+NODE_20_SETUP_PYTHON = ("a26af69be951a213d495a4c3e4e4022e16d87065",)
+
+
+def local_action(uses: str) -> dict[str, Any]:
+    """The parsed action.yml of a `uses: ./<path>` step."""
+    return yaml.safe_load((ROOT / uses.removeprefix("./") / "action.yml").read_text(encoding="utf-8"))
+
+
+def expanded(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A job's steps with each local composite action's own steps in its place (each tagged with the call's `with`), so
+    ordering and naming checks see what actually runs."""
+    out: list[dict[str, Any]] = []
+    for step in steps:
+        uses = str(step.get("uses", ""))
+        if uses.startswith("./"):
+            out.extend({**inner, "_with": step.get("with", {})} for inner in local_action(uses)["runs"]["steps"])
+        else:
+            out.append(step)
+    return out
+
+
+def every_uses() -> list[tuple[str, str]]:
+    """(file, uses) for every step of every workflow and every local action."""
+    found = []
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
+            found.extend((path.name, s["uses"]) for s in job.get("steps", []) if "uses" in s)
+    for path in sorted(ACTIONS.glob("*/action.yml")):
+        steps = yaml.safe_load(path.read_text(encoding="utf-8"))["runs"].get("steps", [])
+        found.extend((str(path.relative_to(ROOT)), s["uses"]) for s in steps if "uses" in s)
+    return found
+
+
 class CharterContractResolvedOnce(unittest.TestCase):
     """#519: each check job resolves the pinned charter contract once, from a cache keyed by the pin read after the move,
     and every later step reads it through CHARTER_CONTRACT_DIR. No file here fetches the contract from raw."""
 
-    CACHE = "caa296126883cff596d87d8935842f9db880ef25"  # actions/cache v5.1.0, on Node 24
-    KEY = "charter-contract-v1-${{ steps.pin.outputs.commit }}"
     CONSUMERS = ("validate-packs.sh", "unittest discover -s tests/ci", "run_unskipped_tests.py",
                  "charter_pack_doctor.py", "charter_service_check.py")
     GUARD_1 = "tests.ci.test_research_inquiry.GuardBehaviourTest.test_the_request_the_guards_read_is_a_guard1_input"
+    JOBS = ("validate", "charter-service")
 
     def setUp(self) -> None:
         self.jobs = load(WORKFLOW)["jobs"]
 
+    def steps(self, job_id: str) -> list[dict[str, Any]]:
+        return expanded(self.jobs[job_id]["steps"])
+
     def index(self, steps: list[dict[str, Any]], predicate: Any) -> list[int]:
         return [i for i, step in enumerate(steps) if predicate(step)]
 
+    def cache_steps(self, steps: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+        restore = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/restore@"))
+        save = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/save@"))
+        return restore, save
+
+    def rendered(self, step: dict[str, Any], pinned: str) -> dict[str, Any]:
+        """The step's `with` as the runner sees it when the pin step read `pinned`."""
+        ctx = contexts(pr_event())
+        ctx["steps"] = {"pin": {"outputs": {"commit": pinned}}}
+        ctx["inputs"] = {k: gh_expr.render(v, ctx) for k, v in step.get("_with", {}).items()}
+        ctx["runner"] = {"temp": "/runner/temp"}
+        return {k: gh_expr.render(v, ctx) for k, v in step["with"].items()}
+
     def test_each_check_job_resolves_it_after_the_move_and_before_every_consumer(self) -> None:
-        for job_id in ("validate", "charter-service"):
-            steps = self.jobs[job_id]["steps"]
+        for job_id in self.JOBS:
+            steps = self.steps(job_id)
             run = lambda step: str(step.get("run", ""))  # noqa: E731
             move = self.index(steps, lambda s: "charter_pin.py apply" in run(s))
             pin = self.index(steps, lambda s: s.get("id") == "pin")
@@ -1691,6 +1739,8 @@ class CharterContractResolvedOnce(unittest.TestCase):
                 for found in (move, pin, restore, resolve, save):
                     self.assertEqual(len(found), 1)
                     self.assertIn(steps[found[0]].get("continue-on-error"), (None, False))
+                for call in self.jobs[job_id]["steps"]:  # a failing resolution must fail the job
+                    self.assertIn(call.get("continue-on-error"), (None, False))
                 self.assertIn("charter_lock.py commit", run(steps[pin[0]]))
                 self.assertTrue(consumers)
                 self.assertLess(move[0], pin[0])
@@ -1699,32 +1749,61 @@ class CharterContractResolvedOnce(unittest.TestCase):
                 self.assertLess(resolve[0], save[0])
                 self.assertLess(save[0], min(consumers))
 
-    def test_the_cache_is_keyed_by_the_pin_pinned_by_sha_and_saved_only_on_a_miss(self) -> None:
-        for job_id in ("validate", "charter-service"):
-            steps = self.jobs[job_id]["steps"]
-            restore = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/restore@"))
-            save = next(s for s in steps if str(s.get("uses", "")).startswith("actions/cache/save@"))
+    def test_the_cache_is_keyed_by_the_pin_and_saved_only_on_a_miss(self) -> None:
+        one, other = "1" * 40, "2" * 40
+        for job_id in self.JOBS:
+            restore, save = self.cache_steps(self.steps(job_id))
             with self.subTest(job=job_id):
-                for step in (restore, save):
-                    self.assertEqual(step["uses"].split("@")[1], self.CACHE)
-                    self.assertEqual(step["with"], {"path": "${{ runner.temp }}/charter-contract", "key": self.KEY})
                 self.assertNotIn("restore-keys", restore["with"])  # never another pin's contract
-                self.assertEqual(save["if"], "${{ steps.%s.outputs.cache-hit != 'true' }}" % restore["id"])
+                for pinned in (one, other):
+                    restored, saved = self.rendered(restore, pinned), self.rendered(save, pinned)
+                    self.assertEqual(restored, saved)  # what is saved is what is restored
+                    self.assertIn(pinned, restored["key"])
+                    self.assertTrue(restored["path"].startswith("/runner/temp/"))
+                self.assertNotEqual(self.rendered(restore, one)["key"], self.rendered(restore, other)["key"])
                 ctx = contexts(pr_event())
                 for hit, expected in (("true", False), ("false", True), ("", True)):
                     ctx["steps"] = {restore["id"]: {"outputs": {"cache-hit": hit}}}
                     self.assertEqual(gh_expr.evaluate_if(save["if"], ctx), expected)
 
-    def test_only_the_resolver_step_names_the_contract_directory(self) -> None:
-        for job_id in ("validate", "charter-service"):
-            steps = self.jobs[job_id]["steps"]
+    def test_the_resolver_step_hands_every_later_step_the_cached_directory_or_fails(self) -> None:
+        for job_id in self.JOBS:
+            steps = self.steps(job_id)
             naming = [s for s in steps if "CHARTER_CONTRACT_DIR" in yaml.safe_dump(s)]
             outside = {key: value for key, value in self.jobs[job_id].items() if key != "steps"}
+            restore, _ = self.cache_steps(steps)
             with self.subTest(job=job_id):
                 self.assertNotIn("CHARTER_CONTRACT_DIR", yaml.safe_dump(outside))
                 self.assertEqual(len(naming), 1)
-                self.assertIn('scripts/ci/charter_contract.sh "$RUNNER_TEMP/charter-contract"', naming[0]["run"])
-                self.assertIn('echo "CHARTER_CONTRACT_DIR=$dir" >> "$GITHUB_ENV"', naming[0]["run"])
+                cached = self.rendered(restore, "1" * 40)["path"].replace("/runner/temp", "$RUNNER_TEMP")
+                for status in (0, 1):
+                    self.assert_resolver_runs(naming[0], cached, status)
+
+    def assert_resolver_runs(self, step: dict[str, Any], cached: str, status: int) -> None:
+        """Run the step's script with a stand-in resolver: it must resolve the directory the cache holds and pass the
+        printed path on through $GITHUB_ENV, and set nothing when the resolver fails."""
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            stub = work / "scripts" / "ci" / "charter_contract.sh"
+            stub.parent.mkdir(parents=True)
+            stub.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$ARGS"\necho progress >&2\n'
+                            f'echo /resolved/contracts/packs\nexit {status}\n', encoding="utf-8")
+            stub.chmod(0o755)
+            env = {**os.environ, "RUNNER_TEMP": str(work / "temp"), "ARGS": str(work / "args"),
+                   "GITHUB_ENV": str(work / "env"), "GITHUB_OUTPUT": str(work / "output")}
+            for name in ("env", "output"):
+                (work / name).touch()
+            done = subprocess.run(["bash", "-c", step["run"]], env=env, cwd=work, capture_output=True, text=True,
+                                  check=False)
+            self.assertEqual((work / "args").read_text(encoding="utf-8"),
+                             cached.replace("$RUNNER_TEMP", str(work / "temp")) + "\n")
+            if status:
+                self.assertNotEqual(done.returncode, 0)
+                self.assertEqual((work / "env").read_text(encoding="utf-8"), "")
+            else:
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual((work / "env").read_text(encoding="utf-8"),
+                                 "CHARTER_CONTRACT_DIR=/resolved/contracts/packs\n")
 
     def test_no_workflow_level_setting_names_the_contract_directory(self) -> None:
         workflow = load(WORKFLOW)
@@ -1732,15 +1811,15 @@ class CharterContractResolvedOnce(unittest.TestCase):
 
     def test_no_workflow_or_script_fetches_from_raw(self) -> None:
         host = "raw." + "githubusercontent.com"
-        files = [*WORKFLOWS.glob("*.yml"), *(ROOT / "scripts").rglob("*.py"), *(ROOT / "scripts").rglob("*.sh"),
-                 *(ROOT / "tests").rglob("*.py")]
+        files = [*WORKFLOWS.glob("*.yml"), *ACTIONS.glob("*/action.yml"), *(ROOT / "scripts").rglob("*.py"),
+                 *(ROOT / "scripts").rglob("*.sh"), *(ROOT / "tests").rglob("*.py")]
         self.assertTrue(files)
         for path in files:
             with self.subTest(path=path.relative_to(ROOT)):
                 self.assertNotIn(host, path.read_text(encoding="utf-8"))
 
     def test_the_guard_1_proof_runs_where_a_skip_fails(self) -> None:
-        steps = self.jobs["validate"]["steps"]
+        steps = self.steps("validate")
         proof = [s for s in steps if self.GUARD_1 in str(s.get("run", ""))]
         self.assertEqual(len(proof), 1)
         self.assertTrue(proof[0]["run"].startswith("python3 scripts/ci/run_unskipped_tests.py "))
@@ -1753,40 +1832,91 @@ class CharterContractResolvedOnce(unittest.TestCase):
 class WorkflowLint(unittest.TestCase):
     """#353: the required check lints every workflow with actionlint and shellcheck; any finding fails it."""
 
-    def test_actionlint_and_shellcheck_are_pinned_digest_checked_and_run_together(self) -> None:
+    TOOLS = {"actionlint": "https://github.com/rhysd/actionlint/releases/download/v",
+             "shellcheck": "https://github.com/koalaman/shellcheck/releases/download/v"}
+
+    def setUp(self) -> None:
         steps = load(WORKFLOW)["jobs"]["validate"]["steps"]
-        lint = next(step for step in steps if step.get("name") == "Lint the workflows")
-        # The pins by value. actionlint's digest is the one its release's checksums file lists; shellcheck publishes
-        # none, so its digest is the release archive's own.
-        self.assertEqual(lint["env"], {
-            "ACTIONLINT_VERSION": "1.7.12",
-            "ACTIONLINT_SHA256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
-            "SHELLCHECK_VERSION": "0.12.0",
-            "SHELLCHECK_SHA256": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
-        })
-        self.assertIn(lint.get("continue-on-error"), (None, False))  # a finding must fail the job
-        run = lint["run"]
-        self.assertTrue(run.startswith("set -euo pipefail\n"))
-        self.assertIn("rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/", run)
-        self.assertIn("koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/", run)
-        self.assertEqual(run.count("sha256sum --check --strict"), 2)
-        self.assertEqual(run.count("--retry-all-errors"), 2)
-        # The pinned shellcheck, never the runner image's (whose version moves with the image).
-        lint_line = '"$tools/actionlint" -color -shellcheck "$tools/shellcheck"'
-        self.assertTrue(run.rstrip("\n").endswith(lint_line))
-        for checked in ('"$ACTIONLINT_SHA256  $tools/$actionlint"', '"$SHELLCHECK_SHA256  $tools/$shellcheck"'):
-            self.assertLess(run.index(checked), run.index(lint_line))
-        self.assertNotIn("command -v shellcheck", run)
-        self.assertNotRegex(run, r"actionlint\S*\s[^\n]*(\|\||-ignore|; *true)")  # no finding is waved through
-        self.assertEqual(lint["if"], "${{ !cancelled() && steps.move.outcome != 'failure' }}")
+        self.lint = next(step for step in steps if step.get("name") == "Lint the workflows")
+
+    def test_both_tools_are_pinned_by_version_and_digest(self) -> None:
+        env = self.lint["env"]
+        for tool in self.TOOLS:
+            with self.subTest(tool=tool):
+                self.assertRegex(str(env[f"{tool.upper()}_VERSION"]), r"^\d+\.\d+\.\d+$")
+                self.assertRegex(str(env[f"{tool.upper()}_SHA256"]), r"^[0-9a-f]{64}$")
+        self.assertIn(self.lint.get("continue-on-error"), (None, False))  # a finding must fail the job
+        self.assertEqual(self.lint["if"], "${{ !cancelled() && steps.move.outcome != 'failure' }}")
+
+    def test_the_contributing_guide_names_the_versions_the_gate_pins(self) -> None:
+        guide = (ROOT / "docs" / "guides" / "contributing.md").read_text(encoding="utf-8")
+        for tool in self.TOOLS:
+            with self.subTest(tool=tool):
+                self.assertIn(f"{tool} {self.lint['env'][f'{tool.upper()}_VERSION']}", guide)
+
+    def run_lint(self, tampered: str = "", finding: bool = False) -> tuple[int, list[str], str]:
+        """Run the step with stand-in curl and tar: curl writes a known archive per tool (wrong bytes for `tampered`),
+        tar 'extracts' a stand-in tool that logs how it is run. Returns the exit status, the log and the tools dir."""
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "bin").mkdir()
+            log = work / "log"
+            log.touch()
+            (work / "bin" / "curl").write_text(
+                '#!/usr/bin/env bash\nprintf "curl %s\\n" "${@: -1}" >> "$LOG"\n'
+                'while [[ $# -gt 0 ]]; do [[ "$1" == -o ]] && out="$2"; shift; done\n'
+                'case "$out" in *actionlint*) t=actionlint ;; *) t=shellcheck ;; esac\n'
+                'if [[ "$t" == "$TAMPERED" ]]; then printf "tampered" > "$out"; else printf "%s archive" "$t" > "$out"; fi\n',
+                encoding="utf-8")
+            (work / "bin" / "tar").write_text(
+                '#!/usr/bin/env bash\nprintf "tar %s\\n" "$*" >> "$LOG"\n'
+                'while [[ $# -gt 0 ]]; do case "$1" in -C) dir="$2"; shift ;; -*) ;; *) member="$1" ;; esac; shift; done\n'
+                'tool="$dir/$(basename "$member")"\n'
+                "printf '#!/usr/bin/env bash\\nprintf \"run %%s %%s\\\\n\" \"$(basename \"$0\")\" \"$*\" >> \"$LOG\"\\n"
+                "[[ \"$(basename \"$0\")\" == actionlint ]] && exit \"$FINDING\"\\nexit 0\\n' > \"$tool\"\n"
+                'chmod +x "$tool"\n', encoding="utf-8")
+            for stub in ("curl", "tar"):
+                (work / "bin" / stub).chmod(0o755)
+            env = {**os.environ, **{k: str(v) for k, v in self.lint["env"].items()},
+                   "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "RUNNER_TEMP": str(work / "temp"),
+                   "LOG": str(log), "TAMPERED": tampered, "FINDING": "1" if finding else "0"}
+            for tool in self.TOOLS:  # the digests the stand-in archives have
+                env[f"{tool.upper()}_SHA256"] = hashlib.sha256(f"{tool} archive".encode()).hexdigest()
+            done = subprocess.run(["bash", "-c", self.lint["run"]], env=env, cwd=work, capture_output=True,
+                                  text=True, check=False)
+            calls = log.read_text(encoding="utf-8").replace(str(work / "temp"), "$RUNNER_TEMP").splitlines()
+            return done.returncode, calls, done.stderr
+
+    def test_a_download_is_verified_before_it_is_extracted_or_run(self) -> None:
+        for tool in self.TOOLS:
+            with self.subTest(tampered=tool):
+                status, calls, _ = self.run_lint(tampered=tool)
+                self.assertNotEqual(status, 0)
+                self.assertFalse([c for c in calls if c.startswith("tar ") and tool in c])
+                self.assertFalse([c for c in calls if c.startswith("run ")])  # nothing is linted with it
+
+    def test_actionlint_runs_with_the_pinned_shellcheck_and_any_finding_fails(self) -> None:
+        status, calls, stderr = self.run_lint()
+        self.assertEqual(status, 0, stderr)
+        downloads = [c.removeprefix("curl ") for c in calls if c.startswith("curl ")]
+        for tool, release in self.TOOLS.items():
+            version = self.lint["env"][f"{tool.upper()}_VERSION"]
+            self.assertEqual(len([d for d in downloads if d.startswith(f"{release}{version}/")]), 1, downloads)
+        runs = [c for c in calls if c.startswith("run actionlint")]
+        self.assertEqual(len(runs), 1)
+        # The pinned shellcheck it extracted, never the runner image's (whose version moves with the image).
+        self.assertIn("-shellcheck $RUNNER_TEMP/", runs[0])
+        self.assertTrue(runs[0].rstrip().endswith("/shellcheck"))
+        status, calls, _ = self.run_lint(finding=True)
+        self.assertNotEqual(status, 0)  # no finding is waved through
 
     def test_no_action_runs_on_the_node_20_setup_python(self) -> None:
-        for path in sorted(WORKFLOWS.glob("*.yml")):
-            text = path.read_text(encoding="utf-8")
-            with self.subTest(workflow=path.name):
-                self.assertNotIn("a26af69be951a213d495a4c3e4e4022e16d87065", text)  # setup-python v5.6.0, Node 20
-                for use in re.findall(r"actions/setup-python@\S+ # \S+", text):
-                    self.assertEqual(use, "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0")
+        uses = [(where, use) for where, use in every_uses() if use.startswith("actions/setup-python@")]
+        self.assertTrue(uses)
+        for where, use in uses:
+            with self.subTest(where=where, uses=use):
+                self.assertNotIn(use.split("@", 1)[1], NODE_20_SETUP_PYTHON)
+                self.assertRegex(use, r"@[0-9a-f]{40}$")
 
 
 if __name__ == "__main__":
