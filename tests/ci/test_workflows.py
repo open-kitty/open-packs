@@ -1753,23 +1753,30 @@ class CharterContractResolvedOnce(unittest.TestCase):
 class WorkflowLint(unittest.TestCase):
     """#353: the required check lints every workflow with actionlint and shellcheck; any finding fails it."""
 
-    def test_actionlint_is_pinned_digest_checked_and_runs_with_shellcheck(self) -> None:
+    def test_actionlint_and_shellcheck_are_pinned_digest_checked_and_run_together(self) -> None:
         steps = load(WORKFLOW)["jobs"]["validate"]["steps"]
         lint = next(step for step in steps if step.get("name") == "Lint the workflows")
-        # The release's own checksums file lists this digest for actionlint_1.7.12_linux_amd64.tar.gz.
-        self.assertEqual(lint["env"]["ACTIONLINT_VERSION"], "1.7.12")
-        self.assertEqual(lint["env"]["ACTIONLINT_SHA256"],
-                         "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8")
+        # The pins by value. actionlint's digest is the one its release's checksums file lists; shellcheck publishes
+        # none, so its digest is the release archive's own.
+        self.assertEqual(lint["env"], {
+            "ACTIONLINT_VERSION": "1.7.12",
+            "ACTIONLINT_SHA256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+            "SHELLCHECK_VERSION": "0.12.0",
+            "SHELLCHECK_SHA256": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
+        })
         self.assertIn(lint.get("continue-on-error"), (None, False))  # a finding must fail the job
         run = lint["run"]
         self.assertTrue(run.startswith("set -euo pipefail\n"))
         self.assertIn("rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/", run)
-        self.assertIn("sha256sum --check --strict", run)
-        # Without shellcheck, actionlint skips its shell pass and reports nothing: the step must refuse that.
-        self.assertIn("command -v shellcheck", run)
-        order = [run.index(part) for part in ("sha256sum --check", "tar -xzf", "command -v shellcheck",
-                                              '"$RUNNER_TEMP/actionlint/actionlint"')]
-        self.assertEqual(order, sorted(order))
+        self.assertIn("koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/", run)
+        self.assertEqual(run.count("sha256sum --check --strict"), 2)
+        self.assertEqual(run.count("--retry-all-errors"), 2)
+        # The pinned shellcheck, never the runner image's (whose version moves with the image).
+        lint_line = '"$tools/actionlint" -color -shellcheck "$tools/shellcheck"'
+        self.assertTrue(run.rstrip("\n").endswith(lint_line))
+        for checked in ('"$ACTIONLINT_SHA256  $tools/$actionlint"', '"$SHELLCHECK_SHA256  $tools/$shellcheck"'):
+            self.assertLess(run.index(checked), run.index(lint_line))
+        self.assertNotIn("command -v shellcheck", run)
         self.assertNotRegex(run, r"actionlint\S*\s[^\n]*(\|\||-ignore|; *true)")  # no finding is waved through
         self.assertEqual(lint["if"], "${{ !cancelled() && steps.move.outcome != 'failure' }}")
 
