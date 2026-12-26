@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: work-package
 title: Work package
-description: The lanes a work package moves through, as core's status model names them. A guarded move names the built-in checks core runs on it, apart from the actor, workspace and reason checks (transition-context-complete), which this lifecycle does not declare. Core also requires a structured review result on every move out of in_review, which no built-in guard checks on its own, so the moves out of in_review other than approve name no review-result check. A work package reaches done only from approved (Operator ruling of 25 Dec 2026). Taking approved -> done invokes the executor's landing (on_transition executor_action land, Charter ADR-0096), an authored invocation of a capability the executor provides, not a meaning of approved or done. The executor remains responsible for safe incorporation and truthful recording of the operation's outcome; a failed operation must not falsely record successful completion.
+description: The lanes a work package moves through, as core's status model names them. A guarded move names the built-in checks core runs on it, apart from the actor, workspace and reason checks (transition-context-complete), which this lifecycle does not declare. Core also requires a structured review result on every move out of in_review, which no built-in guard checks on its own, so the moves out of in_review other than approve name no review-result check. A work package reaches done only from approved (Operator ruling of 25 Dec 2026). Taking approved -> done invokes the executor's landing (on_transition executor_action land, Charter ADR-0096), an authored invocation of a capability the executor provides, not a meaning of approved or done. The executor remains responsible for safe incorporation and truthful recording of the operation's outcome; a failed operation must not falsely record successful completion. Canceling a work package requires the operator authority (authority operator on the cancel edge, Charter ADR-0097 decision 6).
 initial: planned
 states:
 - id: planned
@@ -101,3 +101,4 @@ transitions:
   - blocked
   to: canceled
   event: cancel
+  authority: operator
