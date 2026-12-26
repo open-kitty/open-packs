@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-25'
+updated: '2026-12-26'
 kind: Changelog
 ---
 # Changelog
@@ -15,6 +15,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### 🔄 Changed
+
+- **The charter pin moves to `service-v0.1.0-rc.12`** (packs contract `contract-packs-v0.1.0-rc.7`, charter contract
+  `contract-charter-v0.2.0-rc.12`, commit `96419b48`).
+  - The packs contract rc.7 is additive: a lifecycle transition may declare the authority kind taking it requires
+    (`authority`, a role token such as `operator`; charter ADR-0097, charter #893). The charter contract rc.12 is
+    breaking for clients (`MissionLifecycleTransition.authority`, `ActivationConfig.authoritySource`), not for packs.
+  - Every pack is accepted unchanged by rc.12's schema pass, its pack-doctor and its service; no pack declares
+    `authority` yet.
 
 ## [0.5.0] - 2026-12-25
 

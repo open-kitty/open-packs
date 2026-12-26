@@ -46,7 +46,7 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
-commit: 1f4775e9f60f38801e54923e3121a499d2e62432
-release_tag: service-v0.1.0-rc.11
-jar_sha256: 585c1083a9241dbdbb573db57657072fd520f1e48afaf751bd5f92d43868fb54
-pack_doctor_sha256: 1802d19e9cd7eb1719a2eeefd48c4b7ca029bbc47632ade29f84885744559eda
+commit: 96419b488428c960ecf6d66f830d0c11a9babdf3
+release_tag: service-v0.1.0-rc.12
+jar_sha256: 55365a5570d5d6c989ffc358409a501e88aefda96205ee01333cc6b18c8844d9
+pack_doctor_sha256: 7f05d4f990b2869897966433a5ee444134c8392ed9c80e3ec05323e9d6ef809c
