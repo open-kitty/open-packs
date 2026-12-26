@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `6.0.0`
-- **Content checksum (sha256):** `8ec8264d2ce18be13d4be77c2f514d878cb321f3ee215cfc9c9c3df691245beb`
+- **Declared version:** `7.0.0`
+- **Content checksum (sha256):** `4ecced9b817388998a3b14a2dda0707a99bad380b83c8a41d45da0a7c6cd14e8`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -47,12 +47,12 @@ consumer's project.
 | `toolguides` | 6 |
 | `procedures` | 19 |
 | `anti_patterns` | 57 |
-| `assets` | 22 |
+| `assets` | 16 |
 | `glossaries` | 1 |
 | `drg` | 1 |
 | `presets` | 1 |
 | `skills` | 10 |
-| **Total files** | **140** |
+| **Total files** | **134** |
 
 ### Full listing
 
@@ -195,7 +195,7 @@ consumer's project.
 </details>
 
 <details>
-<summary><code>assets</code> (22)</summary>
+<summary><code>assets</code> (16)</summary>
 
 - `audiences/agentic-framework-core-team.md`
 - `audiences/agentic-framework-core-team.md.asset.yaml`
@@ -203,12 +203,6 @@ consumer's project.
 - `debrief/collect-debrief.py.asset.yaml`
 - `debrief/debrief-template.html`
 - `debrief/debrief-template.html.asset.yaml`
-- `debrief/fonts/FallingSky-Bold.otf`
-- `debrief/fonts/FallingSky-Bold.otf.asset.yaml`
-- `debrief/fonts/FallingSky-Extrabold.otf`
-- `debrief/fonts/FallingSky-Extrabold.otf.asset.yaml`
-- `debrief/fonts/FallingSky-Regular.otf`
-- `debrief/fonts/FallingSky-Regular.otf.asset.yaml`
 - `debrief/logo.png`
 - `debrief/logo.png.asset.yaml`
 - `debrief/render-debrief.py`

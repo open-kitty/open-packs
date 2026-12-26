@@ -7,7 +7,8 @@ every `#NNNN` in the rendered output must appear in the collector's `valid_refs`
 If synthesis invented an issue, this refuses rather than shipping a lie.
 
     python packs/spec-kitty-internal/assets/debrief/render-debrief.py \
-        --synthesis synthesis.json --collector debrief.json --out report.html
+        --synthesis synthesis.json --collector debrief.json --out report.html \
+        [--design-repo /path/to/open-kitty-design]
 
 PDF is a separate step (headless browser print), so this stays dependency-free
 and unit-testable. Template dialect:
@@ -95,7 +96,7 @@ def render(template: str, ctx: dict[str, Any]) -> str:
 def build_context(synth: dict[str, Any]) -> dict[str, Any]:
     """Map the Stage-B slot contract (lower snake) onto the template's tokens."""
     return {
-        "EYEBROW": synth.get("eyebrow", "SPEC KITTY · EXECUTIVE OVERVIEW"),
+        "EYEBROW": synth.get("eyebrow", "OPEN KITTY · EXECUTIVE OVERVIEW"),
         "TITLE": synth.get("title", ""),
         "META_LINE": synth.get("meta_line", ""),
         "LEDE": synth.get("lede", ""),
@@ -129,16 +130,45 @@ def enforce_ref_guard(rendered: str, valid_refs: list[str]) -> None:
         raise RenderError(f"synthesis cited refs not present in the collected data (invented / out of scope): {', '.join(invented)}")
 
 
-# The template links its logo and fonts by a path relative to itself (`src="logo.png"`,
-# `url('fonts/X.otf')`). Output written anywhere else would lose them, so the renderer
-# rewrites each to an absolute file:// link to the file beside the template.
-_ASSET_LINK = re.compile(r"""(src=["']|url\(['"])((?:fonts/)?[\w.-]+\.(?:png|otf))""")
+# The template links its shield and fonts by their paths inside the open-kitty-design
+# repository (`src="assets/shield/open-kitty-shield.svg"`, `url('fonts/dinish/X.woff2')`).
+# The renderer rewrites each to an absolute file:// link into a checkout of that
+# repository, so the output can be written anywhere.
+_ASSET_LINK = re.compile(r"""(src=["']|url\(['"])((?:assets|fonts)/[\w./-]+\.(?:svg|woff2))""")
+DESIGN_REPO_NAME = "open-kitty-design"
 
 
-def absolutize_asset_links(rendered: str, asset_dir: Path) -> str:
-    """Point the template's relative logo and font links at the files in *asset_dir*."""
-    base = asset_dir.resolve()
+def default_design_repo() -> Path:
+    """The nearest sibling `open-kitty-design` checkout above this file, else ~/open-kitty-design."""
+    for parent in Path(__file__).resolve().parents:
+        cand = parent / DESIGN_REPO_NAME
+        if (cand / "fonts").is_dir():
+            return cand
+    return Path.home() / DESIGN_REPO_NAME
+
+
+def absolutize_asset_links(rendered: str, design_repo: Path) -> str:
+    """Point the template's shield and font links at the files in *design_repo*."""
+    base = design_repo.resolve()
     return _ASSET_LINK.sub(lambda m: m.group(1) + (base / m.group(2)).as_uri(), rendered)
+
+
+SHIELD_PATH = "assets/shield/open-kitty-shield.svg"
+# The shield and its CC BY 4.0 credit sit between these markers; both are dropped when the checkout lacks the shield,
+# so a missing checkout shows no shield rather than a broken image.
+_SHIELD_BLOCK = re.compile(r"<!-- shield:begin -->.*?<!-- shield:end -->", re.S)
+
+
+def drop_shield_if_missing(rendered: str, design_repo: Path) -> str:
+    """Remove the shield and its credit when *design_repo* does not hold the shield file."""
+    if (design_repo / SHIELD_PATH).is_file():
+        return rendered
+    return _SHIELD_BLOCK.sub("", rendered)
+
+
+def missing_design_assets(rendered: str, design_repo: Path) -> list[str]:
+    """The linked design files that *design_repo* does not hold."""
+    return sorted({m.group(2) for m in _ASSET_LINK.finditer(rendered) if not (design_repo / m.group(2)).is_file()})
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -147,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--collector", required=True, help="Stage-A collector JSON (for valid_refs).")
     parser.add_argument("--template", default=str(Path(__file__).parent / "debrief-template.html"))
     parser.add_argument("--out", default="-", help="Output HTML path, or '-' for stdout.")
+    parser.add_argument("--design-repo", default=str(default_design_repo()), help="Path to an open-kitty-design checkout (fonts and shield).")
     args = parser.parse_args(argv)
 
     try:
@@ -155,7 +186,11 @@ def main(argv: list[str] | None = None) -> int:
         template = Path(args.template).read_text(encoding="utf-8")
         rendered = render(template, build_context(synth))
         enforce_ref_guard(rendered, collector.get("valid_refs", []))
-        rendered = absolutize_asset_links(rendered, Path(args.template).parent)
+        design_repo = Path(args.design_repo)
+        missing = missing_design_assets(rendered, design_repo)
+        if missing:
+            print(f"render-debrief: warning: {design_repo} lacks {', '.join(missing)}; the page will use fallback faces or show no shield", file=sys.stderr)
+        rendered = absolutize_asset_links(drop_shield_if_missing(rendered, design_repo), design_repo)
     except RenderError as exc:
         print(f"render-debrief: {exc}", file=sys.stderr)
         return 1

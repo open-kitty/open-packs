@@ -16,6 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 💥 Breaking
+
+- **`spec-kitty-internal` 7.0.0: the one-pager debrief template takes the Open Kitty identity.** The template and
+  its renderer take their fonts (DINish, JetBrains Mono), the Open Kitty shield and the colour tokens from
+  `open-kitty/open-kitty-design`, as the long-form generator already does (0.5.0). The bundled Falling Sky fonts
+  are removed with their assets (`debrief-font-falling-sky-regular`, `-bold`, `-extrabold`): `spec-kitty-design` is
+  not incorporated, pending rights clarification. The Spec Kitty logo asset (`debrief-logo`) stays in the pack, by
+  the Operator's decision of 26 Dec 2026; the template now shows the Open Kitty shield. The default eyebrow is
+  `OPEN KITTY · EXECUTIVE OVERVIEW`; the slot contract and the pill classes are unchanged.
+  **What to do:** keep an `open-kitty-design` checkout beside this repository, or pass `render-debrief.py
+  --design-repo <path>`; without one the renderer warns and the page uses fallback faces and shows no shield.
+
 ### ✨ Added
 
 - **Canceling a work package declares the operator authority** (Charter ADR-0097 decision 6; packs contract

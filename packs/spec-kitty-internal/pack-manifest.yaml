@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 62693f32a59e52644d1e25dc3c5ad5834459667bbea22e0ac19008e0efad2b5d
+manifest_hash: 2af6292801dbf2f8afcc04ee299f4f47030e1c3e733818d328802cd2d284a10e
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -240,19 +240,7 @@ constituents:
 - kind: asset
   id: debrief-template
   path: assets/debrief/debrief-template.html.asset.yaml
-  content_hash: 18e041e2e369ad63bae4e9941c99b25221676fcf2d80b525ce10a7909a584cc9
-- kind: asset
-  id: debrief-font-falling-sky-bold
-  path: assets/debrief/fonts/FallingSky-Bold.otf.asset.yaml
-  content_hash: 3ac12cf08c8d3a9029408a197ce9f044ec81e6c43d64672976737f8529f9c1b3
-- kind: asset
-  id: debrief-font-falling-sky-extrabold
-  path: assets/debrief/fonts/FallingSky-Extrabold.otf.asset.yaml
-  content_hash: fa7d25345645658e48221baf9cb50a8b1bcb4b40618cf51837a0a82acaf081bb
-- kind: asset
-  id: debrief-font-falling-sky-regular
-  path: assets/debrief/fonts/FallingSky-Regular.otf.asset.yaml
-  content_hash: 8967bea391c9bdcecdf5ca3ce1f567869ff8c96ed578655ae2c48e60796fd5bf
+  content_hash: 3acdcc1049218dee31ff0b8167f2a81232c9f823971a05858300e16d4f9f3424
 - kind: asset
   id: debrief-logo
   path: assets/debrief/logo.png.asset.yaml
@@ -312,7 +300,7 @@ constituents:
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml
-  content_hash: e31b7ca2d4a36cd8c1870376fb7029f270bd0f02c244d485d4c5a3836a055bf9
+  content_hash: bf7aa403a6b1a3997d8300bd14f721acee63aae3f64b669b5915ffb961bf11b3
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml
@@ -400,7 +388,7 @@ constituents:
 - kind: styleguide
   id: executive-debrief
   path: styleguides/executive-debrief.styleguide.yaml
-  content_hash: 1fe9838478cc96e825b3e8d0fd69b7700d105083f482fd2a31a81eb0541c3007
+  content_hash: 0a54789a4f571657a9771ff2b0c770876c228bd505b0722cf68061081c027765
 - kind: styleguide
   id: feature-and-scenario-authoring
   path: styleguides/feature-and-scenario-authoring.styleguide.yaml

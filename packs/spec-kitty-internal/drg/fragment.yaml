@@ -85,24 +85,12 @@ nodes:
   body_path: assets/debrief/render-debrief.py
 - id: debrief-template
   kind: assets
-  title: One-pager debrief HTML template
+  title: One-pager debrief HTML template (Open Kitty identity from open-kitty-design)
   body_path: assets/debrief/debrief-template.html
 - id: debrief-logo
   kind: assets
   title: Spec Kitty logo for the one-pager debrief template
   body_path: assets/debrief/logo.png
-- id: debrief-font-falling-sky-regular
-  kind: assets
-  title: Falling Sky Regular (one-pager debrief display face)
-  body_path: assets/debrief/fonts/FallingSky-Regular.otf
-- id: debrief-font-falling-sky-bold
-  kind: assets
-  title: Falling Sky Bold (one-pager debrief display face)
-  body_path: assets/debrief/fonts/FallingSky-Bold.otf
-- id: debrief-font-falling-sky-extrabold
-  kind: assets
-  title: Falling Sky Extrabold (one-pager debrief display face)
-  body_path: assets/debrief/fonts/FallingSky-Extrabold.otf
 - id: memory-curation-and-escalation
   kind: procedures
   title: Agent-Memory Curation and Knowledge Escalation (classify, place, escalate)
@@ -758,18 +746,6 @@ edges:
   relation: suggests
 - source: asset:debrief-renderer
   target: asset:debrief-template
-  relation: requires
-- source: asset:debrief-template
-  target: asset:debrief-logo
-  relation: requires
-- source: asset:debrief-template
-  target: asset:debrief-font-falling-sky-regular
-  relation: requires
-- source: asset:debrief-template
-  target: asset:debrief-font-falling-sky-bold
-  relation: requires
-- source: asset:debrief-template
-  target: asset:debrief-font-falling-sky-extrabold
   relation: requires
 - source: skill:report-debrief
   target: procedure:executive-debrief-generation

@@ -90,18 +90,17 @@ packs/spec-kitty-internal/
     ├── validate-pr-body.py.asset.yaml               # its asset sidecar
     ├── audiences/agentic-framework-core-team.md     # writing-audience persona (moved from built-in by #73)
     ├── audiences/agentic-framework-core-team.md.asset.yaml  # its asset sidecar
-    └── debrief/                                     # executive-debrief tooling; the template loads logo.png and fonts/ by relative path
+    └── debrief/                                     # executive-debrief tooling; fonts and shield come from an open-kitty-design checkout
         ├── collect-debrief.py                       # deterministic GitHub facts as one JSON document (debrief-collector)
         ├── render-debrief.py                        # one-pager renderer with the reference guard (debrief-renderer)
         ├── debrief-template.html                    # one-pager HTML template (debrief-template)
-        ├── logo.png                                 # Spec Kitty logo (debrief-logo)
-        ├── fonts/FallingSky-{Regular,Bold,Extrabold}.otf  # display face (debrief-font-falling-sky-*)
+        ├── logo.png                                 # Spec Kitty logo (debrief-logo); kept, the template shows the shield
         └── *.asset.yaml                             # one sidecar per file above
 ```
 
 Asset sidecar `path` values are relative to this `assets/` folder, so `spec-kitty charter pack asset path <id>` resolves them to a real file.
-The debrief files sit in a `debrief/` subfolder so the template's relative links
-to the logo and fonts keep working.
+The debrief files sit together in a `debrief/` subfolder. The template's fonts and
+shield come from an `open-kitty-design` checkout, which the renderer locates.
 
 The `project-evolution-postmortem` procedure `suggests` the `report-writing`
 styleguide and the `branded-deliverable` tactic; the tactic `requires` the
