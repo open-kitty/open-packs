@@ -3,10 +3,23 @@
 
 # require_tag_at_commit <repository> <tag> <commit>
 # Refuse a release tag that does not point at the lock's `commit` (an annotated tag is read through to its commit), so a
-# hand-edited lock cannot judge the packs against two charters.
+# hand-edited lock cannot judge the packs against two charters. A failed listing is retried with backoff (sleeps
+# $CHARTER_LS_REMOTE_RETRY_SLEEPS, default "2 8 30") and then fails closed as a listing failure, not as a moved tag.
 require_tag_at_commit() {
-  local repository="$1" tag="$2" commit="$3" refs tagged
-  refs="$(git ls-remote "https://github.com/$repository.git" "refs/tags/$tag" "refs/tags/$tag^{}")"
+  local repository="$1" tag="$2" commit="$3" refs tagged attempt=0 sleeps pause
+  read -r -a sleeps <<< "${CHARTER_LS_REMOTE_RETRY_SLEEPS-2 8 30}"
+  for pause in "${sleeps[@]}"; do
+    [[ "$pause" =~ ^[0-9]+$ ]] || { echo "::error::CHARTER_LS_REMOTE_RETRY_SLEEPS must be whole seconds: '$pause'" >&2; exit 2; }
+  done
+  until refs="$(git ls-remote "https://github.com/$repository.git" "refs/tags/$tag" "refs/tags/$tag^{}")"; do
+    attempt=$((attempt + 1))
+    if (( attempt > ${#sleeps[@]} )); then
+      echo "::error::cannot list the tags of $repository after $attempt attempts; failing closed" >&2
+      exit 1
+    fi
+    echo "listing the tags of $repository failed (attempt $attempt); retrying in ${sleeps[attempt - 1]}s" >&2
+    sleep "${sleeps[attempt - 1]}"
+  done
   tagged="$(awk -v peeled="refs/tags/$tag^{}" '$2 == peeled { print $1 }' <<< "$refs")"  # an annotated tag's commit
   [[ -n "$tagged" ]] || tagged="$(awk -v ref="refs/tags/$tag" '$2 == ref { print $1 }' <<< "$refs")"
   if [[ "$tagged" != "$commit" ]]; then

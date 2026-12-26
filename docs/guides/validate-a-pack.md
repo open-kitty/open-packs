@@ -106,6 +106,14 @@ pack-doctor and the charter service judge them, see [The charter service job](#t
 Every pull request runs two jobs of `.github/workflows/validate-packs.yml`, and the one required
 check, `Validate packs gate`, needs both.
 
+Each job reads the charter's pack contract once (#519). After any move of the pin, it restores
+`contracts/packs` from an `actions/cache` entry keyed `charter-contract-v1-<commit>`, or fetches it
+with one `git` fetch on a miss, and
+[`scripts/ci/charter_contract.sh`](../../scripts/ci/charter_contract.sh) checks it against the pinned
+commit before any step uses it. Every later step reads it through `$CHARTER_CONTRACT_DIR`. A contract
+that cannot be had or checked fails the job; the cache only saves the fetch. With the contract present,
+the guard-1 interface test runs through `scripts/ci/run_unskipped_tests.py`, so a skip fails the gate.
+
 **`Charter Pack validation`** is the fast pre-check. It runs
 [`scripts/ci/validate-packs.sh`](../../scripts/ci/validate-packs.sh), which:
 

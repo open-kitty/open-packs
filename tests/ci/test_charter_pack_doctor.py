@@ -573,23 +573,46 @@ class JarScript(unittest.TestCase):
                                        "printf %s \"$SERVED\" > \"$out\"\n"
                                        "[ -z \"$CURL_EXIT\" ] || exit \"$CURL_EXIT\"\n")
         # An annotated tag lists its tag object, then its commit as `refs/tags/<tag>^{}`; a lightweight tag only its commit.
+        # With GIT_FAILS=n, the first n listings fail as a host that drops the connection would.
         (self.bin / "git").write_text(
             "#!/bin/sh\nt=refs/tags/service-v1.0.0\n"
+            "if [ -n \"$GIT_FAILS\" ]; then n=$(cat \"$URL_LOG.git\" 2>/dev/null || echo 0); echo $((n + 1)) > \"$URL_LOG.git\"; "
+            "if [ \"$n\" -lt \"$GIT_FAILS\" ]; then echo 'fatal: unable to access' >&2; exit 128; fi; fi\n"
             "if [ -n \"$TAG_OBJECT\" ]; then printf '%s\\t%s\\n%s\\t%s^{}\\n' \"$TAG_OBJECT\" $t \"$TAGGED\" $t\n"
             "else printf '%s\\t%s\\n' \"$TAGGED\" $t; fi\n")
         for tool in ("curl", "git"):
             (self.bin / tool).chmod(0o755)
 
     def run_script(self, script: str, key: str, *, digest: str, tagged: str, served: bytes,
-                   curl_exit: int = 0, tag_object: str = "") -> subprocess.CompletedProcess:
+                   curl_exit: int = 0, tag_object: str = "", git_fails: int = 0) -> subprocess.CompletedProcess:
         digests = {"pack_doctor_sha256": "a" * 64, "jar_sha256": "a" * 64, key: digest}
         (self.repo / "charter.lock.yaml").write_text(
             f"commit: {self.COMMIT}\nrelease_tag: service-v1.0.0\njar_sha256: {digests['jar_sha256']}\n"
             f"pack_doctor_sha256: {digests['pack_doctor_sha256']}\n")
         env = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ['PATH']}", TAGGED=tagged, TAG_OBJECT=tag_object,
-                   SERVED=served.decode(), URL_LOG=str(self.tmp / "url"), CURL_EXIT=str(curl_exit or ""))
+                   SERVED=served.decode(), URL_LOG=str(self.tmp / "url"), CURL_EXIT=str(curl_exit or ""),
+                   GIT_FAILS=str(git_fails or ""), CHARTER_LS_REMOTE_RETRY_SLEEPS="0 0 0")
         return subprocess.run(["bash", str(self.repo / "scripts" / "ci" / script), str(self.tmp / "work")],
                               capture_output=True, text=True, env=env, check=False)
+
+    def test_a_tag_listing_that_fails_is_retried_then_fails_closed(self) -> None:
+        for script, key, jar in self.SCRIPTS:
+            with self.subTest(script=script, fails=3):
+                (self.tmp / "url.git").unlink(missing_ok=True)
+                done = self.run_script(script, key, digest=self.digest, tagged=self.COMMIT, served=self.jar_bytes,
+                                       git_fails=3)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(done.stdout.splitlines(), [str(self.tmp / "work" / jar)])
+                self.assertEqual(done.stderr.count("retrying in 0s"), 3)
+            with self.subTest(script=script, fails=4):
+                (self.tmp / "url.git").unlink(missing_ok=True)
+                (self.tmp / "work" / jar).unlink(missing_ok=True)
+                done = self.run_script(script, key, digest=self.digest, tagged=self.COMMIT, served=self.jar_bytes,
+                                       git_fails=4)
+                self.assertEqual(done.returncode, 1)
+                self.assertEqual(done.stdout, "")
+                self.assertIn("cannot list the tags of open-kitty/spec-kitty-charter after 4 attempts", done.stderr)
+                self.assertNotIn("points at", done.stderr)
 
     def test_the_pinned_jar_is_printed(self) -> None:
         for script, key, jar in self.SCRIPTS:
