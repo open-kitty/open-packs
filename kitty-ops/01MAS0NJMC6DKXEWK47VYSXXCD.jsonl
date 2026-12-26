@@ -1,1 +1,3 @@
 {"event": "started", "invocation_id": "01MAS0NJMC6DKXEWK47VYSXXCD", "profile_id": "doctrine-daphne", "action": "classify", "request_text": "Remove live references to the spec-kitty GitHub org (Operator commission, 26 Dec)", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "82f44148d3311e67", "governance_context_available": true, "started_at": "2026-12-26T11:09:44.226782+00:00"}
+{"event": "completed", "invocation_id": "01MAS0NJMC6DKXEWK47VYSXXCD", "completed_at": "2026-12-26T11:25:34.146697+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "commit_link", "invocation_id": "01MAS0NJMC6DKXEWK47VYSXXCD", "at": "2026-12-26T11:25:34.150625+00:00", "sha": "72159bd"}
