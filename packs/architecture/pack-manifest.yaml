@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d7004a4539d939ed1bd3acd0bc37f05457180d3f6eb2c2ec0aff47215ad4d2dc
+manifest_hash: 5e20cb688a8b0b25ffdf31ed561918d3baf7afb93b8b6316d7ca8955096e3aa1
 constituents:
 - kind: agent_profile
   id: architect-alphonso
@@ -92,7 +92,7 @@ constituents:
 - kind: tactic
   id: ammerse-impact-analysis
   path: tactics/analysis/ammerse-impact-analysis.tactic.yaml
-  content_hash: fac0f55e0fe3387bb529c1ad0e8ab479e74af0161012cce621bf6731dcb9c4f1
+  content_hash: 849415ad9060d574df1c715964f65099a65e4aa5add2c2135dd6acd3b3680779
 - kind: tactic
   id: bounded-context-canvas-fill
   path: tactics/analysis/bounded-context-canvas-fill.tactic.yaml
@@ -100,7 +100,7 @@ constituents:
 - kind: tactic
   id: connascence-analysis
   path: tactics/analysis/connascence-analysis.tactic.yaml
-  content_hash: ca2e401a32a0904b956f0f90190b3be91bb4a9a016d7a8ad716a7e1ff67c6a0c
+  content_hash: 680f98ab88d034f946e8b7f5c6511f0e9b9854835a83dd21f609e88c45b33558
 - kind: tactic
   id: context-mapping-classification
   path: tactics/analysis/context-mapping-classification.tactic.yaml

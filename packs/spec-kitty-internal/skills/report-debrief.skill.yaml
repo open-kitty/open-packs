@@ -30,5 +30,3 @@ invocation:
   - gh-read
   - file-write
 version: 1.0.0
-maintainers:
-- '@spec-kitty/core'

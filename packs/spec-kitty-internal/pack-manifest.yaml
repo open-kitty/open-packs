@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 2af6292801dbf2f8afcc04ee299f4f47030e1c3e733818d328802cd2d284a10e
+manifest_hash: 65b5fd87319c91340feae3d496100062ac66b51815c8b8a5344dfe779dcbec94
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -244,7 +244,7 @@ constituents:
 - kind: asset
   id: debrief-logo
   path: assets/debrief/logo.png.asset.yaml
-  content_hash: 638ca3695be209e181777397bb2c3459d6d40b07268c20248cba8b1d809418cc
+  content_hash: 6c5e259ce8d6448db58044beecf58020e16d6f0bf7dfe73bba4afbd757326856
 - kind: asset
   id: debrief-renderer
   path: assets/debrief/render-debrief.py.asset.yaml
@@ -276,7 +276,7 @@ constituents:
 - kind: directive
   id: SPEC_KITTY_BUILD_IDENTITY
   path: directives/spec-kitty-build-identity.directive.yaml
-  content_hash: bd7abb6ee8d1cb7df061621b29c702579d2f560383e221b4813b27ab06d0dfa7
+  content_hash: 0177c29feebb676391471c37471aee2801db40b7fb7566696a7df7fcd9968975
 - kind: directive
   id: SPEC_KITTY_DOCS_CONVENTIONS
   path: directives/spec-kitty-docs-conventions.directive.yaml
@@ -288,7 +288,7 @@ constituents:
 - kind: glossary
   id: spk-internal-glossary
   path: glossaries/spk-internal-glossary.glossary.yaml
-  content_hash: 66b59a94035d8ce1731561231d3b3b118f282494206193f3581fdd5a95c3187d
+  content_hash: 18e77294a448bee4ad8971e1bb19fb37d148b3a2cda7920e362a6293d38af47a
 - kind: procedure
   id: charter-offering-scenario-extraction
   path: procedures/charter-offering-scenario-extraction.procedure.yaml
@@ -368,23 +368,23 @@ constituents:
 - kind: skill
   id: issue-triage
   path: skills/issue-triage.skill.yaml
-  content_hash: 605941d06dd85cf446a24cf46d81acdd2643d7cd88ba08c423aab1336ac4171e
+  content_hash: e731341b03972ffce89d7cc3ae3b30f8bdcf29a904ef8f261445e6cb084b631f
 - kind: skill
   id: land-pr
   path: skills/land-pr.skill.yaml
-  content_hash: 8da61ddad3e7340431093c5e4988d3db8671732bf7c6096b547da78355c767a3
+  content_hash: e774bcc740ad1c889ef1b8e6e77be4e3ebd26b842ce27ba3b751a5cad51c4b04
 - kind: skill
   id: mission-from-issue
   path: skills/mission-from-issue.skill.yaml
-  content_hash: 9ade8072cc431969e2f5b52ad2b8eb6dd20361499e26ea105a5ced726e0d195f
+  content_hash: 12f368c20eaa28a9e598ed3f24cfbbef0f690ff3439d93ac2c8c5fcc707f971f
 - kind: skill
   id: report-debrief
   path: skills/report-debrief.skill.yaml
-  content_hash: 869ece5844728faf111893247b1380b6ae87008db7db651badd031cb5bb8e787
+  content_hash: b892dca089f5422e417902a6340302368a37fa690303c620a6be37f7f030d89a
 - kind: skill
   id: semi-auto
   path: skills/semi-auto.skill.yaml
-  content_hash: 5d22bf1dfced8fcb657f2ec068b3c5dd678d166afcc6d352f900e9f5839ffd3f
+  content_hash: 99c01f1b0c564755de2de4f65a536b9185b799f002e89f3f30313db6bc9c389a
 - kind: styleguide
   id: executive-debrief
   path: styleguides/executive-debrief.styleguide.yaml
@@ -408,7 +408,7 @@ constituents:
 - kind: styleguide
   id: spec-kitty-tracker-labels
   path: styleguides/spec-kitty-tracker-labels.styleguide.yaml
-  content_hash: 3ff54219524231dd901aa6939e269ca4393b77271c7719b860c1c293bfd4309a
+  content_hash: 556c63341f6fe60d5f9b7387efe69aef0e554715737adfaa2f37984fad8a3aa5
 - kind: styleguide
   id: tiered-standards
   path: styleguides/tiered-standards.styleguide.yaml

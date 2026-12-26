@@ -1006,7 +1006,7 @@ class ClassifierConformance(unittest.TestCase):
                 self.assert_case(case)
 
     def test_the_changelog_paths_no_case_holds_are_classified_as_the_changelog_states(self) -> None:
-        """House cases, citing spec-kitty/spec-kitty-charter contracts/packs/CHANGELOG.md at acb4b140 (#661)."""
+        """House cases, citing open-kitty/spec-kitty-charter contracts/packs/CHANGELOG.md at acb4b140 (#661)."""
         held = {case["path"] for case in self.cases}
         for case in self.HOUSE_CASES:
             with self.subTest(case["path"]):

@@ -350,7 +350,7 @@ terms:
   - term:spk-internal-glossary/team-kitty
 - id: team-kitty
   name: Team Kitty
-  definition: 'The consumer line, framed as "Multiplayer Mode": the UI and multiplayer surfaces (mission-ui, the pack composer) that consume the open-core Mission Status Read API across its public contract, never reaching into CLI internals. The hosted, sync and drain surfaces and their clients were removed from open-core in #6164 (the code is preserved in `spec-kitty/event-router`); what that leaves is in Team Kitty and Zeitgeist.'
+  definition: 'The consumer line, framed as "Multiplayer Mode": the UI and multiplayer surfaces (mission-ui, the pack composer) that consume the open-core Mission Status Read API across its public contract, never reaching into CLI internals. The hosted, sync and drain surfaces and their clients were removed from open-core in #6164; what that leaves is in Team Kitty and Zeitgeist.'
   status: active
   see_also:
   - term:spk-internal-glossary/build-kitty

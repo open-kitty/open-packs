@@ -21,7 +21,7 @@ Most charter artefacts are inert data. Two categories carry a real trust surface
 treated with care here:
 
 1. **Executable gate assets.** As the charter-controlled transition-gate work matures
-   (see [`spec-kitty/spec-kitty#2535`](https://github.com/open-kitty/spec-kitty/issues/2535)
+   (see [`open-kitty/spec-kitty#2535`](https://github.com/open-kitty/spec-kitty/issues/2535)
    and the trust epic [`#2539`](https://github.com/open-kitty/spec-kitty/issues/2539)),
    packs may ship code that runs behind a trust envelope. Any such asset in this repository
    must declare its executable paths and requirements, and consumers are warned at

@@ -1,6 +1,6 @@
 schema_version: '2.0'
 pack_id: 01M75J18RTS91ZFEQBKBHSS4GX
-pack_version: 2.2.0
+pack_version: 2.2.1
 name: go
 pack_level: org
 pack_drg: drg/fragment.yaml

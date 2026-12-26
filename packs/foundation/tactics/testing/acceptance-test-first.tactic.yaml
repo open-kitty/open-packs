@@ -28,7 +28,7 @@ steps:
   examples:
   - Capture hardware-vendor limitation and manual verification checklist in the task log.
 notes: |
-  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/directives/016_acceptance_test_driven_development.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is spec-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/directive-016-atdd.import.yaml, which records the adaptation intent at import as "Curate directive 016 into an acceptance-test-first doctrine tactic and bind it to TEST_FIRST governance."
+  Provenance: imported into Spec Kitty core from sddevelopment-be/quickstart_agent-augmented-development, doctrine/directives/016_acceptance_test_driven_development.md (present at upstream commit 141d273c7e5aa7284b18753270b67c8b4a1f2bde). The import ledger is open-kitty/spec-kitty@623057f97 src/doctrine/_reference/quickstart-agent-augmented-development/candidates/directive-016-atdd.import.yaml, which records the adaptation intent at import as "Curate directive 016 into an acceptance-test-first doctrine tactic and bind it to TEST_FIRST governance."
 applicability:
 - facet: medium
   any_of:

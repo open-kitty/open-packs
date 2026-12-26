@@ -62,7 +62,7 @@ repository's MIT licence.
 ### Seed
 
 The starting point was the Rust idioms listed in
-[`spec-kitty/charter-cobol-migrations`](https://github.com/spec-kitty/charter-cobol-migrations) at
+Spec Kitty's `charter-cobol-migrations` repository at
 commit `2c4ce2a` (2026-11-02), in `charter-packs/rust/README.md`. That pack is about migrating
 legacy systems to Rust. What this pack takes from it is only the **target-language idioms**: closed
 sets as enums or validated newtypes rather than raw integers, an explicit decimal strategy for money,

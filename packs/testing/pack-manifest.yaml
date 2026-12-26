@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 8811f6de70391d68ac332050f4a347c997b9a318e3d9717bf61dfcddc9f52298
+manifest_hash: c6fd5c8f14fd52bbd6645881e9b84dd8b1e558abdf25b39016f3b319d0c8b723
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -180,7 +180,7 @@ constituents:
 - kind: procedure
   id: test-first-bug-fixing
   path: procedures/test-first-bug-fixing.procedure.yaml
-  content_hash: 703aeb69fa7db848a65a7ba78635d8eb8b08dfb27c778e16950b82fad692336f
+  content_hash: 24f45214070167eaba77fbc4e4994c38d3d39f96f5554b229790b11b2f8f3a83
 - kind: styleguide
   id: given-when-then-authoring
   path: styleguides/given-when-then-authoring.styleguide.yaml
@@ -204,7 +204,7 @@ constituents:
 - kind: tactic
   id: atdd-adversarial-acceptance
   path: tactics/testing/atdd-adversarial-acceptance.tactic.yaml
-  content_hash: 7fdec8393f41bf48befc4f15b5ec49addbad29897d93c23e2a3c7f15d94e081d
+  content_hash: f86fd78154551dc5042c3dd88bb5c67dc91129c3381f234d96932c5b730ebc2c
 - kind: tactic
   id: bdd-scenario-formulation
   path: tactics/testing/bdd-scenario-formulation.tactic.yaml
@@ -240,7 +240,7 @@ constituents:
 - kind: tactic
   id: zombies-tdd
   path: tactics/testing/zombies-tdd.tactic.yaml
-  content_hash: 67935d574d1eec0c11230e20d565ca65fc84d99f47ba0feeaee30bac3dedcb56
+  content_hash: 8b9f986aadf916bf83d79554871ced56e457241abecef16d66c4871a3962725a
 - kind: toolguide
   id: gherkin
   path: toolguides/gherkin.toolguide.yaml

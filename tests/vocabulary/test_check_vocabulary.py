@@ -1,4 +1,4 @@
-"""Controls for the pack vocabulary guard (spec-kitty/spec-kitty#6553).
+"""Controls for the pack vocabulary guard (open-kitty/spec-kitty#6553).
 
 Proves ``scripts/ci/check_vocabulary.py`` is neither vacuous nor over-eager.
 Stdlib ``unittest`` only. Run it with::

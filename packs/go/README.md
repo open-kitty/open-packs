@@ -61,7 +61,7 @@ repository's MIT licence.
 ### Seed
 
 The starting point was the draft Go idiom table in
-[`spec-kitty/charter-cobol-migrations`](https://github.com/spec-kitty/charter-cobol-migrations) at
+Spec Kitty's `charter-cobol-migrations` repository at
 commit `2c4ce2a` (2026-11-02), in `charter-packs/go/README.md`. That draft is about migrating legacy
 systems to Go. What this pack takes from it is only the **target-language idioms**: money never as
 `float64`, typed constants with validated sets in place of enums, an explicit context struct instead

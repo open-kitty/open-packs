@@ -10,11 +10,12 @@ citation: ``kitty-specs/<mission>/``, work package ids (``WP01``) and
 requirement ids (``FR-001``) are left alone.
 
 A path qualified by a commit-pinned Spec Kitty repository reference
-(``spec-kitty/spec-kitty@623057f97 src/doctrine/...``; ``open-kitty/<repo>@<sha>``
-likewise) is provenance, not a citation: it is a permalink into a published
+(``open-kitty/spec-kitty@623057f97 src/doctrine/...``; the repository's former
+``spec-kitty/<repo>@<sha>`` form, from before it moved to the open-kitty organisation,
+is still accepted) is provenance, not a citation: it is a permalink into a published
 repository and does not send the reader to a local file. An unpinned provenance line ("Recovered from spec-kitty
 core, src/charter/...") is treated as a citation, and so is one pinned into any
-other repository; pin it (``spec-kitty/<repo>@<sha>``) or drop the path.
+other repository; pin it (``open-kitty/<repo>@<sha>``) or drop the path.
 
 Citations present when this check landed sit in ``ALLOWED``, a closed
 grandfathered list: it takes no new entry and only loses entries. A citation not
@@ -45,7 +46,7 @@ CITATION = re.compile(
     r"|tests[/\\](?:architectural|charter|charter_offering|specify_cli))(?=[/\\\s`'\")\],.:;]|$)"
 )
 
-#: ``spec-kitty/<repo>@<sha>`` (or ``open-kitty/<repo>@<sha>``) immediately before
+#: ``open-kitty/<repo>@<sha>`` (or the former ``spec-kitty/<repo>@<sha>``) immediately before
 #: a path (whitespace, including a line break inside folded YAML or wrapped prose,
 #: may separate them). A pin into any other repository, a fork included, is no
 #: provenance for a Spec Kitty path.
@@ -68,7 +69,7 @@ ALLOWED: frozenset[tuple[str, str]] = frozenset(
     {
         ('architecture/templates/user-journey-template.md', 'src/charter'),  # unpinned provenance of the recovered template; ends when pinned to a commit
         ('foundation/missions/README.md', 'src/charter'),  # names where core keeps the mission logic modules; ends when reworded to name the package, not its path
-        ('foundation/tactics/avoid-gold-plating.tactic.yaml', 'src/doctrine'),  # rationale ref to a never-shipped directive, pinned without an owner; ends when qualified as spec-kitty/spec-kitty@<sha>
+        ('foundation/tactics/avoid-gold-plating.tactic.yaml', 'src/doctrine'),  # rationale ref to a never-shipped directive, pinned without an owner; ends when qualified as open-kitty/spec-kitty@<sha>
         ('writing/templates/stakeholder-persona-template.md', 'src/charter'),  # unpinned provenance of the recovered template; ends when pinned to a commit
     }
 )

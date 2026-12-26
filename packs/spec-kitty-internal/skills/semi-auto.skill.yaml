@@ -31,5 +31,3 @@ invocation:
   - gh-write
   - remote-session-create
 version: 1.0.0
-maintainers:
-- '@spec-kitty/core'

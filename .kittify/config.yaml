@@ -10,7 +10,7 @@ project:
   # moves research (research/ -> packs/; accept then looks for <deliverables>/packs/, so a research
   # mission here will likely need its own fix), documentation (docs/ -> packs/; its documentation:
   # docs/ key still checks docs/) and plan (docs/ -> packs/, harmless). Operator trade-off: the CLI
-  # has no per-mission-type override yet (core follow-up spec-kitty/spec-kitty#7748).
+  # has no per-mission-type override yet (core follow-up open-kitty/spec-kitty#7748).
   path_conventions:
     workspace: packs/
 vcs:

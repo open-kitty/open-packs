@@ -2,7 +2,7 @@
 title: Architecture Decision Records
 description: Index of architecture decision records for spec-kitty-open-packs, covering the content-from-code docsite direction and its integrity model.
 doc_status: active
-updated: '2026-12-22'
+updated: '2026-12-26'
 kind: Hub
 related:
 - architecture
@@ -52,5 +52,5 @@ Superseded** by [ADR 2026-10-17-1](2026-10-17-1-doc-kitty-astro-as-docsite-gener
 adopts doc-kitty (Astro) as the shared product-line docs toolchain.
 
 The 2026-11-19 ADRs record decisions taken earlier (2026-11-12 to 2026-11-18) that had lived only
-in pull requests, issues and the changelog ([#295](https://github.com/spec-kitty/spec-kitty-open-packs/issues/295)).
+in pull requests, issues and the changelog ([#295](https://github.com/open-kitty/open-packs/issues/295)).
 Each gives its decision date in its **Date** field.

@@ -2,7 +2,7 @@
 title: Vision — canonical publishing home for Spec Kitty Charter Packs
 description: The product vision for spec-kitty-open-packs as the curated, checksum-verifiable publishing home for Spec Kitty Charter Packs, served by a content-from-code docsite.
 doc_status: active
-updated: '2026-12-23'
+updated: '2026-12-26'
 kind: Explanation
 related:
 - architecture
@@ -69,7 +69,7 @@ the logic is the charter repository; content ownership is in the packs repositor
 | Charter artefacts, packs, presets (including the compound stacks), **the docsite** | **this repo** (`spec-kitty-open-packs`) |
 | Pack authoring & usage guides | **this repo** (`docs/guides/`) |
 | Pack schemas and structure, validation, resolution, DRG, activation | the charter ([`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter)) |
-| Assembling and shipping the CLI that consumes the packs | core (`spec-kitty/spec-kitty`) |
+| Assembling and shipping the CLI that consumes the packs | core (`open-kitty/spec-kitty`) |
 
 Packs follow the charter through one pin: this repository pins a charter commit in
 [`charter.lock.yaml`](https://github.com/open-kitty/open-packs/blob/main/charter.lock.yaml),

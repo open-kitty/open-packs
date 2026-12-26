@@ -421,7 +421,7 @@ Two pack-content house rules read what a pack says rather than its shape. Each i
   ([`check_source_repo_citations.py`](../../scripts/ci/check_source_repo_citations.py)). A consumer project
   does not have `src/specify_cli/` or `tests/architectural/`, so such a path sends the reader nowhere. Spec
   Kitty vocabulary a consumer does have (`kitty-specs/<mission>/`, `WP01`, `FR-001`) is not a citation, and
-  neither is a path pinned to a commit (`spec-kitty/spec-kitty@623057f97 src/doctrine/...`), which is
+  neither is a path pinned to a commit (`open-kitty/spec-kitty@623057f97 src/doctrine/...`), which is
   provenance;
 - a relative markdown link resolves to a file inside its own pack
   ([`check_relative_links.py`](../../scripts/ci/check_relative_links.py)). A pack is installed on its own,
@@ -455,7 +455,7 @@ included. These Python rules are retired:
   text, and pack-doctor accepts the pack.
 
 `RealPackDoctor` pins the charter's acceptance of each case the retired house rules refused that pack-doctor accepts. Its tests cite
-[spec-kitty/spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685), the charter
+[open-kitty/spec-kitty-charter#685](https://github.com/open-kitty/spec-kitty-charter/issues/685), the charter
 issue the reference and cycle rulings asked for. A `--cross-pack` test checks that nothing is reported for
 an own-pack-qualified profile reference, a bare profile reference no pack holds, or a two-profile
 `specializes_from` cycle, so a retired rule cannot come back under another name.
@@ -632,8 +632,8 @@ create pull requests):
   charter's release notes prescribe:
 
   ```bash
-  gh attestation verify <jar> --repo spec-kitty/spec-kitty-charter \
-    --signer-workflow spec-kitty/spec-kitty-charter/.github/workflows/service-release.yml \
+  gh attestation verify <jar> --repo open-kitty/spec-kitty-charter \
+    --signer-workflow open-kitty/spec-kitty-charter/.github/workflows/service-release.yml \
     --source-ref refs/tags/<tag>
   ```
 

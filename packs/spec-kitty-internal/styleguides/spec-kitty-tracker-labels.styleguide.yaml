@@ -21,7 +21,7 @@ patterns:
     (one canonical priority; kind expressed via the native issue type, not a label)
 - name: Native issue type carries the kind of work
   description: |
-    The kind of work is expressed by the native GitHub issue type (Bug / Feature / Task), not by a kind label. The `bug` and `enhancement` labels and the whole `type:*` label family duplicated the native type and were deleted from spec-kitty/spec-kitty on 2026-10-19; if one reappears, strip it and set the native type. A defect is typed Bug, an epic or new capability is typed Feature, everything else is typed Task. Type is derived objectively from the conventional-commit prefix (`fix:` -> Bug, `feat:`/epic -> Feature, else Task).
+    The kind of work is expressed by the native GitHub issue type (Bug / Feature / Task), not by a kind label. The `bug` and `enhancement` labels and the whole `type:*` label family duplicated the native type and were deleted from the Spec Kitty core tracker (now open-kitty/spec-kitty) on 2026-10-19; if one reappears, strip it and set the native type. A defect is typed Bug, an epic or new capability is typed Feature, everything else is typed Task. Type is derived objectively from the conventional-commit prefix (`fix:` -> Bug, `feat:`/epic -> Feature, else Task).
   bad_example: |
     Defect left untyped, or its kind smuggled into a label (`bug`, `type:bug`,
     `enhancement`); epic left untyped.
