@@ -1690,6 +1690,7 @@ class CharterContractResolvedOnce(unittest.TestCase):
             with self.subTest(job=job_id):
                 for found in (move, pin, restore, resolve, save):
                     self.assertEqual(len(found), 1)
+                    self.assertIn(steps[found[0]].get("continue-on-error"), (None, False))
                 self.assertIn("charter_lock.py commit", run(steps[pin[0]]))
                 self.assertTrue(consumers)
                 self.assertLess(move[0], pin[0])
@@ -1747,6 +1748,38 @@ class CharterContractResolvedOnce(unittest.TestCase):
         resolve = next(i for i, s in enumerate(steps) if "charter_contract.sh" in str(s.get("run", "")))
         self.assertLess(resolve, steps.index(proof[0]))
         self.assertTrue(unittest.TestLoader().loadTestsFromName(self.GUARD_1).countTestCases())
+
+
+class WorkflowLint(unittest.TestCase):
+    """#353: the required check lints every workflow with actionlint and shellcheck; any finding fails it."""
+
+    def test_actionlint_is_pinned_digest_checked_and_runs_with_shellcheck(self) -> None:
+        steps = load(WORKFLOW)["jobs"]["validate"]["steps"]
+        lint = next(step for step in steps if step.get("name") == "Lint the workflows")
+        # The release's own checksums file lists this digest for actionlint_1.7.12_linux_amd64.tar.gz.
+        self.assertEqual(lint["env"]["ACTIONLINT_VERSION"], "1.7.12")
+        self.assertEqual(lint["env"]["ACTIONLINT_SHA256"],
+                         "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8")
+        self.assertIn(lint.get("continue-on-error"), (None, False))  # a finding must fail the job
+        run = lint["run"]
+        self.assertTrue(run.startswith("set -euo pipefail\n"))
+        self.assertIn("rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/", run)
+        self.assertIn("sha256sum --check --strict", run)
+        # Without shellcheck, actionlint skips its shell pass and reports nothing: the step must refuse that.
+        self.assertIn("command -v shellcheck", run)
+        order = [run.index(part) for part in ("sha256sum --check", "tar -xzf", "command -v shellcheck",
+                                              '"$RUNNER_TEMP/actionlint/actionlint"')]
+        self.assertEqual(order, sorted(order))
+        self.assertNotRegex(run, r"actionlint\S*\s[^\n]*(\|\||-ignore|; *true)")  # no finding is waved through
+        self.assertEqual(lint["if"], "${{ !cancelled() && steps.move.outcome != 'failure' }}")
+
+    def test_no_action_runs_on_the_node_20_setup_python(self) -> None:
+        for path in sorted(WORKFLOWS.glob("*.yml")):
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(workflow=path.name):
+                self.assertNotIn("a26af69be951a213d495a4c3e4e4022e16d87065", text)  # setup-python v5.6.0, Node 20
+                for use in re.findall(r"actions/setup-python@\S+ # \S+", text):
+                    self.assertEqual(use, "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0")
 
 
 if __name__ == "__main__":
