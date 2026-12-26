@@ -27,9 +27,10 @@ graph node no file of the pack declares that a manifest does not list is reporte
 derives its lists from the files a pack holds and so misses such a node. An unlisted file, and the node of a file, are
 ``manifest_membership``'s alone (decision 01M8BMA8).
 
-Needs ``pyyaml`` and ``jsonschema`` (Draft 2020-12). The contract is fetched from the
-pinned charter commit (``charter.lock.yaml``) unless ``--contract DIR`` (a directory holding
-``file-kinds.yaml`` and ``schemas/``) or ``$CHARTER_CONTRACT_DIR`` is given.
+Needs ``pyyaml`` and ``jsonschema`` (Draft 2020-12). The contract is ``contracts/packs`` at the pinned charter commit
+(``charter.lock.yaml``), resolved by ``scripts/ci/charter_contract.sh`` (git, and github.com, on the first run of a pin)
+unless ``--contract DIR`` (a directory holding ``file-kinds.yaml`` and ``schemas/``) or ``$CHARTER_CONTRACT_DIR`` is
+given. A directory the resolver stamped for another commit is refused (#519).
 """
 
 from __future__ import annotations
@@ -40,10 +41,9 @@ import functools
 import json
 import os
 import re
+import subprocess
 import sys
-import tempfile
 import unicodedata
-import urllib.request
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -55,12 +55,13 @@ from jsonschema import Draft202012Validator
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import charter_lock  # noqa: E402
 
-CHARTER_REPOSITORY = "open-kitty/spec-kitty-charter"
 # The commit of spec-kitty-charter whose contracts/packs/ this repository validates against is the
 # `commit` of charter.lock.yaml at the repository root, the one pin of every charter check (the
 # charter service job reads the same file). Read by `charter_commit()`, which fails closed unless it is
 # 40 lowercase hex characters; never a branch.
-CONTRACT_PATH = "contracts/packs"
+#: The one resolver of the contract (#519), and the stamp it writes into the directory it prints: the commit it holds.
+RESOLVER = Path(__file__).resolve().parent / "charter_contract.sh"
+CONTRACT_STAMP = ".charter-contract-pin"
 SCHEMA_NAME_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 #: File-name tokens (``<id>.<token>.yaml``) of kinds the contract must map to a schema.
@@ -197,47 +198,69 @@ def load_contract(contract_dir: Path) -> Contract:
     return contract
 
 
-def fetch_contract(dest: Path) -> Path:
-    """Download file-kinds.yaml and the schemas it names from the pinned charter commit."""
-    base = f"https://raw.githubusercontent.com/{CHARTER_REPOSITORY}/{charter_commit()}/{CONTRACT_PATH}"
-    headers = {}
-    if token := os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = f"Bearer {token}"
+def pinned_contract_dir() -> Path:
+    """The pinned contract's directory: ``$CHARTER_CONTRACT_DIR`` when set, else the resolver's (#519).
 
-    def get(relative: str) -> bytes:
-        request = urllib.request.Request(f"{base}/{relative}", headers=headers)
-        try:
-            with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310 - fixed https URL
-                return response.read()
-        except OSError as exc:
-            raise GateError(f"cannot fetch {base}/{relative}: {exc!r}") from exc
+    ``scripts/ci/charter_contract.sh`` fetches ``contracts/packs`` at the pinned commit by git, verifies it against
+    the commit, and keeps it under ``${XDG_CACHE_HOME:-~/.cache}/open-packs/charter-contract/<commit>``, so a local run
+    fetches once per pin. CI resolves it once per job and exports ``$CHARTER_CONTRACT_DIR``. A resolver failure is a
+    GateError: the gate cannot judge without the contract.
+    """
+    if local := os.environ.get("CHARTER_CONTRACT_DIR"):
+        return Path(local)
+    return _resolved_contract_dir(charter_commit())
 
-    (dest / "schemas").mkdir(parents=True, exist_ok=True)
-    table_bytes = get("file-kinds.yaml")
-    (dest / "file-kinds.yaml").write_bytes(table_bytes)
+
+@functools.cache
+def _resolved_contract_dir(commit: str) -> Path:
+    """Run the resolver once per process and pin."""
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    work = cache / "open-packs" / "charter-contract" / commit
     try:
-        names = {rule["schema"] for rule in yaml.safe_load(table_bytes)["files"]}
-    except (yaml.YAMLError, KeyError, TypeError) as exc:
-        raise GateError(f"fetched file-kinds.yaml is unreadable: {exc!r}") from exc
-    for name in sorted(names):
-        (dest / "schemas" / f"{name}.schema.json").write_bytes(get(f"schemas/{name}.schema.json"))
-    return dest
+        run = subprocess.run(["bash", str(RESOLVER), str(work)], capture_output=True, text=True, check=False)
+    except OSError as exc:
+        raise GateError(f"cannot run {RESOLVER.name}: {exc!r}") from exc
+    sys.stderr.write(run.stderr)
+    lines = run.stdout.strip().splitlines()
+    if run.returncode != 0 or not lines:
+        raise GateError(f"cannot obtain the charter contract at {commit} ({RESOLVER.name} exit {run.returncode})")
+    return Path(lines[-1])
+
+
+def contract_stamp(contract_dir: Path) -> str | None:
+    """The commit the resolver stamped ``contract_dir`` with, or None for an unstamped (hand-made) directory."""
+    try:
+        return (contract_dir / CONTRACT_STAMP).read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        raise GateError(f"cannot read {contract_dir / CONTRACT_STAMP}: {exc!r}") from exc
 
 
 _CONTRACT_CACHE: dict[str, Contract] = {}
 
 
 def contract_for(contract_dir: Path | None) -> Contract:
-    """The contract at ``contract_dir`` (or ``$CHARTER_CONTRACT_DIR``, else the pinned fetch)."""
-    chosen = contract_dir or (Path(os.environ["CHARTER_CONTRACT_DIR"]) if os.environ.get("CHARTER_CONTRACT_DIR") else None)
-    key = str(chosen or f"pinned:{charter_commit()}")
+    """The contract at ``contract_dir``, else at ``pinned_contract_dir()``.
+
+    A directory the resolver stamped for another commit than the pin is refused: it was restored for an earlier pin,
+    or resolved before the pin moved. An unstamped directory (``--contract`` on a hand-made copy) is read as given.
+    """
+    chosen = contract_dir or pinned_contract_dir()
+    key = str(chosen)
     if key not in _CONTRACT_CACHE:
-        if chosen is None:
-            with tempfile.TemporaryDirectory(prefix="charter-contract-") as scratch:
-                _CONTRACT_CACHE[key] = load_contract(fetch_contract(Path(scratch)))
-        else:
-            _CONTRACT_CACHE[key] = load_contract(chosen)
+        stamp = contract_stamp(chosen)
+        if stamp is not None and stamp != charter_commit():
+            raise GateError(f"the contract at {chosen} is stamped for charter {stamp}, not the pinned {charter_commit()}")
+        _CONTRACT_CACHE[key] = load_contract(chosen)
     return _CONTRACT_CACHE[key]
+
+
+def contract_provenance(contract_dir: Path | None) -> str:
+    """What the log names the contract by: the pinned commit, and whether the directory was stamped for it."""
+    chosen = contract_dir or pinned_contract_dir()
+    stamped = "stamped for the pin" if contract_stamp(chosen) == charter_commit() else f"unstamped copy at {chosen}"
+    return f"charter {charter_commit()} ({stamped})"
 
 
 # --------------------------------------------------------------------------- YAML
@@ -1253,7 +1276,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         status = EXIT_OK
         contract = contract_for(args.contract)
-        print(f"charter contract: {args.contract or os.environ.get('CHARTER_CONTRACT_DIR') or charter_commit()}; "
+        print(f"charter contract: {contract_provenance(args.contract)}; "
               f"{len(contract.validators)} schemas loaded")
         for pack in args.packs:
             report = validate_pack(pack, contract)
