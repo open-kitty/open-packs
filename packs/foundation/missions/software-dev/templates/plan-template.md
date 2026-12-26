@@ -49,9 +49,11 @@ kitty-specs/[###-mission]/
 |-- research.md          # Phase 0 output (plan step)
 |-- data-model.md        # Phase 1 output (plan step)
 |-- quickstart.md        # Phase 1 output (plan step)
-|-- contracts/           # Phase 1 output (plan step)
+|-- contracts/           # Phase 1 output (plan step), only when the Mission defines interfaces
 `-- tasks.md             # Phase 2 output (tasks step - NOT created by the plan step)
 ```
+
+[If the Mission defines no interfaces: "No interfaces: [reason, e.g. test remediation, a refactor]". No `contracts/` is created.]
 
 ### Source Code (repository root)
 <!--

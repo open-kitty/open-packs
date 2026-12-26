@@ -5,7 +5,7 @@ description: "Work package task list template for mission implementation"
 # Work Packages: [MISSION NAME]
 
 **Inputs**: Design documents from `/kitty-specs/[###-mission-name]/`
-**Prerequisites**: plan.md (required), spec.md (user stories), research.md, data-model.md, contracts/, quickstart.md
+**Prerequisites**: plan.md (required), spec.md (user stories), research.md, data-model.md, contracts/ (if present), quickstart.md
 
 **Tests**: Include the test work DIRECTIVE_034 owes. Behaviour with a lasting regression risk gets a test shown to detect its failure, and configuration or glue work without that risk gets run or gate evidence (security or permission configuration is never glue). Plan it in the work package that builds the behaviour. Add further testing work only when stakeholders request it.
 

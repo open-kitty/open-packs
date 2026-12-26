@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: e69900e21d18bb1b3afff9a8a2c26164bf66ff0d72133a23d06daddbfc8a4821
+manifest_hash: 9cdd63d7847c676b5c5d6d0c6366c98aea60f671f71464775753d731d5580cdf
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -328,11 +328,11 @@ constituents:
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
-  content_hash: b11c0f2da6ecf69854209cc763d5b804f839948904eb7a649c8bd4b320c766a1
+  content_hash: 74fe940678420706af8f49546070c8bd4cc6c01eec5a29be492391d9e041b287
 - kind: template
   id: software-dev/plan-template.md
   path: missions/software-dev/templates/plan-template.md
-  content_hash: a800cf3d540a0073beffa3ab569d2a96626d4bedf00da07a49f2e6e2008c9ae0
+  content_hash: 9dcd467b2ec150d0738d3322a3e56e719e0d4cf6461e999d29622cb08bae9e3d
 - kind: template
   id: software-dev/spec-template.md
   path: missions/software-dev/templates/spec-template.md
@@ -344,7 +344,7 @@ constituents:
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md
-  content_hash: 63ed6b4491601d10bf4fcf8e8dc2814e1c60aff9e6c60d265ec000c17f49ebcd
+  content_hash: 7c65fdd42e769869129a504cb74a64a3811100d519d2c46ca6269b2d0e0b5e7c
 - kind: paradigm
   id: tests-as-scaffold-not-friction
   path: paradigms/tests-as-scaffold-not-friction.paradigm.yaml
