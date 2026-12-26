@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-25'
+updated: '2026-12-26'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -119,7 +119,9 @@ There is no merge queue: in core it duplicated CI runs rather than avoiding reru
   - the recorded digest of every pack;
   - the vocabulary guard;
   - the generated-pack-page drift check;
-  - the tooling tests.
+  - the tooling tests;
+  - the workflow lint: actionlint, with its shellcheck pass, over every file in `.github/workflows/`; any
+    finding fails the check (#353).
 - **`Charter track`** (`.github/workflows/charter-track.yml`, #253) follows the charter: daily, it
   checks the newest charter service release and, from `main`, opens one bump pull request when the
   packs pass against it, or one `charter:release-red` issue when they do not. Dispatched with

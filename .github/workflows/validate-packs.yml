@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
       - name: Install the validator and scanner dependencies
@@ -180,6 +180,23 @@ jobs:
       - name: Test-quality scanner tests
         if: ${{ !cancelled() && steps.move.outcome != 'failure' }}
         run: python3 -m unittest discover -s tests/assets
+      # Every workflow, linted with actionlint and its shellcheck pass (#353): any finding fails the gate. A workflow
+      # error on a path a pull request does not run (a push to main, a release, a charter-track call) shows here first.
+      - name: Lint the workflows
+        if: ${{ !cancelled() && steps.move.outcome != 'failure' }}
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          set -euo pipefail
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$archive"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/actionlint" actionlint
+          command -v shellcheck
+          "$RUNNER_TEMP/actionlint/actionlint" -color
 
   # The charter service is the authority on composition and on whole-pack registration (charter
   # ADR-0070): this job starts it at the commit pinned in charter.lock.yaml and asks it to compose every
@@ -200,7 +217,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
       # The file_not_held policy classifies each file a registration leaves out with the schema validator's
