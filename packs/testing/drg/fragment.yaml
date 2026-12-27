@@ -66,39 +66,39 @@ nodes:
 - id: atdd-adversarial-acceptance
   kind: tactics
   title: Adversarial Acceptance Test Definition
-  body_path: tactics/testing/atdd-adversarial-acceptance.tactic.yaml
+  body_path: tactics/atdd-adversarial-acceptance.tactic.yaml
 - id: bdd-scenario-formulation
   kind: tactics
   title: BDD Scenario Formulation
-  body_path: tactics/testing/bdd-scenario-formulation.tactic.yaml
+  body_path: tactics/bdd-scenario-formulation.tactic.yaml
 - id: formalized-constraint-testing
   kind: tactics
   title: Formalized Constraint Testing
-  body_path: tactics/testing/formalized-constraint-testing.tactic.yaml
+  body_path: tactics/formalized-constraint-testing.tactic.yaml
 - id: mutation-testing-workflow
   kind: tactics
   title: Mutation Testing Workflow
-  body_path: tactics/testing/mutation-testing-workflow.tactic.yaml
+  body_path: tactics/mutation-testing-workflow.tactic.yaml
 - id: no-parallel-duplicate-test-runs
   kind: tactics
   title: No Parallel Duplicate Test Runs
-  body_path: tactics/testing/no-parallel-duplicate-test-runs.tactic.yaml
+  body_path: tactics/no-parallel-duplicate-test-runs.tactic.yaml
 - id: test-minimisation
   kind: tactics
   title: Test Minimisation
-  body_path: tactics/testing/test-minimisation.tactic.yaml
+  body_path: tactics/test-minimisation.tactic.yaml
 - id: test-pyramid-progression
   kind: tactics
   title: Test Pyramid Progression
-  body_path: tactics/testing/test-pyramid-progression.tactic.yaml
+  body_path: tactics/test-pyramid-progression.tactic.yaml
 - id: test-to-system-reconstruction
   kind: tactics
   title: Test-to-System Reconstruction
-  body_path: tactics/testing/test-to-system-reconstruction.tactic.yaml
+  body_path: tactics/test-to-system-reconstruction.tactic.yaml
 - id: zombies-tdd
   kind: tactics
   title: ZOMBIES TDD
-  body_path: tactics/testing/zombies-tdd.tactic.yaml
+  body_path: tactics/zombies-tdd.tactic.yaml
 - id: gherkin
   kind: toolguides
   title: The Gherkin Scenario Language
@@ -114,7 +114,7 @@ nodes:
 - id: shared-machine-test-measurement
   kind: tactics
   title: Shared-Machine Test Measurement
-  body_path: tactics/testing/shared-machine-test-measurement.tactic.yaml
+  body_path: tactics/shared-machine-test-measurement.tactic.yaml
 - id: delete-a-mega-file-wholesale
   kind: anti_patterns
   title: Delete a mega-file wholesale

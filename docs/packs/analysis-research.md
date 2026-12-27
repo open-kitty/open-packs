@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/analysis-research`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `ca67534dffbabd1b594969bbb663e62d19fea827bb25d2aa7b78155c7396ad4f`
+- **Content checksum (sha256):** `529c26f46ab47984a1df5b5449b4423f5fe2ac245674b5bf691acd209032ae24`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -59,7 +59,7 @@ It builds on `foundation` and is a member of `general-purpose`. `planning-analys
 <details>
 <summary><code>tactics</code> (2)</summary>
 
-- `analysis/analysis-extract-before-interpret.tactic.yaml`
+- `analysis-extract-before-interpret.tactic.yaml`
 - `opposed-review.tactic.yaml`
 
 </details>

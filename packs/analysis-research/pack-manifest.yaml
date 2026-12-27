@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: deaa36644d626f10b2b1c5a91626d213c7273cdf3c00bf7b63faa32b0b782db9
+manifest_hash: 4fca4bb262289491646ca1e609f4a62b8b534825d886d32e49cb514fe1127e7d
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -71,7 +71,7 @@ constituents:
   content_hash: 142b1e498e317f00ded394f0566230e9a7ebc14b112856da82d36bd3c7759da1
 - kind: tactic
   id: analysis-extract-before-interpret
-  path: tactics/analysis/analysis-extract-before-interpret.tactic.yaml
+  path: tactics/analysis-extract-before-interpret.tactic.yaml
   content_hash: f6243753f57ef243bc5a8f75af916213e8c1651ea1da6c35481bff7b03ed39f1
 - kind: tactic
   id: opposed-review

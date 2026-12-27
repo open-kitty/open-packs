@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/testing`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `9f365604277e54c66a7ce9e762aed244193dc08de0b894dc9cda2718966db27d`
+- **Content checksum (sha256):** `0a1d15a16100ed5819dd672cc0d3248da0102ffd6e84f21309a0b3d228495e50`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -60,16 +60,16 @@ Test design and test-first practice beyond the foundation basics: BDD and specif
 <details>
 <summary><code>tactics</code> (10)</summary>
 
-- `testing/atdd-adversarial-acceptance.tactic.yaml`
-- `testing/bdd-scenario-formulation.tactic.yaml`
-- `testing/formalized-constraint-testing.tactic.yaml`
-- `testing/mutation-testing-workflow.tactic.yaml`
-- `testing/no-parallel-duplicate-test-runs.tactic.yaml`
-- `testing/shared-machine-test-measurement.tactic.yaml`
-- `testing/test-minimisation.tactic.yaml`
-- `testing/test-pyramid-progression.tactic.yaml`
-- `testing/test-to-system-reconstruction.tactic.yaml`
-- `testing/zombies-tdd.tactic.yaml`
+- `atdd-adversarial-acceptance.tactic.yaml`
+- `bdd-scenario-formulation.tactic.yaml`
+- `formalized-constraint-testing.tactic.yaml`
+- `mutation-testing-workflow.tactic.yaml`
+- `no-parallel-duplicate-test-runs.tactic.yaml`
+- `shared-machine-test-measurement.tactic.yaml`
+- `test-minimisation.tactic.yaml`
+- `test-pyramid-progression.tactic.yaml`
+- `test-to-system-reconstruction.tactic.yaml`
+- `zombies-tdd.tactic.yaml`
 
 </details>
 

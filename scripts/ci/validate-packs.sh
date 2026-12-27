@@ -99,4 +99,6 @@ for check in scripts/ci/check_source_repo_citations.py scripts/ci/check_relative
   python3 "$check" || rc=$?
   if (( rc > status )); then status=$rc; fi
 done
+# Advisory only (Operator guidance, 27 Dec 2026): a busy flat directory is a warning light, never a failure.
+python3 scripts/ci/check_flat_dirs.py || true
 exit "$status"

@@ -159,7 +159,7 @@ is not just documentation but an active, enforceable artifact.
 
 ### Glossary writing styleguide
 
-Follow the [kitty-glossary-writing](../styleguides/writing/kitty-glossary-writing.styleguide.yaml)
+Follow the [kitty-glossary-writing](../styleguides/kitty-glossary-writing.styleguide.yaml)
 styleguide when authoring definitions. Key rules:
 
 - Definitions must be self-contained (no undefined foundational terms)

@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `5cb3fee75bd916ecfd6eac83a98c7f2c02bf9bfae855a63e65a083f33172a415`
+- **Content checksum (sha256):** `194c18f7f8e0d5fc43a3cdb2d73541471e2c8a3830b05ddf8ae981deccca6af8`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -52,10 +52,10 @@ glossary.
 | `glossaries` | 1 |
 | `guards` | 5 |
 | `lifecycles` | 1 |
-| `missions` | 36 |
+| `missions` | 35 |
 | `routing_catalogs` | 1 |
 | `skills` | 2 |
-| **Total files** | **262** |
+| **Total files** | **261** |
 
 ### Full listing
 
@@ -150,8 +150,8 @@ glossary.
 - `pr-agent-worktree-isolation.tactic.yaml`
 - `review-intent-and-risk-first.tactic.yaml`
 - `reviewer-implementer-role-separation.tactic.yaml`
-- `secure-design-checklist.tactic.yaml`
-- `secure-regex-catastrophic-backtracking.tactic.yaml`
+- `security/secure-design-checklist.tactic.yaml`
+- `security/secure-regex-catastrophic-backtracking.tactic.yaml`
 - `security/supply-chain-install-safety.tactic.yaml`
 - `stopping-conditions.tactic.yaml`
 - `testing/acceptance-criteria-non-vacuity.tactic.yaml`
@@ -337,7 +337,7 @@ glossary.
 </details>
 
 <details>
-<summary><code>missions</code> (36)</summary>
+<summary><code>missions</code> (35)</summary>
 
 - `README.md`
 - `plan/README.md`
@@ -346,7 +346,6 @@ glossary.
 - `plan/steps/research.prompt.md`
 - `plan/steps/review.prompt.md`
 - `plan/steps/specify.prompt.md`
-- `plan/templates/.gitkeep`
 - `plan/templates/README.md`
 - `plan/templates/plan-plan-skeleton.md`
 - `plan/templates/plan-spec-skeleton.md`

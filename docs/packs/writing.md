@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/writing`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `42869465554d6c4b866a62f180bdef0237011d6a14c3c5fdc08a70181641a76c`
+- **Content checksum (sha256):** `e76d475a2f768230dda036de74a412fa319078c7c337597c64f4e554daf3cc6a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -43,7 +43,7 @@ assets.
 | --- | --- |
 | `directives` | 4 |
 | `tactics` | 9 |
-| `styleguides` | 13 |
+| `styleguides` | 12 |
 | `toolguides` | 8 |
 | `procedures` | 12 |
 | `anti_patterns` | 43 |
@@ -52,7 +52,7 @@ assets.
 | `glossaries` | 1 |
 | `missions` | 29 |
 | `templates` | 4 |
-| **Total files** | **161** |
+| **Total files** | **160** |
 
 ### Full listing
 
@@ -82,21 +82,20 @@ assets.
 </details>
 
 <details>
-<summary><code>styleguides</code> (13)</summary>
+<summary><code>styleguides</code> (12)</summary>
 
 - `ai-writing-tells.styleguide.yaml`
 - `common-docs.styleguide.yaml`
 - `divio-type-discipline.styleguide.yaml`
 - `docs-accessibility.styleguide.yaml`
 - `docs-freshness-sla.styleguide.yaml`
+- `kitty-glossary-writing.styleguide.yaml`
 - `kitty-variation.styleguide.yaml`
 - `meeting-minutes-format.styleguide.yaml`
 - `plain-language.styleguide.yaml`
 - `professional-communications.styleguide.yaml`
 - `publication-authority.styleguide.yaml`
 - `research-citation-discipline.styleguide.yaml`
-- `writing/README.md`
-- `writing/kitty-glossary-writing.styleguide.yaml`
 
 </details>
 

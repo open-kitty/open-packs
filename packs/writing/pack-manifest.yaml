@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 8bb7581bd84e18b38e405a9546b40ca6f5744b0a953b2b6bbf6b7bbb2e445056
+manifest_hash: d1d39c5bd405ee9f0d276d27f1869b87a3e518f0eda63421a466a10c8f19bd27
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -358,6 +358,10 @@ constituents:
   path: styleguides/docs-freshness-sla.styleguide.yaml
   content_hash: c69d97a2e12a148d6c01a6ae4e30500138b988d05c705be3d1add26067e44819
 - kind: styleguide
+  id: kitty-glossary-writing
+  path: styleguides/kitty-glossary-writing.styleguide.yaml
+  content_hash: 4d1a624688bacdc4e6ebecd766bc077f4b51fef533133b9076bafbe625cf93a1
+- kind: styleguide
   id: kitty-variation
   path: styleguides/kitty-variation.styleguide.yaml
   content_hash: 253f3d4e7739e44f9f63010b771e988a4e5f875281796c75ed11496b481c2fcc
@@ -381,10 +385,6 @@ constituents:
   id: research-citation-discipline
   path: styleguides/research-citation-discipline.styleguide.yaml
   content_hash: 6f4eb2de283a0aee88670d6b046b90cd9068e4ec3527c5f4dca12d9ae980f823
-- kind: styleguide
-  id: kitty-glossary-writing
-  path: styleguides/writing/kitty-glossary-writing.styleguide.yaml
-  content_hash: 4d1a624688bacdc4e6ebecd766bc077f4b51fef533133b9076bafbe625cf93a1
 - kind: tactic
   id: code-documentation-analysis
   path: tactics/analysis/code-documentation-analysis.tactic.yaml
