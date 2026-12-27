@@ -143,6 +143,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     [Validate a pack](../guides/validate-a-pack.md)).
   - No pack changes; no pack version moves.
 
+- **The charter pin moves to `service-v0.1.0-rc.13`** (packs contract `contract-packs-v0.1.0-rc.8`, charter contract
+  `contract-charter-v0.2.0-rc.13`, commit `60e364e8`; Operator ruling of 27 Dec 2026, #531).
+  - The packs contract rc.8 adds the built-in guard `builtin:review-independent` (charter #897), with its config
+    schema in the contract (`interfaces/builtin-review-independent.config.schema.json`); it refuses nothing an rc.7
+    pack declared. A lifecycle transition that names no event is taken on `next`.
+  - Every pack is accepted unchanged by rc.13's schema pass, its pack-doctor and its service.
+
 - **The charter pin moves to `service-v0.1.0-rc.12`** (packs contract `contract-packs-v0.1.0-rc.7`, charter contract
   `contract-charter-v0.2.0-rc.12`, commit `96419b48`).
   - The packs contract rc.7 is additive: a lifecycle transition may declare the authority kind taking it requires
