@@ -27,13 +27,13 @@ spec-kitty charter context --action output --json
 
 ## What This Step Produces
 
-`kitty-specs/<mission>/report.md`, plus the `publication_approved` gate event. `output -> accept` requires the runtime guard `gate_passed("publication_approved")` — a **review event**, not a rendering step. The guard only checks for that event; it does not create it. Record it (or let your harness record it) only after the operator has verified the readiness checks below; writing `report.md` alone does not advance the mission.
+`kitty-specs/<mission>/report.md`, and the operator's approval of its publication, recorded where the project keeps review outcomes. Publication approval is a **review outcome**, not a rendering step: ask for it only once the readiness checks below pass. The mission type declares no guard for it; the `accept` step confirms it was given.
 
 ## Publication Readiness
 
 - A reader who arrives at `report.md` without `research/source-register.csv` or `research/evidence-log.csv` must still be able to evaluate the rigor of the work — the report stands on its own.
 - The published artifact and the underlying evidence base must be **consistent**: every claim in the report traces to an evidence row, and every high-confidence evidence row that informs a finding is reflected in the report.
-- Treat `publication_approved` as a review gate you earn, not a checkbox you tick — it exists specifically so a rushed or unfaithful report cannot reach `accept`.
+- Treat publication approval as a review outcome you earn, not a checkbox you tick — it exists so a rushed or unfaithful report does not reach `accept`. No guard declared by the mission type holds it: you and the operator do.
 
 ## Citation Completeness (research-citation-discipline)
 
@@ -71,7 +71,7 @@ If preparing the output reveals that synthesis is incomplete or unfaithful to th
 2. Draft `kitty-specs/<mission>/report.md`: verify the publication candidate matches `findings.md` and every cited source.
 3. Confirm every claim traces to a `research/source-register.csv` row and every source is cited (citation completeness).
 4. Assess clarity, methodology disclosure, and risk of misinterpretation for peer review.
-5. Once the readiness checks above pass, record the `publication_approved` gate event through your harness's review mechanism — this is what unblocks `output -> accept`, not the file write alone.
+5. Once the readiness checks above pass, ask the operator to approve publication, and record the approval where the project keeps review outcomes (on Spec Kitty 4.0.0rc9 and earlier, also as the `publication_approved` gate event). Never record an approval the operator did not give.
 6. Commit `report.md` with co-author attribution per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
@@ -81,4 +81,4 @@ If preparing the output reveals that synthesis is incomplete or unfaithful to th
 - Limitations and threats to validity are present, not hidden.
 - Findings in the report are consistent with `findings.md`; no claim is unsupported.
 - The artifact is in a form a peer reviewer would accept: proper structure, citations, abstract, conclusions.
-- `publication_approved` is recorded as an explicit review outcome, not inferred from the file existing.
+- The operator's publication approval is recorded as an explicit review outcome, not inferred from the file existing.

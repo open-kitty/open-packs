@@ -152,7 +152,7 @@ steps:
       - foundation::DIRECTIVE_033
 - id: gathering
   title: Source Gathering
-  description: Register sources with citations and emit source_documented events.
+  description: Register sources with citations until the method's minimum is met.
   role: researcher
   prompt_path: steps/gathering.prompt.md
   guidelines_path: steps/gathering.guidelines.md
@@ -176,12 +176,12 @@ steps:
       candidates:
       - foundation::DIRECTIVE_010
   - id: collect-sources
-    description: Collect, register, and cite research sources; emit source_documented events for the run engine
+    description: Collect, register, and cite research sources until at least three are kept
     delegates_to:
       kind: tactic
       candidates:
       - foundation::requirements-validation-workflow
-    guidance: Each accepted source must be appended to source-register.csv and the run engine must observe a `source_documented` event for it. The minimum-source threshold is enforced by the runtime's `event_count("source_documented", 3)` guard, not by this substep.
+    guidance: 'Each accepted source must be appended to source-register.csv. The method asks for at least three kept sources before synthesis, a floor and not a target. The mission type declares no guard for it: the performer checks the count before leaving gathering, and the accept step confirms it. On Spec Kitty 4.0.0rc9 and earlier, also emit one source_documented event per kept source (see the mission README).'
   - id: validate-sources
     description: Verify each row in source-register.csv has citation, retrieval evidence, and trust grading
     delegates_to:
@@ -286,13 +286,13 @@ steps:
     description: Write report.md to kitty-specs/{mission_slug}/
     command: Write report.md in kitty-specs/{mission_slug}/
   - id: gate-publication-approved
-    description: Record the publication_approved gate event so the runtime's transition to done unblocks
+    description: Obtain the operator's approval of publication and record it
     delegates_to:
       kind: tactic
       candidates:
       - foundation::quality-gate-verification
       - foundation::stopping-conditions
-    guidance: The runtime guard only checks for the `publication_approved` gate event; it does not create it. The performer, or its harness, records the event once the operator has approved publication. This substep records nothing itself; it exists so reviewers know which gate must pass for the output -> done transition guarded by the runtime.
+    guidance: The operator approves publication once the readiness checks pass. The performer asks for it and records it where the project keeps review outcomes; the accept step confirms it was given. The mission type declares no guard for it. On Spec Kitty 4.0.0rc9 and earlier, also record the publication_approved gate event (see the mission README).
   - id: commit-report
     description: Commit the published report with co-author attribution
     delegates_to:

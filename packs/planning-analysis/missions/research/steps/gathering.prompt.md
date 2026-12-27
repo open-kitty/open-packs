@@ -29,9 +29,8 @@ spec-kitty charter context --action gathering --json
 
 - `kitty-specs/<mission>/research/source-register.csv` — every reviewed source, kept or excluded.
 - `kitty-specs/<mission>/research/evidence-log.csv` — every extracted finding, with confidence.
-- A `source_documented` event per accepted source, observed by the run engine.
 
-The gate on `gathering -> synthesis` is the runtime guard `event_count("source_documented", 3)` — **events**, not file rows. Editing the CSV without the run engine observing the corresponding event does not advance the mission; follow your harness's event-emission mechanism for each accepted source, not just the file write.
+The method asks for at least three kept sources (registered, not excluded) before synthesis. The mission type declares no guard for it: you check the count before leaving gathering, and the `accept` step confirms it. On Spec Kitty 4.0.0rc9 and earlier, also emit (or let your harness emit) one `source_documented` event per kept source.
 
 ## Read the Locked Methodology First
 
@@ -62,7 +61,7 @@ Where the research question concerns a codebase, repository, or engineering arti
 
 ## Minimum-Source Threshold
 
-- The runtime's `event_count("source_documented", 3)` guard is a **floor**, not a target — most missions need substantially more. Use the target set in `plan.md` (driven by scoping's success criteria) to know when gathering is actually done.
+- Three documented sources is the method's **floor**, not a target — most missions need substantially more. The mission type declares no guard for it; you check it. Use the target set in `plan.md` (driven by scoping's success criteria) to know when gathering is actually done.
 - Document the source count as it grows; do not delay registration to the end of the phase.
 
 ## What This Phase Does NOT Cover
@@ -79,9 +78,8 @@ Notes that begin to weave findings together belong in synthesis, not in the sour
 
 1. Read `kitty-specs/<mission>/plan.md` for the locked search strategy.
 2. For each candidate source: assess against inclusion/exclusion criteria, register it in `research/source-register.csv` (kept or excluded, with reason), and — if kept — extract the key finding into `research/evidence-log.csv` with a confidence level.
-3. Emit (or let your harness emit) a `source_documented` event for each accepted source; do not rely on the CSV row alone.
-4. Continue until the plan's target source count is met and the `event_count("source_documented", 3)` floor is cleared.
-5. Commit `research/source-register.csv` and `research/evidence-log.csv` per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
+3. Continue until the plan's target source count is met, and at least three sources are kept.
+4. Commit `research/source-register.csv` and `research/evidence-log.csv` per `DIRECTIVE_029` - Agent Commit Signing Policy and `DIRECTIVE_033` - Targeted Staging Policy.
 
 ## Quality Gates
 
@@ -89,5 +87,5 @@ Notes that begin to weave findings together belong in synthesis, not in the sour
 - Citation format is consistent across the register.
 - Every online source has an access date.
 - Confidence levels are assigned and justified.
-- The minimum-source threshold of the `gathering` step is met, with real `source_documented` events, not just CSV rows.
+- At least three sources are kept (registered and not excluded) in `research/source-register.csv`: the method's floor, checked by you.
 - Evidence rows are stable enough that later phases can cite them by ID.

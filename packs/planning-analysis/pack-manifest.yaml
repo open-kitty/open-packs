@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: e9b258a5a17183ca6a2641df78838b2b53d27669f519bbd8499b6411e63ecbbd
+manifest_hash: 97de83d063acec72417237d3906ef1baf6d8ffeb1ec30216c80b702b3fe2c571
 constituents:
 - kind: agent_profile
   id: planner-priti
@@ -68,7 +68,7 @@ constituents:
 - kind: mission_type
   id: research
   path: missions/research/research.mission-type.yaml
-  content_hash: aee642722a5144e1934a9c6b8899119581444b878c1cbcfaf6f0d12a03cac0f2
+  content_hash: 8c37c761b99427fb3b953c14125fa30f2675748bb3a556838c0e6edc5196ab68
 - kind: template
   id: research/data-model-template.md
   path: missions/research/templates/data-model-template.md

@@ -24,7 +24,7 @@ These guidelines govern the quality and discipline standards for the **gathering
 
 ## Minimum-Source Threshold
 
-- The research mission type's `gathering` step requires at least three sources to be documented before gathering can be considered complete (`event_count('source_documented', 3)`).
+- The research method asks for at least three kept (registered, not excluded) sources before gathering can be considered complete. The mission type declares no guard for it: the performer checks it and the `accept` step confirms it.
 - This threshold is a floor, not a ceiling. Most missions need substantially more. Use the success criteria from scoping to set the actual target.
 - Document the source count as it grows; do not delay registration to the end of the phase.
 
