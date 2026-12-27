@@ -40,7 +40,7 @@ RECOMMENDATION = "Recommendation: revise spec | revise plan | revise tasks | pro
 ACTION_GRAPH = ROOT / "packs" / "foundation" / "action.graph.yaml"
 CAVE_FRAGMENT = ROOT / "packs" / "cave-kitty" / "drg" / "fragment.yaml"
 OLD_PREFIXES = {
-    "D": "duplication", "B": "ambiguity", "U": "underspecification", "K": "charter", "C": "coverage",
+    "D": "duplication", "B": "ambiguity", "U": "underspecification", "K": "governance", "C": "coverage",
     "I": "inconsistency", "V": "finalize-validation", "W": "wp-readiness", "Q": "requirement-quality", "S": "scenario",
 }
 SECTION_LEADS = (
@@ -453,7 +453,7 @@ class DeterminismTest(unittest.TestCase):
 
     def test_residual_risk_names_unread_directory_entries(self) -> None:
         """red-first: Residual Risk reports mission-directory entries that were neither inventoried nor read."""
-        risk = section(read(ANALYZE), "**Residual Risk:**", "**Charter Alignment")
+        risk = section(read(ANALYZE), "**Residual Risk:**", "**Governance Alignment")
         self.assertIn(RESIDUAL_RISK_RULE, risk)
 
 
