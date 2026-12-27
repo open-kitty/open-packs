@@ -127,6 +127,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   product-line logos are no longer used, and with it the olive colourway (`site/src/styles/brain-kitty.css`) that
   matched the logo's bow tie: the Open Kitty shield is the logo and favicon, and the pages use the Open Kitty colours
   and typefaces. The site takes no optional add-on: it sets no `openapi` and renders diagrams in the browser.
+- **The docs site moves to Doc Kitty 0.10.0 and takes reader comments** (Operator commission, 27 Dec 2026). Before,
+  a reader had no place on a page to respond, and on a screen wider than 1920px the frame stopped short with a
+  gutter on each side. Now each published page ends in a comments block whose threads live in the org hub's
+  Discussions (`open-kitty/open-kitty.github.io`, category "Page comments", terms prefixed `open-packs:`); giscus
+  loads only when the reader presses "Load comments", after a disclosure. The frame fills the window. `site/`'s
+  `validate` passes `--root ..` to each gate, because 0.10.0 confines command paths to the project root.
 - **Live references to the former `spec-kitty` GitHub organisation move to `open-kitty`** (Operator commission,
   26 Dec 2026). History is not rewritten: ADR bodies, earlier changelog entries, Mission and Op records and research
   keep what they said.
