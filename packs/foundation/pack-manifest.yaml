@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 0b6183ae352a8da31da0acc1a70b4fa855c48d04e68d428faf337fc36a4f7fc3
+manifest_hash: 053de1e4e367e8dcd9d4ff4dbba8edb292c09a48b5c72300485aac181382e296
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -302,6 +302,10 @@ constituents:
   path: guards/review-approved.guard.yaml
   content_hash: 2d3de47002c79fd9b43e05dc89c283070e56ab9a603406a19ad21770c7137164
 - kind: guard
+  id: review-independent
+  path: guards/review-independent.guard.yaml
+  content_hash: a9625206ec21688725d78da2b4d41a92f42f6553a8f26219fa4bea17ea80ab7b
+- kind: guard
   id: review-ref
   path: guards/review-ref.guard.yaml
   content_hash: cbce65667d1cc09ac62c0e3a59341ff75a70fd5baea602a73a9695158324d0be
@@ -312,7 +316,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: eb2a5d22b4b7b9bc8438320c8ee511689ab216f39c392839a26daa89fae7674b
+  content_hash: fdd081143c585690d16d546d1ef3108abada09404d6e231c7dfc2587eefec36f
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml
@@ -728,7 +732,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: cac21cd2b6b9092edb5e760a66779357ee45fb1354978ac5b06b546b1070b7a3
+  content_hash: fec6e14180f6d6d72ed4f435899d78693c828e3fffb366c7551fa10d74181d53
 - kind: tactic
   id: secure-design-checklist
   path: tactics/security/secure-design-checklist.tactic.yaml

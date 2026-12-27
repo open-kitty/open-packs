@@ -117,10 +117,11 @@ your host cannot run skills, `spec-kitty agent profile show <profile-id>`,
 applying the profile it prints.
 
 The implementing agent should have set `role: "reviewer"` in the WP frontmatter before
-it moved the WP to `for_review`. If the frontmatter sets `agent_profile`, load that
-profile. Otherwise: Select the profile from the WP's `role`: use the profile the active preset activates for that role if there is one; otherwise list the available profiles (with Spec Kitty, `spec-kitty agent profile list`) and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
-If `role` still says `implementer`, review under the reviewer role anyway and note the
-oversight in your review comments.
+it moved the WP to `for_review`. If the frontmatter sets `agent_profile` to a reviewer profile, load that
+profile; never review under the implementer's profile. Otherwise: Select the profile from the reviewer role: use the profile the active preset activates for that role if there is one; otherwise list the available profiles (with Spec Kitty, `spec-kitty agent profile list`) and load a profile whose `role` is it (or, failing that, whose `alt-roles` include it), preferring one whose specialization context matches the WP's languages and `authoritative_surface`.
+If `role` still says `implementer`, review under the reviewer role anyway, with the reviewer role's profile, and
+note the oversight in your review comments. The lifecycle refuses an approval whose reviewer is not recorded as
+separated from the implementer: the roles must differ and the profile or the tool must differ (review-independent).
 
 <!-- spdd:reasons-block:start -->
 <!-- spdd:reasons-block:end -->

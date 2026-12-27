@@ -30,21 +30,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Every approving move of a work package requires its implementation, and the built-in guards read their states
   from config** (#531; packs contract `contract-packs-v0.1.0-rc.7`).
-  - `foundation`'s `work-package` lifecycle guards `in_progress`/`in_review → approved` and `approved → done` with
-    `implementation-ready` beside `review-approved`, so a work package that produced nothing cannot be approved.
+  - `foundation`'s `work-package` lifecycle guards every approving move (`in_review → approved`, the only approve
+    edge since the next entry, and `approved → done`) with `implementation-ready` beside `review-approved`, so a work
+    package that produced nothing cannot be approved.
   - `dependency-ready` and `review-approved` declare a `config_schema`, and the lifecycle's entries name the states:
     `satisfied_by: [approved, done]` and `satisfied_with_operator_reason: [canceled]` for `dependency-ready`, and
     `review_states: [in_review]` for `review-approved` on the approve edge. A `dependency-ready` config must name
     `satisfied_by`. The guards no longer depend on state names; Core's built-ins align on the charter service.
   - Reopening an approved work package (`approved → planned`, `reset`) now also requires `authority: operator`,
     beside its `review-ref`; `done` and `canceled` stay terminal, so no edge leaves them (Operator ruling of 26 Dec 2026).
-  - Review independence is not declared yet. It waits for Charter's built-in independence guard
-    (open-kitty/spec-kitty-charter#897), and Core keeps its interim `REVIEW_NOT_INDEPENDENT` check until then.
+  - Review independence is declared by the `review-independent` guard (the next entry).
   - **What to do:** a lifecycle in another pack that names `foundation::guard:dependency-ready` adds a `config` with
     `satisfied_by`, or executors refuse its claims; one that names `foundation::guard:review-approved` on a move out
     of review adds `review_states`, or the review result is not checked. Reopening an approved work package needs the
     operator authority where an activation names an `authoritySource`. Versions stay at 5.1.0: the Operator ruled
     no major bump while recording the change as breaking (26 Dec 2026).
+
+- **Every approving move of a work package requires a review separated from its implementation** (#531; charter
+  #897; packs contract `contract-packs-v0.1.0-rc.8`, pinned below).
+  - `foundation`'s `work-package` lifecycle names the new guard `review-independent` (`builtin:review-independent`)
+    on `in_review → approved` and `approved → done`. Its config states the Operator's rule: the roles differ **and**
+    the profile or the tool differs, as the executor records them; a role difference alone never separates
+    (`separation: [[role], [profile, tool]]`). Reviewers are the actors of `start_review` and `approve`, implementers
+    those of `claim`, `start` and `next` (the event-less move to review), and `reset` restarts the history.
+  - So the guard cannot be sidestepped, three edges change (Operator rulings of 27 Dec 2026):
+    - a work package is approved only from `in_review`: the direct `in_progress → approved` edge is removed, so every
+      approval follows a recorded move to review;
+    - leaving `blocked` is taken on the new event `unblock`, not `start`, so a reviewer who unblocks is not recorded
+      as an implementer;
+    - every `reset` requires `authority: operator` (from `in_progress` and `in_review` too), because a reset
+      restarts the history the guard reads.
+  - The `reviewer-implementer-role-separation` tactic and the `software-dev` review prompt say so: the same agent
+    continuing into the review loads a reviewer profile, never reviews under the implementer's, and discloses that
+    the switch is a separation of record (DIRECTIVE_056).
+  - **What to do:** an executor records the role and the profile or tool on the actor of every transition; a
+    dimension it does not record never counts as differing, so the approval is refused. A work package approved
+    before then cannot complete: request changes and review it again, or reopen it (operator). An executor fires
+    `unblock` out of `blocked`, approves only from `in_review`, and needs the operator authority to reset where an
+    activation names an `authoritySource`. Register on Charter `service-v0.1.0-rc.13` or later. Core's interim
+    `REVIEW_NOT_INDEPENDENT` check can retire once it reads this guard. Versions stay at 5.1.0, recorded as breaking
+    (the Operator's ruling of 26 Dec 2026 for this lifecycle's tightening).
 
 ### ✨ Added
 

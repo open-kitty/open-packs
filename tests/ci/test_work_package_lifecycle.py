@@ -25,12 +25,11 @@ NON_TERMINAL = ("planned", "claimed", "in_progress", "for_review", "in_review", 
 EXPECTED_EDGES: dict[tuple[str, str], tuple[str | None, list[str]]] = {
     ("planned", "claimed"): ("claim", ["dependency-ready"]),
     ("claimed", "in_progress"): ("start", ["dependency-ready"]),
-    ("blocked", "in_progress"): ("start", []),
+    ("blocked", "in_progress"): ("unblock", []),
     ("in_progress", "for_review"): (None, ["implementation-ready", "spec-kitty-pre-review"]),
     ("for_review", "in_review"): ("start_review", []),
-    ("in_progress", "approved"): ("approve", ["implementation-ready", "review-approved"]),
-    ("in_review", "approved"): ("approve", ["implementation-ready", "review-approved"]),
-    ("approved", "done"): ("complete", ["implementation-ready", "review-approved"]),
+    ("in_review", "approved"): ("approve", ["implementation-ready", "review-approved", "review-independent"]),
+    ("approved", "done"): ("complete", ["implementation-ready", "review-approved", "review-independent"]),
     ("for_review", "in_progress"): ("withdraw", ["review-ref"]),
     ("in_review", "in_progress"): ("changes_requested", ["review-ref"]),
     ("approved", "in_progress"): ("changes_requested", ["review-ref"]),
@@ -41,12 +40,21 @@ EXPECTED_EDGES: dict[tuple[str, str], tuple[str | None, list[str]]] = {
     **{(lane, "canceled"): ("cancel", []) for lane in NON_TERMINAL},
 }
 
+#: The review-independent entry every approving edge carries (Operator rulings of 26 and 27 Dec 2026).
+REVIEW_INDEPENDENT_CONFIG = {
+    "separation": [["role"], ["profile", "tool"]],
+    "reviewer_events": ["start_review", "approve"],
+    "implementer_events": ["claim", "start", "next"],
+    "since_events": ["reset"],
+}
+
 #: Guard id -> (implementing built-in, on_indeterminate; absent means block).
 EXPECTED_GUARD_FILES: dict[str, tuple[str, str]] = {
     "spec-kitty-pre-review": ("builtin:spec-kitty-pre-review", "pass"),
     "dependency-ready": ("builtin:dependency-ready", "block"),
     "implementation-ready": ("builtin:implementation-ready", "block"),
     "review-approved": ("builtin:review-approved", "block"),
+    "review-independent": ("builtin:review-independent", "block"),
     "review-ref": ("builtin:review-ref", "block"),
 }
 
@@ -85,15 +93,19 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         actions = {key: entry.get("on_transition") for key, entry in self.edges if entry.get("on_transition")}
         self.assertEqual(actions, {("approved", "done"): [{"executor_action": "land"}]})
 
-    def test_only_cancel_withdraw_and_reopen_declare_the_operator_authority(self) -> None:
+    def test_only_cancel_withdraw_and_reset_declare_the_operator_authority(self) -> None:
         # Charter ADR-0097 decision 6: canceling a work package is an authored edge with its authority. The edge
-        # names the kind (operator), never a holder; no edge but cancel, withdraw and the reopen from approved declares one.
+        # names the kind (operator), never a holder; no edge but cancel, withdraw and the resets declares one.
         # Withdrawing a work package from for_review is an override too (S1b-α's request, as the Operator confirmed).
         authorities = {key: entry["authority"] for key, entry in self.edges if "authority" in entry}
         expected = {(lane, "canceled"): "operator" for lane in NON_TERMINAL}
         expected[("for_review", "in_progress")] = "operator"
         # Reopening an accepted work package is on operator authority (Operator ruling of 26 Dec 2026).
         expected[("approved", "planned")] = "operator"
+        # Every reset restarts the history review-independent reads (since_events), so only an operator may take one
+        # (Operator ruling of 27 Dec 2026, #531).
+        expected[("in_progress", "planned")] = "operator"
+        expected[("in_review", "planned")] = "operator"
         self.assertEqual(authorities, expected)
 
     def test_every_approving_edge_requires_the_implementation(self) -> None:
@@ -102,6 +114,35 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
             if target in ("approved", "done"):
                 with self.subTest(edge=(source, target)):
                     self.assertIn("implementation-ready", [g["ref"] for g in entry.get("guard", [])])
+
+    def test_every_approving_edge_requires_an_independent_review(self) -> None:
+        # #531, charter #897: the reviewer is separated from the implementer under the Operator's rule (roles differ
+        # AND profile or tool differs; a role difference alone never separates), and every approving edge says so alike.
+        lifecycle_events = {t.get("event", "next") for t in _load(LIFECYCLE)["transitions"]}
+        for (source, target), entry in self.edges:
+            if target not in ("approved", "done"):
+                continue
+            with self.subTest(edge=(source, target)):
+                configs = [g.get("config") for g in entry.get("guard", []) if g["ref"] == "review-independent"]
+                self.assertEqual(configs, [REVIEW_INDEPENDENT_CONFIG])
+        named = {e for key in ("reviewer_events", "implementer_events", "since_events") for e in REVIEW_INDEPENDENT_CONFIG[key]}
+        self.assertLessEqual(named, lifecycle_events)
+        self.assertFalse(set(REVIEW_INDEPENDENT_CONFIG["reviewer_events"]) & set(REVIEW_INDEPENDENT_CONFIG["implementer_events"]))
+
+    def test_every_approval_passes_a_recorded_review(self) -> None:
+        # #531 (Operator ruling of 27 Dec 2026): approve is taken only from in_review, so every approval follows a
+        # recorded next and start_review; the move out of blocked is unblock, which is neither an implementer nor a
+        # reviewer event, so a reviewer who unblocks is not recorded as an implementer.
+        into_approved = sorted(source for (source, target), _ in self.edges if target == "approved")
+        self.assertEqual(into_approved, ["in_review"])
+        events = {key: entry.get("event", "next") for key, entry in self.edges}
+        self.assertEqual(events[("blocked", "in_progress")], "unblock")
+        self.assertNotIn("unblock", REVIEW_INDEPENDENT_CONFIG["implementer_events"] + REVIEW_INDEPENDENT_CONFIG["reviewer_events"])
+
+    def test_the_independence_guard_declares_no_config_schema(self) -> None:
+        # Its config schema is the packs contract's (builtin-review-independent.config.schema.json); a guard
+        # implemented by builtin:review-independent that declares one is refused at load.
+        self.assertNotIn("config_schema", _load(GUARDS / "review-independent.guard.yaml"))
 
     def test_both_dependency_ready_edges_carry_the_same_config(self) -> None:
         # #531: the claim and the start from claimed judge dependencies alike.
