@@ -190,6 +190,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The `spec-kitty-gate-non-vacuity-exemplar` tactic maps the gate Core has now** (#486). It audits the rewritten
+  protection-resolver gate at Core `c3d6e233` against foundation's current four elements and drops the retired
+  `_baselines.yaml` companion, which `spec-kitty-ratchet-cost` no longer cites either.
+  **What to do:** nothing. **Versions:** wording, in the unreleased `spec-kitty-internal` 7.0.0.
+
 - **The research Mission Type no longer tells performers the runtime enforces a source minimum and publication
   approval** (#495; open-kitty/spec-kitty#8496). Core main has neither gate (spec-kitty #4221, #8454). The method keeps
   both as practice the performer checks and `accept` confirms; Spec Kitty 4.0.0rc9 and earlier still need the events
