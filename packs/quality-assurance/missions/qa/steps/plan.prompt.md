@@ -35,8 +35,9 @@ This step asks for the `qa-strategist` role. The pack's `qa` preset activates `q
 - No template placeholder text is left.
 - The traceability matrix covers every requirement id in `spec.md`.
 - Every suite has an owner, an environment and a data source.
-- The plan gate accepts `plan.md` as filled (`plan-field-declaration.yaml` names the sections
-  it checks).
+- `plan.md` is filled for this Mission, not left as the template: every suite in **4. Suite Breakdown**
+  has its bold `**Suite**:` line, and **8. Traceability-Matrix Skeleton** has a row per test item outside
+  the template's fenced example.
 
 ## Hand-off
 

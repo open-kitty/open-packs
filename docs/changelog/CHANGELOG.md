@@ -190,6 +190,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The `qa` plan step no longer relies on a file Charter does not serve** (#537). Its success criteria now state
+  what a filled `plan.md` has, instead of citing `plan-field-declaration.yaml`, which Charter does not hold.
+  **What to do:** nothing. **Versions:** wording, in the unreleased `quality-assurance` 5.5.1.
+
 - **`software-dev` states one intent for `contracts/`** (#521; Operator ruling of 26 Dec 2026). `contracts/` is
   non-blocking `evidence.contracts`, produced only when a Mission defines interfaces; it is no longer also named as
   `path_conventions.deliverables`, which Core required to exist and so refused every Mission with no interfaces. The
