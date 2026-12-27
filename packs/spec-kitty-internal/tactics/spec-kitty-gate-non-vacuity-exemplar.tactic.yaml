@@ -2,42 +2,51 @@ id: spec-kitty-gate-non-vacuity-exemplar
 schema_version: '1.0'
 name: Spec Kitty Gate Non-Vacuity Exemplar Audit
 purpose: |
-  Maps the built-in architectural-gate-non-vacuity tactic's four elements onto the live gate in this repository, so maintainers can see which elements are demonstrated and which remain aspirational here.
+  Maps the foundation architectural-gate-non-vacuity tactic's four elements onto a live gate in Spec Kitty Core, so maintainers can see which elements the gate demonstrates and which remain open.
 steps:
 - title: Read the exemplar audit before extending the gate
   description: |
-    Live exemplar: tests/architectural/test_protection_resolver_call_sites.py
-    (FR-010 / #1868). Numeric baseline companion:
-    tests/architectural/_baselines.yaml (#2159).
+    Live exemplar: Core's tests/architectural/test_protection_resolver_call_sites.py
+    (FR-010 / #1868), as it stands at Core commit c3d6e233 (27 Dec 2026). It has
+    no numeric baseline companion: the shared baseline file and its ratchet test
+    are gone from Core. Read the gate at that commit for its names and values;
+    this audit describes what it demonstrates, not how its code is spelled.
 
-    Four-element exemplar mapping (T007 audit — each element mapped to the live
-    exemplar or marked aspirational where not yet demonstrated):
+    The gate scans every Python file under src/ for a bare call to the
+    protected-branch resolver outside two sanctioned callers. It asserts that
+    the live tree was actually read and holds no such call, then runs the same
+    scan over a small planted tree as a red-first control.
 
-    1. Concrete floor — ASPIRATIONAL. The exemplar asserts only that
-       non-allowlisted violations are zero (violations dict is empty). It does
-       not assert that the allowlisted modules collectively contain a minimum
-       number of compliant calls. The complete pattern requires an explicit
-       minimum-count assertion.
+    Four-element mapping (each element of the foundation tactic, mapped to the
+    gate or marked open where the gate does not yet demonstrate it):
 
-    2. Self-mutation test — ASPIRATIONAL. The exemplar scans _SRC_ROOT
-       (src/ subtree only). The gate module itself lives in
-       tests/architectural/, which is outside the scan boundary. A bare
-       protected_branches() call added to the gate file would not be caught.
-       Resolving this requires either including tests/ in the scan scope or
-       structuring the gate so its own module is scanned.
+    1. Named guarantee — PARTLY DEMONSTRATED. The module docstring names the
+       guarantee: protected-branch decisions stay behind their accepted authority
+       seam. It does not name who relies on it. The check that the scan read a
+       non-empty tree shows the gate is not running over nothing; it is not a
+       count floor of compliant calls, and the tactic asks for none.
 
-    3. Closed exception list — DEMONSTRATED, with no exceptions. _ALLOWLIST
-       (frozenset, defined at module level) names exactly the two sanctioned
-       files and holds no grandfathered violation. The gate
-       loop at "if rel in _ALLOWLIST: continue" skips sanctioned files and
-       flags all others. Adding a new call site in a non-allowlisted file
-       triggers a failure; extending the allowlist is a deliberate code
-       change requiring review. For numeric ratchets, tests/architectural/
-       _baselines.yaml (#2159) is the frozen baseline; test_ratchet_baselines.py
-       compares live allowlist sizes to it and fails on growth.
+    2. Self-mutation test — NOT DEMONSTRATED (a red-first control exists). The
+       scan covers src/ only, and the gate module lives in tests/architectural/,
+       so a bare resolver call added to the gate file itself would not be
+       caught. What the gate has is a red-first control: in a temporary tree it
+       plants one bypass, one compliant use of the resolved policy and one call
+       from a sanctioned caller, and asserts that the scan reads all three files
+       and flags exactly the bypass. #486 called this element partly
+       demonstrated, crediting that control; the foundation element asks
+       specifically that the gate's own module be inside the scan, and the
+       control proves the detector can fail, not that the gate sees itself.
 
-    4. Routed-count floor — ASPIRATIONAL. The exemplar does not assert that
-       the allowlisted modules (protection_policy.py, commit_helpers.py)
-       contain any calls to protected_branches(). An allowlist could in
-       principle reference modules that no longer call the function; the gate
-       would still pass.
+    3. Closed exception list — DEMONSTRATED, with no exceptions. A module-level
+       frozen set names exactly the two sanctioned callers, the protection-policy
+       module and the commit helpers under src/specify_cli/git/, and holds no
+       grandfathered violation. The scan skips those two files and flags every
+       other; the planted sanctioned call proves the skip works. Adding a caller
+       is a reviewed code change.
+
+    4. Authority read proven live — NOT APPLICABLE to the authority, OPEN on
+       the alias axis. The gate's authority is its own in-module set of
+       sanctioned callers, not an external source, so there is nothing outside
+       the module to mutate. The gate matches only a call by the resolver's bare
+       name, so a call through an import alias or a qualified call through a
+       module would not be caught, and no planted case covers either.

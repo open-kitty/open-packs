@@ -9,7 +9,7 @@ steps:
     Every allowlist entry is re-scanned on every CI run, on every pull request and every nightly, so each ratchet costs money for as long as it exists. It also keeps a known defect alive in the codebase. The owner's ruling (Stijn, 2026-09-30): "we should start considering them very expensive debt. As they cost us money on every single CI run." Treat a ratchet as a running cost, not as the end state of a mission.
 - title: Close with an empty allowlist
   description: |
-    The default closing state of a defect-class gate is an empty-allowlist invariant. Add a new gate only when it can start empty, or in the same mission that drains it. When a transient allowlist is unavoidable, give it a tracker issue, a named owner, and an exit date, and record it in tests/architectural/_baselines.yaml.
+    The default closing state of a defect-class gate is an empty-allowlist invariant. Add a new gate only when it can start empty, or in the same mission that drains it. When a transient allowlist is unavoidable, give it a tracker issue, a named owner, and an exit date, and record them beside the allowlist in the gate itself (Core no longer keeps a shared baseline file).
   examples:
   - Mission git-paths-are-data-01M3SSXR ships tests/architectural/test_git_path_listing_owner.py with an empty allowlist; the non-listing git runners it could not drain became a follow-up issue (#5475), not allowlist entries.
 - title: Drain existing ratchets as campsite work

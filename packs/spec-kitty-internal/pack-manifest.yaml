@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 65b5fd87319c91340feae3d496100062ac66b51815c8b8a5344dfe779dcbec94
+manifest_hash: cda33ea80cb3d9948ace43722d4f9128c31e41232646667bb7c1b5c9042e90c8
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -424,7 +424,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-gate-non-vacuity-exemplar
   path: tactics/spec-kitty-gate-non-vacuity-exemplar.tactic.yaml
-  content_hash: cab40d9b8bf41512895eafb22c9962ff4da2e7a07d9901d49758af9cd0e47416
+  content_hash: 1cd97d3b66fac60270f13197c03afdac9c5c12f8d20ea6a4231120abbbb0cd63
 - kind: tactic
   id: spec-kitty-mock-boundary-exemplar
   path: tactics/spec-kitty-mock-boundary-exemplar.tactic.yaml
@@ -436,7 +436,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml
-  content_hash: 763b4384d28f362109ff15d6565a06264ec4d73831e834336abb5a8f0f418805
+  content_hash: 4c4ef160e081481556900c3932b4bf7a853697fbc537cfcac61405dd8a8c7fa7
 - kind: tactic
   id: tracker-backlog-iterative-deepening
   path: tactics/tracker-backlog-iterative-deepening.tactic.yaml
