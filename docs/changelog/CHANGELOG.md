@@ -114,7 +114,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `writing`'s `kitty-glossary-writing` styleguide leaves `styleguides/writing/` with its stale README table;
     `foundation`'s `secure-design-checklist` and `secure-regex-catastrophic-backtracking` join
     `supply-chain-install-safety` in `tactics/security/`; a stale `.gitkeep` is removed.
+  - Known exceptions the guidance advises against but this change leaves as they are: `architecture/tactics/architecture/`
+    and `refactoring/tactics/refactoring/` (named after their pack), and the one-file `refactoring/tactics/code-patterns/`
+    and `planning-analysis/tactics/analysis/`.
   - **What to do:** nothing; artifacts are found by id. A consumer that read one of these files by path updates it.
+  - **Versions:** paths only, so `foundation`, `testing`, `writing` and `analysis-research` fold into the unreleased
+    5.1.0 with no further bump.
 
 - **The docs site moves to Doc Kitty 0.9.1 and the Open Kitty theme** (Operator instructions, 26 Dec 2026).
   `site/` pins `@open-kitty/doc-toolkit` 0.9.1 and adds `@open-kitty/design` 0.1.1; the site passes `openKittyTheme`
