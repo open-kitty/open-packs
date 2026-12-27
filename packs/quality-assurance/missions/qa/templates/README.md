@@ -4,7 +4,7 @@
 |---|---|---|
 | `test-strategy-template.md` | `specify` (bound) | `spec.md` |
 | `test-plan-template.md` | `plan` (bound) | `plan.md` |
-| `plan-field-declaration.yaml` | `plan` (gate input) | none; tells the plan gate which `plan.md` sections must be filled |
+| `plan-field-declaration.yaml` | `plan` (gate input, Core 4.0.0rc9 and earlier) | none; no step relies on it |
 | `test-suite-template.md` | `tasks` (bound) | `tasks.md` |
 | `test-case-template.md` | `tasks`, `implement` | a fenced case block in a `tasks/WP*.md` body |
 | `exploratory-charter-template.md` | `tasks`, `implement` | an exploratory session sheet in a `tasks/WP*.md` |
