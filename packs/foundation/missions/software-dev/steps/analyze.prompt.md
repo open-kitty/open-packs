@@ -154,7 +154,7 @@ Create internal representations (do not include raw artifacts in output):
 - **Requirements inventory**: Each functional + non-functional requirement with a stable key (derive slug based on imperative phrase; e.g., "User can upload file" -> `user-can-upload-file`)
 - **User story/action inventory**: Discrete user actions with acceptance criteria
 - **Task coverage mapping**: Map each task to one or more requirements or stories (inference by keyword / explicit reference patterns like IDs or key phrases)
-- **Charter rule set**: Extract principle names and MUST/SHOULD normative statements
+- **Governance rule set**: From the governance obtained in step 2, extract principle names and MUST/SHOULD normative statements
 
 ### 4. Detection Passes (Token-Efficient Analysis)
 
@@ -178,10 +178,10 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 - User stories missing acceptance criteria alignment
 - Tasks referencing files or components not defined in spec/plan
 
-#### D. Charter Alignment
+#### D. Governance Alignment
 
-- Any requirement or plan element conflicting with a MUST principle
-- Missing mandated sections or quality gates from charter
+- Any requirement or plan element conflicting with a MUST of the applicable governance
+- A section or quality gate the applicable governance mandates that the planning artifacts lack (report only what that governance actually mandates; never assume a charter section exists)
 
 #### E. Coverage Gaps
 
@@ -272,14 +272,14 @@ After the closing `---`, draft the Markdown body with the following structure:
 |----|----------|----------|-------------|---------|----------------|
 | D1 | duplication | HIGH | spec.md:L120-134 | Two similar requirements ... | Merge phrasing; keep clearer version |
 
-One row per finding. Finding ids use one fixed prefix per category, numbered within each prefix by step (2a, 2b, then passes A-G, H, J), then by artifact (spec.md, plan.md, tasks.md, WP prompts in id order, other planning artifacts in inventory order, then occurrence_map.yaml, then decision files by name, meta.json, charter; a finding citing several artifacts sorts by its first cited location), then by line, so a rerun on unchanged artifacts yields the same ids. Table rows are sorted by step (2a, 2b, then passes A-G, H, J), then by id number; when rows overflow the 50-row cap, every HIGH and CRITICAL row stays in the table. Locations use `file:Lnn` (or `file:Lnn-mm`); use a heading only when no stable line exists:
+One row per finding. Finding ids use one fixed prefix per category, numbered within each prefix by step (2a, 2b, then passes A-G, H, J), then by artifact (spec.md, plan.md, tasks.md, WP prompts in id order, other planning artifacts in inventory order, then occurrence_map.yaml, then decision files by name, meta.json, governance; a finding citing several artifacts sorts by its first cited location), then by line, so a rerun on unchanged artifacts yields the same ids. Table rows are sorted by step (2a, 2b, then passes A-G, H, J), then by id number; when rows overflow the 50-row cap, every HIGH and CRITICAL row stays in the table. Locations use `file:Lnn` (or `file:Lnn-mm`); use a heading only when no stable line exists:
 
 | Prefix | Category | Prefix | Category |
 |---|---|---|---|
 | D | duplication | V | finalize-validation |
 | B | ambiguity | W | wp-readiness |
 | U | underspecification | Q | requirement-quality |
-| K | charter | S | scenario |
+| K | governance | S | scenario |
 | C | coverage | I | inconsistency |
 | X | planning-artifact | M | product-coherence |
 
@@ -305,7 +305,7 @@ Rows in this order: accepted, rejected, missing edge, surprising accepted, surpr
 
 **Intent & Planning-Artifact Consistency:** the inventory entries read (and `meta.json` fields absent), then the `X` findings grouped by artifact. With no planning artifacts beyond spec, plan and tasks, say so.
 
-**Product Coherence:** the creation intent in one line, the `M` findings, then exactly one line: `Recommendation: revise spec | revise plan | revise tasks | proceed` - choose one. Weigh every finding in the report: never `proceed` while the verdict is `blocked`. Owners by category first: `C`, `V` and `W` -> tasks; `M` -> the owner of its first cited location; others by first cited location: spec.md and meta.json -> spec; plan.md and every other planning artifact (research, data-model, contracts, quickstart, checklists, decisions, occurrence_map.yaml) -> plan; tasks.md and WP prompts -> tasks; a charter (`K`) finding -> the owner of the other artifact it cites, else plan. Verdict `blocked`: revise the owner of the first HIGH or CRITICAL finding in table order. Verdict `ready`: proceed, unless an `M` finding of MEDIUM severity exists; then revise the owner of the first such finding in table order (a LOW `M` finding or an ordinary MEDIUM finding of another category does not force a revise).
+**Product Coherence:** the creation intent in one line, the `M` findings, then exactly one line: `Recommendation: revise spec | revise plan | revise tasks | proceed` - choose one. Weigh every finding in the report: never `proceed` while the verdict is `blocked`. Owners by category first: `C`, `V` and `W` -> tasks; `M` -> the owner of its first cited location; others by first cited location: spec.md and meta.json -> spec; plan.md and every other planning artifact (research, data-model, contracts, quickstart, checklists, decisions, occurrence_map.yaml) -> plan; tasks.md and WP prompts -> tasks; a governance (`K`) finding -> the owner of the other artifact it cites, else plan. Verdict `blocked`: revise the owner of the first HIGH or CRITICAL finding in table order. Verdict `ready`: proceed, unless an `M` finding of MEDIUM severity exists; then revise the owner of the first such finding in table order (a LOW `M` finding or an ordinary MEDIUM finding of another category does not force a revise).
 
 **Clarification Questions:** one entry per HIGH or CRITICAL ambiguity or requirement-quality finding without a concrete remediation: the finding id, the question, two to four choices with their implications, and the recommended choice.
 
@@ -316,7 +316,7 @@ Rows in this order: accepted, rejected, missing edge, surprising accepted, surpr
 
 **Residual Risk:** what was not machine-checked and why, including a validation that could not run or stopped at its first refusal, and mission-directory entries neither inventoried nor read (for example extra research/ or tools/ files).
 
-**Charter Alignment Issues:**
+**Governance Alignment Issues:**
 
 **Unmapped Tasks:**
 

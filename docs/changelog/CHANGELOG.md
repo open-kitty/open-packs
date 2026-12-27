@@ -196,6 +196,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **software-dev's `analyze` step no longer presumes charter sections** (#164; related #469). Its remaining
+  charter-shaped rules now take the governance obtained in step 2: the semantic model extracts the MUST/SHOULD
+  statements of that governance, pass D (now "Governance Alignment") reports a section or quality gate only where that
+  governance mandates it, never assuming a charter section exists, and the `K` category, its sort key and its report
+  heading say "governance" (the `K` id stays).
+  **What to do:** nothing. **Versions:** wording, in the unreleased `foundation` 5.1.0.
+
 - **The `spec-kitty-gate-non-vacuity-exemplar` tactic maps the gate Core has now** (#486). It audits the rewritten
   protection-resolver gate at Core `c3d6e233` against foundation's current four elements and drops the retired
   `_baselines.yaml` companion, which `spec-kitty-ratchet-cost` no longer cites either.
