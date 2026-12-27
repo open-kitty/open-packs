@@ -44,7 +44,7 @@ Confirm the research chain holds end to end — question, methodology, sources, 
 
 ## What to Do
 
-1. **Confirm `report.md` exists and was approved at `output`.** The `publication_approved` gate is the output step's review event; a report that was written but never approved is not acceptable here.
+1. **Confirm `report.md` exists and was approved at `output`.** Find the recorded approval; the mission type declares no guard for it, so you check it. A report that was written but never approved is not acceptable here. Confirm too that `research/source-register.csv` keeps at least three sources (registered, not excluded), the method's floor.
 
 2. **Trace the chain.** Spot-check that each conclusion in `report.md` maps to a finding in `findings.md`, each finding to rows in `research/evidence-log.csv`, and each cited source to a row in `research/source-register.csv`. A claim that cannot be traced is a blocker, not a footnote.
 

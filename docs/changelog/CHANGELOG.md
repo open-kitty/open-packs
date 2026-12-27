@@ -190,6 +190,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The research Mission Type no longer tells performers the runtime enforces a source minimum and publication
+  approval** (#495; open-kitty/spec-kitty#8496). Core main has neither gate (spec-kitty #4221, #8454). The method keeps
+  both as practice the performer checks and `accept` confirms; Spec Kitty 4.0.0rc9 and earlier still need the events
+  (mission README). `scoping`, `methodology` and `synthesis` also drop the removed `artifact_exists(...)` guard.
+  **What to do:** nothing. **Versions:** wording, no id changed, in the unreleased `planning-analysis` 5.1.0.
+
 - **The `qa` plan step no longer relies on a file Charter does not serve** (#537). Its success criteria now state
   what a filled `plan.md` has, instead of citing `plan-field-declaration.yaml`, which Charter does not hold.
   **What to do:** nothing. **Versions:** wording, in the unreleased `quality-assurance` 5.5.1.

@@ -27,7 +27,7 @@ spec-kitty charter context --action scoping --json
 
 ## What This Step Produces
 
-`kitty-specs/<mission>/spec.md`, rendered from the `research` mission type's `spec` artifact template (`research-spec-template.md`). This is the **only** gate on the `scoping -> methodology` transition (the runtime guard `artifact_exists("spec.md")`; the mission type declares `spec.md` as this step's blocking expected output) — the mission cannot advance until this file exists and reads as a real specification, not a scaffold.
+`kitty-specs/<mission>/spec.md`, rendered from the `research` mission type's `spec` artifact template (`research-spec-template.md`). This is the **only** gate on the `scoping -> methodology` transition (the mission type declares `spec.md` as this step's blocking expected output, and the runtime holds the step until it exists) — the mission cannot advance until this file exists and reads as a real specification, not a scaffold.
 
 ## Core Authorship Focus
 
@@ -80,4 +80,4 @@ If a scoping deliverable starts specifying search strings, citation formats, or 
 - Scope boundaries are explicit; there is no unresolved `[NEEDS CLARIFICATION]` marker on the primary question itself.
 - Expected outcomes are tied to stakeholder needs.
 - Any unresolved ambiguity is captured as an explicit assumption, not buried in vague prose.
-- `spec.md` exists and is substantive — the `artifact_exists("spec.md")` gate is necessary but not sufficient; a scaffold with unfilled placeholders does not satisfy this step's intent even if it satisfies the machine gate.
+- `spec.md` exists and is substantive — the runtime's check that `spec.md` exists is necessary but not sufficient; a scaffold with unfilled placeholders does not satisfy this step's intent even if it satisfies the machine gate.

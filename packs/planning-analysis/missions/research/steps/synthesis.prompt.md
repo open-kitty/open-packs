@@ -27,7 +27,7 @@ spec-kitty charter context --action synthesis --json
 
 ## What This Step Produces
 
-`kitty-specs/<mission>/findings.md`. This is the gate on `synthesis -> output` (the runtime guard `artifact_exists("findings.md")`; the mission type declares `findings.md` as this step's blocking expected output). If gathering turns out to be inadequate for a real conclusion, use the `gather_more` transition back to `gathering` rather than writing a findings document propped up on thin evidence.
+`kitty-specs/<mission>/findings.md`. This is the gate on `synthesis -> output` (the mission type declares `findings.md` as this step's blocking expected output, and the runtime holds the step until it exists). If gathering turns out to be inadequate for a real conclusion, use the `gather_more` transition back to `gathering` rather than writing a findings document propped up on thin evidence.
 
 ## Distinguish Evidence from Interpretation
 
@@ -84,4 +84,4 @@ If synthesis discovers the evidence base is inadequate to answer the research qu
 - Limitations and threats to validity are explicit, not implicit.
 - At least one alternative interpretation is considered for each major finding.
 - Confidence levels propagate from evidence to conclusion — low-confidence evidence cannot ground a high-confidence finding.
-- `findings.md` exists **and** is substantive — an `artifact_exists("findings.md")` pass with unsupported claims fails this step's intent even though it clears the machine gate.
+- `findings.md` exists **and** is substantive — a `findings.md` that passes the runtime's existence check with unsupported claims fails this step's intent even though it clears the machine gate.

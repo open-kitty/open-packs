@@ -6,7 +6,7 @@ These guidelines govern the quality and publication-readiness standards for the 
 
 ## Publication Readiness
 
-- The output phase ends with the **publication approval gate** (`gate_passed("publication_approved")`). This is a runtime predicate of the run engine, named by the `gate-publication-approved` substep of the research type's `output` step, that gates advancement from `output` to `accept`. Treat publication as a review event, not a rendering step — the host harness records `publication_approved` only after the operator has verified the readiness checks below.
+- The output phase ends with the **operator's publication approval**, named by the `gate-publication-approved` substep of the research type's `output` step. The mission type declares no guard for it. Treat publication as a review outcome, not a rendering step — ask for approval only after the readiness checks below pass, and record it where the project keeps review outcomes.
 - A reader who arrives at the output without the source register or evidence log must still be able to evaluate the rigor of the work.
 - The published artifact and the underlying evidence base must be **consistent**: every claim in the output traces to an evidence row, and every high-confidence evidence row that informs a finding is reflected in the output.
 
