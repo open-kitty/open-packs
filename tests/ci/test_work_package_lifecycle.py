@@ -129,6 +129,27 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         self.assertLessEqual(named, lifecycle_events)
         self.assertFalse(set(REVIEW_INDEPENDENT_CONFIG["reviewer_events"]) & set(REVIEW_INDEPENDENT_CONFIG["implementer_events"]))
 
+    def test_the_review_independent_config_fits_the_pinned_contract(self) -> None:
+        # The config schema of builtin:review-independent is the packs contract's, not the pack's; Charter checks the
+        # config against it at load. Check it here too, against the pinned contract as every reader resolves it.
+        import json
+        import sys
+
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "ci"))
+        import validate_pack_schemas
+
+        schema_path = validate_pack_schemas.pinned_contract_dir() / "interfaces" / "builtin-review-independent.config.schema.json"
+        if not schema_path.is_file():
+            self.skipTest("no review-independent config schema in the pinned contract (it arrives with contract-packs rc.8)")
+        import jsonschema
+
+        validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+        for key, entry in self.edges:
+            for guard in entry.get("guard", []):
+                if guard["ref"] == "review-independent":
+                    with self.subTest(edge=key):
+                        self.assertEqual([e.message for e in validator.iter_errors(guard.get("config", {}))], [])
+
     def test_every_approval_passes_a_recorded_review(self) -> None:
         # #531 (Operator ruling of 27 Dec 2026): approve is taken only from in_review, so every approval follows a
         # recorded next and start_review; the move out of blocked is unblock, which is neither an implementer nor a
