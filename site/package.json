@@ -12,7 +12,7 @@
     "build": "astro build",
     "build:astro": "astro build",
     "preview": "astro preview",
-    "validate": "dockitty-validate-frontmatter ../docs --astro-config astro.config.mjs && dockitty-check-links ../docs --astro-config astro.config.mjs",
+    "validate": "dockitty-validate-frontmatter ../docs --astro-config astro.config.mjs --root .. && dockitty-check-links ../docs --astro-config astro.config.mjs --root ..",
     "check:built-links": "dockitty-assert-no-broken-links dist --base /open-packs --site https://open-kitty.github.io"
   },
   "dependencies": {
@@ -20,7 +20,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "^0.42.6",
     "@open-kitty/design": "0.1.1",
-    "@open-kitty/doc-toolkit": "0.9.1",
+    "@open-kitty/doc-toolkit": "0.10.0",
     "astro": "^7.4.13",
     "sharp": "^0.34.5"
   },
