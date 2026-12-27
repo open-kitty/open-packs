@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.1.0`
-- **Content checksum (sha256):** `194c18f7f8e0d5fc43a3cdb2d73541471e2c8a3830b05ddf8ae981deccca6af8`
+- **Content checksum (sha256):** `16ebc2619d90b1ed6d3d15a6ddac01cb28cb1fd3b7e2f5b1436e96713e7e8074`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -50,12 +50,12 @@ glossary.
 | `agent_profiles` | 5 |
 | `assets` | 4 |
 | `glossaries` | 1 |
-| `guards` | 5 |
+| `guards` | 6 |
 | `lifecycles` | 1 |
 | `missions` | 35 |
 | `routing_catalogs` | 1 |
 | `skills` | 2 |
-| **Total files** | **261** |
+| **Total files** | **262** |
 
 ### Full listing
 
@@ -319,11 +319,12 @@ glossary.
 </details>
 
 <details>
-<summary><code>guards</code> (5)</summary>
+<summary><code>guards</code> (6)</summary>
 
 - `dependency-ready.guard.yaml`
 - `implementation-ready.guard.yaml`
 - `review-approved.guard.yaml`
+- `review-independent.guard.yaml`
 - `review-ref.guard.yaml`
 - `spec-kitty-pre-review.guard.yaml`
 
