@@ -38,7 +38,7 @@ nodes:
 - id: analysis-extract-before-interpret
   kind: tactics
   title: Extract Before Interpret
-  body_path: tactics/analysis/analysis-extract-before-interpret.tactic.yaml
+  body_path: tactics/analysis-extract-before-interpret.tactic.yaml
 - id: batch-questioning
   kind: anti_patterns
   title: Batch questioning

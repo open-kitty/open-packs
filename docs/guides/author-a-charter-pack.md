@@ -2,7 +2,7 @@
 title: Author a Charter Pack
 description: Lay out a Spec Kitty 4.x Charter Pack, write schema-valid artifacts, namespace IDs, add a DRG fragment, and optionally ship presets, a governing preset and a policy.yaml.
 doc_status: wip
-updated: '2026-12-23'
+updated: '2026-12-27'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -20,30 +20,52 @@ schemas, pack-doctor and the Charter service, as [Validate a pack](validate-a-pa
 ## 1. Lay out the directory
 
 One directory per artifact kind, directly under the pack root. The artifact directories are
-optional, but every pack ships `drg/fragment.yaml` (see step 4); a valid pack is any non-empty
-subset of the artifact kinds plus that fragment. Spec Kitty 4.x reads only this flat layout: the 3.x nested
-`<pack>/doctrine/<kind>/<layer>/` layout is ignored.
+optional: a pack holds a directory when it has content of that kind. A pack ships its graph relations as a
+`drg/fragment.yaml` (see step 4), or, for the generated built-in bundles (`foundation`, `writing`), as root
+`<kind>.graph.yaml` shards (ADR 2026-11-11-1); a pack of presets only, such as `general-purpose`, needs
+neither. Spec Kitty 4.x reads only this layout: the 3.x nested `<pack>/doctrine/<kind>/<layer>/` layout is ignored.
+
+**Subfolders.** Inside the directory of a directive, tactic, styleguide, paradigm, procedure, agent profile, skill
+or asset you may group files into category subfolders, for example `tactics/security/<id>.tactic.yaml`. Charter
+matches those kinds by their suffix at any depth, and an artifact's id comes from the file, not its folder, so a
+subfolder changes nothing a consumer sees; it is there for the people who read the pack. Charter fixes the place
+of the other kinds: guards, lifecycles, glossaries, anti-patterns, event registries and mission types stay at
+`<kinds>/<id>.<kind>.yaml` (anywhere else is refused), presets at `presets/<id>.yaml`, and a toolguide's
+`<id>.guide.md` directly in `toolguides/`. Prefer subfolders when a directory holds many different files, and keep a small
+directory flat. There is no hard rule: a flat directory with more than 15 files is a warning light to consider
+subdividing, and the gate prints a notice for one (`scripts/ci/check_flat_dirs.py`), never a failure. Avoid a
+lone subfolder that only repeats the pack's name (`testing/tactics/testing/`), a folder for a single file, and
+a mix of one or two flat files beside folders of the same kind. A category that shares the pack's name beside
+other categories is fine (`refactoring/tactics/refactoring/` beside `code-patterns/`). Templates are the exception: a template's id is
+derived from its path, so moving one renames it.
 
 ```
 my-pack/
 ├── pack.yaml                   # required: the pack's descriptor, with its pack_id and name
 ├── README.md                   # recommended: the pack document, its description (see below)
 ├── directives/                 # *.directive.yaml — project rules
-├── tactics/                    # *.tactic.yaml — domain tactics (subdirs allowed)
+├── tactics/                    # *.tactic.yaml — domain tactics
 ├── styleguides/                # *.styleguide.yaml — style standards
 ├── toolguides/                 # *.toolguide.yaml — tool usage rules
 ├── paradigms/                  # *.paradigm.yaml — paradigm definitions
 ├── procedures/                 # *.procedure.yaml — operational procedures
 ├── agent_profiles/             # *.agent.yaml — agent personas
 ├── glossaries/                 # <id>.glossary.yaml — glossary contexts (terminology)
+├── anti_patterns/              # *.anti-pattern.yaml — named anti-patterns (rejects targets)
 ├── assets/                     # *.asset.yaml sidecars plus the files they describe
+├── templates/                  # template payloads (ids derived from their path)
 ├── skills/                     # *.skill.yaml — agent skills
-├── missions/                   # <type>/<type>.mission-type.yaml plus steps/ — custom mission types
+├── missions/                   # <type>/<type>.mission-type.yaml plus steps/, templates/, enhancements/
 ├── lifecycles/                 # *.lifecycle.yaml — lifecycles (lanes and transitions)
 ├── guards/                     # *.guard.yaml — guards on a lifecycle's transitions
+├── event_registries/           # *.event-registry.yaml — event registries
 ├── presets/                    # <name>.yaml — activation presets
-├── drg/fragment.yaml           # additive DRG fragment (the only DRG file an org pack may have)
-└── policy.yaml                 # optional: mutability levels (open, extendable, locked)
+├── routing_catalogs/           # *.routing-catalog.yaml — routing catalogs
+├── drg/fragment.yaml           # additive DRG fragment (the DRG file an org pack authors)
+├── <kind>.graph.yaml           # generated graph shards, at the root only (built-in bundles)
+├── facets.yaml                 # optional: facets
+├── policy.yaml                 # optional: mutability levels (open, extendable, locked)
+└── pack-manifest.yaml          # tooling only: derived by the charter, never hand-written
 ```
 
 Every pack needs a `pack.yaml`: [the gate](validate-a-pack.md) and the charter service both refuse a
@@ -203,7 +225,7 @@ Keep such replacements intentional and rare.
 
 ## 4. Add the DRG fragment
 
-Ship a `drg/fragment.yaml` even when the pack adds no relations: the pack schemas accept a
+An org pack ships a `drg/fragment.yaml` even when it adds no relations: the pack schemas accept a
 pack without one, but a consumer may refuse it (Spec Kitty's `doctor charter-packs`, for example, fails with "org pack missing:
 …/drg/fragment.yaml not found"). An empty fragment is `nodes: []` and `edges: []`. Add the pack's
 typed graph relations there:

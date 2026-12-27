@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-26'
+updated: '2026-12-27'
 kind: Changelog
 ---
 # Changelog
@@ -71,6 +71,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `general-purpose` is **7.1.0**. Other packs' ranges (`>=5.0,<6`, `>=7.0,<8`) already admit them.
 
 ### 🔄 Changed
+
+- **Pack layout: subfolders for people, a warning light instead of a rule** (Operator guidance, 27 Dec 2026; squad
+  audit Op 01MAV4HK). The audit found no contract violation, and every earlier layout remedy still holds; what diverged
+  was never covered by one.
+  - *Author a Charter Pack* now says what ships: a pack carries `drg/fragment.yaml`, or root `<kind>.graph.yaml`
+    shards (`foundation`, `writing`; ADR 2026-11-11-1), or neither (presets only). Its tree lists `anti_patterns/`,
+    `templates/`, `routing_catalogs/`, `facets.yaml` and `pack-manifest.yaml`. It states the subfolder guidance:
+    group a busy kind directory into category subfolders, keep a small one flat, avoid a folder that repeats the
+    pack's name, holds one file, or sits beside one or two stray flat files. A flat directory with more than 15 files
+    is a warning light, not a rule.
+  - The gate prints an advisory notice for such a directory (`scripts/ci/check_flat_dirs.py`), never a failure.
+    Today it points at `foundation`'s directives, tactics and procedures, `refactoring/tactics/refactoring/` and
+    `spec-kitty-internal`'s procedures.
+  - One-off fixes, ids unchanged: `testing`'s ten tactics leave `tactics/testing/`; `analysis-research`'s
+    `analysis-extract-before-interpret` leaves its one-file `tactics/analysis/` (a regression of 25 Dec);
+    `writing`'s `kitty-glossary-writing` styleguide leaves `styleguides/writing/` with its stale README table;
+    `foundation`'s `secure-design-checklist` and `secure-regex-catastrophic-backtracking` join
+    `supply-chain-install-safety` in `tactics/security/`; a stale `.gitkeep` is removed.
+  - **What to do:** nothing; artifacts are found by id. A consumer that read one of these files by path updates it.
 
 - **The docs site moves to Doc Kitty 0.9.1 and the Open Kitty theme** (Operator instructions, 26 Dec 2026).
   `site/` pins `@open-kitty/doc-toolkit` 0.9.1 and adds `@open-kitty/design` 0.1.1; the site passes `openKittyTheme`

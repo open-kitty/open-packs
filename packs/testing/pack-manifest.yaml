@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: c6fd5c8f14fd52bbd6645881e9b84dd8b1e558abdf25b39016f3b319d0c8b723
+manifest_hash: 6d42986adc4785ef0a5f3edd84254fb421584b6c0236757a487bf2efc197242b
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -203,43 +203,43 @@ constituents:
   content_hash: 3263dd20a99aa398563a93e56ad6404092d79725b93b7fe0d55a3e7b6623beb8
 - kind: tactic
   id: atdd-adversarial-acceptance
-  path: tactics/testing/atdd-adversarial-acceptance.tactic.yaml
+  path: tactics/atdd-adversarial-acceptance.tactic.yaml
   content_hash: f86fd78154551dc5042c3dd88bb5c67dc91129c3381f234d96932c5b730ebc2c
 - kind: tactic
   id: bdd-scenario-formulation
-  path: tactics/testing/bdd-scenario-formulation.tactic.yaml
+  path: tactics/bdd-scenario-formulation.tactic.yaml
   content_hash: 85c51b8fd677846d9c88a75aec0aaeaa10c27568f60f28384c72bbe90d3dd025
 - kind: tactic
   id: formalized-constraint-testing
-  path: tactics/testing/formalized-constraint-testing.tactic.yaml
+  path: tactics/formalized-constraint-testing.tactic.yaml
   content_hash: 87c42ed48bc799f20a862504f1d1bcd6e0aabc8d3834e38371e18a242d4114fb
 - kind: tactic
   id: mutation-testing-workflow
-  path: tactics/testing/mutation-testing-workflow.tactic.yaml
+  path: tactics/mutation-testing-workflow.tactic.yaml
   content_hash: 6779e8000d4e89529330b82c7db94b2cf645fa82ea633d41116107434b42e6af
 - kind: tactic
   id: no-parallel-duplicate-test-runs
-  path: tactics/testing/no-parallel-duplicate-test-runs.tactic.yaml
+  path: tactics/no-parallel-duplicate-test-runs.tactic.yaml
   content_hash: 94c87e70660ecafdb983060b1ba8fd807663896b5cc4931efaa99185df4aaafc
 - kind: tactic
   id: shared-machine-test-measurement
-  path: tactics/testing/shared-machine-test-measurement.tactic.yaml
+  path: tactics/shared-machine-test-measurement.tactic.yaml
   content_hash: c4289b082d71090a0eb9955facf6d3ca5e5146418a246e02c585bfe997f51bc3
 - kind: tactic
   id: test-minimisation
-  path: tactics/testing/test-minimisation.tactic.yaml
+  path: tactics/test-minimisation.tactic.yaml
   content_hash: bc794a40b2e3921f3ea5cab1f6c66f4e111619142dd84c7149e111e4ea54ce27
 - kind: tactic
   id: test-pyramid-progression
-  path: tactics/testing/test-pyramid-progression.tactic.yaml
+  path: tactics/test-pyramid-progression.tactic.yaml
   content_hash: 9e6b76d05ea6ffa428de108a0e9cdf413bd9bfd88ff4c811e304b758c5ddd769
 - kind: tactic
   id: test-to-system-reconstruction
-  path: tactics/testing/test-to-system-reconstruction.tactic.yaml
+  path: tactics/test-to-system-reconstruction.tactic.yaml
   content_hash: 21296fb1ca5693ada91e534806026f4548f46496c9474e5aa2bd59f300c691c0
 - kind: tactic
   id: zombies-tdd
-  path: tactics/testing/zombies-tdd.tactic.yaml
+  path: tactics/zombies-tdd.tactic.yaml
   content_hash: 8b9f986aadf916bf83d79554871ced56e457241abecef16d66c4871a3962725a
 - kind: toolguide
   id: gherkin

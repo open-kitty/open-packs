@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 7f70882f8651951f9887a884cb63843d2f9b64b4fa25cf8d653e1b4fd7b749b7
+manifest_hash: 0b6183ae352a8da31da0acc1a70b4fa855c48d04e68d428faf337fc36a4f7fc3
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -731,11 +731,11 @@ constituents:
   content_hash: cac21cd2b6b9092edb5e760a66779357ee45fb1354978ac5b06b546b1070b7a3
 - kind: tactic
   id: secure-design-checklist
-  path: tactics/secure-design-checklist.tactic.yaml
+  path: tactics/security/secure-design-checklist.tactic.yaml
   content_hash: 662fcd605ba46439d3aa17b76a0a12d034ba5562e1b1e21e18bd2f16f8a1c17a
 - kind: tactic
   id: secure-regex-catastrophic-backtracking
-  path: tactics/secure-regex-catastrophic-backtracking.tactic.yaml
+  path: tactics/security/secure-regex-catastrophic-backtracking.tactic.yaml
   content_hash: 654ba75cc72c7758ed26e25d6f648075b57c3cc682933ea57532c40928747c3d
 - kind: tactic
   id: supply-chain-install-safety
