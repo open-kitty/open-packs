@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The branded PDF generator starts each part on a new page.** Every level-one heading after the first now opens
+  a new page, so a debrief's parts no longer start mid-page; anything before the first part stays with it.
+  **What to do:** nothing; the default layout changes, so pass `--no-part-breaks` to keep the old flowing one.
+  **Versions:** a new option and a changed default layout, no id changed, `spec-kitty-internal` 7.1.0.
+
 ## [0.6.0] - 2026-12-28
 
 Open Packs 0.6.0 makes a work package's approval mean something. Every approving move now requires the work

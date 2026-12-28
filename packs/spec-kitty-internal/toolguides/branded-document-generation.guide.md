@@ -94,6 +94,8 @@ Flags:
 - `--html-title` — the document title; defaults to the cover title as plain
   text (with "WTF" in front on the WTF cover), else the input file name.
 - `--keep-html` — keep the intermediate HTML beside the PDF.
+- `--no-part-breaks` — keep parts on the same page. By default each part title
+  (a level-one heading) after the first starts a new page.
 - `--design-repo` — path to the `open-kitty-design` repo. See the auto-detect
   note below.
 
