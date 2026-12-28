@@ -52,7 +52,7 @@ collaboration:
   - secure
 mode-defaults:
 - mode: implementation
-  description: TDD-driven Node.js service development
+  description: Node.js service development, test-first where that gives useful feedback
   use-case: Building new API endpoints, middleware, or service integrations with tests first where that gives useful feedback
 - mode: debugging
   description: Event-loop profiling and async trace analysis
@@ -117,7 +117,7 @@ directive-references:
   rationale: Every npm/yarn/pnpm dependency change is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
 tactic-references:
 - id: testing::bdd-scenario-formulation
-  rationale: BDD scenarios define acceptance criteria for API endpoints; Cucumber-JS step definitions call the API via supertest
+  rationale: Where the repository writes its acceptance criteria as Gherkin scenarios, Cucumber-JS step definitions call the API via supertest
 - id: foundation::dependency-hygiene
   rationale: |
     Pin and audit npm/yarn/pnpm dependencies; run the supply-chain-install-safety tactic's checklist alongside these steps for every dependency change.
@@ -125,7 +125,7 @@ tactic-references:
   rationale: |
     Run the checklist, per DIRECTIVE_051, before accepting a new or changed npm dependency, using the javascript-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - id: foundation::tdd-red-green-refactor
-  rationale: Drives Node.js implementation through red-green-refactor; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  rationale: One way to work test-first, for work that suits short cycles with useful feedback (DIRECTIVE_034).
 self-review-protocol:
   steps:
   - name: lint

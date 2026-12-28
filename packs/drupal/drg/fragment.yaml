@@ -76,12 +76,16 @@ edges:
 - source: agent_profile:drupal-dries
   target: foundation::directive:DIRECTIVE_034
   relation: requires
+  when: when writing or reviewing the tests that accompany an implementation
+  reason: An implementer-role profile should reach the test-first hub when writing tests.
 - source: agent_profile:drupal-dries
   target: foundation::directive:DIRECTIVE_051
   relation: requires
 - source: agent_profile:drupal-dries
   target: testing::procedure:test-first-bug-fixing
   relation: requires
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: agent_profile:drupal-dries
   target: foundation::tactic:dependency-hygiene
   relation: requires
@@ -92,8 +96,9 @@ edges:
   reason: Run the checklist, per DIRECTIVE_051, for both Composer (drupal/* packages) and npm (theming build dependencies) before accepting a new or changed dependency
 - source: agent_profile:drupal-dries
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Drives module and plugin implementation through red-green-refactor at the kernel and unit test tiers before touching Drupal-native theming
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:drupal-dries
   target: styleguide:drupal-conventions
   relation: requires

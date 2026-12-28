@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: a3f0e47d126394a72b58fc16d098d17f7b93a449c31050f0c95c479eb8696e2b
+manifest_hash: ae46eec44caaf1a058ae5cf0f8b69f36562aff4dc01530fc9856beb1632fddc9
 constituents:
 - kind: agent_profile
   id: rust-ruben
   path: agent_profiles/rust-ruben.agent.yaml
-  content_hash: 8acf936416fa510fb90259633826f7119c01de421431784173f2026a014c8dbe
+  content_hash: 73a8d404334cb56712a55cc94ef90b225cad2e0b0ab608262e73d020ac2444ea
 - kind: anti_pattern
   id: anyhow-in-a-library-api
   path: anti_patterns/anyhow-in-a-library-api.anti-pattern.yaml

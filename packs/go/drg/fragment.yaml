@@ -89,12 +89,14 @@ edges:
   reason: An implementer-role profile should reach the disciplined-refactoring directive when restructuring code.
 - source: agent_profile:go-gwen
   target: foundation::tactic:acceptance-test-first
-  relation: requires
-  reason: Outside-in from acceptance criteria before production code.
+  relation: suggests
+  when: an acceptance criterion can be made executable before the code, and doing so gives useful feedback
+  reason: Working outside-in from acceptance criteria is a choice of method, not a prerequisite of the role.
 - source: agent_profile:go-gwen
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Unit-level red-green-refactor is the default implementation rhythm.
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:go-gwen
   target: foundation::tactic:dependency-hygiene
   relation: requires
@@ -119,7 +121,8 @@ edges:
 - source: agent_profile:go-gwen
   target: testing::procedure:test-first-bug-fixing
   relation: requires
-  reason: The profile's debugging mode writes the failing reproduction test before the fix, as java-jenny does.
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: agent_profile:go-gwen
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests

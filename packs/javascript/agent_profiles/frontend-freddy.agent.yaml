@@ -53,7 +53,7 @@ collaboration:
   - optimize
 mode-defaults:
 - mode: implementation
-  description: TDD-driven browser component development
+  description: Browser component development, test-first where that gives useful feedback
   use-case: Building new UI components, pages, and layouts with tests first where that gives useful feedback
 - mode: accessibility-audit
   description: WCAG compliance review and remediation
@@ -119,7 +119,7 @@ directive-references:
   rationale: Every npm/yarn/pnpm dependency change (component libraries, build tooling) is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
 tactic-references:
 - id: testing::bdd-scenario-formulation
-  rationale: BDD scenarios define acceptance criteria for browser components; wire Cucumber-JS/Playwright e2e scenarios as acceptance tests before implementation
+  rationale: Where the repository writes its acceptance criteria as Gherkin scenarios, wire Cucumber-JS/Playwright e2e scenarios as acceptance tests before implementation
 - id: foundation::dependency-hygiene
   rationale: |
     Pin and audit npm/yarn/pnpm dependencies (build tooling, component libraries, bundlers); run the supply-chain-install-safety tactic's checklist alongside these steps for every dependency change.
@@ -127,7 +127,7 @@ tactic-references:
   rationale: |
     Run the checklist, per DIRECTIVE_051, before accepting a new or changed npm dependency, using the javascript-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - id: foundation::tdd-red-green-refactor
-  rationale: Drives frontend implementation through red-green-refactor; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  rationale: One way to work test-first, for work that suits short cycles with useful feedback (DIRECTIVE_034).
 self-review-protocol:
   steps:
   - name: lint

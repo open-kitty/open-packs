@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 55ddfd8e95f6cf7c1cd45ee16d2b1e74a52febb71c0354fa7f08c2a5265b82fd
+manifest_hash: 5eabc84cef78a8756f61aa9671c48f1f7d971dc50d4b07f56d7195539351e0f5
 constituents:
 - kind: agent_profile
   id: java-jenny
   path: agent_profiles/java-jenny.agent.yaml
-  content_hash: 9a832a29e25d5aa18c7178385a5492f8a8574afb0602a161d065f9e0fc5cec44
+  content_hash: 448104d6075698b7311a30c7dd4eb57daf1c999cd37e793b11170e3b5feacb48
 - kind: anti_pattern
   id: catching-broad-exception-types
   path: anti_patterns/catching-broad-exception-types.anti-pattern.yaml

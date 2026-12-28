@@ -109,4 +109,4 @@ tactic-references:
     Review a design's dependency-provenance stance against the checklist DIRECTIVE_051 names, per the javascript pack's javascript-supply-chain toolguide (when installed) for Node-ecosystem commands, and require an ADR when the design accepts elevated risk rather than a silently-skipped default.
 - id: development-bdd
   rationale: |
-    Use BDD behavioral contract definition during architecture design to express observable system boundaries in stakeholder-readable terms. Behavioral contracts precede implementation and shape system component boundaries.
+    One way to express an observable system boundary in stakeholder-readable terms, where stakeholders need to read and agree the behavior at it.

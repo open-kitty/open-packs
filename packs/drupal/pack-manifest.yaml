@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 878a2056e69962c0fe35a3ccd38687ae87b895cc77e739245740c5a2ab6dcfdd
+manifest_hash: 24292a693a420612ed1b9cddde8bd38ba109917f863d2033da0db890d93cd749
 constituents:
 - kind: agent_profile
   id: drupal-dries
   path: agent_profiles/drupal-dries.agent.yaml
-  content_hash: 082a836b240929f376d3072ecb4dec8def9fe5df13edf07633643235f98ec3fc
+  content_hash: 9922d4d107e36dd0dc44848661286bc71156b8c1762eddcd15d64fcbc6e5add8
 - kind: anti_pattern
   id: business-logic-in-the-module-file
   path: anti_patterns/business-logic-in-the-module-file.anti-pattern.yaml

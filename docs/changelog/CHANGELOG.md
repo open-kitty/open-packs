@@ -18,6 +18,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Implementer profiles no longer require one way of working** (#406, first slice). `python-pedro`, `java-jenny`,
+  `go-gwen`, `rust-ruben`, `frontend-freddy`, `node-norris` and `drupal-dries` now suggest `tdd-red-green-refactor`, and
+  where they had them `acceptance-test-first` and `bdd-scenario-formulation`, each with the situation it suits.
+  `architect-alphonso` likewise suggests `development-bdd`. Three requirements stay but now state when they hold:
+  `test-first-bug-fixing` when fixing a bug (also for `implementer-ivan`), DIRECTIVE_034 for `drupal-dries` when writing
+  or reviewing tests, and DIRECTIVE_034 for DIRECTIVE_041 when retiring a change-detector test. The profile texts no
+  longer call these methods the default, and `java-jenny`'s BDD check may be skipped where a repository has no BDD
+  scenarios.
+  **What to do:** nothing, unless your repository wants one of these methods to bind: then select it. A profile that
+  suggests it no longer brings it into an ordinary consultation. `tdd-red-green-refactor` and `acceptance-test-first`
+  are then listed in the implement step, or at `depth=1`. **Versions:** edges and wording, no id changed, and nothing
+  that conformed stops conforming, so patch versions: `drupal` 3.2.1, `go` and `rust` 2.2.2, `java`, `javascript` and
+  `python` 3.2.1, `foundation`, `testing` and `architecture` in the unreleased 5.1.1.
 - **`spec-kitty-internal` requires 2 items instead of 18, and offers the rest by activity** (#551). Taking the pack used
   to put seven procedures, five skills, two toolguides, a glossary and a cloud directive in force, whether or not a
   repository does that work. Only `NO_FULL_HEAVY_SUITES_IN_MISSION` and `SPEC_KITTY_DOCS_CONVENTIONS` stay required. Six

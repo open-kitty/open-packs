@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/drupal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `3.2.0`
-- **Content checksum (sha256):** `ce33506ce33afa4181835b863b85074e9c1d5b33981c21cdf9fabe303d6faa32`
+- **Declared version:** `3.2.1`
+- **Content checksum (sha256):** `1d9c8c4f61da6701fecb3556e7ad64a1e895c304c775a81157d3d371c34934e9`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
