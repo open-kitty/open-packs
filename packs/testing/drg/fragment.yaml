@@ -261,6 +261,8 @@ edges:
 - source: foundation::agent_profile:implementer-ivan
   target: procedure:test-first-bug-fixing
   relation: requires
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: styleguide:test-desiderata-and-boundaries
   target: foundation::directive:DIRECTIVE_054
   relation: suggests

@@ -74,14 +74,18 @@ edges:
 - source: agent_profile:java-jenny
   target: testing::procedure:test-first-bug-fixing
   relation: requires
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: agent_profile:java-jenny
   target: foundation::tactic:acceptance-test-first
-  relation: requires
-  reason: ATDD outside-in from acceptance criteria; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  relation: suggests
+  when: an acceptance criterion can be made executable before the code, and doing so gives useful feedback
+  reason: Working outside-in from acceptance criteria is a choice of method, not a prerequisite of the role.
 - source: agent_profile:java-jenny
   target: testing::tactic:bdd-scenario-formulation
-  relation: requires
-  reason: BDD scenarios define acceptance criteria for Java features. Wire Gherkin scenarios via Cucumber-JVM as acceptance tests before implementing production code.
+  relation: suggests
+  when: the repository writes its acceptance criteria as Gherkin scenarios
+  reason: The tactic says how to write those scenarios; a repository without them does not need it.
 - source: agent_profile:java-jenny
   target: foundation::tactic:dependency-hygiene
   relation: requires
@@ -92,8 +96,9 @@ edges:
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed Maven/Gradle dependency, using the java-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - source: agent_profile:java-jenny
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Unit-level red-green-refactor discipline; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:java-jenny
   target: styleguide:java-conventions
   relation: requires

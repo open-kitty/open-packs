@@ -137,10 +137,13 @@ edges:
 - source: agent_profile:frontend-freddy
   target: testing::procedure:test-first-bug-fixing
   relation: requires
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: agent_profile:frontend-freddy
   target: testing::tactic:bdd-scenario-formulation
-  relation: requires
-  reason: BDD scenarios define acceptance criteria for browser components; wire Cucumber-JS/Playwright e2e scenarios as acceptance tests before implementation
+  relation: suggests
+  when: the repository writes its acceptance criteria as Gherkin scenarios
+  reason: The tactic says how to write those scenarios; a repository without them does not need it.
 - source: agent_profile:frontend-freddy
   target: foundation::tactic:dependency-hygiene
   relation: requires
@@ -151,8 +154,9 @@ edges:
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed npm dependency, using the javascript-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - source: agent_profile:frontend-freddy
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Drives frontend implementation through red-green-refactor; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:frontend-freddy
   target: styleguide:css-conventions
   relation: requires
@@ -208,10 +212,13 @@ edges:
 - source: agent_profile:node-norris
   target: testing::procedure:test-first-bug-fixing
   relation: requires
+  when: fixing a bug
+  reason: The procedure reproduces the defect with a failing test before the fix.
 - source: agent_profile:node-norris
   target: testing::tactic:bdd-scenario-formulation
-  relation: requires
-  reason: BDD scenarios define acceptance criteria for API endpoints; Cucumber-JS step definitions call the API via supertest
+  relation: suggests
+  when: the repository writes its acceptance criteria as Gherkin scenarios
+  reason: The tactic says how to write those scenarios; a repository without them does not need it.
 - source: agent_profile:node-norris
   target: foundation::tactic:dependency-hygiene
   relation: requires
@@ -222,8 +229,9 @@ edges:
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed npm dependency, using the javascript-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - source: agent_profile:node-norris
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Drives Node.js implementation through red-green-refactor; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:node-norris
   target: styleguide:typescript-conventions
   relation: requires

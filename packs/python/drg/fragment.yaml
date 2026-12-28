@@ -100,8 +100,9 @@ edges:
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed pip/uv dependency, using the python-supply-chain toolguide for exact commands, and record the evidence rather than an aspirational statement of intent.
 - source: agent_profile:python-pedro
   target: foundation::tactic:tdd-red-green-refactor
-  relation: requires
-  reason: Core Python red-green-refactor discipline; migrated from a misfiled operating-procedures entry (it names a tactic, not a procedure).
+  relation: suggests
+  when: building behavior in small steps, where a failing test first gives useful feedback
+  reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:python-pedro
   target: foundation::tactic:test-scaffolding-as-design-smell
   relation: requires

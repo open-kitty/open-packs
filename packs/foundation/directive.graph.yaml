@@ -336,6 +336,8 @@ edges:
 - source: directive:DIRECTIVE_041
   target: directive:DIRECTIVE_034
   relation: requires
+  when: retiring a change-detector test on the evidence that replaces it
+  reason: DIRECTIVE_034 says which real run or gate counts as that evidence.
 - source: directive:DIRECTIVE_041
   target: paradigm:tests-as-scaffold-not-friction
   relation: refines

@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/go`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `2.2.1`
-- **Content checksum (sha256):** `254c4329d0e630460c19789c84c91fcbc1e55c1a2fb86f867d7d8a9a82f03667`
+- **Declared version:** `2.2.2`
+- **Content checksum (sha256):** `a7f35960df4beb689db89b7108b4469a9fd1b35802449cb21697e7f71e56c14d`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
