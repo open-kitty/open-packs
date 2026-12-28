@@ -94,9 +94,6 @@ edges:
   target: action:research-inquiry/publish-findings
   relation: requires
 - source: mission_type:research-inquiry
-  target: foundation::directive:DIRECTIVE_056
-  relation: scope
-- source: mission_type:research-inquiry
   target: foundation::tactic:dialectic-research
   relation: scope
 - source: agent_profile:researcher-robbie
