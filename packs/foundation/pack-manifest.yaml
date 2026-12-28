@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: b76092fd9eb8d4769faa50d59c7e0c484972589e0df5f767516f6646b6614d0c
+manifest_hash: 62ecc2b05fa2fbc74c1dfdd96186aae4ec6790b1bdc0a16ff46e27a3411f9bc6
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -764,7 +764,7 @@ constituents:
 - kind: tactic
   id: delete-the-assertion-not-the-test
   path: tactics/testing/delete-the-assertion-not-the-test.tactic.yaml
-  content_hash: 44a7d965b61d397934205b69cd86a2069f7c4b024d296c92d0aef1beeb7b0fc3
+  content_hash: 9410dcf19fe357bbb41a4b571aaee723119fc2df47bd1dca629485ef4173ae8c
 - kind: tactic
   id: function-over-form-testing
   path: tactics/testing/function-over-form-testing.tactic.yaml

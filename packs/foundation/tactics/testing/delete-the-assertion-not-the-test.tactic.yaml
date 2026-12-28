@@ -1,7 +1,7 @@
 id: delete-the-assertion-not-the-test
 schema_version: '1.0'
 name: Delete the Assertion, Not the Test
-purpose: 'Remediate a friction test (one that passes for the wrong reason, false-reds a correct change, or asserts an implementation detail) by replacing its wrong assertion with a contract-pinned one shown to fail when the contract is violated while PRESERVING the test''s setup and excavated edge-cases. Reserve outright deletion for tests that provably carry no unique coverage. This discharges "never delete a test to fix it" rigorously: never delete COVERAGE to dodge a failure.'
+purpose: 'Remediate a friction test (one that passes for the wrong reason, false-reds a correct change, or asserts an implementation detail) by replacing its wrong assertion with a contract-pinned one shown to fail when the contract is violated while PRESERVING the test''s setup and excavated edge-cases. Reserve outright deletion for tests that provably carry no unique coverage. This discharges "never delete a test to fix it" rigorously: never delete COVERAGE to dodge a failure. The last step covers retiring a CI check, gate or report.'
 steps:
 - title: Classify before you touch
   description: Before editing or deleting, classify the friction test. The class decides the action; "it's ugly / failing / awkward" is not a class. See the by-class taxonomy in notes.
@@ -30,9 +30,13 @@ steps:
   examples:
   - A `read_dir == write_dir` collapse invariant with an injection proof is a correct acceptance test, not friction.
 - title: Apply the deletion gate and record the justification
-  description: Any deletion is atomic delete-and-replace (never delete-then-maybe-write); the replacement is observed RED first (proving it covers the contract) and GREEN only after the change; anti-vacuity is retained. Record, before deleting, a written CONTRACT-LEVEL reason the old assertion was wrong.
+  description: Any deletion of a test or assertion is atomic delete-and-replace (never delete-then-maybe-write); the replacement is observed RED first (proving it covers the contract) and GREEN only after the change; anti-vacuity is retained. Record, before deleting, a written CONTRACT-LEVEL reason the old assertion was wrong.
   examples:
   - 'PR note: ''deleted assertion X because it inverts contract FR-### (XPASSed on the fix); replaced with strict-RED pin Y, vectors preserved.'''
+- title: Retire a check or gate with its loss named
+  description: A CI check, guard or report can also outlive its purpose. Before removing one, confirm that nothing still reads its result or output. Then state in the PR what will no longer be detected, and what still detects it, if anything. If nothing does, say so, and let whoever owns that protection accept the loss; do not present the removal as covered elsewhere. A mandatory check or a release requirement is retired only by its owner's decision, whatever else covers it (DIRECTIVE_056).
+  examples:
+  - 'PR note: ''Nothing reads this report any more (searched for its file name and its step). Named loss: a run that writes no test results was red here and no longer is.'''
 failure_modes:
 - Delete-as-default - removing a red/ugly test you do not understand; the canonical fakeable-Definition-of-Done laziness vector.
 - Rewriting from the contract on the happy path and silently dropping the excavated edge-cases / attack vectors the original encoded.

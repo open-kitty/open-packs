@@ -265,6 +265,11 @@ edges:
   relation: suggests
   when: Use after identifying a candidate to test whether deepening improves future change cost.
 - source: tactic:delete-the-assertion-not-the-test
+  target: directive:DIRECTIVE_056
+  relation: suggests
+  when: retiring a mandatory check, gate or report
+  reason: The directive says that mandatory checks and release requirements remain in force.
+- source: tactic:delete-the-assertion-not-the-test
   target: tactic:acceptance-test-first
   relation: suggests
   when: writing the replacement assertion against externally observable behavior

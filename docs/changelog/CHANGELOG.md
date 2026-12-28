@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Two needs from the first landing sessions are covered** (#556). `java-supply-chain` now says how to update Gradle's
+  `verification-metadata.xml` safely: use the wrapper, write and build with an empty cache, and remove obsolete entries
+  by hand. `delete-the-assertion-not-the-test` now also covers retiring a check or gate: confirm that nothing reads it,
+  name what will no longer be detected, and leave a mandatory check to its owner.
+  **What to do:** nothing. **Versions:** guidance and one `suggests` edge added, no id changed, `java` in the unreleased
+  3.2.1, `foundation` in the unreleased 5.1.1.
 - **Implementer profiles no longer require one way of working** (#406, first slice). `python-pedro`, `java-jenny`,
   `go-gwen`, `rust-ruben`, `frontend-freddy`, `node-norris` and `drupal-dries` now suggest `tdd-red-green-refactor`, and
   where they had them `acceptance-test-first` and `bdd-scenario-formulation`, each with the situation it suits.
