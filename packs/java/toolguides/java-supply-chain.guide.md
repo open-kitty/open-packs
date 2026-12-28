@@ -91,6 +91,32 @@ Review lockfile/verification-metadata diffs the same way `pom.xml`/
 `build.gradle` diffs are reviewed — a lockfile-only change can still
 introduce a new transitive dependency or resolve to a different version.
 
+### Updating `verification-metadata.xml` safely
+
+A filled Gradle cache can break this file unnoticed: it can hide entries both when Gradle writes the file and when you
+build with it. So use an empty cache for both.
+
+1. **Use the repository's wrapper** (`./gradlew`), so that the pinned Gradle version writes the file.
+2. **Write with an empty cache, and keep the existing file.** Gradle adds what is missing. Do not delete the file and
+   generate it again to clean it up: the new file holds only what that one run resolved.
+3. **Remove obsolete entries by hand.** Gradle never removes them. To find them, move the file aside, run the write
+   command with `--dry-run`, and compare the result, `verification-metadata.dryrun.xml`, with the original. Put the
+   original back and delete the dry-run file. Treat each difference as a candidate only: the dry run misses what is
+   resolved while tasks run.
+4. **Read the diff.** Each added or removed entry should follow from the dependency change you made.
+5. **Build with another empty cache**, with the tasks CI runs.
+
+```bash
+GRADLE_USER_HOME="$(mktemp -d)" ./gradlew --write-verification-metadata sha256 help   # adds entries; review the diff
+GRADLE_USER_HOME="$(mktemp -d)" ./gradlew build                                       # use the tasks your CI runs
+```
+
+A temporary `GRADLE_USER_HOME` leaves your own cache alone. It also leaves out your personal `gradle.properties` and init
+scripts, so pass on any repository credentials the build needs.
+
+See Gradle's [dependency verification](https://docs.gradle.org/8.14/userguide/dependency_verification.html) page, under
+"Cleaning up the verification file".
+
 ## Checksum verification summary
 
 Gradle's `--write-verification-metadata sha256` compares a download
