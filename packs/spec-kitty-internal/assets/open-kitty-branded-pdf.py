@@ -16,6 +16,9 @@ Two covers:
   background, a rotated stamp (``--stamp``) and a pinned note (``--note``) for the
   one-line answer.
 
+Each part title (a level-one heading) after the first starts a new page;
+``--no-part-breaks`` keeps parts flowing on the same page, for short documents.
+
 Requirements
 ------------
 - ``pandoc`` on PATH (Markdown -> HTML)
@@ -40,7 +43,7 @@ Usage
         [--eyebrow "Open Kitty · Executive Debrief"] [--footer-center "X DEBRIEF · 2026-12-25"] \
         [--meta "AS OF=..." --meta "SCOPE=..." --meta "FOR=..."] \
         [--cover wtf --stamp "Intermittent report" --note "<b>Answer.</b> ..."] \
-        [--design-repo /path/to/open-kitty-design]
+        [--design-repo /path/to/open-kitty-design] [--no-part-breaks]
 """
 
 from __future__ import annotations
@@ -199,6 +202,9 @@ tbody code { font-size:7.6pt; }
     )
 
 
+PART_BREAK_CSS = ".content > h1 ~ h1 { break-before:page; margin-top:0; }\n"
+
+
 def _css_string(text: str) -> str:
     """Escape ``text`` for a double-quoted CSS string inside a <style> element.
 
@@ -323,6 +329,8 @@ def build(args: argparse.Namespace) -> int:
     body = _markdown_to_html(Path(args.input).resolve())
 
     css = _css(fonts).replace("__FOOTER__", _css_string(args.footer_center))
+    if not args.no_part_breaks:
+        css += PART_BREAK_CSS
     title = args.html_title or _plain_title(args.title) or Path(args.input).stem
     if not args.html_title and args.title and args.cover == "wtf":
         title = f"WTF {title}"  # the cover reads "WTF?!" then the title
@@ -367,6 +375,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--note", default="", help="wtf cover: pinned note (HTML allowed), e.g. the one-line answer")
     p.add_argument("--design-repo", default=str(_default_design_repo()), help="path to the open-kitty-design repo (fonts and shield)")
     p.add_argument("--keep-html", action="store_true", help="keep the intermediate HTML beside the PDF")
+    p.add_argument("--no-part-breaks", action="store_true", help="do not start each part title (level-one heading) after the first on a new page")
     return build(p.parse_args(argv))
 
 
