@@ -1,0 +1,8 @@
+schema_version: '1.0'
+id: spk-landing
+description: Land pull requests, from triage to hand-off for the merge.
+activated_procedures:
+- id: landing-contributor-prs
+- id: mission-wrap-up-sequence
+activated_skills:
+- id: land-pr

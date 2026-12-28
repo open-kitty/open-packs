@@ -1,44 +1,8 @@
 schema_version: '1.0'
 id: base
-description: The required floor of every project whose closure holds this pack.
+description: The required floor of every project whose closure holds this pack. The other presets of this pack are opt-in, one per activity.
 activated_directives:
 - id: NO_FULL_HEAVY_SUITES_IN_MISSION
   must_have: true
 - id: SPEC_KITTY_DOCS_CONVENTIONS
-  must_have: true
-- id: CLOUD_SESSION_ORCHESTRATION
-  must_have: true
-activated_toolguides:
-- id: terminology-guard
-  must_have: true
-- id: test-quality-triage
-  must_have: true
-activated_procedures:
-- id: landing-contributor-prs
-  must_have: true
-- id: project-evolution-postmortem
-  must_have: true
-- id: memory-curation-and-escalation
-  must_have: true
-- id: executive-debrief-generation
-  must_have: true
-- id: test-suite-quality-assessment
-  must_have: true
-- id: cloud-session-dispatch
-  must_have: true
-- id: semi-auto-delivery
-  must_have: true
-activated_glossaries:
-- id: spk-internal-glossary
-  must_have: true
-activated_skills:
-- id: land-pr
-  must_have: true
-- id: issue-triage
-  must_have: true
-- id: mission-from-issue
-  must_have: true
-- id: report-debrief
-  must_have: true
-- id: semi-auto
   must_have: true

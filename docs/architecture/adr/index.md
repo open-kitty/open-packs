@@ -2,7 +2,7 @@
 title: Architecture Decision Records
 description: Index of architecture decision records for spec-kitty-open-packs, covering the content-from-code docsite direction and its integrity model.
 doc_status: active
-updated: '2026-12-26'
+updated: '2026-12-28'
 kind: Hub
 related:
 - architecture
@@ -45,6 +45,7 @@ context, the options considered, the chosen option, and its consequences.
 | 2026-11-19 | 1 | [README.md is the pack document, and org-charter.yaml is retired (charter slice B)](2026-11-19-1-readme-is-the-pack-document-charter-slice-b.md) | Accepted |
 | 2026-11-19 | 2 | [Step contracts fold into steps, steps are linked, delegations are scoped (charter slice F)](2026-11-19-2-step-contracts-fold-into-steps-charter-slice-f.md) | Accepted |
 | 2026-11-19 | 3 | [The packs pin a charter release, and the charter owns the pack logic](2026-11-19-3-pin-charter-releases-and-charter-owns-pack-logic.md) | Accepted |
+| 2026-12-28 | 1 | [spec-kitty-internal requires little and offers the rest](2026-12-28-1-spec-kitty-internal-requires-little-and-offers-the-rest.md) | Accepted |
 
 The 2026-07-18 ADRs emerge from the docsite research and await HiC ratification; they document a
 recommended direction, not yet-implemented policy. **ADR 2026-07-18-1 (MkDocs Material) is

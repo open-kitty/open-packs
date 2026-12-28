@@ -39,7 +39,8 @@ packs/spec-kitty-internal/
 │   ├── semi-auto.skill.yaml                         # kitty-semi-auto: dual-mode (local|cloud) entry point to semi-auto-delivery
 │   └── *.skill.md                                   # their prompt bodies (goal, inputs, ordered pointers, stop conditions)
 ├── presets/
-│   └── base.yaml                                    # governing preset: the org's required floor, as must-have items (ADR-0031)
+│   ├── base.yaml                                    # governing preset: the org's required floor, two must-have directives (ADR-0031)
+│   └── spk-*.yaml                                   # six opt-in presets, one per activity (see "What is required, what is offered")
 ├── glossaries/
 │   └── spk-internal-glossary.glossary.yaml          # spk-internal-glossary — maintainer/engineering glossary context
 ├── procedures/
@@ -149,6 +150,43 @@ prompt-authoring step now tells the dispatcher to **bind** these standing orders
 into the runner's prompt by reference (`--include procedure:semi-auto-delivery`),
 so a prompt points the runner at them rather than re-typing the full pattern.
 
+## What is required, what is offered
+
+Taking this pack puts two directives in force, through the must-have items of the `base` preset. A
+project cannot switch them off:
+
+- `NO_FULL_HEAVY_SUITES_IN_MISSION` protects shared machines and CI cost;
+- `SPEC_KITTY_DOCS_CONVENTIONS` keeps page metadata the same across our repositories, where
+  DIRECTIVE_042 or DIRECTIVE_047 applies.
+
+Everything else is offered. Apply the presets for the activities your repository does, or select
+single items:
+
+| Preset | For | Puts in force |
+| --- | --- | --- |
+| `spk-landing` | landing pull requests | `landing-contributor-prs`, `mission-wrap-up-sequence`, skill `land-pr` |
+| `spk-issues` | triaging issues and delivering them | `issue-triage-pass`, `issue-to-mission-delivery`, `mission-wrap-up-sequence`, skills `issue-triage` and `mission-from-issue` |
+| `spk-semi-auto` | semi-automatic work, local or in the cloud | `semi-auto-delivery`, `cloud-session-dispatch`, `mission-wrap-up-sequence`, `CLOUD_SESSION_ORCHESTRATION`, `OPERATOR_SIGNAL_CONTRACT`, skill `semi-auto` |
+| `spk-reporting` | debriefs and postmortems | `executive-debrief-generation`, `project-evolution-postmortem`, styleguide `executive-debrief`, skill `report-debrief` |
+| `spk-test-quality` | assessing a test suite | `test-suite-quality-assessment`, toolguide `test-quality-triage` |
+| `spk-upkeep` | keeping maintainer knowledge current | `memory-curation-and-escalation`, toolguide `terminology-guard`, glossary `spk-internal-glossary` |
+
+- **Each preset includes the procedure, directive or guide its activity relies on.** What those
+  require in turn is left for you to select: `operator-signal-emission` for `OPERATOR_SIGNAL_CONTRACT`, and,
+  for `mission-wrap-up-sequence`, `mission-tracer-files`, DIRECTIVE_045, `post-merge-arch-gate-adjudication`,
+  `clean-linear-commit-history` and `development-assist-test-cleanup`.
+- **If you select single items instead, check their `requires` edges** in `drg/fragment.yaml`: an
+  activation does not report every requirement you leave out.
+- **Moving from 7.0.0:** select the items you want before the new version is registered. The presets exist only
+  from 7.1.0 on, and an activation follows the registered version at once.
+- **Presets add up.** Applying one to an activation keeps what it already selects.
+- **To bind your own repository to an offered item,** mark it `must_have` in a pack of your own. That
+  binds only the projects that take your pack.
+
+An item belongs in this pack when it applies unchanged to more than one of our repositories and is
+of no use to outsiders. Being in the pack does not make it a requirement
+([ADR 2026-12-28-1](https://github.com/open-kitty/open-packs/blob/main/docs/architecture/adr/2026-12-28-1-spec-kitty-internal-requires-little-and-offers-the-rest.md)).
+
 ## Pack skills
 
 The five skills in `skills/` are the team-shared maintainer commands. Each is a thin
@@ -159,10 +197,10 @@ leaves the rules to the procedure it requires. A `requires` edge in
 `spec-kitty charter context --include <urn>`. They are committed as `kitty-land-pr`,
 `kitty-issue-triage`, `kitty-mission-from-issue`, `kitty-report-debrief` and
 `kitty-semi-auto`: the `kitty-` prefix is core's rendering, and the charter model has no skill
-namespace. In the charter service, the `base` preset's must-have items put all five in force for
-every project whose closure holds this pack.
+namespace. None is in force by default: each comes with the opt-in preset for its activity (see
+[What is required, what is offered](#what-is-required-what-is-offered)).
 
-The must-have flows are repo-neutral. They name "the repository's" changelog mechanism, PR
+These flows are repo-neutral. They name "the repository's" changelog mechanism, PR
 template, docs scripts, make targets and vocabulary check, and resolve each from that
 repository's own charter or contributor docs (CONTRIBUTING, the PR template). They hard-code no
 repository, path or template. spec-kitty core carries its core-specific details (its repository,

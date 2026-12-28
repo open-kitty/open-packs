@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: cda33ea80cb3d9948ace43722d4f9128c31e41232646667bb7c1b5c9042e90c8
+manifest_hash: d776a0edf6788ec1e4b868023752fce7a3c90ac5052dcd8e32476dd74ad35212
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -456,4 +456,22 @@ constituents:
 presets:
 - id: base
   path: presets/base.yaml
-  content_hash: e95503f807f6d9c2053397c1548bb3614715a0253b155677e74ab2ea22d0a401
+  content_hash: 6ad954d39e18d2d731a77364e3c95e5df77bc10f5e28c0de1ea9eefbee3cb2f4
+- id: spk-issues
+  path: presets/spk-issues.yaml
+  content_hash: 41d26104eab86e79bb833b649fdc81eefe881455ab44178c64b04bc98029efb6
+- id: spk-landing
+  path: presets/spk-landing.yaml
+  content_hash: dd520e21a723aaabefd1ad1c74140e92b61825c00d45c4df8567038f7986e0ce
+- id: spk-reporting
+  path: presets/spk-reporting.yaml
+  content_hash: d8ad9f9996a0fa1d0439ec35bec3be65b4f82941347ebcb2c32a75563fe058c6
+- id: spk-semi-auto
+  path: presets/spk-semi-auto.yaml
+  content_hash: e715b2c002009e76d2f517e18d9a2b89b8983509ea4dd91f66a3095d59b752de
+- id: spk-test-quality
+  path: presets/spk-test-quality.yaml
+  content_hash: 847306e129d202c356fd141c6ab6e3bc49298a04110231398de635049b140658
+- id: spk-upkeep
+  path: presets/spk-upkeep.yaml
+  content_hash: 132acfaab0cc6a94b2c0c789d7a1ed5371617b5c139c62e552675a10fb550e75
