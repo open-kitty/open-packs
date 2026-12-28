@@ -196,9 +196,6 @@ edges:
   target: directive:DIRECTIVE_024
   relation: scope
 - source: action:software-dev/implement
-  target: directive:DIRECTIVE_025
-  relation: scope
-- source: action:software-dev/implement
   target: directive:DIRECTIVE_028
   relation: scope
 - source: action:software-dev/implement
@@ -229,9 +226,6 @@ edges:
   target: procedure:git-flow
   relation: scope
 - source: action:software-dev/implement
-  target: paradigm:tests-as-scaffold-not-friction
-  relation: scope
-- source: action:software-dev/implement
   target: paradigm:trunk-based
   relation: scope
 - source: action:software-dev/implement
@@ -239,9 +233,6 @@ edges:
   relation: scope
 - source: action:software-dev/implement
   target: tactic:acceptance-test-first
-  relation: scope
-- source: action:software-dev/implement
-  target: tactic:autonomous-operation-protocol
   relation: scope
 - source: action:software-dev/implement
   target: tactic:black-box-integration-testing
@@ -328,9 +319,6 @@ edges:
   target: directive:DIRECTIVE_018
   relation: scope
 - source: action:software-dev/retrospect
-  target: tactic:autonomous-operation-protocol
-  relation: scope
-- source: action:software-dev/retrospect
   target: tactic:glossary-curation-interview
   relation: scope
 - source: action:software-dev/retrospect
@@ -350,9 +338,6 @@ edges:
   relation: scope
 - source: action:software-dev/review
   target: directive:DIRECTIVE_024
-  relation: scope
-- source: action:software-dev/review
-  target: directive:DIRECTIVE_025
   relation: scope
 - source: action:software-dev/review
   target: directive:DIRECTIVE_028
@@ -385,9 +370,6 @@ edges:
   target: procedure:git-flow
   relation: scope
 - source: action:software-dev/review
-  target: paradigm:tests-as-scaffold-not-friction
-  relation: scope
-- source: action:software-dev/review
   target: paradigm:trunk-based
   relation: scope
 - source: action:software-dev/review
@@ -398,9 +380,6 @@ edges:
   relation: scope
 - source: action:software-dev/review
   target: tactic:acceptance-test-first
-  relation: scope
-- source: action:software-dev/review
-  target: tactic:autonomous-operation-protocol
   relation: scope
 - source: action:software-dev/review
   target: tactic:quality-gate-verification

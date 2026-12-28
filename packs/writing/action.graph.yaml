@@ -164,9 +164,6 @@ edges:
   target: styleguide:kitty-glossary-writing
   relation: scope
 - source: action:documentation/retrospect
-  target: foundation::tactic:autonomous-operation-protocol
-  relation: scope
-- source: action:documentation/retrospect
   target: foundation::tactic:glossary-curation-interview
   relation: scope
 - source: action:documentation/retrospect

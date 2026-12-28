@@ -463,9 +463,6 @@ edges:
   target: foundation::directive:DIRECTIVE_018
   relation: scope
 - source: action:research/retrospect
-  target: foundation::tactic:autonomous-operation-protocol
-  relation: scope
-- source: action:research/retrospect
   target: foundation::tactic:glossary-curation-interview
   relation: scope
 - source: action:research/retrospect

@@ -2,7 +2,7 @@
 title: Author a Charter Pack
 description: Lay out a Spec Kitty 4.x Charter Pack, write schema-valid artifacts, namespace IDs, add a DRG fragment, and optionally ship presets, a governing preset and a policy.yaml.
 doc_status: wip
-updated: '2026-12-27'
+updated: '2026-12-29'
 kind: How-To
 related:
 - guides/validate-a-pack
@@ -314,6 +314,16 @@ The charter checks two links in the DRG fragment or graph documents. Every step 
 mission type by a `mission_type:<type> -requires-> action:<type>/<step>` edge, and every delegation
 candidate by a `scope` edge from that step's action. See charter ADR-0077 decisions 2 and 4; each relation
 joins only the endpoint kinds decision 5 allows.
+
+**A `scope` edge narrows; it does not add.** A directive, tactic or paradigm in force without any `scope` edge is listed
+for all work, mission steps included; other kinds are listed only when something listed requires or suggests them. One
+`scope` edge is enough to list the item only for the steps that name it. Ordinary work then shows it only if a profile or
+a listed item brings it in (charter ADR-0088). Give an item `scope` edges only if its text is about those steps, or if a
+step delegates to it. If it applies everywhere but not to every kind of work, leave the edges out and state an
+`applicability` condition instead, where its schema has that field.
+
+Before you remove a `scope` edge, check what selecting the mission type with a cascade puts in force: the edge may be
+what brings the item along.
 
 ## 6. Reuse existing artifacts
 

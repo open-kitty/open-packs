@@ -58,6 +58,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **Three more general items show up in ordinary work** (#554). `autonomous-operation-protocol`, DIRECTIVE_025 (Boy
+  Scout Rule) and the paradigm `tests-as-scaffold-not-friction` were listed only for certain mission steps, although
+  their texts apply more widely. If you have them in force, every consultation now lists them, as #550 did for five
+  others. The authoring guide explains what a `scope` edge does.
+  **What to do:** nothing; deselect an item if you do not want it listed. **Versions:** nine `scope` edges removed, no
+  id changed, in the unreleased `foundation`, `writing` and `planning-analysis` 5.1.1.
 - **Testing guidance no longer reads as a call for more tests** (#406). `testing-principles` now asks for tests of edge
   cases, failure paths and boundary conditions whose failure would matter, not for coverage or test counts. Its general
   rules no longer name Python tools. The `python-pedro` and `node-norris` profiles no longer promise "comprehensive" or
