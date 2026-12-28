@@ -1,0 +1,12 @@
+schema_version: '1.0'
+id: spk-semi-auto
+description: Run governed work semi-automatically, locally or by dispatching cloud sessions.
+activated_directives:
+- id: CLOUD_SESSION_ORCHESTRATION
+- id: OPERATOR_SIGNAL_CONTRACT
+activated_procedures:
+- id: cloud-session-dispatch
+- id: semi-auto-delivery
+- id: mission-wrap-up-sequence
+activated_skills:
+- id: semi-auto

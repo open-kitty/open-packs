@@ -18,6 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **`spec-kitty-internal` requires 2 items instead of 18, and offers the rest by activity** (#551). Taking the pack used
+  to put seven procedures, five skills, two toolguides, a glossary and a cloud directive in force, whether or not a
+  repository does that work. Only `NO_FULL_HEAVY_SUITES_IN_MISSION` and `SPEC_KITTY_DOCS_CONVENTIONS` stay required. Six
+  opt-in presets offer the others, with the five items they rely on: `spk-landing`, `spk-issues`, `spk-semi-auto`,
+  `spk-reporting`, `spk-test-quality` and `spk-upkeep`.
+  **What to do:** if your activation builds on this pack, select the items your repository needs before you register the new
+  version; every offered item is already in 7.0.0. Otherwise those you did not select stop being in force as soon as it is
+  registered. The presets exist only from the new version on: applying one afterwards adds its items and keeps your
+  selections. **Versions:** presets added, no id removed or renamed, in the unreleased `spec-kitty-internal` 7.1.0.
 - **Orienting checks the state it reads.** `orient-on-entering-work` now has a contributor note each checkout's
   revision and whether it is behind its remote, assess the revision it means rather than whatever a working tree
   shows, establish where contradicting code came from before explaining it, and read instructions loaded earlier in a

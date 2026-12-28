@@ -1,0 +1,10 @@
+schema_version: '1.0'
+id: spk-issues
+description: Triage open issues, and take issues to a pull request that is ready for review.
+activated_procedures:
+- id: issue-triage-pass
+- id: issue-to-mission-delivery
+- id: mission-wrap-up-sequence
+activated_skills:
+- id: issue-triage
+- id: mission-from-issue

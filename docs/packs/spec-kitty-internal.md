@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `7.1.0`
-- **Content checksum (sha256):** `fc0d4b1af681a0f027a8e88c6b814ff0d436e2e2da114f3f001306f745a6faba`
+- **Content checksum (sha256):** `cb9df562444197b288d53afd6b4fd02902cdf1eb0c2d41821f74bf05e5e06f9c`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -50,9 +50,9 @@ consumer's project.
 | `assets` | 16 |
 | `glossaries` | 1 |
 | `drg` | 1 |
-| `presets` | 1 |
+| `presets` | 7 |
 | `skills` | 10 |
-| **Total files** | **134** |
+| **Total files** | **140** |
 
 ### Full listing
 
@@ -231,9 +231,15 @@ consumer's project.
 </details>
 
 <details>
-<summary><code>presets</code> (1)</summary>
+<summary><code>presets</code> (7)</summary>
 
 - `base.yaml`
+- `spk-issues.yaml`
+- `spk-landing.yaml`
+- `spk-reporting.yaml`
+- `spk-semi-auto.yaml`
+- `spk-test-quality.yaml`
+- `spk-upkeep.yaml`
 
 </details>
 

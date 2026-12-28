@@ -1,0 +1,9 @@
+schema_version: '1.0'
+id: spk-upkeep
+description: Keep maintainer knowledge current, through agent memory, the vocabulary check and the internal glossary.
+activated_procedures:
+- id: memory-curation-and-escalation
+activated_toolguides:
+- id: terminology-guard
+activated_glossaries:
+- id: spk-internal-glossary
