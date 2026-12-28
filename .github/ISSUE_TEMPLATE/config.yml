@@ -6,3 +6,9 @@ contact_links:
   - name: 🧠 Charter logic & pack mechanics (spec-kitty-charter)
     url: https://github.com/open-kitty/spec-kitty-charter/issues
     about: Changes to resolution, pack validation, or the pack schemas belong in the charter repository.
+  - name: Report a security vulnerability
+    url: https://github.com/open-kitty/.github/blob/main/SECURITY.md
+    about: Report privately, never in a public issue. The security policy says how.
+  - name: Report a conduct concern
+    url: https://github.com/open-kitty/.github/blob/main/CODE_OF_CONDUCT.md#how-to-report
+    about: Report harassment or other conduct concerns privately, as the Code of Conduct describes.

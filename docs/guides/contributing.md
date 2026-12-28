@@ -277,7 +277,7 @@ otherwise as needed, for example for a fix a consumer is waiting on. There is no
 
 ## Code of Conduct
 
-All participation is governed by the [Code of Conduct](../../CODE_OF_CONDUCT.md).
+All participation is governed by the Open Kitty [Code of Conduct](https://github.com/open-kitty/.github/blob/main/CODE_OF_CONDUCT.md), which applies in every Open Kitty space and says how to report a concern privately.
 
 ## AI-assisted contributions
 

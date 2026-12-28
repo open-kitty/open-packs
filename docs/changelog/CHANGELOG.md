@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Community routes follow the Open Kitty organisation's.** The outdated local Contributor Covenant is removed,
+  so the adopted [Open Kitty Code of Conduct](https://github.com/open-kitty/.github/blob/main/CODE_OF_CONDUCT.md)
+  and its private reporting routes apply here; the security position's Reporting section now points to the
+  [organisation security policy](https://github.com/open-kitty/.github/blob/main/SECURITY.md) for the private route;
+  and the issue chooser links to both. **What to do:** nothing. **Versions:** documentation only, no pack changed.
 - **The branded PDF generator starts each part on a new page.** Every level-one heading after the first now opens
   a new page, so a debrief's parts no longer start mid-page; anything before the first part stays with it.
   **What to do:** nothing; the default layout changes, so pass `--no-part-breaks` to keep the old flowing one.
