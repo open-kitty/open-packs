@@ -31,7 +31,7 @@ mvn jacoco:report
 ```
 
 **What it catches:** new production code with no corresponding tests, coverage regression below project threshold.
-**Configuration:** `jacoco-maven-plugin` in `pom.xml`; project target is typically ≥80% line and branch coverage.
+**Configuration:** `jacoco-maven-plugin` in `pom.xml`. Hold the change to a coverage target only where the repository makes one mandatory; otherwise the figures point to untested behavior and are not an acceptance criterion (DIRECTIVE_030).
 
 ## Style
 
@@ -107,7 +107,7 @@ Run checks in this order — cheapest and fastest first:
 1. **mvn compile** (seconds) — compiles cleanly?
 2. **mvn checkstyle:check** (seconds) — style rules met?
 3. **mvn test** (seconds–minutes) — all tests pass?
-4. **mvn verify -Pcoverage** (seconds–minutes) — coverage meets threshold?
+4. **mvn verify -Pcoverage** (seconds–minutes) — mandatory coverage target, if any, met?
 5. **mvn spotbugs:check** (seconds–minutes) — no static analysis findings?
 6. **ArchUnit tests** (part of mvn test) — architecture rules respected?
 7. **mvn dependency-check:check** (minutes, on dep changes) — no known CVEs?

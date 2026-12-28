@@ -124,6 +124,11 @@ edges:
 - source: styleguide:python-conventions
   target: toolguide:python-review-checks
   relation: suggests
+- source: toolguide:python-review-checks
+  target: foundation::directive:DIRECTIVE_030
+  relation: suggests
+  when: judging a coverage figure in review
+  reason: The directive says when a coverage target is an acceptance criterion.
 - source: foundation::tactic:input-validation-fail-fast
   target: styleguide:python-conventions
   relation: suggests

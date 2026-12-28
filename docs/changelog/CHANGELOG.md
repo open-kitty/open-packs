@@ -45,6 +45,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **Testing guidance no longer reads as a call for more tests** (#406). `testing-principles` now asks for tests of edge
+  cases, failure paths and boundary conditions whose failure would matter, not for coverage or test counts. Its general
+  rules no longer name Python tools. The `python-pedro` and `node-norris` profiles no longer promise "comprehensive" or
+  "full" coverage, and `python-pedro` works test-first where DIRECTIVE_034 does. `java-jenny` and `maven-review-checks`
+  drop the "typically 80%" target, and `python-review-checks` no longer fails a change for a coverage drop: as in
+  DIRECTIVE_030, a target counts only where your repository makes one mandatory. The Sonar and mutation-testing guidance
+  asks for a test of the behavior, not of the uncovered line, and `premortem-risk-identification` has a different
+  example.
+  **What to do:** nothing; if you relied on 80%, state it in your own repository. **Versions:** wording, no id changed;
+  three `suggests` edges added; `java`, `javascript` and `python` 3.2.1, `quality-assurance` 5.5.2, `foundation` and
+  `testing` in the unreleased 5.1.1.
 - **General testing guidance and "Purpose Before Proxy" now show up in ordinary work** (#550). DIRECTIVE_056 applies to
   all engineering work, and DIRECTIVE_054 to automated tests at every level that use test doubles. `scope` edges
   nevertheless limited where Charter lists them: DIRECTIVE_056 to `research-inquiry`, and DIRECTIVE_054 with the tactics

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: db64a5e57c49a9e4a622f41a1148a269764522e350316e01c0bfe64c0c60a739
+manifest_hash: b76092fd9eb8d4769faa50d59c7e0c484972589e0df5f767516f6646b6614d0c
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -568,7 +568,7 @@ constituents:
 - kind: tactic
   id: premortem-risk-identification
   path: tactics/analysis/premortem-risk-identification.tactic.yaml
-  content_hash: 525820bcc582774253224a841e6521565c01b74443572d09b4def3c5f56cad53
+  content_hash: 5672fed1ef0f4ffce733b768b1fe0d083c69d399d8919ac23372974cd886cf0b
 - kind: tactic
   id: product-coherence-review
   path: tactics/analysis/product-coherence-review.tactic.yaml

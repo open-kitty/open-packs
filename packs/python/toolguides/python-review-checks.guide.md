@@ -114,7 +114,7 @@ pytest --cov=src --cov-report=term-missing tests/
 ```
 
 **What it catches:** regressions, coverage gaps in new code, uncovered error paths.
-**Review signal:** new code with no corresponding tests, or coverage drop, indicates the quality gate was not met.
+**Review signal:** new behavior a future edit could break unnoticed, with no test that would detect it. A coverage drop shows where to look; it fails the gate only where the repository makes a coverage target mandatory (DIRECTIVE_030).
 
 ### vulture
 
@@ -148,7 +148,7 @@ Run checks in this order during review — cheapest and fastest first:
 1. **ruff format --check** (seconds) — formatting clean?
 2. **ruff check** (seconds) — linting clean?
 3. **mypy** (seconds-minutes) — types correct?
-4. **pytest** (seconds-minutes) — tests pass, coverage met?
+4. **pytest** (seconds-minutes) — tests pass, mandatory coverage target, if any, met?
 5. **lint-imports** (seconds) — architecture rules respected?
 6. **bandit** (seconds) — no security anti-patterns?
 7. **pip-audit** (seconds) — no known CVEs in dependencies?

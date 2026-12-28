@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1aedfb8c6108a6dc2ac7f9007e35b099d21d1b5ef5a40ce6696454f2bbeacf07
+manifest_hash: 1ef73b05f8e79d15b18416108af010400fce96524032e9a2ff61fb38b7af8b46
 constituents:
 - kind: agent_profile
   id: designer-dagmar
@@ -12,7 +12,7 @@ constituents:
 - kind: agent_profile
   id: node-norris
   path: agent_profiles/node-norris.agent.yaml
-  content_hash: 079af783193c58b03736dabd3ba30f97f2264b9d6a79f299bc1170a281fcb5c3
+  content_hash: ffaee07b1d31d1ec7aeee8914ec77355327d272f544061c02d6d6129277eeb0e
 - kind: anti_pattern
   id: any-leakage
   path: anti_patterns/any-leakage.anti-pattern.yaml

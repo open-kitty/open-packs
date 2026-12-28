@@ -129,7 +129,7 @@ self-review-protocol:
     gate: all tests pass
   - name: coverage
     command: mvn verify -Pcoverage
-    gate: branch and line coverage meet repository target (typically ≥80%)
+    gate: a coverage target the repository makes mandatory is met; without one, the report only points to untested behavior
   - name: style
     command: mvn checkstyle:check
     gate: no checkstyle violations

@@ -59,7 +59,7 @@ Stryker generates `reports/mutation/html/index.html` after each run. The report 
 
 - **Killed** (green) — a test failed when the mutant was injected.
 - **Survived** (red) — all tests passed with the mutant in place. Requires action.
-- **No Coverage** (orange) — no test runs the mutated line. Add a test.
+- **No Coverage** (orange) — no test runs the mutated line. Add a test if a future edit could break that behavior unnoticed.
 - **Timeout** (yellow) — mutant caused an infinite loop or very slow path.
 - **Ignored / Equivalent** (grey) — suppressed or equivalent.
 

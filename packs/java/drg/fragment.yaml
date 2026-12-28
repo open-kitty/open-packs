@@ -110,6 +110,11 @@ edges:
 - source: styleguide:java-conventions
   target: toolguide:maven-review-checks
   relation: suggests
+- source: toolguide:maven-review-checks
+  target: foundation::directive:DIRECTIVE_030
+  relation: suggests
+  when: judging a coverage figure in review
+  reason: The directive says when a coverage target is an acceptance criterion.
 - source: testing::tactic:formalized-constraint-testing
   target: styleguide:java-conventions
   relation: suggests

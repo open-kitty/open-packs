@@ -12,7 +12,7 @@ principles:
 - name: Timely tests
   description: 'Timely: tests are written at the same time as (or before) the production code they validate.'
 - name: Thorough coverage
-  description: 'Thorough: the test suite covers edge cases, failure paths, and boundary conditions — not only the happy path.'
+  description: 'Thorough: beyond the happy path, tests cover edge cases, failure paths and boundary conditions whose failure would matter, not coverage or test counts (DIRECTIVE_056). For the level, see testing-select-appropriate-level.'
 - name: Truthful tests
   description: 'Truthful: a passing test proves the behavior it describes is actually present in production code.'
 - name: Realistic test data
@@ -28,9 +28,9 @@ principles:
 - name: Invariants over shape
   description: 'Invariants over shape: architecture and acceptance tests pin behavioral invariants — what must be absent, what contract must hold — not implementation shape.'
 - name: Negative and behavioral forms first
-  description: 'Negative and behavioral forms first: prefer forbidden-pattern-absent AST scans and behavioral contracts exercised through public surfaces over positive literal-presence scans.'
+  description: 'Negative and behavioral forms first: prefer scans of the parsed code that prove a forbidden pattern absent, and behavioral contracts exercised through public surfaces over positive literal-presence scans.'
 - name: Size metrics belong to static analysis
-  description: 'Size metrics belong to static analysis: do not encode LOC ceilings, function-count limits, or complexity thresholds in pytest. These metrics belong in static-analysis tooling — Sonar, ruff C901 — configured project-wide.'
+  description: 'Size metrics belong to static analysis: do not encode LOC ceilings, function-count limits, or complexity thresholds in tests. These metrics belong in static-analysis tooling configured project-wide.'
 - name: Convert or delete, never re-pin
   description: 'Convert or delete, never re-pin: when a test fails on a behavior-preserving refactor, either convert it to an invariant-stable form (behavioral or negative) or delete it with surviving-coverage proof.'
 - name: Count ratchets are sanctioned when growth is deliberate
@@ -75,7 +75,7 @@ patterns:
         assert not stale, f"Evict or re-approve: {stale}"
 - name: Negative AST Invariant
   description: |
-    Scan for the ABSENCE of a forbidden pattern — import, call site, attribute access — via AST traversal rather than asserting the PRESENCE of a literal string. Absence assertions survive renaming and reformatting; they encode a real architectural constraint ("this module must never call X directly"). Positive literal-presence assertions break on any reformatting and encode no constraint beyond "this exact text appeared here once."
+    Scan for the ABSENCE of a forbidden pattern — import, call site, attribute access — by walking the parsed code (its syntax tree) rather than asserting the PRESENCE of a literal string. Absence assertions survive renaming and reformatting; they encode a real architectural constraint ("this module must never call X directly"). Positive literal-presence assertions break on any reformatting and encode no constraint beyond "this exact text appeared here once."
   bad_example: |
     # Literal-presence scan: breaks on reformatting, passes when a renamed-but-
     # semantically-equivalent path is taken — encodes zero architectural invariant.
@@ -83,7 +83,7 @@ patterns:
         src = pathlib.Path("src/myproject/resolver.py").read_text()
         assert "canonical_root()" in src  # re-pin required on every rename
   good_example: |
-    # AST scan: fails only when the forbidden call is introduced — survives all renaming.
+    # Python example. Syntax-tree scan: fails only when the forbidden call is introduced — survives all renaming.
     import ast, pathlib
     def test_no_direct_os_getcwd_in_resolver():
         src = pathlib.Path("src/myproject/resolver.py").read_text()
@@ -109,10 +109,10 @@ patterns:
     Invariants over shape: architecture and acceptance tests pin behavioral invariants — what must be absent, what contract must hold — not implementation shape. A test that fails on a clean refactor that preserved all observable behavior was measuring the wrong thing; the fix is in the test, not the change.
 - name: Negative and behavioral forms first
   description: |
-    Negative and behavioral forms first: prefer forbidden-pattern-absent AST scans and behavioral contracts exercised through public surfaces over positive literal-presence scans. Literal-presence assertions break on renaming and reformatting while encoding no architectural invariant; absence assertions survive them and encode a real constraint.
+    Negative and behavioral forms first: prefer scans of the parsed code that prove a forbidden pattern absent, and behavioral contracts exercised through public surfaces over positive literal-presence scans. Literal-presence assertions break on renaming and reformatting while encoding no architectural invariant; absence assertions survive them and encode a real constraint.
 - name: Size metrics belong to static analysis
   description: |
-    Size metrics belong to static analysis: do not encode LOC ceilings, function-count limits, or complexity thresholds in pytest. These metrics belong in static-analysis tooling — Sonar, ruff C901 — configured project-wide. A per-file pytest gate ignores the rest of the codebase and fails the contributor who added a docstring while passing the one who doubled a neighboring file.
+    Size metrics belong to static analysis: do not encode LOC ceilings, function-count limits, or complexity thresholds in tests. These metrics belong in static-analysis tooling configured project-wide. A per-file test gate ignores the rest of the codebase and fails the contributor who added a docstring while passing the one who doubled a neighboring file.
 - name: Convert or delete, never re-pin
   description: |
     Convert or delete, never re-pin: when a test fails on a behavior-preserving refactor, either convert it to an invariant-stable form (behavioral or negative) or delete it with surviving-coverage proof. Re-pinning to the new literal shape teaches contributors that tests are friction not a safety net, and compounds the debt on every future cleanup.

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 6d42986adc4785ef0a5f3edd84254fb421584b6c0236757a487bf2efc197242b
+manifest_hash: f2fbc5340f46966ae26f492aeade5faa0c3ba7096b2df2b211fde6313c2d60a3
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -200,7 +200,7 @@ constituents:
 - kind: styleguide
   id: testing-principles
   path: styleguides/testing-principles.styleguide.yaml
-  content_hash: 3263dd20a99aa398563a93e56ad6404092d79725b93b7fe0d55a3e7b6623beb8
+  content_hash: 61dce53ec1b36ed555898ecfa69f48bb850f781292813af7afdda2c59b6a6ddd
 - kind: tactic
   id: atdd-adversarial-acceptance
   path: tactics/atdd-adversarial-acceptance.tactic.yaml
@@ -216,7 +216,7 @@ constituents:
 - kind: tactic
   id: mutation-testing-workflow
   path: tactics/mutation-testing-workflow.tactic.yaml
-  content_hash: 6779e8000d4e89529330b82c7db94b2cf645fa82ea633d41116107434b42e6af
+  content_hash: cec486cbf095de45894a1b22da9fac57fb4b5c2d2d78272f1f950a7d7b90c96e
 - kind: tactic
   id: no-parallel-duplicate-test-runs
   path: tactics/no-parallel-duplicate-test-runs.tactic.yaml
