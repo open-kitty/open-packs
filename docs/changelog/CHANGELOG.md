@@ -34,6 +34,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **What to do:** nothing; the default layout changes, so pass `--no-part-breaks` to keep the old flowing one.
   **Versions:** a new option and a changed default layout, no id changed, `spec-kitty-internal` 7.1.0.
 
+### 🐛 Fixed
+
+- **General testing guidance and "Purpose Before Proxy" now show up in ordinary work** (#550). DIRECTIVE_056 applies to
+  all engineering work and DIRECTIVE_054 to all automated tests, but `scope` edges limited where Charter lists them:
+  DIRECTIVE_056 to `research-inquiry`, and DIRECTIVE_054 with the tactics `test-boundaries-by-responsibility`,
+  `testing-select-appropriate-level` and `function-over-form-testing` to `software-dev` implement or review. A consultation
+  outside those steps left them out, even where the activation selects them. The six edges are gone, so an
+  activation that puts these items in force lists them for all work, every mission step included. Nothing new comes
+  into force. **What to do:** nothing; expect up to five of these items, and what they require, in more consultations.
+  **Versions:** edges removed, no id changed, in the unreleased `foundation` and `analysis-research` 5.1.1.
+
 ## [0.6.0] - 2026-12-28
 
 Open Packs 0.6.0 makes a work package's approval mean something. Every approving move now requires the work

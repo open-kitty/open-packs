@@ -223,9 +223,6 @@ edges:
   target: directive:DIRECTIVE_051
   relation: scope
 - source: action:software-dev/implement
-  target: directive:DIRECTIVE_054
-  relation: scope
-- source: action:software-dev/implement
   target: toolguide:execution-lanes
   relation: scope
 - source: action:software-dev/implement
@@ -259,9 +256,6 @@ edges:
   target: tactic:focused-function-complexity-check
   relation: scope
 - source: action:software-dev/implement
-  target: tactic:function-over-form-testing
-  relation: scope
-- source: action:software-dev/implement
   target: tactic:generated-code-stewardship
   relation: scope
 - source: action:software-dev/implement
@@ -284,12 +278,6 @@ edges:
   relation: scope
 - source: action:software-dev/implement
   target: tactic:tdd-red-green-refactor
-  relation: scope
-- source: action:software-dev/implement
-  target: tactic:test-boundaries-by-responsibility
-  relation: scope
-- source: action:software-dev/implement
-  target: tactic:testing-select-appropriate-level
   relation: scope
 - source: action:software-dev/implement
   target: toolguide:efficient-local-tooling
@@ -389,9 +377,6 @@ edges:
   relation: scope
 - source: action:software-dev/review
   target: directive:DIRECTIVE_051
-  relation: scope
-- source: action:software-dev/review
-  target: directive:DIRECTIVE_054
   relation: scope
 - source: action:software-dev/review
   target: toolguide:execution-lanes
