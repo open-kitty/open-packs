@@ -37,7 +37,7 @@ steps:
   - Add test with exactly one True operand to kill AND → OR mutations.
 failure_modes:
 - Focusing exclusively on high mutation score rather than on meaningful, maintainable tests.
-- Accepting 'no coverage' as equivalent to 'equivalent' — the former requires a test, the latter does not.
+- Accepting 'no coverage' as equivalent to 'equivalent' — the former is untested code, which needs a test if a future edit could break its behavior unnoticed; the latter needs none.
 - Running mutation testing on generated, migrated, or boilerplate code where survivors are always equivalent.
 - Writing one test per surviving mutant instead of one pattern-based test that kills the whole family — a single well-chosen assertion can kill 3-10 related mutants at once.
 notes: |

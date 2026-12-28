@@ -14,7 +14,7 @@ Sonar analyses source without running it and reports four families of measure:
 
 | Family | What it flags | Typical response |
 |--------|---------------|------------------|
-| **Coverage** | Lines/branches not exercised by tests, reported per file and as a project trend | Add tests for the uncovered new lines, not the whole file |
+| **Coverage** | Lines/branches not exercised by tests, reported per file and as a project trend | Test the untested behavior on the new lines, not the whole file |
 | **Maintainability (code smells)** | Cognitive complexity, long methods, duplicated blocks, dead code, confusing constructs | Extract helpers, flatten conditionals, keep complexity within the ceiling |
 | **Reliability (bugs)** | Patterns likely to misbehave at runtime (null dereferences, unclosed resources) | Fix the flagged path; add a regression test |
 | **Security (hotspots + vulnerabilities)** | Code that touches a security-sensitive API and needs human review (a *hotspot*), or a confirmed weakness (a *vulnerability*) | Review each hotspot; either fix or mark reviewed-safe with a recorded rationale |
@@ -68,7 +68,7 @@ loopback transport: traffic never leaves the machine.
 
 ## Working the Findings
 
-- **New-code coverage below target** — add tests for the specific new lines Sonar
+- **New-code coverage below target** — test the untested behavior on the specific new lines Sonar
   lists, exercising the new branches directly; do not chase the whole-file
   number.
 - **Repeated literal (S1192) / duplication** — hoist a string/path/message that

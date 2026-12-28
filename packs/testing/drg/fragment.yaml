@@ -267,6 +267,11 @@ edges:
   when: drawing a test's boundary and deciding which collaborators may be substituted
   reason: The mock-boundary directive carries the allow-list of substitutes that the boundary drawn here leaves.
 - source: styleguide:testing-principles
+  target: foundation::directive:DIRECTIVE_056
+  relation: suggests
+  when: deciding whether a test is worth having
+  reason: The Thorough principle leaves that question to the directive.
+- source: styleguide:testing-principles
   target: foundation::directive:DIRECTIVE_054
   relation: suggests
   when: judging whether a test is isolated and truthful about the code it owns
