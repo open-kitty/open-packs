@@ -1,0 +1,3 @@
+{"event": "started", "invocation_id": "01MAY0R52EA6P741TQDYCNPRJK", "profile_id": "python-pedro", "action": "generate", "request_text": "Make each top-level part (h1) of the branded PDF generator start on a new page by default, with an opt-out; open a PR", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "5ea39077c2d6735e", "governance_context_available": true, "started_at": "2026-12-28T09:47:20.995283+00:00"}
+{"event": "completed", "invocation_id": "01MAY0R52EA6P741TQDYCNPRJK", "completed_at": "2026-12-28T09:49:42.239176+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "commit_link", "invocation_id": "01MAY0R52EA6P741TQDYCNPRJK", "at": "2026-12-28T09:49:50.000000+00:00", "sha": "0db864e278a8a5f7bdb55c56ba91758f37b45ef7"}
