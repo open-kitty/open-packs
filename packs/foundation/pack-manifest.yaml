@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 96e724196f17a8fe1f19c50cb38912dff067a3bef5a66a2148125b039273950a
+manifest_hash: eb368f8819838a9529d155888f4f0d3367e674527546944ca17ce3b6b14cc53a
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -464,7 +464,7 @@ constituents:
 - kind: procedure
   id: orient-on-entering-work
   path: procedures/orient-on-entering-work.procedure.yaml
-  content_hash: 6584d09b7be902e822e9162f47e24e5e807a3deb86efd2c711e8a887fa31715a
+  content_hash: 9f39a9f004a4945e17de318ca79f681b5390e5cac75fdf9a89e1076a541de672
 - kind: procedure
   id: post-merge-arch-gate-adjudication
   path: procedures/post-merge-arch-gate-adjudication.procedure.yaml

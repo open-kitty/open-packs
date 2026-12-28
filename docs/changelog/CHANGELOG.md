@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Orienting checks the state it reads.** `orient-on-entering-work` now has a contributor note each checkout's
+  revision and whether it is behind its remote, assess the revision it means rather than whatever a working tree
+  shows, establish where contradicting code came from before explaining it, and read instructions loaded earlier in a
+  session at the current revision.
+  **What to do:** nothing. **Versions:** wording, no id changed; `foundation`, `writing`, `testing`, `refactoring`,
+  `architecture`, `analysis-research` and `planning-analysis` 5.1.1, `general-purpose` 7.1.1 (lockstep).
 - **Community routes follow the Open Kitty organisation's.** The outdated local Contributor Covenant is removed,
   so the adopted [Open Kitty Code of Conduct](https://github.com/open-kitty/.github/blob/main/CODE_OF_CONDUCT.md)
   and its private reporting routes apply here; the security position's Reporting section now points to the
