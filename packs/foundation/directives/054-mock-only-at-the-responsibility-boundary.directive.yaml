@@ -19,3 +19,8 @@ validation_criteria:
 - Every test double in a new or changed test sits on an allow-listed seam, and the test (name, docstring or an adjacent comment) makes it possible to tell which collaborators run for real and which are substituted.
 - No new or changed test asserts on the call count, call order or call arguments of a collaborator the system under test owns.
 - An over-mocked test found during the change is remediated with unfake-an-over-mocked-test or recorded as a tracked follow-up.
+applicability:
+- facet: medium
+  any_of:
+  - source-code
+  - machine-output

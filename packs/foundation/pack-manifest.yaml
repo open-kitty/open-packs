@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: eb368f8819838a9529d155888f4f0d3367e674527546944ca17ce3b6b14cc53a
+manifest_hash: db64a5e57c49a9e4a622f41a1148a269764522e350316e01c0bfe64c0c60a739
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -264,7 +264,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_054
   path: directives/054-mock-only-at-the-responsibility-boundary.directive.yaml
-  content_hash: 72c6e9b5e73ae94a63cb810ba667a28faf13ceee0bef9fa0329cb056eb9ec08b
+  content_hash: cc9db82c3b9f7c6cab4707eca2cd00223d17af0e23e1204144090a3239a8d984
 - kind: directive
   id: DIRECTIVE_055
   path: directives/055-build-identity-contract.directive.yaml
@@ -768,7 +768,7 @@ constituents:
 - kind: tactic
   id: function-over-form-testing
   path: tactics/testing/function-over-form-testing.tactic.yaml
-  content_hash: 3dc30fee49d22c7c641ae96de39f380f8f5e2d957e572fc89f05ba3137fc8a95
+  content_hash: e9cee7eb9c923dac426c83479d04c4bf0079bebf66b916b5ef5cfb8ca0afa35c
 - kind: tactic
   id: quality-gate-verification
   path: tactics/testing/quality-gate-verification.tactic.yaml
@@ -780,7 +780,7 @@ constituents:
 - kind: tactic
   id: test-boundaries-by-responsibility
   path: tactics/testing/test-boundaries-by-responsibility.tactic.yaml
-  content_hash: 7b20048c759290bbacf01d7ce388a06e9f6ec3f01e83b40bb73300ed18459e6f
+  content_hash: dbf7d432fa54a2d809fba3e95d5cf3fb488a2e2c6e6b19f8449901d495f152c7
 - kind: tactic
   id: test-readability-clarity-check
   path: tactics/testing/test-readability-clarity-check.tactic.yaml
@@ -792,7 +792,7 @@ constituents:
 - kind: tactic
   id: testing-select-appropriate-level
   path: tactics/testing/testing-select-appropriate-level.tactic.yaml
-  content_hash: b6d117987aa2dc8ed39ab455cc4f7f3c141f0b48834075ce62b5b96ee8051aa1
+  content_hash: d25322603054f81c9efeb79326f8565166092015622ea4b3db9a6bb2b1c5c570
 - kind: tactic
   id: work-package-completion-validation
   path: tactics/work-package-completion-validation.tactic.yaml

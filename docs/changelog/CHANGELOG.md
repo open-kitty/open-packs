@@ -37,13 +37,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🐛 Fixed
 
 - **General testing guidance and "Purpose Before Proxy" now show up in ordinary work** (#550). DIRECTIVE_056 applies to
-  all engineering work and DIRECTIVE_054 to all automated tests, but `scope` edges limited where Charter lists them:
-  DIRECTIVE_056 to `research-inquiry`, and DIRECTIVE_054 with the tactics `test-boundaries-by-responsibility`,
-  `testing-select-appropriate-level` and `function-over-form-testing` to `software-dev` implement or review. A consultation
-  outside those steps left them out, even where the activation selects them. The six edges are gone, so an
-  activation that puts these items in force lists them for all work, every mission step included. Nothing new comes
-  into force. **What to do:** nothing; expect up to five of these items, and what they require, in more consultations.
-  **Versions:** edges removed, no id changed, in the unreleased `foundation` and `analysis-research` 5.1.1.
+  all engineering work, and DIRECTIVE_054 to automated tests at every level that use test doubles. `scope` edges
+  nevertheless limited where Charter lists them: DIRECTIVE_056 to `research-inquiry`, and DIRECTIVE_054 with the tactics
+  `test-boundaries-by-responsibility`, `testing-select-appropriate-level` and `function-over-form-testing` to
+  `software-dev` implement or review. The six edges are gone. An activation that has these items in force now lists them
+  for all work, documentation and planning steps included; nothing new comes into force. DIRECTIVE_054 and the three
+  tactics now state that they apply to source code and machine output, so a consultation that states another medium
+  marks them inapplicable. **What to do:** nothing; state the medium of the work to see which items apply to it. A
+  consultation may also report requirements of these items that your activation has not adopted.
+  **Versions:** no id changed, in the unreleased `foundation` and `analysis-research` 5.1.1.
 
 ## [0.6.0] - 2026-12-28
 
