@@ -1,6 +1,6 @@
 # Security Position: Spec Kitty Open Packs
 
-**Last updated**: 2026-12-25
+**Last updated**: 2026-12-28
 **Status**: Work in progress — this repository is an early, evolving product direction (see [README](README.md)).
 
 ## What this repository is
@@ -34,8 +34,10 @@ treated with care here:
 ## Reporting
 
 Report suspected security issues (a malicious pack, an integrity concern, or an
-unconfined executable asset) privately to the maintainers rather than opening a public
-issue. See the upstream [Spec Kitty security position](https://github.com/open-kitty/spec-kitty/blob/main/SECURITY-POSITION.md)
+unconfined executable asset) privately, never in a public issue, discussion or pull
+request. Follow the [Open Kitty security policy](https://github.com/open-kitty/.github/blob/main/SECURITY.md#reporting-a-vulnerability):
+it gives the private route, what to include and what to expect. See the upstream
+[Spec Kitty security position](https://github.com/open-kitty/spec-kitty/blob/main/SECURITY-POSITION.md)
 for the broader core stance.
 
 ## Operator guidance
