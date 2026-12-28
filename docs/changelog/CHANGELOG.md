@@ -16,6 +16,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
+Open Packs 0.6.0 makes a work package's approval mean something. Every approving move now requires the work
+package's implementation and a review separated from it: the reviewer differs in role **and** in profile or tool, as
+the executor records them. The built-in guards read their states from configuration instead of state names, and the
+`work-package` lifecycle declares operator authority on every move that overrides the flow: cancel, every reset
+(reopening an approved one included) and the new withdraw from review. The release also stops guidance from promising
+checks no one runs.
+
+This is a **breaking release**. The packs are proven against Charter service `0.1.0-rc.13` (commit `60e364e89074`,
+packs contract `contract-packs-v0.1.0-rc.8`) through its schema pass, pack-doctor and the running service.
+Consumption through Spec Kitty Core is not yet qualified.
+
+**Before you upgrade, check:**
+
+1. **Charter:** register on Charter service `0.1.0-rc.13` or later. It carries the built-in `review-independent`
+   guard that `foundation`'s `work-package` lifecycle names (charter #897).
+2. **Spec Kitty Core:** use a Core that runs the charter's built-in guards with their configuration
+   (`review-independent`, `dependency-ready`'s `satisfied_by`, `review-approved`'s `review_states`), fires `unblock`
+   out of `blocked`, and records the role and the profile or tool on the actor of every transition. When this
+   release was cut, Core main (the `4.0.0rc10` line) did not yet; its integration is Core slice S1b-α. If your Core
+   is not there yet, stay on 0.5.0.
+3. **Work packages in flight:** one approved before you upgrade cannot complete; request changes and review it again,
+   or reopen it. Where an activation names an `authoritySource`, grant `operator` to whoever cancels, resets or
+   withdraws.
+4. **Your own lifecycles:** give `foundation::guard:dependency-ready` a `satisfied_by` config, and
+   `foundation::guard:review-approved` a `review_states` config on a move out of review.
+5. **Debrief template:** `spec-kitty-internal` 7.0.0's one-pager takes the Open Kitty identity and drops its bundled
+   Falling Sky font assets. Keep an `open-kitty-design` checkout beside this repository, or pass
+   `render-debrief.py --design-repo <path>`.
+6. **Versions and ranges:** the lockstep members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+   `analysis-research`, `planning-analysis`) are 5.1.0 and `general-purpose` is 7.1.0: breaking at a minor bump
+   (Operator ruling, 26 Dec 2026), so ranges such as `>=5.0,<6` admit them; check items 1 to 4. `spec-kitty-internal`
+   is 7.0.0, `go` and `rust` are 2.2.1 and `quality-assurance` is 5.5.1; every other pack is unchanged.
+
+Each item has its details and "What to do" below. The entries cover everything since `0.5.0`.
+
 ### 💥 Breaking
 
 - **`spec-kitty-internal` 7.0.0: the one-pager debrief template takes the Open Kitty identity.** The template and
