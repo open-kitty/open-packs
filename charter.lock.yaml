@@ -33,6 +33,9 @@
 # Moved to charter `service-v0.1.0-rc.13` (packs contract `contract-packs-v0.1.0-rc.8`, charter contract
 # `contract-charter-v0.2.0-rc.13`, the same commit 60e364e8), which carries the built-in review-independence guard
 # (charter #897), by Operator ruling for open-packs #531, 2026-12-27.
+# Moved to charter `main` 2bdd7a64, the first commit that lets a lifecycle state exclude its contribution from
+# incorporation (charter #914, ADR-0099), on demand: the Architect directed the change on 2026-12-29 and asked for no
+# extra release candidate. The next release that descends from it takes the pin back to a release.
 # The pin is consumed here by pack validation: the schema pass reads contracts/packs at `commit`, and the gate runs
 # the pinned charter's pack-doctor and charter service jars over every pack (built from `commit` on a main pin).
 #
@@ -59,9 +62,9 @@
 #              the SHA-256 of that release's `packs-contract.tar.gz`, as its `.sha256` asset states it; set
 #              with `contract_tag`. The job refuses an archive with any other digest, and any file the
 #              release's `packs-contract.sha256` does not list with its digest.
-commit: 60e364e89074d163f6557b4a9823f5f40b964adc
-release_tag: service-v0.1.0-rc.13
-jar_sha256: e18b76fe3ceecd31917972565c9f057a71a4680f7f89703bf67219b9acba1402
-pack_doctor_sha256: 7cd47f186ca8a0438e90c472a315fcf5d8de40ee36724a88cb33b80eb5518476
-contract_tag: contract-packs-v0.1.0-rc.8
-contract_sha256: 827e21ac870abc2bc70c57616dcd5cb53e068cca3f7e22e4e33ae2e281a396b6
+commit: 2bdd7a64602450ced17dca3589e5c7dc37e95a37
+release_tag: ""
+jar_sha256: ""
+pack_doctor_sha256: ""
+contract_tag: ""
+contract_sha256: ""
