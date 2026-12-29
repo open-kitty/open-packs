@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 713dcaf3fcc4a6aeed07d651cf6aae8100e2ff0354b253d3a9c6ffe86e1c8368
+manifest_hash: fbad8f713c585f1eee6a69e8859c5722c61e6487fd0c2e006af8216b52a788f5
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -296,7 +296,7 @@ constituents:
 - kind: guard
   id: implementation-ready
   path: guards/implementation-ready.guard.yaml
-  content_hash: f50c0e5d69bf82034317797bc0913ce87392bbafec1afbe32ede76b45bc273aa
+  content_hash: bb66ccf37e592fa06a178a77c859cdce0d1fe970ab2e09383f1f898b9e74623d
 - kind: guard
   id: review-approved
   path: guards/review-approved.guard.yaml
@@ -316,7 +316,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: 78e61e3d19c312af5f15bcee398fedc8035a0371236218baf8777c792bfac7aa
+  content_hash: f634f75ad6270eed2bb154da8ea6debc36346338b34a0f1023194388cbd26a96
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml
@@ -344,7 +344,7 @@ constituents:
 - kind: template
   id: software-dev/task-prompt-template.md
   path: missions/software-dev/templates/task-prompt-template.md
-  content_hash: 85cc757ed0c888258d5417dd47001a104992ff2636a706b45f01ec5338354125
+  content_hash: 807ad4298aecbde52ff5cf25c69a0108347672d955e9f24da5a514be3e7d3794
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md

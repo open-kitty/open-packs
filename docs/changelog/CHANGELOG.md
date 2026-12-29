@@ -18,15 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **An empty `owned_files` declares that a work package owes no implementation.** `foundation`'s
-  `implementation-ready` guard and `work-package` lifecycle now say that a work package whose task authors
-  `owned_files: []` (a decision, a coordination or a verification work package) owes no implementation and passes the
-  guard, so it moves through review and approval to `done` without a force; an absent or unreadable list is not that
-  declaration. The guard stays on every approving move, `approved → done` included (Operator ruling of 28 Dec 2026;
-  open-kitty/spec-kitty#8630, which carries Core's evaluator, and #8538).
-  **What to do:** author `owned_files: []` on a work package that owes no implementation; this needs a Core whose
-  `implementation-ready` passes it (open-kitty/spec-kitty#8630). **Versions:** wording, no id changed; `foundation` in
-  the unreleased 5.1.1.
+- **An empty `owned_files` declares that a work package owes no implementation.** `foundation`'s `implementation-ready`
+  guard and `work-package` lifecycle now say that a work package whose task authors `owned_files: []` (a decision, a
+  coordination or a verification work package) owes no implementation. The guard then needs no owned-file change, only
+  complete subtasks, so it moves through review and approval to `done` without a force; an absent or unreadable list is
+  not that declaration. The guard stays on every approving move, `approved → done` included (Operator ruling of 28 Dec
+  2026; open-kitty/spec-kitty#8630, which carries Core's evaluator, and #8538). The `software-dev` task prompts and the
+  work package template now say how to write it, and the review prompt asks the reviewer to confirm that it is true.
+  **What to do:** on a work package that owes no implementation, author `owned_files: []` with `execution_mode:
+  planning_artifact` and an empty `authoritative_surface`; Core refuses an empty list on a `code_change` one. This needs
+  a Core whose `implementation-ready` passes it (open-kitty/spec-kitty#8630). **Versions:** wording, no id changed;
+  `foundation` in the unreleased 5.1.1.
 - **The `work-package` lifecycle says that canceled work is not to be incorporated.** Its `canceled` state declares
   `incorporation: excluded` (Charter ADR-0099), so an executor reads it from the lifecycle and no longer goes by the
   state's name.
