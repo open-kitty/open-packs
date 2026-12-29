@@ -10,7 +10,7 @@ name: Charter track
 # re-derives the pack manifests, digests and pack pages (scripts/ci/charter_pin.py apply).
 #
 # - release track (the daily schedule, or a dispatch with track=release): lists the charter's releases and
-#   takes the newest service-v* release or pre-release. When it is newer than the lock's release_tag, it
+#   takes the newest v* or service-v* release or pre-release. When it is newer than the lock's release_tag, it
 #   runs the checks with that release's service and pack-doctor jars (each checked against its .sha256 asset) and
 #   commit set to the tag's commit. Only a run on main of this repository acts on the verdict:
 #     green: opens ONE pull request (branch charter/service-release-<tag>) that bumps release_tag, jar_sha256,
@@ -75,7 +75,7 @@ on:
         type: string
         default: main
       release_tag:
-        description: "release track: check this service-v* tag instead of the newest; it acts only when it is the newest and newer than the lock"
+        description: "release track: check this v* or service-v* tag instead of the newest; it acts only when it is the newest and newer than the lock"
         type: string
         default: ""
   # The charter:head label runs the on-demand track on a pull request, against charter main.
@@ -314,7 +314,8 @@ jobs:
         run: |
           # No `set -e`: each check records a state; only an integrity failure fails the job, at the end.
           set -uo pipefail
-          version="${RELEASE_TAG#service-v}"
+          version="${RELEASE_TAG#service-}"
+          version="${version#v}"
           jars="$RUNNER_TEMP/jars"
           mkdir -p "$jars"
           failed=0
@@ -702,8 +703,8 @@ jobs:
           if [[ "$RESOLVED" == failure ]]; then
             title="Charter track cannot resolve the newest charter release"
             {
-              echo "The scheduled release track could not resolve the newest charter service release: the releases"
-              echo "listing, the tag's commit or one of the release's two \`.sha256\` assets could not be read. Nothing was checked."
+              echo "The scheduled release track could not resolve the newest charter release: the releases listing,"
+              echo "the tag's commit, or the \`.sha256\` asset of a jar or of the packs contract could not be read. Nothing was checked."
               echo
               echo "Run: $RUN_URL. A release whose assets are still uploading resolves on the next day's run."
             } > "$body"
@@ -776,7 +777,7 @@ jobs:
             gh issue close "$number" --repo "$REPO" --reason completed --comment "The release track resolves again (lock: \`${CURRENT:-a main pin}\`)."
             exit 0
           fi
-          tag="$(sed -nE 's/^Charter release (service-v[0-9A-Za-z.+-]+) fails the packs$/\1/p' <<< "${found#*$'\t'}")"
+          tag="$(sed -nE 's/^Charter release ((service-)?v[0-9A-Za-z.+-]+) fails the packs$/\1/p' <<< "${found#*$'\t'}")"
           if [[ -n "$tag" ]] && python3 scripts/ci/charter_pin.py at-or-past "$tag"; then
             gh issue close "$number" --repo "$REPO" --reason completed \
               --comment "\`charter.lock.yaml\` pins \`$CURRENT\` on \`main\`, at or past \`$tag\`: settled."

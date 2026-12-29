@@ -48,7 +48,12 @@ class CharterLock(unittest.TestCase):
                          ("service-v1.2.3", PACK_DOCTOR, "contract-packs-v1.0.0", CONTRACT))
         self.read(f"commit: {COMMIT}\nrelease_tag: service-v1.2.3-rc.1\n{both}"
                   f"contract_tag: contract-packs-v1.0.0-rc.7\ncontract_sha256: {CONTRACT}\n")
-        for text in (f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n", f"commit: {COMMIT}\njar_sha256: {DIGEST}\n",
+        one = f"commit: {COMMIT}\nrelease_tag: v1.2.3\n{both}contract_sha256: {CONTRACT}\n"
+        self.assertEqual(self.read(f"{one}contract_tag: v1.2.3\n")["contract_tag"], "v1.2.3")
+        for text in (f"{one}contract_tag: v1.2.4\n", f"{one}contract_tag: contract-packs-v1.2.3\n",  # another release's contract
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n{both}contract_tag: v1.2.3\n"
+                     f"contract_sha256: {CONTRACT}\n",
+                     f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\n", f"commit: {COMMIT}\njar_sha256: {DIGEST}\n",
                      # #252, #345: a release pin without the pack-doctor digest cannot verify the gate's jar.
                      f"commit: {COMMIT}\nrelease_tag: service-v1.2.3\njar_sha256: {DIGEST}\n{contract}",
                      f"commit: {COMMIT}\npack_doctor_sha256: {PACK_DOCTOR}\n",

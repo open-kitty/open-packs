@@ -4,7 +4,7 @@
 #
 #   scripts/ci/charter_pack_doctor_jar.sh <work-dir>
 #
-# - `release_tag` set: download pack-doctor-<version>.jar from that service-v* release of open-kitty/spec-kitty-charter
+# - `release_tag` set: download pack-doctor-<version>.jar from that v* or service-v* release of open-kitty/spec-kitty-charter
 #   and refuse it unless its SHA-256 is `pack_doctor_sha256`. Never a floating "latest". The tag must point at the
 #   lock's `commit`, the commit the schema pass reads its schemas at, so a hand-edited lock cannot judge the packs
 #   against two charters.
@@ -31,7 +31,8 @@ digest="$(lock pack_doctor_sha256)"
 
 if [[ -n "$tag" ]]; then
   require_tag_at_commit "$repository" "$tag" "$commit"
-  version="${tag#service-v}"
+  version="${tag#service-}"  # vX.Y.Z, or service-vX.Y.Z up to 0.1.0
+  version="${version#v}"
   jar="$work/pack-doctor-$version.jar"
   url="https://github.com/$repository/releases/download/$tag/pack-doctor-$version.jar"
   download_verified "$url" "$jar" "$digest" pack_doctor_sha256

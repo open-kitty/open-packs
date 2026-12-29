@@ -4,7 +4,7 @@
 #
 #   scripts/ci/charter_service_jar.sh <work-dir>
 #
-# - `release_tag` set: download spec-kitty-charter-service-<version>.jar from that service-v* release
+# - `release_tag` set: download spec-kitty-charter-service-<version>.jar from that v* or service-v* release
 #   of open-kitty/spec-kitty-charter and refuse it unless its SHA-256 is `jar_sha256`. The tag must point at the lock's
 #   `commit` (charter_release_asset.sh).
 # - `release_tag` empty (no release exists yet): fetch the pinned `commit` and build the jar with
@@ -30,7 +30,8 @@ digest="$(lock jar_sha256)"
 
 if [[ -n "$tag" ]]; then
   require_tag_at_commit "$repository" "$tag" "$commit"
-  version="${tag#service-v}"
+  version="${tag#service-}"  # vX.Y.Z, or service-vX.Y.Z up to 0.1.0
+  version="${version#v}"
   jar="$work/spec-kitty-charter-service-$version.jar"
   url="https://github.com/$repository/releases/download/$tag/spec-kitty-charter-service-$version.jar"
   download_verified "$url" "$jar" "$digest" jar_sha256

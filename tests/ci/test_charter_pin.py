@@ -40,18 +40,24 @@ class ReleaseOrder(unittest.TestCase):
         self.assertEqual(sorted(reversed(ordered), key=charter_pin.precedence), ordered)
 
     def test_the_newest_counts_pre_releases_and_ignores_other_tags(self) -> None:
-        tags = ["v9.9.9", "service-v0.1.0-rc.1", "service-v0.1.0-rc.2", "cli-v3.0.0", "service-v0.0.9"]
+        tags = ["contract-packs-v9.9.9", "service-v0.1.0-rc.1", "service-v0.1.0-rc.2", "cli-v3.0.0", "service-v0.0.9"]
         self.assertEqual(charter_pin.newest(tags), "service-v0.1.0-rc.2")
-        self.assertIsNone(charter_pin.newest(["v1.0.0"]))
+        self.assertIsNone(charter_pin.newest(["cli-v1.0.0"]))
+
+    def test_a_one_version_tag_follows_the_service_tags(self) -> None:
+        # From 0.2.0 on, the charter releases everything under one v<version> tag. The track must see it as newer.
+        tags = ["service-v0.1.0-rc.13", "v0.2.0-rc.1", "v0.2.0", "contract-packs-v0.1.0-rc.8"]
+        self.assertEqual(charter_pin.newest(tags), "v0.2.0")
+        self.assertLess(charter_pin.precedence("service-v0.1.0-rc.13"), charter_pin.precedence("v0.2.0-rc.1"))
 
     def test_hyphenated_pre_release_identifiers_are_tracked(self) -> None:
         self.assertEqual(charter_pin.newest(["service-v1.0.0-rc-1", "service-v0.9.0"]), "service-v1.0.0-rc-1")
         self.assertTrue(charter_lock.RELEASE_TAG.fullmatch("service-v1.0.0-rc-1"))
         self.assertLess(charter_pin.precedence("service-v1.0.0-rc-1"), charter_pin.precedence("service-v1.0.0"))
 
-    def test_a_tag_outside_the_service_line_is_refused(self) -> None:
+    def test_a_tag_outside_the_release_line_is_refused(self) -> None:
         with self.assertRaises(charter_pin.PinError):
-            charter_pin.precedence("v0.1.0")
+            charter_pin.precedence("contract-packs-v0.1.0")
 
 
 class NewestRelease(unittest.TestCase):
@@ -120,6 +126,11 @@ class ReleaseListing(unittest.TestCase):
                  self.assertRaises(charter_pin.PinError):
                 charter_pin.jar_digest("service-v1.0.0")
 
+    def test_the_jars_of_a_one_version_release_carry_the_version_without_the_v(self) -> None:
+        with mock.patch.object(charter_pin, "_request", return_value=f"{DIGEST}  pack-doctor-1.0.0.jar\n".encode()) as get:
+            self.assertEqual(charter_pin.jar_digest("v1.0.0", charter_pin.PACK_DOCTOR_JAR), DIGEST)
+        self.assertTrue(get.call_args.args[0].endswith("/download/v1.0.0/pack-doctor-1.0.0.jar.sha256"))
+
     def test_the_pack_doctor_digest_comes_from_its_own_asset_and_must_name_its_jar(self) -> None:
         # #345: the gate's pack-doctor jar is pinned by the digest the release's pack-doctor-<version>.jar.sha256 states.
         urls = []
@@ -180,16 +191,24 @@ class ContractRelease(unittest.TestCase):
                 "refs/tags/contract-packs-vbad": COMMIT}
         with mock.patch.object(charter_pin, "ls_remote", return_value=refs) as listing, \
              mock.patch.object(charter_pin, "_request", side_effect=self.fake):
-            self.assertEqual(charter_pin.contract_release(COMMIT), ("contract-packs-v1.0.0", CONTRACT_DIGEST))
+            self.assertEqual(charter_pin.contract_release(COMMIT, "service-v1.0.0"), ("contract-packs-v1.0.0", CONTRACT_DIGEST))
         listing.assert_called_once_with("refs/tags/contract-packs-v*")
         self.assertEqual(self.urls, ["https://github.com/open-kitty/spec-kitty-charter/releases/download/"
                                      "contract-packs-v1.0.0/packs-contract.tar.gz.sha256"])
+
+    def test_a_one_version_release_holds_its_own_contract(self) -> None:
+        with mock.patch.object(charter_pin, "ls_remote") as listing, \
+             mock.patch.object(charter_pin, "_request", side_effect=self.fake):
+            self.assertEqual(charter_pin.contract_release(COMMIT, "v1.0.0"), ("v1.0.0", CONTRACT_DIGEST))
+        listing.assert_not_called()
+        self.assertEqual(self.urls, ["https://github.com/open-kitty/spec-kitty-charter/releases/download/"
+                                     "v1.0.0/packs-contract.tar.gz.sha256"])
 
     def test_a_commit_with_no_contract_release_cannot_be_pinned(self) -> None:
         with mock.patch.object(charter_pin, "ls_remote", return_value={"refs/tags/contract-packs-v1.0.0": "9" * 40}), \
              mock.patch.object(charter_pin, "_request", side_effect=self.fake), \
              self.assertRaisesRegex(charter_pin.PinError, "no contract-packs-v\\* release at"):
-            charter_pin.contract_release(COMMIT)
+            charter_pin.contract_release(COMMIT, "service-v1.0.0")
         self.assertEqual(self.urls, [])
 
     def test_an_asset_that_is_not_the_archives_digest_is_refused(self) -> None:
@@ -198,7 +217,7 @@ class ContractRelease(unittest.TestCase):
             with self.subTest(text=text), mock.patch.object(charter_pin, "ls_remote", return_value=refs), \
                  mock.patch.object(charter_pin, "_request", return_value=text.encode()), \
                  self.assertRaises(charter_pin.PinError):
-                charter_pin.contract_release(COMMIT)
+                charter_pin.contract_release(COMMIT, "service-v1.0.0")
 
 
 class LsRemoteRetry(unittest.TestCase):
