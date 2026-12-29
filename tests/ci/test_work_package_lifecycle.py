@@ -93,6 +93,12 @@ class WorkPackageLifecycleGuardsTest(unittest.TestCase):
         actions = {key: entry.get("on_transition") for key, entry in self.edges if entry.get("on_transition")}
         self.assertEqual(actions, {("approved", "done"): [{"executor_action": "land"}]})
 
+    def test_only_canceled_excludes_its_contribution_from_incorporation(self) -> None:
+        # Architect ruling of 29 Dec 2026, charter ADR-0099: the lifecycle declares it; no reader infers it from the
+        # state's name, its outcome or its edges.
+        declared = {state["id"]: state["incorporation"] for state in _load(LIFECYCLE)["states"] if "incorporation" in state}
+        self.assertEqual(declared, {"canceled": "excluded"})
+
     def test_only_cancel_withdraw_and_reset_declare_the_operator_authority(self) -> None:
         # Charter ADR-0097 decision 6: canceling a work package is an authored edge with its authority. The edge
         # names the kind (operator), never a holder; no edge but cancel, withdraw and the resets declares one.
