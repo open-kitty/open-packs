@@ -44,7 +44,7 @@
 #              at: the schema pass reads its schemas there, and the job refuses a tag that points
 #              elsewhere. Bump it deliberately, in the pull request that migrates the packs to what the
 #              new commit changed.
-# release_tag  the `service-v<version>` release or pre-release of that commit. When set, the job
+# release_tag  the `v<version>` release or pre-release of that commit (`service-v<version>` up to 0.1.0). When set, the job
 #              downloads both release jars instead of building the commit, and both digests
 #              (`jar_sha256`, `pack_doctor_sha256`) are required. Empty only for a `main` pin.
 # jar_sha256   the SHA-256 of `spec-kitty-charter-service-<version>.jar`, 64 lowercase hex characters,
@@ -55,7 +55,8 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
-# contract_tag the `contract-packs-v<version>` release of the same `commit`: the packs contract the charter
+# contract_tag the same `v<version>` tag, or for a `service-v<version>` release the `contract-packs-v<version>` release
+#              of the same `commit`: the packs contract the charter
 #              publishes as a versioned artifact (#524). Set with `release_tag`, empty while it is; the job
 #              refuses a tag that points at another commit.
 # contract_sha256

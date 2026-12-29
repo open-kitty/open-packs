@@ -1137,7 +1137,8 @@ class CharterTrackProvenance(unittest.TestCase):
         self.assertIn("provenance", self.jobs["bump"]["needs"])
         self.assertIn("needs.checks.result == 'success'", str(self.jobs["bump"]["if"]))
 
-    def verify(self, *, download: str = "", attest: str = "", digest_ok: bool = True) -> tuple[int, str, str, str]:
+    def verify(self, *, download: str = "", attest: str = "", digest_ok: bool = True,
+               tag: str = "service-v2.0.0") -> tuple[int, str, str, str]:
         """Run the step with a stand-in gh: ``download`` / ``attest`` name the jar whose download / verification fails."""
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -1163,7 +1164,7 @@ class CharterTrackProvenance(unittest.TestCase):
             out, summary = work / "out", work / "summary"
             env = {**os.environ, "PATH": f"{work / 'bin'}:{os.environ['PATH']}", "RUNNER_TEMP": tmp,
                    "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "job",
-                   "GH_LOG": str(log), "CHARTER": "open-kitty/spec-kitty-charter", "RELEASE_TAG": "service-v2.0.0",
+                   "GH_LOG": str(log), "CHARTER": "open-kitty/spec-kitty-charter", "RELEASE_TAG": tag,
                    "JAR_SHA256": digest("spec-kitty-charter-service-2.0.0.jar") if digest_ok else "0" * 64,
                    "PACK_DOCTOR_SHA256": digest("pack-doctor-2.0.0.jar"),
                    "FAIL_DOWNLOAD": download, "FAIL_ATTEST": attest}
@@ -1172,15 +1173,17 @@ class CharterTrackProvenance(unittest.TestCase):
             return done.returncode, out.read_text(encoding="utf-8"), done.stdout, summary.read_text(encoding="utf-8")
 
     def test_both_verified_with_the_signer_workflow_and_tag(self) -> None:
-        code, out, _, summary = self.verify()
-        self.assertEqual(code, 0)
-        self.assertEqual(out.splitlines(), ["service=verified", "pack_doctor=verified"])
-        self.assertIn("pack-doctor-2.0.0.jar", summary)
-        verifies = [call for call in self.calls if call.startswith("attestation verify")]
-        self.assertEqual(len(verifies), 2)
-        for call in verifies:
-            self.assertIn(f"--signer-workflow {self.SIGNER}", call)
-            self.assertIn("--source-ref refs/tags/service-v2.0.0", call)
+        for tag in ("service-v2.0.0", "v2.0.0"):  # the older service-only tag, and the one tag for everything
+            with self.subTest(tag=tag):
+                code, out, _, summary = self.verify(tag=tag)
+                self.assertEqual(code, 0)
+                self.assertEqual(out.splitlines(), ["service=verified", "pack_doctor=verified"])
+                self.assertIn("pack-doctor-2.0.0.jar", summary)
+                verifies = [call for call in self.calls if call.startswith("attestation verify")]
+                self.assertEqual(len(verifies), 2)
+                for call in verifies:
+                    self.assertIn(f"--signer-workflow {self.SIGNER}", call)
+                    self.assertTrue(call.endswith(f"--source-ref refs/tags/{tag}"), call)
 
     def test_a_missing_attestation_or_a_failed_download_warns_and_never_fails(self) -> None:
         cases = {"no attestation": ({"attest": "pack-doctor"}, ["service=verified", "pack_doctor=unverified"]),
@@ -1200,6 +1203,38 @@ class CharterTrackProvenance(unittest.TestCase):
         self.assertIn("::error::", stdout)
         self.assertIn("mismatch", summary)
         self.assertFalse(any("attestation verify" in call and "service-2.0.0" in call for call in self.calls))
+
+
+class CharterTrackSettle(unittest.TestCase):
+    """charter-track.yml's settle job closes the red-release issue once the lock has reached the release its title names."""
+
+    def settle(self, title: str, at_or_past: bool) -> tuple[list[str], str]:
+        steps = load(TRACK)["jobs"]["settle"]["steps"]
+        script = next(step["run"] for step in steps if "at-or-past" in str(step.get("run", "")))
+        with tempfile.TemporaryDirectory() as tmp:
+            work, log = Path(tmp), Path(tmp) / "calls.log"
+            log.touch()
+            for name, body in (("gh", '[ "$1 $2" = "issue list" ] && printf "7\\t%s" "$TITLE"\nexit 0\n'),
+                               ("python3", 'exit "$BEHIND"\n')):
+                tool = work / name
+                tool.write_text(f'#!/usr/bin/env bash\necho "{name} $*" >> "$CALLS"\n{body}', encoding="utf-8")
+                tool.chmod(0o755)
+            env = {**os.environ, "PATH": f"{tmp}:{os.environ['PATH']}", "CALLS": str(log), "TITLE": title,
+                   "BEHIND": "0" if at_or_past else "1", "REPO": "open-kitty/open-packs", "CURRENT": "v2.0.0"}
+            done = subprocess.run(["bash", "-c", script], cwd=tmp, env=env, check=True, capture_output=True, text=True)
+            return log.read_text(encoding="utf-8").splitlines(), done.stdout
+
+    def test_the_release_is_read_from_the_title_in_both_tag_forms(self) -> None:
+        for tag in ("service-v1.0.0-rc.2", "v2.0.0"):
+            title = f"Charter release {tag} fails the packs"
+            with self.subTest(tag=tag, reached=True):
+                calls, _ = self.settle(title, at_or_past=True)
+                self.assertIn(f"python3 scripts/ci/charter_pin.py at-or-past {tag}", calls)
+                self.assertTrue(any(call.startswith("gh issue close 7 ") for call in calls))
+            with self.subTest(tag=tag, reached=False):
+                calls, out = self.settle(title, at_or_past=False)
+                self.assertFalse(any("issue close" in call for call in calls))
+                self.assertIn(f"has not reached {tag}", out)
 
 
 class CharterTrackNightlyMain(unittest.TestCase):

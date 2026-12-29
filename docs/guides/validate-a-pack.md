@@ -226,7 +226,7 @@ the charter no longer tests this repository's content, so this repository proves
 valid through the service, at a pinned charter version). The job:
 
 1. reads the pin, and obtains the service: the release jar `spec-kitty-charter-service-<version>.jar`
-   with its SHA-256 checked when the pin names a `service-v*` release, otherwise the pinned commit
+   with its SHA-256 checked when the pin names a release, otherwise the pinned commit
    built with `./gradlew :deployable:bootJar` (Java 25);
 2. **gates every pack on the charter's pack-doctor** (#252, #345; charter ADR-0075 decision 9, ADR-0083,
    ADR-0070 decision 4 as amended 2026-11-13). pack-doctor is the charter's own whole-pack check, a CLI over
@@ -520,10 +520,10 @@ Today it names a commit of charter `main`:
 
 ```yaml
 commit: 2bdd7a64602450ced17dca3589e5c7dc37e95a37   # 40 lowercase hex characters; never a branch or a tag
-release_tag: ""   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
+release_tag: ""   # the vX.Y.Z[-pre] release of `commit` (service-v… up to 0.1.0); empty for a main pin
 jar_sha256: ""           # the service jar's SHA-256; required with release_tag
 pack_doctor_sha256: ""   # the pack-doctor jar's SHA-256; required with release_tag
-contract_tag: ""   # the contract-packs-vX.Y.Z[-pre] release at `commit`; required with release_tag
+contract_tag: ""   # the same vX.Y.Z[-pre] tag (contract-packs-v… up to 0.1.0); required with release_tag
 contract_sha256: ""   # its packs-contract.tar.gz's SHA-256
 ```
 
@@ -531,7 +531,8 @@ Every script fails closed on anything but a full commit. The pin names a charter
 by default (operator ruling, 2026-11-18). For a release pin, set:
 - `release_tag`;
 - `jar_sha256` and `pack_doctor_sha256`, from the release's two `.sha256` assets;
-- `contract_tag`, the `contract-packs-v*` release at the same commit, and `contract_sha256`, from its
+- `contract_tag`, the release that holds the packs contract (the same `v*` tag; for a `service-v*` release, the
+  `contract-packs-v*` one at the same commit), and `contract_sha256`, from its
   `packs-contract.tar.gz.sha256` asset (#524);
 - `commit`, the commit the tags point at.
 
@@ -572,7 +573,7 @@ so it judges exactly what the gate judges. A called run first moves the pin and 
 manifest, digest and pack page at the target (`scripts/ci/charter_pin.py apply --allow-red`, so a tree that
 `remediate` leaves red still reaches the gate's own checks, which report it).
 
-- **Release track, daily.** It lists the charter's releases and takes the newest `service-v*` release or
+- **Release track, daily.** It lists the charter's releases and takes the newest `v*` or `service-v*` release or
   pre-release. When that is newer than the lock's `release_tag`, it runs the checks with that release's
   service and pack-doctor jars, each checked against its `.sha256` asset, and with `commit` set to the tag's
   commit. Only a run on
@@ -668,7 +669,7 @@ manifest restamped at the new pin (see [Pack manifests](#pack-manifests)).
 To move the pin by hand, the same tool resolves and applies a target:
 
 ```bash
-python3 scripts/ci/charter_pin.py resolve-release service-v<version>   # commit=, release_tag=, the four digests and tags
+python3 scripts/ci/charter_pin.py resolve-release v<version>   # commit=, release_tag=, the four digests and tags
 python3 scripts/ci/charter_pin.py apply --commit <commit> --release-tag <tag> \
   --jar-sha256 <digest> --pack-doctor-sha256 <digest> --contract-tag <contract tag> --contract-sha256 <digest>
 ```

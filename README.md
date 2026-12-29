@@ -54,7 +54,7 @@ The **logic** — the pack schemas and structure, validation, resolution, the Do
 Relationship Graph (DRG) and activation — is owned by the charter repository,
 [`spec-kitty-charter`](https://github.com/open-kitty/spec-kitty-charter). Core is the deployable
 surface that assembles the charter and the packs into the CLI. This repository holds **content
-and packaging**, pinned to a charter release (`service-v*`) by default.
+and packaging**, pinned to a charter release (`v*`, or `service-v*` up to 0.1.0) by default.
 
 ## The packs
 

@@ -4,7 +4,7 @@
 The PR gate, the scheduled release run and the on-demand run share this tool and the gate's own jobs
 (``.github/workflows/validate-packs.yml``); only the target differs::
 
-    python3 scripts/ci/charter_pin.py newest-release        # the newest service-v* release or pre-release
+    python3 scripts/ci/charter_pin.py newest-release        # the newest v* or service-v* release or pre-release
     python3 scripts/ci/charter_pin.py resolve-release TAG   # its commit, its jars' digests and its packs contract release
     python3 scripts/ci/charter_pin.py resolve-ref REF       # a branch, tag, pull/N/head or commit of the charter
     python3 scripts/ci/charter_pin.py apply --commit C [--release-tag T --jar-sha256 S --pack-doctor-sha256 P
@@ -19,7 +19,8 @@ pre-releases, which count here. It prints ``newer=true`` only when the newest ta
 version precedence, than the lock's ``release_tag``; a lock without one (a charter ``main`` pin, taken on
 demand) is left alone, ``newer=false``, so the scheduled run never replaces a deliberate main pin.
 
-``resolve-release`` also names the ``contract-packs-v*`` release at the same commit and the digest its
+``resolve-release`` also names the release that holds the packs contract (a ``v*`` release holds its own; beside a
+``service-v*`` one it is the ``contract-packs-v*`` release at the same commit) and the digest its
 ``packs-contract.tar.gz.sha256`` asset states (#524): the packs contract is read from that versioned artifact.
 
 ``apply`` writes the six pin values into the lock (comments kept), then re-derives what the pin decides
@@ -56,7 +57,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = "open-kitty/spec-kitty-charter"
 GIT_URL = f"https://github.com/{REPOSITORY}.git"
 API = f"https://api.github.com/repos/{REPOSITORY}"
-VERSION = re.compile(r"service-v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
+#: One ``v<version>`` tag releases everything from 0.2.0 on; ``service-v<version>`` is the older, service-only tag.
+VERSION = re.compile(r"(?:service-)?v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 CONTRACT_VERSION = re.compile(r"contract-packs-v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 #: A ref the on-demand run accepts: a branch or tag name, ``pull/<n>/head``, or a full commit.
 REF = re.compile(r"[0-9A-Za-z][0-9A-Za-z._/-]{0,199}")
@@ -72,13 +74,13 @@ class PinError(Exception):
 # --------------------------------------------------------------------------------------------- versions
 
 def precedence(tag: str) -> tuple:
-    """The semantic version precedence of ``service-v<version>`` (SemVer 2.0.0, section 11), as a sort key.
+    """The semantic version precedence of a ``v<version>`` or ``service-v<version>`` tag (SemVer 2.0.0, section 11), as a sort key.
 
     A release sorts after its pre-releases; pre-release identifiers compare numerically when numeric, a numeric one
     before an alphanumeric one, and a shorter list first when one is a prefix of the other."""
     match = VERSION.fullmatch(tag)
     if not match:
-        raise PinError(f"{tag!r} is not a service-v<major>.<minor>.<patch>[-<pre>] tag")
+        raise PinError(f"{tag!r} is not a v<major>.<minor>.<patch>[-<pre>] or service-v... tag")
     core = tuple(int(part) for part in match.group(1, 2, 3))
     pre = match.group(4)
     if pre is None:
@@ -155,14 +157,14 @@ def tag_commit(tag: str) -> str:
     return commit
 
 
-#: The two jars of a ``service-v<version>`` release the lock pins, each beside a ``<jar>.sha256`` asset.
+#: The two jars of a release the lock pins, each beside a ``<jar>.sha256`` asset.
 SERVICE_JAR = "spec-kitty-charter-service-{version}.jar"
 PACK_DOCTOR_JAR = "pack-doctor-{version}.jar"  # the pack-doctor CLI (#345): only on releases cut after the charter added it
 
 
 def jar_digest(tag: str, jar: str = SERVICE_JAR) -> str:
     """The SHA-256 a release's ``<jar>.sha256`` asset states for ``jar`` (a template taking ``{version}``)."""
-    version = tag.removeprefix("service-v")
+    version = tag.removeprefix("service-").removeprefix("v")
     asset = f"{jar.format(version=version)}.sha256"
     text = _request(f"https://github.com/{REPOSITORY}/releases/download/{tag}/{asset}", api=False).decode("utf-8")
     fields = text.split()
@@ -173,24 +175,28 @@ def jar_digest(tag: str, jar: str = SERVICE_JAR) -> str:
     return fields[0]
 
 
-#: The packs contract a ``contract-packs-v<version>`` release publishes (#524), beside its ``.sha256`` asset.
+#: The packs contract a release publishes (#524), beside its ``.sha256`` asset.
 CONTRACT_ARCHIVE = "packs-contract.tar.gz"
 
 
-def contract_release(commit: str) -> tuple[str, str]:
-    """The ``contract-packs-v*`` release at ``commit`` (the newest, if more than one) and the SHA-256 its
-    ``packs-contract.tar.gz.sha256`` asset states. A service release whose commit has no packs contract release
+def contract_release(commit: str, release_tag: str) -> tuple[str, str]:
+    """The release that holds the packs contract of ``release_tag``, and the SHA-256 its ``packs-contract.tar.gz.sha256``
+    asset states: a ``v*`` release itself, else the ``contract-packs-v*`` release at ``commit`` (the newest, if more than
+    one). A service release whose commit has no packs contract release
     cannot be pinned: the contract is read from that artifact."""
-    refs = ls_remote("refs/tags/contract-packs-v*")
-    tags: dict[str, str] = {}
-    for name, sha in refs.items():
-        tag = name.removeprefix("refs/tags/").removesuffix("^{}")
-        if CONTRACT_VERSION.fullmatch(tag) and (name.endswith("^{}") or tag not in tags):
-            tags[tag] = sha  # an annotated tag peels to its commit
-    at_commit = [tag for tag, sha in tags.items() if sha == commit]
-    if not at_commit:
-        raise PinError(f"{REPOSITORY} has no contract-packs-v* release at {commit}; its packs contract cannot be read")
-    tag = max(at_commit, key=lambda t: precedence(t.replace("contract-packs-v", "service-v", 1)))
+    if release_tag.startswith("v"):
+        tag = release_tag
+    else:
+        refs = ls_remote("refs/tags/contract-packs-v*")
+        tags: dict[str, str] = {}
+        for name, sha in refs.items():
+            tag = name.removeprefix("refs/tags/").removesuffix("^{}")
+            if CONTRACT_VERSION.fullmatch(tag) and (name.endswith("^{}") or tag not in tags):
+                tags[tag] = sha  # an annotated tag peels to its commit
+        at_commit = [tag for tag, sha in tags.items() if sha == commit]
+        if not at_commit:
+            raise PinError(f"{REPOSITORY} has no contract-packs-v* release at {commit}; its packs contract cannot be read")
+        tag = max(at_commit, key=lambda t: precedence(t.replace("contract-packs-v", "service-v", 1)))
     text = _request(f"https://github.com/{REPOSITORY}/releases/download/{tag}/{CONTRACT_ARCHIVE}.sha256",
                     api=False).decode("utf-8")
     fields = text.split()
@@ -228,13 +234,13 @@ def write_lock(commit: str, release_tag: str, jar_sha256: str, pack_doctor_sha25
     if not charter_lock.COMMIT.fullmatch(commit):
         raise PinError(f"commit must be 40 lowercase hex characters, got {commit!r}")
     if release_tag and not charter_lock.RELEASE_TAG.fullmatch(release_tag):
-        raise PinError(f"release_tag must be empty or service-vX.Y.Z[-pre], got {release_tag!r}")
+        raise PinError(f"release_tag must be empty, vX.Y.Z[-pre] or service-vX.Y.Z[-pre], got {release_tag!r}")
     if jar_sha256 and not charter_lock.SHA256.fullmatch(jar_sha256):
         raise PinError(f"jar_sha256 must be empty or 64 lowercase hex characters, got {jar_sha256!r}")
     if pack_doctor_sha256 and not charter_lock.SHA256.fullmatch(pack_doctor_sha256):
         raise PinError(f"pack_doctor_sha256 must be empty or 64 lowercase hex characters, got {pack_doctor_sha256!r}")
     if contract_tag and not charter_lock.CONTRACT_TAG.fullmatch(contract_tag):
-        raise PinError(f"contract_tag must be empty or contract-packs-vX.Y.Z[-pre], got {contract_tag!r}")
+        raise PinError(f"contract_tag must be empty, vX.Y.Z[-pre] or contract-packs-vX.Y.Z[-pre], got {contract_tag!r}")
     if contract_sha256 and not charter_lock.SHA256.fullmatch(contract_sha256):
         raise PinError(f"contract_sha256 must be empty or 64 lowercase hex characters, got {contract_sha256!r}")
     values = {"commit": commit, "release_tag": release_tag, "jar_sha256": jar_sha256,
@@ -438,7 +444,7 @@ def _emit(**values: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("newest-release", help="the newest service-v* release or pre-release, and whether it is newer")
+    sub.add_parser("newest-release", help="the newest v* or service-v* release or pre-release, and whether it is newer")
     sub.add_parser("resolve-release", help="a release's commit and jar digest").add_argument("tag")
     sub.add_parser("resolve-ref", help="the commit a charter ref names now").add_argument("ref")
     apply = sub.add_parser("apply", help="move the lock and re-derive the manifests, digests and pack pages")
@@ -467,14 +473,14 @@ def main(argv: list[str] | None = None) -> int:
             current = charter_lock.read()["release_tag"]
             tag = newest(release_tags())
             if tag is None:
-                raise PinError(f"{REPOSITORY} has no service-v* release")
+                raise PinError(f"{REPOSITORY} has no v* or service-v* release")
             newer = bool(current) and precedence(tag) > precedence(current)
             _emit(tag=tag, current=current, newer=str(newer).lower())
         elif args.command == "resolve-release":
             if not VERSION.fullmatch(args.tag):
-                raise PinError(f"{args.tag!r} is not a service-v* tag")
+                raise PinError(f"{args.tag!r} is not a v* or service-v* tag")
             commit = tag_commit(args.tag)
-            contract_tag, contract_sha256 = contract_release(commit)
+            contract_tag, contract_sha256 = contract_release(commit, args.tag)
             _emit(commit=commit, release_tag=args.tag, jar_sha256=jar_digest(args.tag),
                   pack_doctor_sha256=jar_digest(args.tag, PACK_DOCTOR_JAR), contract_tag=contract_tag,
                   contract_sha256=contract_sha256)

@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The Charter pin and the daily release track read Charter's one-version tags.** From 0.2.0 on, Charter will release the
+  service, pack-doctor and the packs contract under one `v<version>` tag. The tooling only knew the separate
+  `service-v*` and `contract-packs-v*` tags, so it would have missed such a release. The older tags still work.
+  **What to do:** nothing; no pack changes.
 - **An empty `owned_files` declares that a work package owes no implementation.** `foundation`'s `implementation-ready`
   guard and `work-package` lifecycle now say that a work package whose task authors `owned_files: []` (a decision, a
   coordination or a verification work package) owes no implementation. The guard then needs no owned-file change, only
