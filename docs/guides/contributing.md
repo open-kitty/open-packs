@@ -2,7 +2,7 @@
 title: Contributing to Spec Kitty Open Packs
 description: How to propose, author and submit Charter Packs and docs here, where charter logic lives, and the required check on main.
 doc_status: wip
-updated: '2026-12-28'
+updated: '2026-12-29'
 kind: How-To
 related:
 - architecture/adr/2026-11-01-1-merge-queue-readiness-and-pr-pause-ci
@@ -71,7 +71,17 @@ path, from the proposal issue through `pack_id` minting, the gates and review. I
   executable gate asset, read the [security position](../../SECURITY.md) first and declare
   the executable surface explicitly.
 
+## Tests
+
+Behavior that a future change could break unnoticed needs a test that fails when that behavior breaks. Add a test only
+for that. A test that only restates a file's text or configuration is not needed: the pack checks, or a recorded
+run, are the evidence there. DIRECTIVE_034 and DIRECTIVE_041 in the [`foundation`](../packs/foundation.md) pack give the
+full rules.
+
 ## Documentation conventions
+
+Record a material decision as an architecture decision record; the [index](../architecture/adr/index.md) has the
+conventions.
 
 Docs follow the Spec Kitty core convention: Markdown with YAML frontmatter
 (`title`, `description`, `doc_status`, `updated`, `kind`, optional `related`; `kind` is `Hub` for a
