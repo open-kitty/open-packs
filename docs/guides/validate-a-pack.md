@@ -516,15 +516,15 @@ judged by the validator:
 
 [`charter.lock.yaml`](../../charter.lock.yaml) is the one pin of the charter. The schema validator and
 the service job both read it, so the schemas, the service and pack-doctor always come from the same charter.
-Today it names a release:
+Today it names a commit of charter `main`:
 
 ```yaml
-commit: 60e364e89074d163f6557b4a9823f5f40b964adc   # 40 lowercase hex characters; never a branch or a tag
-release_tag: service-v0.1.0-rc.13   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
-jar_sha256: e18b76fe3ceecd31917972565c9f057a71a4680f7f89703bf67219b9acba1402           # the service jar's SHA-256; required with release_tag
-pack_doctor_sha256: 7cd47f186ca8a0438e90c472a315fcf5d8de40ee36724a88cb33b80eb5518476   # the pack-doctor jar's SHA-256; required with release_tag
-contract_tag: contract-packs-v0.1.0-rc.8   # the contract-packs-vX.Y.Z[-pre] release at `commit`; required with release_tag
-contract_sha256: 827e21ac870abc2bc70c57616dcd5cb53e068cca3f7e22e4e33ae2e281a396b6   # its packs-contract.tar.gz's SHA-256
+commit: 2bdd7a64602450ced17dca3589e5c7dc37e95a37   # 40 lowercase hex characters; never a branch or a tag
+release_tag: ""   # the service-vX.Y.Z[-pre] release of `commit`; empty for a main pin
+jar_sha256: ""           # the service jar's SHA-256; required with release_tag
+pack_doctor_sha256: ""   # the pack-doctor jar's SHA-256; required with release_tag
+contract_tag: ""   # the contract-packs-vX.Y.Z[-pre] release at `commit`; required with release_tag
+contract_sha256: ""   # its packs-contract.tar.gz's SHA-256
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
@@ -542,10 +542,13 @@ reviewer of the bump pull request, who confirms the digests against the release 
 commit, with the five release keys empty, only on demand: the job then builds the service and pack-doctor
 from `commit`, and fetches the contract from it by git.
 
-The pin is on charter release `service-v0.1.0-rc.13` (packs contract `contract-packs-v0.1.0-rc.8`), which carries the
-built-in review-independence guard (`builtin:review-independent`, charter #897; #531). Before, it was on
+The pin is on charter `main` `2bdd7a64`, taken on demand for the Architect's direction of 2026-12-29: it lets a
+lifecycle state declare `incorporation: excluded` (charter #914, ADR-0099), which no release holds yet. The next release
+that descends from it replaces it, by hand, since the release track leaves a `main` pin alone. Before, it was on charter
+release `service-v0.1.0-rc.13` (packs contract `contract-packs-v0.1.0-rc.8`), which carries the
+built-in review-independence guard (`builtin:review-independent`, charter #897; #531). Before that, it was on
 `service-v0.1.0-rc.12` (packs contract `contract-packs-v0.1.0-rc.7`), which lets a lifecycle transition declare the
-authority kind taking it requires (`authority`, ADR-0097, charter #893). Before that, it was on
+authority kind taking it requires (`authority`, ADR-0097, charter #893). Earlier, it was on
 `service-v0.1.0-rc.11` (packs contract `contract-packs-v0.1.0-rc.6`), which carries lifecycle transition actions
 (charter #885, ADR-0096) and the published `guard/1` input (charter #886, ADR-0054 as amended on 2026-12-25). Earlier,
 it was on `service-v0.1.0-rc.10` (packs contract `contract-packs-v0.1.0-rc.5`), which
