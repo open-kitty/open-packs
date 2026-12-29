@@ -89,7 +89,7 @@ edges:
 - source: agent_profile:java-jenny
   target: foundation::tactic:dependency-hygiene
   relation: requires
-  reason: Pin direct dependency versions in the Maven properties block, restrict resolution to Maven Central, exclude vulnerable transitives with a documented reason, and regenerate the SBOM after any dependency change.
+  reason: Pin direct dependency versions in one place (the Maven properties block or the Gradle version catalog), restrict resolution to Maven Central, exclude vulnerable transitives with a documented reason, and regenerate the SBOM after any dependency change.
 - source: agent_profile:java-jenny
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
@@ -115,6 +115,8 @@ edges:
 - source: styleguide:java-conventions
   target: toolguide:maven-review-checks
   relation: suggests
+  when: the repository builds with Maven
+  reason: The guide's commands and configuration are Maven's; a Gradle repository runs the equivalent tasks of its own build.
 - source: toolguide:maven-review-checks
   target: foundation::directive:DIRECTIVE_030
   relation: suggests

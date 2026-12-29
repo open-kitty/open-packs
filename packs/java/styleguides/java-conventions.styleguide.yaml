@@ -152,8 +152,8 @@ patterns:
                 .hasMessageContaining("email");
     }
 tooling:
-  build: Maven (mvn)
-  test_runner: JUnit 5 (via mvn test)
+  build: Maven or Gradle, as the repository uses
+  test_runner: JUnit 5 (via mvn test or ./gradlew test)
   assertions: AssertJ
   style_checker: Checkstyle
   static_analysis: SpotBugs

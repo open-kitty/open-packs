@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 5eabc84cef78a8756f61aa9671c48f1f7d971dc50d4b07f56d7195539351e0f5
+manifest_hash: 1ec6f1fafa54ac66d7caa469ef3ec195a02d7d519d5b630348cb5637374748ac
 constituents:
 - kind: agent_profile
   id: java-jenny
   path: agent_profiles/java-jenny.agent.yaml
-  content_hash: 448104d6075698b7311a30c7dd4eb57daf1c999cd37e793b11170e3b5feacb48
+  content_hash: 85cfc65bbb091b298ab4ca0fc8614ae5471da8624e9f961493005d90a0430a54
 - kind: anti_pattern
   id: catching-broad-exception-types
   path: anti_patterns/catching-broad-exception-types.anti-pattern.yaml
@@ -28,7 +28,7 @@ constituents:
 - kind: styleguide
   id: java-conventions
   path: styleguides/java-conventions.styleguide.yaml
-  content_hash: fdbe956a44180a11c9ffc24998f473d50898e687aa569fc3ade305700edffecd
+  content_hash: e943db40f04b3856ccf3afc4008229dba4ff9c89b500f11390f2f005ca094445
 - kind: toolguide
   id: java-supply-chain
   path: toolguides/java-supply-chain.toolguide.yaml
