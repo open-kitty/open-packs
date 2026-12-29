@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4fca4bb262289491646ca1e609f4a62b8b534825d886d32e49cb514fe1127e7d
+manifest_hash: f8c3fcabeff6a44f2d52e0b3f9feadcec46fe10e1dfa62d2d9eb359e29be4761
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -76,7 +76,7 @@ constituents:
 - kind: tactic
   id: opposed-review
   path: tactics/opposed-review.tactic.yaml
-  content_hash: a86f0ba272878b987963b597388aba752ffa0d18dde6f613162b353a5a7fbb18
+  content_hash: 5463b655c456314c19eb9548bc9bee8d76f26b8d7873780b25c08d1d82391d02
 - kind: template
   id: lightweight-prestudy-template.md
   path: templates/lightweight-prestudy-template.md
