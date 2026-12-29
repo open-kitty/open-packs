@@ -76,7 +76,7 @@ edges:
 - source: agent_profile:drupal-dries
   target: foundation::directive:DIRECTIVE_034
   relation: requires
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: An implementer-role profile should reach the test-first hub when writing tests.
 - source: agent_profile:drupal-dries
   target: foundation::directive:DIRECTIVE_051

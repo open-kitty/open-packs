@@ -27,27 +27,27 @@ edges:
 - source: agent_profile:generic-agent
   target: directive:DIRECTIVE_030
   relation: suggests
-  when: when assessing whether tests meet the quality gate they must pass
+  when: assessing whether tests meet the quality gate they must pass
   reason: 'An implementer-role profile should reach the test-quality-gate hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:generic-agent
   target: directive:DIRECTIVE_034
   relation: suggests
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: 'An implementer-role profile should reach the test-first hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:generic-agent
   target: directive:DIRECTIVE_041
   relation: suggests
-  when: when keeping the tests they write a clear scaffold rather than friction
+  when: keeping the tests they write a clear scaffold rather than friction
   reason: 'An implementer-role profile should reach the tests-as-scaffold hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:generic-agent
   target: directive:DIRECTIVE_054
   relation: suggests
-  when: when keeping the doubles in the tests they write on the responsibility boundary
+  when: keeping the doubles in the tests they write on the responsibility boundary
   reason: An implementer-role profile should reach the mock-boundary directive when writing tests that use doubles.
 - source: agent_profile:generic-agent
   target: directive:DISCIPLINED_REFACTORING
   relation: suggests
-  when: when tidying code, encountering long classes/methods, or discovering convoluted logic
+  when: tidying code, encountering long classes/methods, or discovering convoluted logic
   reason: 'An implementer-role profile should reach the disciplined-refactoring directive when restructuring code. Composition-only under today''s traversal, authored per the #3063 family-B operator attestation.'
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_010
@@ -55,17 +55,17 @@ edges:
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_030
   relation: suggests
-  when: when assessing whether tests meet the quality gate they must pass
+  when: assessing whether tests meet the quality gate they must pass
   reason: 'An implementer-role profile should reach the test-quality-gate hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_034
   relation: suggests
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: 'An implementer-role profile should reach the test-first hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_041
   relation: suggests
-  when: when keeping the tests they write a clear scaffold rather than friction
+  when: keeping the tests they write a clear scaffold rather than friction
   reason: 'An implementer-role profile should reach the tests-as-scaffold hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_043
@@ -82,17 +82,17 @@ edges:
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_054
   relation: requires
-  when: when keeping the doubles in the tests they write on the responsibility boundary
+  when: keeping the doubles in the tests they write on the responsibility boundary
   reason: An implementer-role profile should reach the mock-boundary directive when writing tests that use doubles.
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_055
   relation: suggests
-  when: when changing how a product reports its version or build, or how it reads a peer's
+  when: changing how a product reports its version or build, or how it reads a peer's
   reason: An implementer-role profile should reach the build identity contract when touching a product's version or build surfaces.
 - source: agent_profile:implementer-ivan
   target: directive:DISCIPLINED_REFACTORING
   relation: suggests
-  when: when tidying code, encountering long classes/methods, or discovering convoluted logic
+  when: tidying code, encountering long classes/methods, or discovering convoluted logic
   reason: 'An implementer-role profile should reach the disciplined-refactoring directive when restructuring code. Composition-only under today''s traversal, authored per the #3063 family-B operator attestation.'
 - source: agent_profile:implementer-ivan
   target: tactic:dependency-hygiene

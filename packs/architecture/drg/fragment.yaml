@@ -470,7 +470,7 @@ edges:
 - source: tactic:ammerse-impact-analysis
   target: template:ammerse-analysis-template
   relation: suggests
-  when: When recording the analysis as a standalone durable artifact.
+  when: recording the analysis as a standalone durable artifact.
 - source: tactic:anti-corruption-layer
   target: foundation::tactic:bounded-context-identification
   relation: suggests

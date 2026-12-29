@@ -297,11 +297,11 @@ edges:
 - source: foundation::tactic:premortem-risk-identification
   target: analysis-research::template:risk-identification-assessment-template.md
   relation: suggests
-  when: When recording the premortem assessment as a durable artifact.
+  when: recording the premortem assessment as a durable artifact.
 - source: foundation::tactic:problem-decomposition
   target: analysis-research::template:lightweight-prestudy-template.md
   relation: suggests
-  when: When recording the decomposition as part of a prestudy or design document.
+  when: recording the decomposition as part of a prestudy or design document.
 - source: writing::tactic:terminology-extraction-mapping
   target: paradigm:brownfield-onboarding
   relation: suggests
@@ -558,7 +558,7 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_030
   relation: requires
-  when: when assessing the quality of the tests under review
+  when: assessing the quality of the tests under review
   reason: 'The reviewer profile should reach the test-quality-gate hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_032
@@ -566,17 +566,17 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_034
   relation: requires
-  when: when assessing whether a test-first claim or its stated exemption holds for the change under review
+  when: assessing whether a test-first claim or its stated exemption holds for the change under review
   reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run or gate evidence and the configuration carve-out.
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_041
   relation: requires
-  when: when assessing whether the tests under review are a clear scaffold rather than friction
+  when: assessing whether the tests under review are a clear scaffold rather than friction
   reason: 'The reviewer profile should reach the tests-as-scaffold hub when assessing the tests under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_054
   relation: requires
-  when: when assessing whether the tests under review substitute only at the responsibility boundary
+  when: assessing whether the tests under review substitute only at the responsibility boundary
   reason: The reviewer profile should reach the mock-boundary directive when assessing the doubles in the tests under review.
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_051
@@ -624,7 +624,7 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests
-  when: when assessing whether the tests under review actually constrain behaviour
+  when: assessing whether the tests under review actually constrain behaviour
   reason: 'The reviewer profile should reach the mutation hub when assessing test quality under review. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:reviewer-renata-software
   target: analysis-research::agent_profile:reviewer-renata

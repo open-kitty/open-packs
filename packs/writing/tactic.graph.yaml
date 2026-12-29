@@ -81,7 +81,7 @@ edges:
 - source: foundation::tactic:problem-decomposition
   target: tactic:stakeholder-alignment
   relation: suggests
-  when: When enumeration of contributing factors reveals that stakeholder concerns or organisational dynamics are a significant source of the problem. Run stakeholder alignment before clustering so that social and political factors are visible in the decomposition.
+  when: enumeration of contributing factors reveals that stakeholder concerns or organisational dynamics are a significant source of the problem. Run stakeholder alignment before clustering so that social and political factors are visible in the decomposition.
 - source: tactic:terminology-extraction-mapping
   target: tactic:code-documentation-analysis
   relation: suggests

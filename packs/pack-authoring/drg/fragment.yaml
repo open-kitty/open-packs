@@ -121,7 +121,7 @@ edges:
 - source: procedure:onboard-external-agent-to-pack
   target: styleguide:deployable-skill-authoring
   relation: suggests
-  when: when the external agent's governed pack form is a deployable skill
+  when: the external agent's governed pack form is a deployable skill
   reason: The procedure gathers the source agent's defining instructions and authors governed pack artifacts; this styleguide supplies the skill-specific routing, progressive-disclosure, deterministic-operation, source-authority and host-portability quality bar.
 - source: styleguide:doctrine-instruction-voice
   target: foundation::directive:DIRECTIVE_045

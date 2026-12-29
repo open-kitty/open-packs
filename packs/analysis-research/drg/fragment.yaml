@@ -154,12 +154,12 @@ edges:
 - source: agent_profile:reviewer-renata
   target: tactic:opposed-review
   relation: requires
-  when: when taking the opposed stance against a finding
+  when: taking the opposed stance against a finding
   reason: The method for the opposed stance against one finding, ending in a verdict of accept, reject or more evidence
 - source: agent_profile:reviewer-renata
   target: foundation::tactic:dialectic-research
   relation: suggests
-  when: when a finding is consequential or contested
+  when: a finding is consequential or contested
   reason: Steelman the counter-position with real evidence and reconcile into a decided verdict, not an average
 - source: agent_profile:researcher-robbie
   target: tactic:analysis-extract-before-interpret
@@ -168,7 +168,7 @@ edges:
 - source: agent_profile:researcher-robbie
   target: foundation::tactic:dialectic-research
   relation: suggests
-  when: when a claim is consequential or a finding is contested
+  when: a claim is consequential or a finding is contested
   reason: Challenge a consequential or contested claim by pairing a corroborating and a refuting investigation and reconciling them into a revised position
 - source: tactic:opposed-review
   target: foundation::tactic:dialectic-research
