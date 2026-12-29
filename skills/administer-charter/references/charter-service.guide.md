@@ -31,9 +31,9 @@ Establish which of three states you are in before you act:
 
 ## Obtain and start it
 
-- Charter publishes the service as a jar on its GitHub releases (`service-v<version>`), with checksums and
-  attestations. It needs Java 25 or later. There is no native executable and no published container image
-  (as of Charter rc.10).
+- Charter publishes the service as a jar on its GitHub releases (`v<version>` from `0.2.0` on; the candidates before
+  it are `service-v<version>`), with checksums and attestations. It needs Java 25 or later. There is no native
+  executable. From `0.2.0` on there is also a container image, which brings its own Java.
   [Run the service](https://open-kitty.github.io/spec-kitty-charter/guides/run-the-service/) covers download,
   check, token, configuration root, port and the first reads.
 - To run it under docker compose, with secrets mounted, see

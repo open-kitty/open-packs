@@ -2,7 +2,7 @@
 title: Roadmap
 description: "The themes open-packs is pursuing, the horizon each sits in, what done looks like, and the tracker epics that deliver each theme."
 doc_status: active
-updated: '2026-12-23'
+updated: '2026-12-30'
 kind: Planning
 related:
 - plans
@@ -63,7 +63,7 @@ builds on the charter commit this repository pins; moving that pin first keeps l
 
 **Exit criteria:**
 
-- `charter.lock.yaml` pins a charter release or pre-release tag (`service-v*`), its commit and the
+- `charter.lock.yaml` pins a charter release or pre-release tag (`v*`, or `service-v*` before `0.2.0`), its commit and the
   digests of its service and pack-doctor jars, and every pack validates against it; charter `main` HEAD
   is pinned only on demand.
 - A scheduled job proposes the next lock bump when the charter publishes a release and the gates
@@ -74,9 +74,9 @@ builds on the charter commit this repository pins; moving that pin first keeps l
   ([ADR 2026-11-19-3](../architecture/adr/2026-11-19-3-pin-charter-releases-and-charter-owns-pack-logic.md)).
 
 **Waits on:** nothing for the first exit criterion. The packs were pinned to charter `main` on demand
-(operator ruling, 2026-11-25) until a `service-v*` release carried pack-doctor; `charter.lock.yaml` now pins
-`service-v0.1.0-rc.7`, and the gate downloads `pack-doctor-<version>.jar` and checks it against
-`pack_doctor_sha256` (#345, #429, the rc.7 alignment). The tracker records which issues of the epic remain open.
+(operator ruling, 2026-11-25) until a release carried pack-doctor; `charter.lock.yaml` now pins
+`v0.2.0`, and the gate downloads `pack-doctor-<version>.jar` and checks it against
+`pack_doctor_sha256` (#345, #429). The tracker records which issues of the epic remain open.
 
 ## Pack content quality
 

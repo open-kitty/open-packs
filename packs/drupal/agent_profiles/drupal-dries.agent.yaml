@@ -118,7 +118,7 @@ tactic-references:
 - id: foundation::dependency-hygiene
   rationale: Pin Composer package versions in composer.json, restrict resolution to the packagist.org and drupal.org endpoints, and document any patch applied via composer-patches
 - id: foundation::tdd-red-green-refactor
-  rationale: 'One way to work test-first at the kernel and unit test tiers, for work that suits short cycles with useful feedback (DIRECTIVE_034).'
+  rationale: One way to work test-first at the kernel and unit test tiers, for work that suits short cycles with useful feedback (DIRECTIVE_034).
 - id: foundation::supply-chain-install-safety
   rationale: Run the checklist, per DIRECTIVE_051, for both Composer (drupal/* packages) and npm (theming build dependencies) before accepting a new or changed dependency
 self-review-protocol:

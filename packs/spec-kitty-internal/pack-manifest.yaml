@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 8d2932505e0a70832fe581f6d6059e5bdbd376d3d91efe606a20e38e02aaf280
+manifest_hash: 5e2e18f989a526338e6d9c1540324dd68a8aee3d6671ec1ba8302213a30a3254
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -334,13 +334,13 @@ constituents:
   path: procedures/project-evolution-postmortem.procedure.yaml
   content_hash: 4b0d17f261c99af3d970d13b738e470440cd67599afe4d4af4d8109a6410ed1c
 - kind: procedure
-  id: semi-auto-delivery
-  path: procedures/semi-auto-delivery.procedure.yaml
-  content_hash: 63abecf49a7f3f89ea49135aefb9485a2f0906953d900498d016be99cf2aa272
-- kind: procedure
   id: pull-request-delivery
   path: procedures/pull-request-delivery.procedure.yaml
   content_hash: d7375e9940a6c2e3e86a1cacaa70f08f1414a576f884945aa9f38db351a0aaa7
+- kind: procedure
+  id: semi-auto-delivery
+  path: procedures/semi-auto-delivery.procedure.yaml
+  content_hash: 63abecf49a7f3f89ea49135aefb9485a2f0906953d900498d016be99cf2aa272
 - kind: procedure
   id: spec-kitty-arch-gate-adjudication
   path: procedures/spec-kitty-arch-gate-adjudication.procedure.yaml
@@ -469,13 +469,13 @@ presets:
   content_hash: cd67d5ffa7f8a80bc97e23c1d5d1a07a91cb9895f7b37862a393cc941255dffe
 - id: spk-reporting
   path: presets/spk-reporting.yaml
-  content_hash: d8ad9f9996a0fa1d0439ec35bec3be65b4f82941347ebcb2c32a75563fe058c6
+  content_hash: 67ac9ba9c4c9e3b9dd574ddb21a513f6479c6dd4282c07a316b859eb9017e71e
 - id: spk-semi-auto
   path: presets/spk-semi-auto.yaml
   content_hash: 9f9e7ae16f597fae9ed5d04dc1bc38dafe776a0375e66251c7e4120da2421505
 - id: spk-test-quality
   path: presets/spk-test-quality.yaml
-  content_hash: 847306e129d202c356fd141c6ab6e3bc49298a04110231398de635049b140658
+  content_hash: 82b6b624fb432d3d63f70626aa9791c023fe8f69aa791bea5700b2edae237919
 - id: spk-upkeep
   path: presets/spk-upkeep.yaml
-  content_hash: 132acfaab0cc6a94b2c0c789d7a1ed5371617b5c139c62e552675a10fb550e75
+  content_hash: b82261b91538eed88ea0eedb3bda60bd3e56d43ace8fe1d00633d6d52fb2dbba
