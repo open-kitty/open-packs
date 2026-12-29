@@ -244,6 +244,14 @@ shards (`<name>.graph.yaml`). Keep them at the pack root, the one place every ch
 charter no longer models a shard below the root (`drg/<kind>.graph.yaml`) or a `charter.yaml`: each
 is warned as `file_not_held`, not held and not judged, and the whole-pack round trip still names it.
 
+### Conditions on relationships
+
+An edge, usually `requires` or `suggests`, can say in `when` in which circumstances it holds. Readers see that text next
+to a word such as "when", so write only the circumstance: `fixing a bug`, not `when fixing a bug`.
+
+A `requires` with a `when` is still followed when Charter works out what an item requires. If the item can be used
+without the target even in that circumstance, write `suggests`.
+
 ## 5. Ship presets and policy (optional)
 
 A **preset** is a named set of activations a consumer applies with

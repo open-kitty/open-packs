@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Conditions on relationships no longer start with "when"** (#406). Charter now shows a relationship's `when` to
+  readers, and a reader that adds its own "when" showed the word twice. 105 conditions in 17 packs lose the leading
+  "when" or "Use when". Their meaning is unchanged, and the authoring guide now says how to write one.
+  **What to do:** nothing. **Versions:** wording, no id changed: `event-driven` 4.3.1 and `pack-authoring` 1.7.1; the
+  other packs stay in their unreleased versions.
 - **Landing a pull request no longer brings in the Mission close-out** (#406). The delivery rules that every pull
   request shares now have their own procedure in `spec-kitty-internal`, `pull-request-delivery`: the tree check, the
   base ref, the changelog and docs rules, the deferral bar, the pull request text, the flip to ready for review and

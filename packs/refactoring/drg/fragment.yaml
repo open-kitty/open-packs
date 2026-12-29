@@ -151,27 +151,27 @@ edges:
 - source: agent_profile:randy-reducer
   target: foundation::directive:DIRECTIVE_030
   relation: requires
-  when: when assessing whether tests meet the quality gate they must pass
+  when: assessing whether tests meet the quality gate they must pass
   reason: 'An implementer-role profile should reach the test-quality-gate hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:randy-reducer
   target: foundation::directive:DIRECTIVE_034
   relation: requires
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: 'An implementer-role profile should reach the test-first hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:randy-reducer
   target: foundation::directive:DIRECTIVE_041
   relation: requires
-  when: when keeping the tests they write a clear scaffold rather than friction
+  when: keeping the tests they write a clear scaffold rather than friction
   reason: 'An implementer-role profile should reach the tests-as-scaffold hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:randy-reducer
   target: foundation::directive:DISCIPLINED_REFACTORING
   relation: suggests
-  when: when tidying code, encountering long classes/methods, or discovering convoluted logic
+  when: tidying code, encountering long classes/methods, or discovering convoluted logic
   reason: 'An implementer-role profile should reach the disciplined-refactoring directive when restructuring code. Composition-only under today''s traversal, authored per the #3063 family-B operator attestation.'
 - source: agent_profile:randy-reducer
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests
-  when: when assessing whether the tests around a change actually constrain its behaviour
+  when: assessing whether the tests around a change actually constrain its behaviour
   reason: 'An implementer-role profile should reach the mutation hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:randy-reducer
   target: tactic:semantic-compression-abstraction-extraction
@@ -304,11 +304,11 @@ edges:
 - source: foundation::tactic:deepening-opportunity-assessment
   target: procedure:refactoring
   relation: suggests
-  when: Use when the selected deepening is an internal behavior-preserving restructuring.
+  when: the selected deepening is an internal behavior-preserving restructuring.
 - source: foundation::tactic:focused-function-complexity-check
   target: tactic:refactoring-guard-clauses-before-polymorphism
   relation: suggests
-  when: Use when nested conditionals can be flattened without inventing a strategy hierarchy.
+  when: nested conditionals can be flattened without inventing a strategy hierarchy.
 - source: tactic:refactoring-encapsulate-record
   target: anti_pattern:unencapsulated-record
   relation: rejects
@@ -328,7 +328,7 @@ edges:
 - source: tactic:refactoring-extract-first-order-concept
   target: tactic:refactoring-strangler-fig
   relation: suggests
-  when: Use when the extraction cannot be completed safely in a single change and needs coexistence before cutover.
+  when: the extraction cannot be completed safely in a single change and needs coexistence before cutover.
 - source: tactic:refactoring-guard-clauses-before-polymorphism
   target: tactic:refactoring-conditional-to-strategy
   relation: suggests
@@ -348,11 +348,11 @@ edges:
 - source: tactic:refactoring-move-method
   target: tactic:refactoring-extract-first-order-concept
   relation: suggests
-  when: Use when the method really points to a missing concept rather than a better existing host.
+  when: the method really points to a missing concept rather than a better existing host.
 - source: tactic:refactoring-move-method
   target: tactic:refactoring-strangler-fig
   relation: suggests
-  when: Use when the move must be staged behind coexistence and gradual caller rerouting.
+  when: the move must be staged behind coexistence and gradual caller rerouting.
 - source: tactic:refactoring-state-pattern-for-behavior
   target: anti_pattern:repeated-switches-on-state
   relation: rejects
@@ -372,7 +372,7 @@ edges:
 - source: tactic:semantic-compression-abstraction-extraction
   target: paradigm:semantic-compression
   relation: suggests
-  when: Use when duplication can be reduced by one named owner per concept
+  when: duplication can be reduced by one named owner per concept
 - source: tactic:semantic-compression-abstraction-extraction
   target: tactic:refactoring-extract-first-order-concept
   relation: suggests
@@ -396,7 +396,7 @@ edges:
 - source: tactic:semantic-compression-dead-weight-elimination
   target: paradigm:semantic-compression
   relation: suggests
-  when: Use when code can be deleted without changing protected behavior
+  when: code can be deleted without changing protected behavior
 - source: tactic:semantic-compression-dead-weight-elimination
   target: foundation::tactic:quality-gate-verification
   relation: suggests
@@ -432,7 +432,7 @@ edges:
 - source: tactic:semantic-compression-semantic-consolidation
   target: paradigm:semantic-compression
   relation: suggests
-  when: Use when multiple active paths express one protected behavior
+  when: multiple active paths express one protected behavior
 - source: tactic:semantic-compression-semantic-consolidation
   target: foundation::tactic:split-brain-authority-detection
   relation: suggests

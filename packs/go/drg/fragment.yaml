@@ -66,17 +66,17 @@ edges:
 - source: agent_profile:go-gwen
   target: foundation::directive:DIRECTIVE_030
   relation: requires
-  when: when assessing whether tests meet the quality gate they must pass
+  when: assessing whether tests meet the quality gate they must pass
   reason: An implementer-role profile should reach the test-quality-gate hub when assessing test quality.
 - source: agent_profile:go-gwen
   target: foundation::directive:DIRECTIVE_034
   relation: requires
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: An implementer-role profile should reach the test-first hub when writing tests.
 - source: agent_profile:go-gwen
   target: foundation::directive:DIRECTIVE_041
   relation: suggests
-  when: when keeping the tests they write a clear scaffold rather than friction
+  when: keeping the tests they write a clear scaffold rather than friction
   reason: An implementer-role profile should reach the tests-as-scaffold hub when writing tests.
 - source: agent_profile:go-gwen
   target: foundation::directive:DIRECTIVE_051
@@ -85,7 +85,7 @@ edges:
 - source: agent_profile:go-gwen
   target: foundation::directive:DISCIPLINED_REFACTORING
   relation: suggests
-  when: when tidying code, encountering long functions, or discovering convoluted logic
+  when: tidying code, encountering long functions, or discovering convoluted logic
   reason: An implementer-role profile should reach the disciplined-refactoring directive when restructuring code.
 - source: agent_profile:go-gwen
   target: foundation::tactic:acceptance-test-first
@@ -126,7 +126,7 @@ edges:
 - source: agent_profile:go-gwen
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests
-  when: when assessing whether the tests around a change actually constrain its behaviour
+  when: assessing whether the tests around a change actually constrain its behaviour
   reason: An implementer-role profile should reach the mutation hub when assessing test quality. Composition-only in the profile channel, mirroring java-jenny.
 - source: styleguide:go-conventions
   target: foundation::anti_pattern:unowned-asynchronous-work

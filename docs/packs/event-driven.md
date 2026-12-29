@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/event-driven`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `4.3.0`
-- **Content checksum (sha256):** `31feb50a20b6d684b8982c533422f0fd216817c54994c49e33e3188234ecdc33`
+- **Declared version:** `4.3.1`
+- **Content checksum (sha256):** `77658bf25f3f493da0d7cb07a658ad8c44bf09c9567515d92ab362c2946cd896`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

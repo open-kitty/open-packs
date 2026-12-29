@@ -484,7 +484,7 @@ edges:
 - source: tactic:spec-kitty-ratchet-cost
   target: foundation::tactic:frozen-baseline-shrink-only-ratchet
   relation: refines
-  when: when applying the repository-agnostic ratchet mechanics this tactic prices
+  when: applying the repository-agnostic ratchet mechanics this tactic prices
 - source: tactic:tracker-backlog-iterative-deepening
   target: foundation::tactic:moscow-scoping-lens
   relation: suggests
@@ -800,22 +800,22 @@ edges:
 - source: directive:NO_FULL_HEAVY_SUITES_IN_MISSION
   target: procedure:targeted-mission-test-run
   relation: requires
-  when: when choosing which tests to run during mission work
+  when: choosing which tests to run during mission work
   reason: Names the exact test files and gates for mission work, bounds parallelism, records the commands, and leaves out-of-radius reds to CI.
 - source: directive:OPERATOR_SIGNAL_CONTRACT
   target: procedure:operator-signal-emission
   relation: requires
-  when: when a decision or failure has to reach the operator
+  when: a decision or failure has to reach the operator
   reason: Emits each decision through an existing operator-visible sink, pairs each machine code with a human sentence, and pins that signal in the red-first regression.
 - source: directive:SPEC_KITTY_RED_MAIN_POLICY
   target: procedure:spec-kitty-red-main-triage
   relation: requires
-  when: when a check is red on main
+  when: a check is red on main
   reason: Traces every red on main to a P0 issue with a nightly-only reproduction and classifies reds with the landing-pass rules.
 - source: directive:SPEC_KITTY_BUILD_IDENTITY
   target: foundation::directive:DIRECTIVE_055
   relation: refines
-  when: when a Spec Kitty product stamps, reports or guards its build identity, or reads a peer's
+  when: a Spec Kitty product stamps, reports or guards its build identity, or reads a peer's
   reason: Names DIRECTIVE_055's build object as the reference shape, the CLI's human line and JSON surface, and the SaaS sync aggregate and the two build_id identifiers the build object must not be confused with.
 - source: directive:SPEC_KITTY_DOCS_CONVENTIONS
   target: writing::directive:DIRECTIVE_042

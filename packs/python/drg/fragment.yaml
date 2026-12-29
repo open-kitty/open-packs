@@ -47,17 +47,17 @@ edges:
 - source: agent_profile:python-pedro
   target: foundation::directive:DIRECTIVE_030
   relation: requires
-  when: when assessing whether tests meet the quality gate they must pass
+  when: assessing whether tests meet the quality gate they must pass
   reason: 'The primary implementer-role profile should reach the test-quality-gate hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:python-pedro
   target: foundation::directive:DIRECTIVE_034
   relation: requires
-  when: when writing or reviewing the tests that accompany an implementation
+  when: writing or reviewing the tests that accompany an implementation
   reason: 'The primary implementer-role profile should reach the test-first hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:python-pedro
   target: foundation::directive:DIRECTIVE_041
   relation: requires
-  when: when keeping the tests they write a clear scaffold rather than friction
+  when: keeping the tests they write a clear scaffold rather than friction
   reason: 'The primary implementer-role profile should reach the tests-as-scaffold hub when writing tests. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:python-pedro
   target: foundation::directive:DIRECTIVE_043
@@ -74,17 +74,17 @@ edges:
 - source: agent_profile:python-pedro
   target: foundation::directive:DIRECTIVE_054
   relation: requires
-  when: when keeping the doubles in the tests they write on the responsibility boundary
+  when: keeping the doubles in the tests they write on the responsibility boundary
   reason: An implementer-role profile should reach the mock-boundary directive when writing tests that use doubles.
 - source: agent_profile:python-pedro
   target: foundation::directive:DISCIPLINED_REFACTORING
   relation: suggests
-  when: when tidying code, encountering long classes/methods, or discovering convoluted logic
+  when: tidying code, encountering long classes/methods, or discovering convoluted logic
   reason: 'The primary implementer-role profile should reach the disciplined-refactoring directive when restructuring code. Composition-only under today''s traversal, authored per the #3063 family-B operator attestation.'
 - source: agent_profile:python-pedro
   target: testing::directive:USE_MUTATION_TESTING_TO_VALIDATE_TEST_QUALITY
   relation: suggests
-  when: when assessing whether the tests around a change actually constrain its behaviour
+  when: assessing whether the tests around a change actually constrain its behaviour
   reason: 'The primary implementer-role profile should reach the mutation hub when assessing test quality. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:python-pedro
   target: foundation::tactic:delete-the-assertion-not-the-test
@@ -137,7 +137,7 @@ edges:
 - source: testing::tactic:mutation-testing-workflow
   target: toolguide:python-mutation-tools
   relation: suggests
-  when: Use when applying the mutation testing workflow to Python projects.
+  when: applying the mutation testing workflow to Python projects.
 - source: foundation::tactic:supply-chain-install-safety
   target: toolguide:python-supply-chain
   relation: suggests

@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/python`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `3.2.1`
-- **Content checksum (sha256):** `823f1b6fdbe90544e9732a457632d724de358cbf600d26cfb32dfdd9cdead562`
+- **Content checksum (sha256):** `255e36806ec9c1b239768446a0d70626427e4d0d53381e61763055a96ac23e28`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
