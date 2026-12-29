@@ -9,7 +9,7 @@ steps:
     When a reviewer, a squad or a procedure asks for a test, gate, checklist or report whose only purpose is to show that a practice was followed, decline it by citing DIRECTIVE_056, unless applicable governance makes it an obligation; then it stays, and a doubt about it goes to the operator. No new test or gate is added to show the directive is met.
 - title: Write the PR body from what happened
   description: |
-    The PR-body contract of mission-wrap-up-sequence holds. Under DIRECTIVE_056 it also carries the directive's Evidence and authority items; for a review here that means naming the model, profile and session that ran it and whether a human took part.
+    The PR-body contract of pull-request-delivery holds. Under DIRECTIVE_056 it also carries the directive's Evidence and authority items; for a review here that means naming the model, profile and session that ran it and whether a human took part.
 - title: Look for the existing guard before adding one
   description: |
     Before adding a gate, ratchet or required step, name the check, actor or boundary that already protects the concern (the `Validate packs gate` here, core's required CI checks, the operator-merges rule). Ratchets keep the cost rule of spec-kitty-ratchet-cost.

@@ -8,5 +8,6 @@ activated_procedures:
 - id: cloud-session-dispatch
 - id: semi-auto-delivery
 - id: mission-wrap-up-sequence
+- id: pull-request-delivery
 activated_skills:
 - id: semi-auto

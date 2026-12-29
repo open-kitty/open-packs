@@ -15,7 +15,7 @@ Follow the `semi-auto-delivery` procedure end to end. Its steps, in order:
 5. Hold the brownfield standing orders.
 6. Test to the calibrated blast radius, never the heavy suites.
 7. Rebase on the fixed cadence.
-8. Close out through the closeout step of `mission-wrap-up-sequence`. The operator merges.
+8. Close out: a Mission through `mission-wrap-up-sequence`, an Op through `pull-request-delivery`. The operator merges.
 
 ## Local mode
 
@@ -36,6 +36,6 @@ Apply the fleet controls of `cloud-session-dispatch` (capacity and collisions, s
 
 ## Hand-off
 
-Local: the closeout step of `mission-wrap-up-sequence` owns the flip to ready for review, which is the hand-off to the maintainers; report as its last step says and stop.
+Local: the closeout step of `pull-request-delivery` owns the flip to ready for review, which is the hand-off to the maintainers; report as its last step says and stop.
 
 Cloud: the hand-off is the spawned session plus its dispatch summary; the runner delivers its own PR and performs its own hand-off. Do not archive or interrupt a session unless the operator asks.

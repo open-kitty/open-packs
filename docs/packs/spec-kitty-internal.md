@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `7.1.0`
-- **Content checksum (sha256):** `cb9df562444197b288d53afd6b4fd02902cdf1eb0c2d41821f74bf05e5e06f9c`
+- **Content checksum (sha256):** `ec2d102aa3219a66f6c9a33cec2fd20cce7ebaedc786bc2d44bafda48995f0e4`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -45,14 +45,14 @@ consumer's project.
 | `tactics` | 7 |
 | `styleguides` | 7 |
 | `toolguides` | 6 |
-| `procedures` | 19 |
+| `procedures` | 20 |
 | `anti_patterns` | 57 |
 | `assets` | 16 |
 | `glossaries` | 1 |
 | `drg` | 1 |
 | `presets` | 7 |
 | `skills` | 10 |
-| **Total files** | **140** |
+| **Total files** | **141** |
 
 ### Full listing
 
@@ -107,7 +107,7 @@ consumer's project.
 </details>
 
 <details>
-<summary><code>procedures</code> (19)</summary>
+<summary><code>procedures</code> (20)</summary>
 
 - `charter-offering-scenario-extraction.procedure.yaml`
 - `cloud-session-dispatch.procedure.yaml`
@@ -120,6 +120,7 @@ consumer's project.
 - `mission-wrap-up-sequence.procedure.yaml`
 - `operator-signal-emission.procedure.yaml`
 - `project-evolution-postmortem.procedure.yaml`
+- `pull-request-delivery.procedure.yaml`
 - `semi-auto-delivery.procedure.yaml`
 - `spec-kitty-arch-gate-adjudication.procedure.yaml`
 - `spec-kitty-common-docs-layout.procedure.yaml`

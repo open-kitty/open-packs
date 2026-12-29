@@ -59,8 +59,9 @@ packs/spec-kitty-internal/
 │   ├── spec-kitty-red-main-triage.procedure.yaml    # trace and classify reds on main (SPEC_KITTY_RED_MAIN_POLICY)
 │   ├── spec-kitty-page-audience.procedure.yaml      # audience personas where the repository's charter puts them (refines declare-page-audience)
 │   ├── spec-kitty-common-docs-layout.procedure.yaml # doc_status keys, related:, ADRs where the charter puts them (refines common-docs-page-authoring)
+│   ├── pull-request-delivery.procedure.yaml         # finished branch to a ready PR; owns the shared delivery rules
 │   ├── mission-tracer-files.procedure.yaml          # per-mission tracer files (moved from built-in by #73)
-│   └── mission-wrap-up-sequence.procedure.yaml      # end-of-mission wrap-up; owns the shared delivery rules (moved from built-in by #73)
+│   └── mission-wrap-up-sequence.procedure.yaml      # end-of-mission wrap-up (moved from built-in by #73)
 ├── styleguides/
 │   ├── executive-debrief.styleguide.yaml            # house style for executive debriefs (refines report-writing)
 │   ├── report-writing.styleguide.yaml               # audience-first, Spec Kitty voice (tells: writing ai-writing-tells)
@@ -132,12 +133,12 @@ versioning), brownfield discipline, the bounded test policy, the rebase cadence,
 and the canonical closeout to a PR flipped to ready for review, which the operator merges. It is mode-agnostic:
 the conduct is the same whether run locally or in a cloud session. It `requires`
 `NO_FULL_HEAVY_SUITES_IN_MISSION` and `OPERATOR_SIGNAL_CONTRACT` (the bounded-test
-and deciding-path-also-signals contracts it enforces) and `mission-wrap-up-sequence`
-(its closeout), and `suggests` `test-first-bug-fixing`, `adversarial-squad-deployment`
+and deciding-path-also-signals contracts it enforces) and `pull-request-delivery`
+(its closeout; a Mission also needs `mission-wrap-up-sequence`), and `suggests` `test-first-bug-fixing`, `adversarial-squad-deployment`
 and `clean-linear-commit-history`.
 
 **One owner per delivery rule.** The delivery rules every PR-producing procedure here
-shares are stated once, in `mission-wrap-up-sequence`: the tree check before a
+shares are stated once, in `pull-request-delivery`: the tree check before a
 force-push, the base ref, the changelog and generated-docs rules, the deferral bar, the
 PR-body contract, the ready-for-review flip and commit attribution. The implementer
 flips a green PR to ready for review; the operator merges. `issue-to-mission-delivery`,
@@ -164,17 +165,17 @@ single items:
 
 | Preset | For | Puts in force |
 | --- | --- | --- |
-| `spk-landing` | landing pull requests | `landing-contributor-prs`, `mission-wrap-up-sequence`, skill `land-pr` |
-| `spk-issues` | triaging issues and delivering them | `issue-triage-pass`, `issue-to-mission-delivery`, `mission-wrap-up-sequence`, skills `issue-triage` and `mission-from-issue` |
-| `spk-semi-auto` | semi-automatic work, local or in the cloud | `semi-auto-delivery`, `cloud-session-dispatch`, `mission-wrap-up-sequence`, `CLOUD_SESSION_ORCHESTRATION`, `OPERATOR_SIGNAL_CONTRACT`, skill `semi-auto` |
+| `spk-landing` | landing pull requests | `landing-contributor-prs`, `pull-request-delivery`, skill `land-pr` |
+| `spk-issues` | triaging issues and delivering them | `issue-triage-pass`, `issue-to-mission-delivery`, `mission-wrap-up-sequence`, `pull-request-delivery`, skills `issue-triage` and `mission-from-issue` |
+| `spk-semi-auto` | semi-automatic work, local or in the cloud | `semi-auto-delivery`, `cloud-session-dispatch`, `mission-wrap-up-sequence`, `pull-request-delivery`, `CLOUD_SESSION_ORCHESTRATION`, `OPERATOR_SIGNAL_CONTRACT`, skill `semi-auto` |
 | `spk-reporting` | debriefs and postmortems | `executive-debrief-generation`, `project-evolution-postmortem`, styleguide `executive-debrief`, skill `report-debrief` |
 | `spk-test-quality` | assessing a test suite | `test-suite-quality-assessment`, toolguide `test-quality-triage` |
 | `spk-upkeep` | keeping maintainer knowledge current | `memory-curation-and-escalation`, toolguide `terminology-guard`, glossary `spk-internal-glossary` |
 
 - **Each preset includes the procedure, directive or guide its activity relies on.** What those
   require in turn is left for you to select: `operator-signal-emission` for `OPERATOR_SIGNAL_CONTRACT`, and,
-  for `mission-wrap-up-sequence`, `mission-tracer-files`, DIRECTIVE_045, `post-merge-arch-gate-adjudication`,
-  `clean-linear-commit-history` and `development-assist-test-cleanup`.
+  for `pull-request-delivery`, DIRECTIVE_045 and `clean-linear-commit-history`. `mission-wrap-up-sequence` also asks for
+  `development-assist-test-cleanup`.
 - **If you select single items instead, check their `requires` edges** in `drg/fragment.yaml`: an
   activation does not report every requirement you leave out.
 - **Moving from 7.0.0:** select the items you want before the new version is registered. The presets exist only
