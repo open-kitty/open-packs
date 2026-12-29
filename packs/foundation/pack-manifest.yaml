@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 45a9dc0534c48b62a19e23d78eade6f773873c4b056a7c9e28400c9277a84761
+manifest_hash: 713dcaf3fcc4a6aeed07d651cf6aae8100e2ff0354b253d3a9c6ffe86e1c8368
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -296,7 +296,7 @@ constituents:
 - kind: guard
   id: implementation-ready
   path: guards/implementation-ready.guard.yaml
-  content_hash: 081ab8e7cde0e6044534b6fc70cfa08bac9e24a60567f90881b6c419a66c523f
+  content_hash: f50c0e5d69bf82034317797bc0913ce87392bbafec1afbe32ede76b45bc273aa
 - kind: guard
   id: review-approved
   path: guards/review-approved.guard.yaml
@@ -316,7 +316,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: a3ac1326464cb9b0db542dfac39ab67ec536c6781b1379b4b2aec5d1e78b4f17
+  content_hash: 78e61e3d19c312af5f15bcee398fedc8035a0371236218baf8777c792bfac7aa
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml
