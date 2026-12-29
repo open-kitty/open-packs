@@ -99,6 +99,7 @@ edges:
 - source: agent_profile:researcher-robbie
   target: procedure:spike-timebox-policy
   relation: requires
+  when: a specific, high-risk uncertainty needs a bounded investigation
 - source: procedure:domain-aware-decision-interview
   target: foundation::tactic:glossary-curation-interview
   relation: suggests

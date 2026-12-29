@@ -233,6 +233,7 @@ edges:
 - source: agent_profile:debugger-debbie
   target: foundation::directive:DIRECTIVE_030
   relation: requires
+  when: specifying the tests and gates a fix must pass
 - source: agent_profile:debugger-debbie
   target: foundation::directive:DIRECTIVE_032
   relation: requires

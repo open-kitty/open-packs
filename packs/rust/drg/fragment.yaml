@@ -75,6 +75,7 @@ edges:
 - source: agent_profile:rust-ruben
   target: foundation::directive:DIRECTIVE_051
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
   reason: Every Cargo dependency addition or upgrade is evaluated against the supply-chain controls this directive names.
 - source: agent_profile:rust-ruben
   target: foundation::directive:DISCIPLINED_REFACTORING
@@ -94,10 +95,12 @@ edges:
 - source: agent_profile:rust-ruben
   target: foundation::tactic:dependency-hygiene
   relation: requires
+  when: starting a project, changing dependencies or where they are resolved from, handling a reported vulnerability or preparing a release
   reason: Commit Cargo.lock (it pins the full graph; current Cargo guidance applies to libraries too), restrict sources, and check licences and advisories with cargo deny after any Cargo dependency change.
 - source: agent_profile:rust-ruben
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed Cargo dependency, using rust-review-checks for the exact supply-chain commands, and record the evidence.
 - source: styleguide:rust-conventions
   target: foundation::directive:DIRECTIVE_030

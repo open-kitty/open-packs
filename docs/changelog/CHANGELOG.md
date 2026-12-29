@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Profiles say when they need an item that they need only sometimes** (#406). 47 requirements of 20 agent profiles
+  read as if they always applied. They now carry a condition: dependency safety, for example, when changing a
+  dependency, a lockfile, or a registry or install-script setting. They stay requirements.
+  **What to do:** nothing; what is in force and what is listed stays the same. **Versions:** no id changed; the 13 packs
+  stay in their unreleased versions.
 - **`publication-authority` no longer treats design pages as wrong documentation** (#567). "Code is the source of truth"
   now covers documentation of shipped behaviour only. A page about intended design, such as a decision record or a
   target architecture, says that it is one, and keeps what is intended apart from what is built. What any page says is

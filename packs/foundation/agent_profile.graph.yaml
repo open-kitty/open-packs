@@ -70,6 +70,7 @@ edges:
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_043
   relation: requires
+  when: a defect class is recurring or systemic, or a gate against one is added or changed
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_044
   relation: requires
@@ -79,6 +80,7 @@ edges:
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_051
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
 - source: agent_profile:implementer-ivan
   target: directive:DIRECTIVE_054
   relation: requires
@@ -97,4 +99,5 @@ edges:
 - source: agent_profile:implementer-ivan
   target: tactic:dependency-hygiene
   relation: requires
+  when: starting a project, changing dependencies or where they are resolved from, handling a reported vulnerability or preparing a release
   reason: Pin and audit dependencies, restrict resolution to approved registries, and regenerate the SBOM after any change; for install-time supply-chain safety, run the supply-chain-install-safety tactic's checklist alongside these steps.

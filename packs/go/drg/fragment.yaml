@@ -81,6 +81,7 @@ edges:
 - source: agent_profile:go-gwen
   target: foundation::directive:DIRECTIVE_051
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
   reason: Every Go module dependency addition or upgrade is evaluated against the supply-chain controls this directive names.
 - source: agent_profile:go-gwen
   target: foundation::directive:DISCIPLINED_REFACTORING
@@ -100,10 +101,12 @@ edges:
 - source: agent_profile:go-gwen
   target: foundation::tactic:dependency-hygiene
   relation: requires
+  when: starting a project, changing dependencies or where they are resolved from, handling a reported vulnerability or preparing a release
   reason: Keep go.mod tidy and go.sum committed (go.sum pins module content), restrict module sources (GOPROXY, GOPRIVATE), and check advisories with govulncheck after any Go module dependency change.
 - source: agent_profile:go-gwen
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
   reason: Run the checklist, per DIRECTIVE_051, before accepting a new or changed Go module dependency, using go-review-checks for the exact supply-chain commands, and record the evidence.
 - source: styleguide:go-conventions
   target: foundation::directive:DIRECTIVE_030

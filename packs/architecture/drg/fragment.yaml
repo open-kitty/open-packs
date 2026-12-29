@@ -188,15 +188,18 @@ edges:
 - source: agent_profile:architect-alphonso
   target: foundation::directive:DIRECTIVE_041
   relation: requires
+  when: assessing tests that a structural change touches
 - source: agent_profile:architect-alphonso
   target: foundation::directive:DIRECTIVE_043
   relation: requires
+  when: a defect class is recurring or systemic, or a design relies on people remembering a rule
 - source: agent_profile:architect-alphonso
   target: foundation::directive:DIRECTIVE_044
   relation: requires
 - source: agent_profile:architect-alphonso
   target: foundation::directive:DIRECTIVE_051
   relation: requires
+  when: a design decides on dependencies, their sources or the supply-chain risk it accepts
 - source: agent_profile:architect-alphonso
   target: directive:USE_C4_MODEL_TECHNIQUES
   relation: suggests
@@ -218,6 +221,7 @@ edges:
 - source: agent_profile:architect-alphonso
   target: foundation::tactic:dependency-hygiene
   relation: requires
+  when: a design decides on dependencies, their sources or the supply-chain risk it accepts
   reason: Dependency-tree decisions (registry restriction, transitive-CVE exclusion, JS/TS supply-chain posture) are first-class architectural choices; review designs for a documented dependency-hygiene stance before treating a component boundary as settled.
 - source: agent_profile:architect-alphonso
   target: tactic:development-bdd
@@ -227,6 +231,7 @@ edges:
 - source: agent_profile:architect-alphonso
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
+  when: a design decides on dependencies, their sources or the supply-chain risk it accepts
   reason: Review a design's dependency-provenance stance against the checklist DIRECTIVE_051 names, per the javascript-supply-chain toolguide for Node-ecosystem commands, and require an ADR when the design accepts elevated risk rather than a silently-skipped default.
 - source: writing::agent_profile:diagram-daisy
   target: directive:USE_C4_MODEL_TECHNIQUES
@@ -240,12 +245,14 @@ edges:
 - source: agent_profile:paula-patterns
   target: foundation::directive:DIRECTIVE_030
   relation: requires
+  when: specifying the tests and gates a fix must pass
 - source: agent_profile:paula-patterns
   target: foundation::directive:DIRECTIVE_032
   relation: requires
 - source: agent_profile:paula-patterns
   target: foundation::directive:DIRECTIVE_041
   relation: requires
+  when: assessing tests that a structural change touches
 - source: agent_profile:paula-patterns
   target: paradigm:domain-driven-design
   relation: suggests
