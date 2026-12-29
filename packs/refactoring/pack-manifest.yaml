@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: d8f744f2f18dcfd59631127830f3b6cd5eb31aedaf5f0a4202088929e8b855d6
+manifest_hash: 4d8ed4fae1701dcf00df8dd93e5af1565a66660ee5f55776cdd197037e133b7b
 constituents:
 - kind: agent_profile
   id: randy-reducer
   path: agent_profiles/randy-reducer.agent.yaml
-  content_hash: 3a8d942f1a9f61f8c85b4a985da8e58f4133f4e43faabc143bbdb9f2517797ea
+  content_hash: f0a026af2538cc21e687d975506e7135ee595bc8f3c72caec0b50d78d2a0e212
 - kind: anti_pattern
   id: big-bang-rewrite
   path: anti_patterns/big-bang-rewrite.anti-pattern.yaml

@@ -71,8 +71,9 @@ edges:
   relation: suggests
 - source: agent_profile:lexical-larry
   target: tactic:context-boundary-inference
-  relation: requires
-  reason: Exposes vocabulary ownership conflicts between bounded contexts as a diagnostic input
+  relation: suggests
+  when: teams or contexts use one term differently
+  reason: It shows where the vocabulary has more than one owner.
 - source: agent_profile:lexical-larry
   target: foundation::tactic:glossary-curation-interview
   relation: requires

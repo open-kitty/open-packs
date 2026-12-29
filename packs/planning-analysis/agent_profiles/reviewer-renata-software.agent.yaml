@@ -128,18 +128,20 @@ tactic-references:
 - id: foundation::code-review-incremental
   rationale: Structured review discipline — read intent first, identify risks by category, formulate observations not instructions
 - id: foundation::language-driven-design
-  rationale: Detect terminology conflicts in diffs as early signals of architectural problems or missing bounded context boundaries
+  rationale: |
+    Useful when a diff introduces or changes domain terms: terms in conflict are an early sign of a missing boundary.
 - id: foundation::reverse-speccing
-  rationale: Validate that tests serve as executable specifications by reconstructing system understanding from test code alone
+  rationale: |
+    One way to judge whether tests work as a specification: reconstruct the behavior from the test code alone.
 - id: foundation::test-readability-clarity-check
   rationale: |
-    Apply the dual-perspective reconstruction check during review: read only the test suite and attempt to reconstruct system behavior, then compare against the specification. Tests that fail reconstruction are documentation gaps.
+    One way to judge how readable a test suite is: reconstruct the behavior from it, then compare that with the specification.
 - id: foundation::test-scaffolding-as-design-smell
   rationale: |
-    Treat heavy test setup or many doubles, or any double of owned logic (DIRECTIVE_054), in a diff as a design smell to flag, not accept — request a pure boundary/seam instead of more doubles.
+    Useful when a test in the diff needs heavy setup, many doubles or a double of logic it owns: it helps to find the missing seam. DIRECTIVE_054 says which doubles to reject.
 - id: foundation::delete-the-assertion-not-the-test
   rationale: |
-    When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated, while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
+    Useful when recommending how to repair a test that passes for the wrong reason, fails on a correct change or asserts an implementation detail: replace the wrong assertion, and keep the setup and edge cases.
 - id: foundation::supply-chain-install-safety
   rationale: |
     Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped silently.

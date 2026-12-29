@@ -199,8 +199,9 @@ edges:
   reason: Collapse split business-rule paths into one canonical owner
 - source: agent_profile:randy-reducer
   target: foundation::tactic:test-scaffolding-as-design-smell
-  relation: requires
-  reason: Heavy test setup signals duplicated, IO-coupled code paths and a missing seam — extract one pure boundary and collapse the variants.
+  relation: suggests
+  when: a test needs heavy setup, many doubles or a double of logic it owns
+  reason: Such setup often points to duplicated, IO-coupled code paths and a missing seam.
 - source: foundation::directive:DISCIPLINED_REFACTORING
   target: tactic:refactoring-encapsulate-record
   relation: suggests

@@ -119,4 +119,5 @@ tactic-references:
 - id: semantic-compression-equivalence-verification
   rationale: Prove the smaller implementation still preserves the behavioral envelope
 - id: foundation::test-scaffolding-as-design-smell
-  rationale: Heavy test setup signals duplicated, IO-coupled code paths and a missing seam — extract one pure boundary and collapse the variants.
+  rationale: |
+    Useful when a test needs heavy setup or many doubles: that often points to duplicated, IO-coupled code paths and a missing seam.

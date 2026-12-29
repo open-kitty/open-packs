@@ -36,8 +36,6 @@ collaboration:
   - design-document
   - component-diagram
   - interface-specification
-  operating-procedures:
-  - drill-down-documentation
   canonical-verbs:
   - design
   - evaluate

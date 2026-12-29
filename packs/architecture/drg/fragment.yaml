@@ -212,7 +212,9 @@ edges:
   reason: 'When designing and reviewing significant code changes, the architect should reach Domain-Driven Design. Composition-only under today''s traversal (the profile channel walks requires/specializes_from only), authored per the #3063 operator attestation.'
 - source: agent_profile:architect-alphonso
   target: procedure:drill-down-documentation
-  relation: requires
+  relation: suggests
+  when: a design document needs its level of detail chosen, or mixes levels
+  reason: It helps to choose and separate levels of detail; a design can be sound without it.
 - source: agent_profile:architect-alphonso
   target: procedure:event-storming-discovery
   relation: suggests
@@ -260,12 +262,14 @@ edges:
   reason: 'When investigating or inspecting code, the pattern scout should reach Domain-Driven Design. Composition-only under today''s traversal, authored per the #3063 operator attestation.'
 - source: agent_profile:paula-patterns
   target: tactic:anti-corruption-layer
-  relation: requires
-  reason: Use when external system details leak into domain or application decisions
+  relation: suggests
+  when: external system details leak into domain or application decisions
+  reason: One way to restore the boundary that such a leak breaks.
 - source: agent_profile:paula-patterns
   target: tactic:domain-event-capture
-  relation: requires
-  reason: Use when durable state transitions, replay, provenance, or event boundaries are missing
+  relation: suggests
+  when: durable state transitions, replay, provenance or event boundaries are missing
+  reason: One way to make state changes explicit and replayable.
 - source: agent_profile:paula-patterns
   target: tactic:paula-patterns-architecture-scout-review
   relation: requires

@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Profiles suggest techniques that a role can do without** (#406). Twelve requirements in seven profiles become
+  suggestions, each with the situation it is for: `test-scaffolding-as-design-smell` when a test needs heavy setup, for
+  example. The profile texts that gave them as orders now say when they are useful.
+  **What to do:** nothing, unless you selected `drill-down-documentation` or `reverse-speccing`. They stay in force, but
+  are no longer listed just because you work as `architect-alphonso` or `reviewer-renata-software`; consult them by id.
+  The profiles no longer report the twelve items as missing requirements. **Versions:** no id changed; the packs stay in
+  their unreleased versions.
 - **Profiles say when they need an item that they need only sometimes** (#406). 47 requirements of 20 agent profiles
   read as if they always applied. They now carry a condition: dependency safety, for example, when changing a
   dependency, a lockfile, or a registry or install-script setting. They stay requirements.

@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 97de83d063acec72417237d3906ef1baf6d8ffeb1ec30216c80b702b3fe2c571
+manifest_hash: 66f58964cdff58797313259560d8a5583060f333830d21311700b16a4b2c8a53
 constituents:
 - kind: agent_profile
   id: planner-priti
@@ -16,7 +16,7 @@ constituents:
 - kind: agent_profile
   id: reviewer-renata-software
   path: agent_profiles/reviewer-renata-software.agent.yaml
-  content_hash: 3d97d1d7298aefdb8ae13f70333d86fb0af7ca8037a613480bdf7968b91bf53a
+  content_hash: 23fe8e76943da7dc8a42a96887e8043930e47c7352cdc10ff5b61fe3ca5e219e
 - kind: anti_pattern
   id: blocking-on-the-optional-steps
   path: anti_patterns/blocking-on-the-optional-steps.anti-pattern.yaml

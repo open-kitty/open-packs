@@ -106,6 +106,7 @@ tactic-references:
 - id: foundation::five-paradigm-parallel-debugging
   rationale: The procedural how-to for dispatching, prompting, and synthesizing the five paradigms
 - id: foundation::code-review-incremental
-  rationale: Applied to each sub-agent's output during convergence synthesis to identify gaps before authoring the fix plan
+  rationale: |
+    Useful when reviewing a delegate's output before writing the fix plan, to find gaps in it.
 - id: foundation::review-intent-and-risk-first
   rationale: The structural-fix plan must be evaluated for intent (does this close the class?) and risk (what is the blast radius of the structural change?) before handoff
