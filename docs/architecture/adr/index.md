@@ -2,7 +2,7 @@
 title: Architecture Decision Records
 description: Index of architecture decision records for spec-kitty-open-packs, covering the content-from-code docsite direction and its integrity model.
 doc_status: active
-updated: '2026-12-28'
+updated: '2026-12-29'
 kind: Hub
 related:
 - architecture
@@ -18,6 +18,8 @@ context, the options considered, the chosen option, and its consequences.
 - **Filename:** `YYYY-MM-DD-N-descriptive-title-with-dashes.md` (`N` = 1, 2, 3… per day).
 - **Status:** `Proposed` → `Accepted` → (`Superseded` | `Deprecated`). Superseded files are kept
   for history; do not implement from them.
+- **Changing a decision:** write a new record and mark the old one superseded, in whole or in part, or add a dated
+  amendment that leaves the original text standing. Never silently rewrite what an accepted record decided.
 - Use the [template](adr-template.md).
 
 > **Placement note.** The Common Docs standard and core's live docsite place ADRs at top-level
