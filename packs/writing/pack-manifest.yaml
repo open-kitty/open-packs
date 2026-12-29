@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d1d39c5bd405ee9f0d276d27f1869b87a3e518f0eda63421a466a10c8f19bd27
+manifest_hash: 6e52fdc2a40bd8d857586057961e387f5b034ac0eb98c9ec4231ab253395e953
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -32,7 +32,7 @@ constituents:
 - kind: anti_pattern
   id: aspirational-documentation-ahead-of-the-code
   path: anti_patterns/aspirational-documentation-ahead-of-the-code.anti-pattern.yaml
-  content_hash: f263afbf999d1bec66605e866b3a2379e6d3c6e0290d8870ed83cb5903e908f2
+  content_hash: 5829cbbcabb847e3e4b62fafcde8c991af151c57223d0907f345b27034b36a09
 - kind: anti_pattern
   id: assuming-reader-knowledge
   path: anti_patterns/assuming-reader-knowledge.anti-pattern.yaml
@@ -380,7 +380,7 @@ constituents:
 - kind: styleguide
   id: publication-authority
   path: styleguides/publication-authority.styleguide.yaml
-  content_hash: 69b5de84a2876f70017d8992f66623d7db731019fbf64c2811b7df32e972cce4
+  content_hash: 463f426365a57c3e2b9b694e0a28581d39d0ae623108df07f6f1362c751c62b8
 - kind: styleguide
   id: research-citation-discipline
   path: styleguides/research-citation-discipline.styleguide.yaml
