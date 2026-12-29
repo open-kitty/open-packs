@@ -120,7 +120,7 @@ directive-references:
 tactic-references:
 - id: foundation::test-scaffolding-as-design-smell
   rationale: |
-    Write code whose behavior is testable without infrastructure. If a unit test would need many patches or a double of logic it owns, invert the dependency and extract a pure seam before adding the test, rather than expanding the mock setup. Real files and a real git repository in a temp dir stay allowed (DIRECTIVE_054).
+    Useful when a unit test would need heavy setup, many patches or a double of logic it owns: invert the dependency and extract a pure seam before adding the test. Real files and a real git repository in a temp dir stay allowed (DIRECTIVE_054).
 - id: foundation::delete-the-assertion-not-the-test
   rationale: |
     When a touched test is friction (green for the wrong reason or false-red on a correct change), replace its assertion with a contract-pinned, red-first one and keep the setup/edge-cases — mine the non-obvious regressions first. Delete a whole test only when it is provably zero-coverage or superseded; never delete to dodge a red.

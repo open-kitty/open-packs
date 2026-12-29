@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: fc4c592d94a0c8ed39da6e58991e1279b1b2f42930a2df73716198fa62573e5e
+manifest_hash: 3a13b179998998a3715bf97660c89008d1308c7af13de3c7e00fec95f1d9ba00
 constituents:
 - kind: agent_profile
   id: python-pedro
   path: agent_profiles/python-pedro.agent.yaml
-  content_hash: 8daac3b82685cae7fafacfa2db2d5c15da44d5c56cfebca49ec15c3b0d6d069b
+  content_hash: 691b4d58c760dbdba34538d680172a56c5e321d54468ffdbb02574770ee0cc3e
 - kind: anti_pattern
   id: cleanup-in-test-body
   path: anti_patterns/cleanup-in-test-body.anti-pattern.yaml

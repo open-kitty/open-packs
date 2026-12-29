@@ -110,8 +110,9 @@ edges:
   reason: Red-green-refactor is one way to work test-first; DIRECTIVE_034 says when test-first is the default.
 - source: agent_profile:python-pedro
   target: foundation::tactic:test-scaffolding-as-design-smell
-  relation: requires
-  reason: Write code whose behavior is testable without infrastructure. If a unit test would need many patches or a double of logic it owns, invert the dependency and extract a pure seam before adding the test, rather than expanding the mock setup.
+  relation: suggests
+  when: a test needs heavy setup, many doubles or a double of logic it owns
+  reason: It helps to extract a pure seam before the test is added, instead of growing the mock setup.
 - source: agent_profile:python-pedro
   target: styleguide:python-conventions
   relation: requires

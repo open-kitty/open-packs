@@ -244,8 +244,9 @@ edges:
   reason: 'The investigator/reviewer profile should reach the mutation hub when checking that the tests around a defect genuinely pin the behaviour. Composition-only in the profile channel, authored per the #3063 family-D operator attestation.'
 - source: agent_profile:debugger-debbie
   target: foundation::tactic:code-review-incremental
-  relation: requires
-  reason: Applied to each sub-agent's output during convergence synthesis to identify gaps before authoring the fix plan
+  relation: suggests
+  when: reviewing a delegate's output before writing the fix plan
+  reason: A structured read finds gaps in that output.
 - source: agent_profile:debugger-debbie
   target: foundation::tactic:five-paradigm-parallel-debugging
   relation: requires
