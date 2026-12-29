@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-28'
+updated: '2026-12-30'
 kind: Changelog
 ---
 # Changelog
@@ -18,7 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **The Charter pin and the daily release track read Charter's one-version tags.** From 0.2.0 on, Charter will release the
+- **The Charter pin moves to `v0.2.0`** (commit `7b5a6119`), Charter's first release under one tag for every artefact. It
+  replaces the pin on Charter `main` `2bdd7a64`. Every pack is accepted unchanged by its schema pass, its pack-doctor and
+  its service. The `charter-service` toolguide names the new tag form and the container image.
+  The pin tool put files of `drupal` and `spec-kitty-internal` in its standard order and quoting: their checksums change,
+  their meaning does not.
+  **What to do:** compose these packs on Charter `v0.2.0` or later. If you run Charter with Spec Kitty Core, stay on
+  `service-v0.1.0-rc.13` and the released packs until a Core release accepts Charter `0.2.0`. **Versions:** wording only
+  in `foundation` (unreleased 5.1.1); order only in `drupal` (unreleased 3.2.1) and `spec-kitty-internal` (unreleased
+  7.1.0).
+- **The Charter pin and the daily release track read Charter's one-version tags.** From 0.2.0 on, Charter releases the
   service, pack-doctor and the packs contract under one `v<version>` tag. The tooling only knew the separate
   `service-v*` and `contract-packs-v*` tags, so it would have missed such a release. The older tags still work.
   **What to do:** nothing; no pack changes.
@@ -36,8 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The `work-package` lifecycle says that canceled work is not to be incorporated.** Its `canceled` state declares
   `incorporation: excluded` (Charter ADR-0099), so an executor reads it from the lifecycle and no longer goes by the
   state's name.
-  **What to do:** compose `foundation` with a Charter that holds ADR-0099 (`main` from 2bdd7a64); an older one, up to
-  `service-v0.1.0-rc.13`, refuses the key. This repository's Charter pin moves to that commit until a release holds it.
+  **What to do:** compose `foundation` with a Charter that holds ADR-0099 (`v0.2.0` or later); an older one, up to
+  `service-v0.1.0-rc.13`, refuses the key.
   **Versions:** one key added to a state, no id changed, in the unreleased `foundation` 5.1.1.
 - **Profiles suggest techniques that a role can do without** (#406). Twelve requirements in seven profiles become
   suggestions, each with the situation it is for: `test-scaffolding-as-design-smell` when a test needs heavy setup, for

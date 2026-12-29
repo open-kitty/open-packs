@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: spk-test-quality
 description: Assess the quality of a test suite.
-activated_procedures:
-- id: test-suite-quality-assessment
 activated_toolguides:
 - id: test-quality-triage
+activated_procedures:
+- id: test-suite-quality-assessment

@@ -36,6 +36,9 @@
 # Moved to charter `main` 2bdd7a64, the first commit that lets a lifecycle state exclude its contribution from
 # incorporation (charter #914, ADR-0099), on demand: the Architect directed the change on 2026-12-29 and asked for no
 # extra release candidate. The next release that descends from it takes the pin back to a release.
+# Moved back to a release pin, charter `v0.2.0` (commit 7b5a6119, a descendant of 2bdd7a64), on the Operator's request,
+# 2026-12-29. It is the first release under one tag for every artefact (charter ADR-0103), and the first that holds
+# ADR-0099; its packs contract differs from the commit pin's in no schema.
 # The pin is consumed here by pack validation: the schema pass reads contracts/packs at `commit`, and the gate runs
 # the pinned charter's pack-doctor and charter service jars over every pack (built from `commit` on a main pin).
 #
@@ -63,9 +66,9 @@
 #              the SHA-256 of that release's `packs-contract.tar.gz`, as its `.sha256` asset states it; set
 #              with `contract_tag`. The job refuses an archive with any other digest, and any file the
 #              release's `packs-contract.sha256` does not list with its digest.
-commit: 2bdd7a64602450ced17dca3589e5c7dc37e95a37
-release_tag: ""
-jar_sha256: ""
-pack_doctor_sha256: ""
-contract_tag: ""
-contract_sha256: ""
+commit: 7b5a61190d91872785d6abe4f37694ded3333675
+release_tag: v0.2.0
+jar_sha256: 371730e456df5a7a147e773402a4407865c7955a47a25c996a13704fc64fb813
+pack_doctor_sha256: bf72b83410c5117ecb03333d89604f9a4a334c44121791253c29a0941f940001
+contract_tag: v0.2.0
+contract_sha256: fdf0768401c3aa562c776aee4652f1c173846cfabbf08364f90e5569776f4170

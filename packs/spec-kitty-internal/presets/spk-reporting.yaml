@@ -1,10 +1,10 @@
 schema_version: '1.0'
 id: spk-reporting
 description: Write executive debriefs and project postmortems.
+activated_styleguides:
+- id: executive-debrief
 activated_procedures:
 - id: executive-debrief-generation
 - id: project-evolution-postmortem
-activated_styleguides:
-- id: executive-debrief
 activated_skills:
 - id: report-debrief
