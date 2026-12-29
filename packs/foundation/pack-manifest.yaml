@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 62ecc2b05fa2fbc74c1dfdd96186aae4ec6790b1bdc0a16ff46e27a3411f9bc6
+manifest_hash: 45a9dc0534c48b62a19e23d78eade6f773873c4b056a7c9e28400c9277a84761
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -316,7 +316,7 @@ constituents:
 - kind: lifecycle
   id: work-package
   path: lifecycles/work-package.lifecycle.yaml
-  content_hash: fdd081143c585690d16d546d1ef3108abada09404d6e231c7dfc2587eefec36f
+  content_hash: a3ac1326464cb9b0db542dfac39ab67ec536c6781b1379b4b2aec5d1e78b4f17
 - kind: mission_type
   id: plan
   path: missions/plan/plan.mission-type.yaml

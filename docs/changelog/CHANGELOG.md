@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **The `work-package` lifecycle says that canceled work is not to be incorporated.** Its `canceled` state declares
+  `incorporation: excluded` (Charter ADR-0099), so an executor reads it from the lifecycle and no longer goes by the
+  state's name.
+  **What to do:** compose `foundation` with a Charter that holds ADR-0099 (`main` from 2bdd7a64); an older one, up to
+  `service-v0.1.0-rc.13`, refuses the key. This repository's Charter pin moves to that commit until a release holds it.
+  **Versions:** one key added to a state, no id changed, in the unreleased `foundation` 5.1.1.
 - **Profiles suggest techniques that a role can do without** (#406). Twelve requirements in seven profiles become
   suggestions, each with the situation it is for: `test-scaffolding-as-design-smell` when a test needs heavy setup, for
   example. The profile texts that gave them as orders now say when they are useful.
