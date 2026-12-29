@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/pack-authoring`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `1.7.1`
-- **Content checksum (sha256):** `295e89c36bf2abcd9faedf5cba9c8f09bab78223181a7237c12d8f9af1c2f046`
+- **Content checksum (sha256):** `cbba3a679992f37483301f35cd4ab45784a587d79669f549143355ad41476357`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

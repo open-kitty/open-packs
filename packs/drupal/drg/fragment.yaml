@@ -81,6 +81,7 @@ edges:
 - source: agent_profile:drupal-dries
   target: foundation::directive:DIRECTIVE_051
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
 - source: agent_profile:drupal-dries
   target: testing::procedure:test-first-bug-fixing
   relation: requires
@@ -89,10 +90,12 @@ edges:
 - source: agent_profile:drupal-dries
   target: foundation::tactic:dependency-hygiene
   relation: requires
+  when: starting a project, changing dependencies or where they are resolved from, handling a reported vulnerability or preparing a release
   reason: Pin Composer package versions in composer.json, restrict resolution to the packagist.org and drupal.org endpoints, and document any patch applied via composer-patches
 - source: agent_profile:drupal-dries
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
+  when: changing a dependency, a lockfile, or a registry or install-script setting
   reason: Run the checklist, per DIRECTIVE_051, for both Composer (drupal/* packages) and npm (theming build dependencies) before accepting a new or changed dependency
 - source: agent_profile:drupal-dries
   target: foundation::tactic:tdd-red-green-refactor

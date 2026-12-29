@@ -146,6 +146,7 @@ edges:
 - source: agent_profile:planner-priti
   target: foundation::procedure:adversarial-squad-deployment
   relation: requires
+  when: an independent multi-lens review would reduce the risk of a costly miss
 - source: agent_profile:retrospective-facilitator
   target: foundation::directive:DIRECTIVE_003
   relation: requires
@@ -155,6 +156,7 @@ edges:
 - source: agent_profile:retrospective-facilitator
   target: foundation::directive:DIRECTIVE_018
   relation: requires
+  when: changing, or proposing to change, an artifact the project or organization authors
 - source: foundation::directive:DIRECTIVE_025
   target: paradigm:brownfield-onboarding
   relation: suggests
@@ -581,9 +583,11 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::directive:DIRECTIVE_051
   relation: requires
+  when: reviewing a change that touches dependencies
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:code-review-incremental
   relation: requires
+  when: reviewing a change set
   reason: Structured review discipline — read intent first, identify risks by category, formulate observations not instructions
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:delete-the-assertion-not-the-test
@@ -600,6 +604,7 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:supply-chain-install-safety
   relation: requires
+  when: reviewing a change that touches dependencies
   reason: Require the checklist, per DIRECTIVE_051, as review evidence for any dependency-touching change, and disposition every adversarial-squad or reviewer challenge to a supply-chain finding explicitly, per the adversarial-squad-deployment procedure's findings-disposition contract, each traceable to an evidence_location — a contested finding may never be dropped silently.
 - source: agent_profile:reviewer-renata-software
   target: foundation::tactic:test-readability-clarity-check
@@ -612,6 +617,7 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: foundation::procedure:adversarial-squad-deployment
   relation: requires
+  when: running a review squad, or dispositioning a contested finding
 - source: mission_type:research
   target: architecture::procedure:event-storming-discovery
   relation: scope
@@ -638,6 +644,7 @@ edges:
 - source: agent_profile:researcher-robbie-software
   target: analysis-research::procedure:spike-timebox-policy
   relation: requires
+  when: a specific, high-risk uncertainty needs a bounded investigation
 - source: analysis-research::procedure:domain-aware-decision-interview
   target: foundation::tactic:adr-drafting-workflow
   relation: suggests
@@ -657,6 +664,7 @@ edges:
 - source: agent_profile:reviewer-renata-software
   target: analysis-research::tactic:opposed-review
   relation: requires
+  when: taking the opposed stance against a finding
   reason: 'Carried forward from the generic profile it specializes: a specialization replaces whole fields, so it restates the generic research and opposed-review method.'
 - source: agent_profile:reviewer-renata-software
   target: analysis-research::tactic:analysis-extract-before-interpret

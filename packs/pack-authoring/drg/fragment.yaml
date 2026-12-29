@@ -83,6 +83,7 @@ edges:
 - source: agent_profile:doctrine-daphne
   target: foundation::directive:DIRECTIVE_043
   relation: requires
+  when: onboarding rules that rely on discipline to prevent a recurring defect
 - source: agent_profile:doctrine-daphne
   target: foundation::directive:DIRECTIVE_044
   relation: requires

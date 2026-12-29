@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/javascript`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `3.2.1`
-- **Content checksum (sha256):** `e2d578ba1a5c2f3042a155f150e08d731c1741f809afb1209ea83a9b8fa26548`
+- **Content checksum (sha256):** `8188999aec32fc3c6e004de8fcf33a6f0b524739f320239ca5d902b310dd9f50`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

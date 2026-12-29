@@ -44,6 +44,7 @@ edges:
 - source: agent_profile:curator-carla
   target: foundation::directive:DIRECTIVE_018
   relation: requires
+  when: changing, or proposing to change, an artifact the project or organization authors
 - source: agent_profile:diagram-daisy
   target: toolguide:mermaid-diagramming
   relation: suggests
@@ -75,6 +76,7 @@ edges:
 - source: agent_profile:lexical-larry
   target: foundation::tactic:glossary-curation-interview
   relation: requires
+  when: adding, changing or retiring glossary terms
   reason: Structured term-capture interview that feeds proposals to curator-carla for acceptance
 - source: agent_profile:lexical-larry
   target: tactic:terminology-extraction-mapping
@@ -95,6 +97,7 @@ edges:
 - source: agent_profile:minutes-mahad
   target: foundation::directive:DIRECTIVE_050
   relation: requires
+  when: authenticating to an external service
 - source: agent_profile:minutes-mahad
   target: directive:MINUTES_STAND_ALONE
   relation: requires
