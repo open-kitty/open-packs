@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **`opposed-review` now says how to review a change, not only a research finding** (#562). Each claim the change makes
+  is a finding, taken one at a time. The sources are its code, tests and runs, and the standard is the need it serves
+  and what the repository promises. The recorded format is needed only in the `research-inquiry` Mission, which works as
+  before.
+  **What to do:** nothing. **Versions:** wording, no id changed, `analysis-research` in the unreleased 5.1.1.
 - **Two needs from the first landing sessions are covered** (#556). `java-supply-chain` now says how to update Gradle's
   `verification-metadata.xml` safely: use the wrapper, write and build with an empty cache, and remove obsolete entries
   by hand. `delete-the-assertion-not-the-test` now also covers retiring a check or gate: confirm that nothing reads it,
