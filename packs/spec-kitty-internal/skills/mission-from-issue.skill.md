@@ -24,4 +24,4 @@ Every subagent you dispatch loads its profile as `adversarial-squad-deployment` 
 
 ## Hand-off
 
-The closeout step of `mission-wrap-up-sequence` owns the flip to ready for review, which is the hand-off to the maintainers. Report as its last step says, then stop: the operator merges.
+The closeout step of `pull-request-delivery` owns the flip to ready for review, which is the hand-off to the maintainers. Report as the last step of `mission-wrap-up-sequence` says, then stop: the operator merges.

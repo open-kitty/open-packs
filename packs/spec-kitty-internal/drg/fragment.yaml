@@ -215,6 +215,10 @@ nodes:
   kind: procedures
   title: Mission Tracer Files
   body_path: procedures/mission-tracer-files.procedure.yaml
+- id: pull-request-delivery
+  kind: procedures
+  title: Pull Request Delivery
+  body_path: procedures/pull-request-delivery.procedure.yaml
 - id: mission-wrap-up-sequence
   kind: procedures
   title: Mission Wrap-Up Sequence
@@ -402,7 +406,7 @@ edges:
   target: foundation::tactic:pr-agent-worktree-isolation
   relation: refines
 - source: procedure:landing-contributor-prs
-  target: procedure:mission-wrap-up-sequence
+  target: procedure:pull-request-delivery
   relation: requires
   reason: The deferral bar, tree check, base ref, PR-body contract, changelog and generated-docs rules a landing pass applies.
 - source: directive:NO_FULL_HEAVY_SUITES_IN_MISSION
@@ -571,7 +575,11 @@ edges:
 - source: procedure:cloud-session-dispatch
   target: procedure:mission-wrap-up-sequence
   relation: requires
-  reason: The runner's closeout and the shared delivery rules (changelog, generated docs, PR body, ready-for-review flip, attribution).
+  reason: The runner delivers a whole Mission, and this sequence closes it.
+- source: procedure:cloud-session-dispatch
+  target: procedure:pull-request-delivery
+  relation: requires
+  reason: The shared delivery rules the prompt binds by reference (base ref, changelog, generated docs, ready-for-review flip, attribution).
 - source: procedure:cloud-session-dispatch
   target: foundation::procedure:adversarial-squad-deployment
   relation: suggests
@@ -599,7 +607,12 @@ edges:
 - source: procedure:semi-auto-delivery
   target: procedure:mission-wrap-up-sequence
   relation: requires
-  reason: The closeout and the shared delivery rules it owns; a Mission runs it end to end, an Op enters at its compaction step.
+  when: the run is a Mission
+  reason: A Mission closes through this sequence end to end; an Op does not use it.
+- source: procedure:semi-auto-delivery
+  target: procedure:pull-request-delivery
+  relation: requires
+  reason: The shared delivery rules for both shapes; an Op runs this procedure on its own.
 - source: procedure:semi-auto-delivery
   target: testing::procedure:test-first-bug-fixing
   relation: suggests
@@ -619,8 +632,13 @@ edges:
   target: procedure:cloud-session-dispatch
   relation: requires
 - source: skill:semi-auto
+  target: procedure:pull-request-delivery
+  relation: requires
+- source: skill:semi-auto
   target: procedure:mission-wrap-up-sequence
   relation: requires
+  when: the run is a Mission
+  reason: A Mission closes through this sequence; an Op does not use it.
 - source: procedure:issue-triage-pass
   target: styleguide:spec-kitty-tracker-labels
   relation: suggests
@@ -635,7 +653,7 @@ edges:
   relation: suggests
   reason: How each triage subagent loads its profile.
 - source: procedure:memory-curation-and-escalation
-  target: procedure:mission-wrap-up-sequence
+  target: procedure:pull-request-delivery
   relation: suggests
   reason: The generated-docs rule a new doc page follows.
 - source: procedure:issue-triage-pass
@@ -644,6 +662,10 @@ edges:
 - source: procedure:issue-to-mission-delivery
   target: procedure:mission-wrap-up-sequence
   relation: requires
+- source: procedure:issue-to-mission-delivery
+  target: procedure:pull-request-delivery
+  relation: requires
+  reason: The shared delivery rules this run follows once the Mission is consolidated.
 - source: procedure:issue-to-mission-delivery
   target: directive:NO_FULL_HEAVY_SUITES_IN_MISSION
   relation: requires
@@ -733,6 +755,10 @@ edges:
   target: procedure:mission-wrap-up-sequence
   relation: requires
 - source: skill:mission-from-issue
+  target: procedure:pull-request-delivery
+  relation: requires
+  reason: Its closeout step owns the flip to ready for review.
+- source: skill:mission-from-issue
   target: planning-analysis::agent_profile:planner-priti
   relation: suggests
 - source: procedure:executive-debrief-generation
@@ -821,7 +847,7 @@ edges:
   target: procedure:mission-tracer-files
   relation: suggests
 - source: foundation::directive:DIRECTIVE_046
-  target: procedure:mission-wrap-up-sequence
+  target: procedure:pull-request-delivery
   relation: suggests
 - source: testing::procedure:development-assist-test-cleanup
   target: procedure:mission-tracer-files
@@ -838,26 +864,40 @@ edges:
   target: foundation::directive:DIRECTIVE_045
   relation: requires
   reason: 'Landing and hand-off obey PRs-only and read-intent: the agent prepares the PR and the operator merges the protected mainline.'
+- source: procedure:pull-request-delivery
+  target: foundation::directive:DIRECTIVE_045
+  relation: requires
+  reason: 'Landing and hand-off obey PRs-only and read-intent: the agent prepares the PR and the operator merges the protected mainline.'
 - source: procedure:mission-wrap-up-sequence
   target: foundation::procedure:adversarial-squad-deployment
   relation: suggests
-  reason: The aggregate pre-merge review and the draft-PR review are both instances of the adversarial-squad-deployment procedure applied at the pre-merge point-cut.
+  reason: The aggregate review before consolidation is an instance of this procedure.
+- source: procedure:pull-request-delivery
+  target: foundation::procedure:adversarial-squad-deployment
+  relation: suggests
+  reason: The pre-PR review of the rebased branch is an instance of this procedure.
 - source: procedure:mission-wrap-up-sequence
   target: testing::procedure:development-assist-test-cleanup
   relation: requires
   reason: The "retire or split the mission's development-assist tests" step is an instance of the development-assist-test-cleanup procedure applied at the wrap-up point-cut, so a mission's own scaffolding tests are judged before they land as suite bloat.
 - source: procedure:mission-wrap-up-sequence
   target: procedure:mission-tracer-files
-  relation: requires
-  reason: 'The assess step of the tracer-files procedure feeds this sequence''s hand-off: tracer insights are summarised in the retrospective at close-out.'
+  relation: suggests
+  when: the Mission kept tracer files
+  reason: Its assess step feeds the retrospective at close-out; tracer files are optional, and their absence does not block acceptance.
 - source: procedure:mission-wrap-up-sequence
   target: foundation::procedure:post-merge-arch-gate-adjudication
-  relation: requires
-  reason: When the aggregate review touches architectural gates or cross-base state, the post-merge arch-gate adjudication procedure governs how those findings are weighed before hand-off.
-- source: procedure:mission-wrap-up-sequence
+  relation: suggests
+  when: an architectural gate fails after consolidation
+  reason: It governs how such a failure is judged; the close-out works without it when no gate fails.
+- source: procedure:pull-request-delivery
   target: foundation::tactic:clean-linear-commit-history
   relation: requires
   reason: The compact-history and rebase-onto-upstream steps follow the clean-linear-commit-history tactic (non-reordering snapshot chain, rebase over merge).
+- source: procedure:mission-wrap-up-sequence
+  target: procedure:pull-request-delivery
+  relation: requires
+  reason: The delivery part of the close-out, from readable history to the flip to ready for review.
 - source: planning-analysis::styleguide:planning-and-tracking
   target: styleguide:tiered-standards
   relation: suggests
@@ -907,10 +947,10 @@ edges:
   target: anti_pattern:a-report-with-no-ask
   relation: rejects
   reason: the styleguide executive-debrief names this anti-pattern
-- source: procedure:mission-wrap-up-sequence
+- source: procedure:pull-request-delivery
   target: anti_pattern:agent-merges-the-mainline
   relation: rejects
-  reason: the procedure mission-wrap-up-sequence names this anti-pattern
+  reason: the procedure pull-request-delivery names this anti-pattern
 - source: procedure:landing-contributor-prs
   target: anti_pattern:arming-auto-merge-before-the-fix-is-complete
   relation: rejects
@@ -959,10 +999,10 @@ edges:
   target: anti_pattern:defect-framing
   relation: rejects
   reason: the styleguide feature-and-scenario-authoring names this anti-pattern
-- source: procedure:mission-wrap-up-sequence
+- source: procedure:pull-request-delivery
   target: anti_pattern:deferring-instead-of-finishing
   relation: rejects
-  reason: the procedure mission-wrap-up-sequence names this anti-pattern
+  reason: the procedure pull-request-delivery names this anti-pattern
 - source: procedure:cloud-session-dispatch
   target: anti_pattern:dispatching-from-a-title
   relation: rejects
@@ -971,10 +1011,10 @@ edges:
   target: anti_pattern:environment-improvisation
   relation: rejects
   reason: the procedure cloud-session-dispatch names this anti-pattern
-- source: procedure:mission-wrap-up-sequence
+- source: procedure:pull-request-delivery
   target: anti_pattern:flipping-a-red-or-still-changing-pr-to-ready-for-review
   relation: rejects
-  reason: the procedure mission-wrap-up-sequence names this anti-pattern
+  reason: the procedure pull-request-delivery names this anti-pattern
 - source: procedure:tracker-organisation-workflow
   target: anti_pattern:forking-a-near-duplicate-epic
   relation: rejects
@@ -1023,10 +1063,10 @@ edges:
   target: anti_pattern:landing-a-draft-pr-without-asking
   relation: rejects
   reason: the procedure landing-contributor-prs names this anti-pattern
-- source: procedure:mission-wrap-up-sequence
+- source: procedure:pull-request-delivery
   target: anti_pattern:merge-commits-instead-of-a-linear-history
   relation: rejects
-  reason: the procedure mission-wrap-up-sequence names this anti-pattern
+  reason: the procedure pull-request-delivery names this anti-pattern
 - source: procedure:cloud-session-dispatch
   target: anti_pattern:one-pr-for-unrelated-domains
   relation: rejects
@@ -1075,10 +1115,10 @@ edges:
   target: anti_pattern:rewriting-history-to-make-every-commit-green
   relation: rejects
   reason: the procedure landing-contributor-prs names this anti-pattern
-- source: procedure:mission-wrap-up-sequence
+- source: procedure:pull-request-delivery
   target: anti_pattern:rewriting-history-to-make-every-commit-green
   relation: rejects
-  reason: the procedure mission-wrap-up-sequence names this anti-pattern
+  reason: the procedure pull-request-delivery names this anti-pattern
 - source: procedure:semi-auto-delivery
   target: anti_pattern:running-the-heavy-suites-in-mission
   relation: rejects

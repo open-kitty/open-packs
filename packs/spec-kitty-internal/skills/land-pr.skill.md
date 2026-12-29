@@ -12,7 +12,7 @@ Whether the PR is ready for review or you were told to land a draft, ask the ope
 
 ## Step 2: Run the landing procedure
 
-Follow the `landing-contributor-prs` procedure from its second step onward. It carries the rules and the commands, and takes the shared delivery rules (deferral bar, tree check, PR body, changelog, generated docs) from `mission-wrap-up-sequence`; this list is the order:
+Follow the `landing-contributor-prs` procedure from its second step onward. It carries the rules and the commands, and takes the shared delivery rules (deferral bar, tree check, PR body, changelog, generated docs) from `pull-request-delivery`; this list is the order:
 
 1. Decide whether the PR is worth landing: the full check for an old or substantive PR, the short check for a recent mechanical one. Stop and report the recommendation (LAND, RESCOPE or CLOSE) unless it is LAND.
 2. Claim the PR with a comment and assign it to the operator.

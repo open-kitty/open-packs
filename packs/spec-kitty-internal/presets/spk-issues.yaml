@@ -5,6 +5,7 @@ activated_procedures:
 - id: issue-triage-pass
 - id: issue-to-mission-delivery
 - id: mission-wrap-up-sequence
+- id: pull-request-delivery
 activated_skills:
 - id: issue-triage
 - id: mission-from-issue

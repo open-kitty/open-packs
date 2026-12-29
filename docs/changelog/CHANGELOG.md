@@ -18,6 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Landing a pull request no longer brings in the Mission close-out** (#406). The delivery rules that every pull
+  request shares now have their own procedure in `spec-kitty-internal`, `pull-request-delivery`: the tree check, the
+  base ref, the changelog and docs rules, the deferral bar, the pull request text, the flip to ready for review and
+  attribution. No rule changed. `mission-wrap-up-sequence` keeps its Mission steps and requires the new procedure;
+  `landing-contributor-prs` requires only the new one. The wrap-up now suggests `mission-tracer-files` and
+  `post-merge-arch-gate-adjudication` instead of requiring them.
+  **What to do:** if you select `mission-wrap-up-sequence`, `landing-contributor-prs`, `issue-to-mission-delivery`,
+  `semi-auto-delivery`, `cloud-session-dispatch`, or the skills `land-pr`, `semi-auto` or `mission-from-issue`, also
+  select `pull-request-delivery`, or apply the preset for your activity again. If you had `mission-wrap-up-sequence` in
+  force, the delivery rules are not in force until you do. **Versions:** one id added, none removed;
+  `spec-kitty-internal` in the unreleased 7.1.0.
 - **Java work no longer assumes Maven, and black-box testing no longer requires test-first** (#406). `java-jenny` runs
   the checks the repository's own build defines, with Maven or Gradle, ends with its full check, and skips a style or
   static-analysis step the build does not have. `java-conventions` names both build tools, and suggests

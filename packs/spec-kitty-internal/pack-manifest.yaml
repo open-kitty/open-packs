@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d776a0edf6788ec1e4b868023752fce7a3c90ac5052dcd8e32476dd74ad35212
+manifest_hash: 8d2932505e0a70832fe581f6d6059e5bdbd376d3d91efe606a20e38e02aaf280
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -156,7 +156,7 @@ constituents:
 - kind: anti_pattern
   id: rewriting-history-to-make-every-commit-green
   path: anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml
-  content_hash: 1e32ea747b1aa66864b0d86ffe9b0b2504cfaf7611ebcc8288b745f3e9a03708
+  content_hash: 3176a6e8bdd1076e87e380c03c2d6f21229346966f07a2a92c82dafc66b2b78d
 - kind: anti_pattern
   id: running-the-heavy-suites-in-mission
   path: anti_patterns/running-the-heavy-suites-in-mission.anti-pattern.yaml
@@ -296,7 +296,7 @@ constituents:
 - kind: procedure
   id: cloud-session-dispatch
   path: procedures/cloud-session-dispatch.procedure.yaml
-  content_hash: a2270700506cecb5336041d2545c1ef52b041adf695c5d335efcd861d78b609b
+  content_hash: 589752466a9def2cd20adabbe7b806ced86eaf2de03f6f76198ec26127f957ae
 - kind: procedure
   id: executive-debrief-generation
   path: procedures/executive-debrief-generation.procedure.yaml
@@ -304,7 +304,7 @@ constituents:
 - kind: procedure
   id: issue-to-mission-delivery
   path: procedures/issue-to-mission-delivery.procedure.yaml
-  content_hash: d94883bf5c5aaacc79fad8e3c8c459a7081efe86e52fb134bfbfba5ffe4f1236
+  content_hash: 28905024ccd5cd35a60a3bc94373a793365875ac1b8f7b12d31627e7b523d61e
 - kind: procedure
   id: issue-triage-pass
   path: procedures/issue-triage-pass.procedure.yaml
@@ -312,11 +312,11 @@ constituents:
 - kind: procedure
   id: landing-contributor-prs
   path: procedures/landing-contributor-prs.procedure.yaml
-  content_hash: 7981bbce3be57233f9ad92bf7abb313e2200c016b128704d4477071136aafab3
+  content_hash: c7fbf69b6a0312ba9ce8ee4b6bf845b355736da31666cca1bd24d26dc3ffaad8
 - kind: procedure
   id: memory-curation-and-escalation
   path: procedures/memory-curation-and-escalation.procedure.yaml
-  content_hash: 9b9049a69066ce207e6b9406f48579a9bb2c41969147cf4e9520e56a99a10c3d
+  content_hash: 979cee5c3585f11b8d99f637c0d0e3d0a712f07219a8103aeb21cab616e6eb4c
 - kind: procedure
   id: mission-tracer-files
   path: procedures/mission-tracer-files.procedure.yaml
@@ -324,7 +324,7 @@ constituents:
 - kind: procedure
   id: mission-wrap-up-sequence
   path: procedures/mission-wrap-up-sequence.procedure.yaml
-  content_hash: 53329fa20bcbb59f6a940fed25f3ff4809273a285ece84e00a0f5c5605940dfd
+  content_hash: 4f773b0a98a36d4b4cb2cf1a402b52f485e5c4d8e6d3d8b642c326b42897fbcd
 - kind: procedure
   id: operator-signal-emission
   path: procedures/operator-signal-emission.procedure.yaml
@@ -336,7 +336,11 @@ constituents:
 - kind: procedure
   id: semi-auto-delivery
   path: procedures/semi-auto-delivery.procedure.yaml
-  content_hash: df3b06bc8649cbaa1c863defed8912b20ab2b9da4426c5ebda36d96e1af0461f
+  content_hash: 63abecf49a7f3f89ea49135aefb9485a2f0906953d900498d016be99cf2aa272
+- kind: procedure
+  id: pull-request-delivery
+  path: procedures/pull-request-delivery.procedure.yaml
+  content_hash: d7375e9940a6c2e3e86a1cacaa70f08f1414a576f884945aa9f38db351a0aaa7
 - kind: procedure
   id: spec-kitty-arch-gate-adjudication
   path: procedures/spec-kitty-arch-gate-adjudication.procedure.yaml
@@ -432,7 +436,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-purpose-before-proxy
   path: tactics/spec-kitty-purpose-before-proxy.tactic.yaml
-  content_hash: d6b7fe9514a6790c0dc2f54c582f06f8312f0d09a0690fe2249f9c4d5067a75f
+  content_hash: 97862db5e6e072f61a8551bf79fba4f8dadb4b4f172845f133bf015adbf65165
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml
@@ -459,16 +463,16 @@ presets:
   content_hash: 6ad954d39e18d2d731a77364e3c95e5df77bc10f5e28c0de1ea9eefbee3cb2f4
 - id: spk-issues
   path: presets/spk-issues.yaml
-  content_hash: 41d26104eab86e79bb833b649fdc81eefe881455ab44178c64b04bc98029efb6
+  content_hash: c82de62ad6eb123329a66d18b5f196d19ab1f57ef996266ceac3b00f69c7619d
 - id: spk-landing
   path: presets/spk-landing.yaml
-  content_hash: dd520e21a723aaabefd1ad1c74140e92b61825c00d45c4df8567038f7986e0ce
+  content_hash: cd67d5ffa7f8a80bc97e23c1d5d1a07a91cb9895f7b37862a393cc941255dffe
 - id: spk-reporting
   path: presets/spk-reporting.yaml
   content_hash: d8ad9f9996a0fa1d0439ec35bec3be65b4f82941347ebcb2c32a75563fe058c6
 - id: spk-semi-auto
   path: presets/spk-semi-auto.yaml
-  content_hash: e715b2c002009e76d2f517e18d9a2b89b8983509ea4dd91f66a3095d59b752de
+  content_hash: 9f9e7ae16f597fae9ed5d04dc1bc38dafe776a0375e66251c7e4120da2421505
 - id: spk-test-quality
   path: presets/spk-test-quality.yaml
   content_hash: 847306e129d202c356fd141c6ab6e3bc49298a04110231398de635049b140658
