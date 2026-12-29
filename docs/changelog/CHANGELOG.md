@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **`publication-authority` no longer treats design pages as wrong documentation** (#567). "Code is the source of truth"
+  now covers documentation of shipped behaviour only. A page about intended design, such as a decision record or a
+  target architecture, says that it is one, and keeps what is intended apart from what is built. What any page says is
+  built must still match the code, and a tutorial, how-to or reference page is never intended design.
+  **What to do:** nothing. **Versions:** wording, no id changed; `writing` in the unreleased 5.1.1.
 - **Conditions on relationships no longer start with "when"** (#406). Charter now shows a relationship's `when` to
   readers, and a reader that adds its own "when" showed the word twice. 105 conditions in 17 packs lose the leading
   "when" or "Use when". Their meaning is unchanged, and the authoring guide now says how to write one.
