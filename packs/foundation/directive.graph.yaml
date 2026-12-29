@@ -256,10 +256,14 @@ edges:
   when: Classifying each matching occurrence by semantic context before a bulk edit, so every change is deliberate rather than a blind sweep.
 - source: directive:DIRECTIVE_036
   target: directive:DIRECTIVE_030
-  relation: requires
+  relation: suggests
+  when: deciding whether the finished tests are enough for handoff
+  reason: DIRECTIVE_030 sets the gate that tests must pass; the black-box rules hold without it.
 - source: directive:DIRECTIVE_036
   target: directive:DIRECTIVE_034
-  relation: requires
+  relation: suggests
+  when: deciding whether to write the integration test before the code
+  reason: DIRECTIVE_034 says when test-first is the default; the black-box rules hold whenever the test is written.
 - source: directive:DIRECTIVE_036
   target: directive:DIRECTIVE_054
   relation: requires

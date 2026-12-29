@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Java work no longer assumes Maven, and black-box testing no longer requires test-first** (#406). `java-jenny` runs
+  the checks the repository's own build defines, with Maven or Gradle, ends with its full check, and skips a style or
+  static-analysis step the build does not have. `java-conventions` names both build tools, and suggests
+  `maven-review-checks` only for Maven repositories. DIRECTIVE_036 now suggests DIRECTIVE_030 and DIRECTIVE_034 instead
+  of requiring them: its rules hold whenever the test is written.
+  **What to do:** nothing. The two directives are no longer reported as unmet requirements of DIRECTIVE_036.
+  **Versions:** no id changed; `java` in the unreleased 3.2.1, `foundation` in the unreleased 5.1.1.
 - **`opposed-review` now says how to review a change, not only a research finding** (#562). Each claim the change makes
   is a finding, taken one at a time. The sources are its code, tests and runs, and the standard is the need it serves
   and what the repository promises. The recorded format is needed only in the `research-inquiry` Mission, which works as
