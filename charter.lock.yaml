@@ -66,9 +66,9 @@
 #              the SHA-256 of that release's `packs-contract.tar.gz`, as its `.sha256` asset states it; set
 #              with `contract_tag`. The job refuses an archive with any other digest, and any file the
 #              release's `packs-contract.sha256` does not list with its digest.
-commit: 7b5a61190d91872785d6abe4f37694ded3333675
-release_tag: v0.2.0
-jar_sha256: 371730e456df5a7a147e773402a4407865c7955a47a25c996a13704fc64fb813
-pack_doctor_sha256: bf72b83410c5117ecb03333d89604f9a4a334c44121791253c29a0941f940001
-contract_tag: v0.2.0
-contract_sha256: fdf0768401c3aa562c776aee4652f1c173846cfabbf08364f90e5569776f4170
+commit: 583749b19814ebc191022d6db233c2b73acb16a6
+release_tag: v0.3.0
+jar_sha256: 4fd95735371d989de3821a944c30409bed2dee4d9afd3c855130bf24df888483
+pack_doctor_sha256: 544f033a50b643ac17f55a28d4f7948b85666fcc27798585e496f3b1300bd56d
+contract_tag: v0.3.0
+contract_sha256: 5d195bb2dddc2c2b25384d6b5c3348785e4cd4465656689e59137037dfa3137c
