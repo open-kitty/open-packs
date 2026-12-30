@@ -398,6 +398,10 @@ nodes:
 - id: writing-to-an-issue-that-closed-mid-pass
   kind: anti_patterns
   title: Writing to an issue that closed mid-pass
+- id: ALIGN_WITH_WAYFINDER
+  kind: directives
+  title: Align with Wayfinder
+  body_path: directives/align-with-wayfinder.directive.yaml
 edges:
 - source: procedure:landing-contributor-prs
   target: foundation::directive:RED_MAIN_RELEASE_DISCIPLINE
@@ -1195,3 +1199,28 @@ edges:
   target: anti_pattern:writing-to-an-issue-that-closed-mid-pass
   relation: rejects
   reason: the procedure issue-triage-pass names this anti-pattern
+- source: foundation::directive:DIRECTIVE_001
+  target: directive:ALIGN_WITH_WAYFINDER
+  relation: suggests
+  when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
+  reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
+- source: foundation::directive:DIRECTIVE_003
+  target: directive:ALIGN_WITH_WAYFINDER
+  relation: suggests
+  when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
+  reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
+- source: foundation::directive:DIRECTIVE_056
+  target: directive:ALIGN_WITH_WAYFINDER
+  relation: suggests
+  when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
+  reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
+- source: foundation::procedure:orient-on-entering-work
+  target: directive:ALIGN_WITH_WAYFINDER
+  relation: suggests
+  when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
+  reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
+- source: directive:ALIGN_WITH_WAYFINDER
+  target: foundation::tactic:autonomous-operation-protocol
+  relation: suggests
+  when: putting an architectural question to the Architect
+  reason: Its escalation step describes how to frame a question so that the recipient can decide.

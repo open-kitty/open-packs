@@ -1,0 +1,18 @@
+id: ALIGN_WITH_WAYFINDER
+schema_version: '1.0'
+title: Align with Wayfinder
+intent: |
+  Take consequential architectural and cross-component decisions within Open Kitty in the light of the ecosystem's intended architecture, which is kept in Wayfinder (https://github.com/open-kitty/wayfinder). A choice that is reasonable within one component can still contradict a direction already established for the whole.
+
+  This is advice. How to consult, how far and what to conclude remain the contributor's engineering judgement. It asks for no consultation record, gate or additional verification.
+enforcement: advisory
+scope: |
+  Applies to consequential decisions about the Open Kitty ecosystem: a transfer of responsibility between components, a change to a contract that another component relies on, or a choice that shapes how components work together. It does not apply to routine fixes or to ordinary implementation within a component.
+integrity_rules:
+- Before the decision, consult the current architectural direction in Wayfinder that is relevant to it. Its `docs/README.md` says where each kind of knowledge lives and how to read a page's standing.
+- Distinguish accepted decisions and the Architect's current direction from proposed designs, research findings and superseded or withdrawn records. Only the former establish intent; the others inform.
+- Do not infer the intended architecture solely from the incumbent implementation.
+- Identify a consequential departure from that direction, a contradiction within it or an architectural question it leaves open, and consult the Architect where appropriate.
+- Leave each component its internal design and its published contracts. Wayfinder gives direction; it does not take those over.
+explicit_allowances:
+- Where Wayfinder holds no decision on the matter, proceed on your own judgement. The absence of a decision is not in itself a reason to escalate.

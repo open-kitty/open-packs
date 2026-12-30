@@ -30,6 +30,7 @@ packs/spec-kitty-internal/
 │   ├── operator-signal-contract.directive.yaml      # OPERATOR_SIGNAL_CONTRACT — a path that decides must also signal
 │   ├── no-full-heavy-suites-in-mission.directive.yaml  # NO_FULL_HEAVY_SUITES_IN_MISSION — no full architectural/e2e/perf/test-full runs during mission work
 │   ├── spec-kitty-red-main-policy.directive.yaml    # SPEC_KITTY_RED_MAIN_POLICY — refines built-in RED_MAIN_RELEASE_DISCIPLINE
+│   ├── align-with-wayfinder.directive.yaml          # ALIGN_WITH_WAYFINDER — advisory: consult the intended architecture before consequential ecosystem decisions
 │   └── spec-kitty-docs-conventions.directive.yaml   # SPEC_KITTY_DOCS_CONVENTIONS — refines built-in DIRECTIVE_042 / DIRECTIVE_047
 ├── skills/
 │   ├── land-pr.skill.yaml                           # kitty-land-pr: thin entry point to landing-contributor-prs
@@ -181,6 +182,9 @@ single items:
 - **Moving from 7.0.0:** select the items you want before the new version is registered. The presets exist only
   from 7.1.0 on, and an activation follows the registered version at once.
 - **Presets add up.** Applying one to an activation keeps what it already selects.
+- **`ALIGN_WITH_WAYFINDER` belongs to no preset,** since it serves consequential architectural decisions in any
+  activity. Select it to have it listed in ordinary consultations. Until then, a consultation that asks for
+  suggestions (`depth=1`) offers it beside DIRECTIVE_001, DIRECTIVE_003, DIRECTIVE_056 or `orient-on-entering-work`.
 - **To bind your own repository to an offered item,** mark it `must_have` in a pack of your own. That
   binds only the projects that take your pack.
 
