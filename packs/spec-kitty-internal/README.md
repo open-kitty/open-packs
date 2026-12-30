@@ -183,7 +183,7 @@ single items:
   from 7.1.0 on, and an activation follows the registered version at once.
 - **Presets add up.** Applying one to an activation keeps what it already selects.
 - **`ALIGN_WITH_WAYFINDER` belongs to no preset,** since it serves consequential architectural decisions in any
-  activity. Select it to have it listed in ordinary consultations. Until then, a consultation that asks for
+  activity. Select it to have every consultation list it, ad hoc or for any mission step. Until then, a consultation that asks for
   suggestions (`depth=1`) offers it beside DIRECTIVE_001, DIRECTIVE_003, DIRECTIVE_056 or `orient-on-entering-work`.
 - **To bind your own repository to an offered item,** mark it `must_have` in a pack of your own. That
   binds only the projects that take your pack.

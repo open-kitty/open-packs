@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
 - **Declared version:** `7.2.0`
-- **Content checksum (sha256):** `ba90385f7ff04f4793c9f47c33338bad4e041fd698df33236773e1cea902818a`
+- **Content checksum (sha256):** `09b801858342097f08dcc8728a8bcce5a77c82eb8feaf70ba2152755f66775bc`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
