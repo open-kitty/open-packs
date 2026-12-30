@@ -10,9 +10,9 @@ scope: |
   Applies to consequential decisions about the Open Kitty ecosystem: a transfer of responsibility between components, a change to a contract that another component relies on, or a choice that shapes how components work together. Such a decision can arise while researching, planning, reviewing or changing code; a finding or a diff can commit to a direction as much as a design can. It does not apply to routine fixes or to ordinary implementation within a component.
 integrity_rules:
 - Before the decision, consult the current architectural direction in Wayfinder that is relevant to it. Its `docs/README.md` says where each kind of knowledge lives and how to read a page's standing.
-- Distinguish accepted decisions and the Architect's current direction from proposed designs, research findings and superseded or withdrawn records. Only the former establish intent; the others inform.
+- Distinguish accepted decision records, pages the Architect has approved and the Architect's current direction from drafts, proposed designs, research findings and superseded or withdrawn records. The former guide the decision; the others inform it. Being on `main` is not approval.
 - Do not infer the intended architecture solely from the incumbent implementation.
 - Identify a consequential departure from that direction, a contradiction within it or an architectural question it leaves open, and consult the Architect where appropriate.
 - Leave each component its internal design and its published contracts. Wayfinder gives direction; it does not take those over.
 explicit_allowances:
-- Where Wayfinder holds no decision on the matter, proceed on your own judgement. The absence of a decision is not in itself a reason to escalate.
+- The absence of a decision in Wayfinder is not in itself a reason to escalate. Whether the choice is yours to make follows from your authority and the other guidance in force, as it would without this directive.

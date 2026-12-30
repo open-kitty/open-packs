@@ -1214,11 +1214,6 @@ edges:
   relation: suggests
   when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
   reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
-- source: foundation::procedure:orient-on-entering-work
-  target: directive:ALIGN_WITH_WAYFINDER
-  relation: suggests
-  when: a decision transfers responsibility between Open Kitty components, changes a contract another component relies on, or shapes how they work together
-  reason: Wayfinder holds the ecosystem's intended architecture, which one component's code and records do not show.
 - source: directive:ALIGN_WITH_WAYFINDER
   target: foundation::tactic:autonomous-operation-protocol
   relation: suggests
