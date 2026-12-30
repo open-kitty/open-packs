@@ -16,60 +16,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 🔄 Changed
+## [0.7.0] - 2026-12-30
 
-- **The Charter pin moves to `v0.2.0`** (commit `7b5a6119`), Charter's first release under one tag for every artefact. It
-  replaces the pin on Charter `main` `2bdd7a64`. Every pack is accepted unchanged by its schema pass, its pack-doctor and
-  its service. The `charter-service` toolguide names the new tag form and the container image.
-  The pin tool put files of `drupal` and `spec-kitty-internal` in its standard order and quoting: their checksums change,
-  their meaning does not.
+Open Packs 0.7.0 runs on Charter 0.2.0, and asks less of you by default. Profiles and packs used to require guidance
+that a role or a repository may not need: test-first work in the language-specific implementer profiles, for example, or
+the landing and debrief procedures in `spec-kitty-internal`. Most of that is now a suggestion with the situation it
+suits, or a requirement that says when it applies. General guidance, such as "Purpose Before Proxy", is now listed for
+all the work it applies to. The `work-package` lifecycle itself says that canceled work is not to be merged into the
+target.
+
+This is a **breaking release**: it needs a newer Charter. The packs are proven against Charter `v0.2.0` (commit
+`7b5a61190d91`) through its schema pass, pack-doctor and the running service. Consumption through Spec Kitty Core is not
+qualified.
+
+**Before you upgrade, check:**
+
+1. **Charter:** register on Charter `v0.2.0` or later. Older versions, up to `service-v0.1.0-rc.13`, refuse
+   `foundation`, and with it every pack that depends on it. Upgrade Charter first, then the packs: Charter `v0.2.0` also
+   accepts the 0.6.0 packs.
+2. **Spec Kitty Core:** if you use Core, do not upgrade yet. When this release was cut, Core refused Charter `0.2.0` and
+   could not read the new lifecycle field. Stay on the Open Packs version you run now, `0.6.0` or earlier, with
+   Charter `service-v0.1.0-rc.13`, until a Core release says that it accepts Charter `0.2.0`.
+3. **`spec-kitty-internal`:** the pack now requires 2 items instead of 18. Select the ones your repository needs
+   **before** you register 7.1.0, or they stop being in force. If you use its landing, Mission wrap-up,
+   issue, semi-auto or cloud-session guidance, also select the new procedure `pull-request-delivery` afterwards.
+4. **Methods and targets that profiles brought in:** if you want `tdd-red-green-refactor`, `acceptance-test-first` or
+   `bdd-scenario-formulation` to bind, select them; the implementer profiles now only suggest them. A selected method
+   may no longer be listed just because you work as a profile. The same goes for `drill-down-documentation` and
+   `reverse-speccing`: consult them by id. If you relied on the 80% coverage target, state it in your own repository.
+5. **Versions and ranges:** `general-purpose` is 7.1.1. Its members (`foundation`, `writing`, `testing`, `refactoring`,
+   `architecture`, `analysis-research` and `planning-analysis`) are 5.1.1. Ranges such as `>=5.0,<6` for the members, or
+   `>=7.0,<8` for `spec-kitty-internal`, admit the new versions; check items 1 to 3 first. `spec-kitty-internal` is
+   7.1.0, `drupal`, `java`, `javascript` and `python` are 3.2.1, `go` and `rust` are 2.2.2, `quality-assurance` is
+   5.5.2, `event-driven` is 4.3.1 and `pack-authoring` is 1.7.1. Every other pack is unchanged.
+
+Each item has its details and "What to do" below. The entries cover everything since `0.6.0`.
+
+### 💥 Breaking
+
+- **The Charter pin moves to `v0.2.0`** (commit `7b5a6119`), Charter's first release under one tag for every artefact.
+  It replaces `service-v0.1.0-rc.13`, which 0.6.0 pinned. Every pack is accepted unchanged by its schema pass, its
+  pack-doctor and its service. The `charter-service` toolguide names the new tag form and the container image. The pin
+  tool put files of `drupal` and `spec-kitty-internal` in its standard order and quoting: their checksums change, their
+  meaning does not.
   **What to do:** compose these packs on Charter `v0.2.0` or later. If you run Charter with Spec Kitty Core, stay on
-  `service-v0.1.0-rc.13` and the released packs until a Core release accepts Charter `0.2.0`. **Versions:** wording only
-  in `foundation` (unreleased 5.1.1); order only in `drupal` (unreleased 3.2.1) and `spec-kitty-internal` (unreleased
-  7.1.0).
-- **The Charter pin and the daily release track read Charter's one-version tags.** From 0.2.0 on, Charter releases the
-  service, pack-doctor and the packs contract under one `v<version>` tag. The tooling only knew the separate
-  `service-v*` and `contract-packs-v*` tags, so it would have missed such a release. The older tags still work.
-  **What to do:** nothing; no pack changes.
-- **An empty `owned_files` declares that a work package owes no implementation.** `foundation`'s `implementation-ready`
-  guard and `work-package` lifecycle now say that a work package whose task authors `owned_files: []` (a decision, a
-  coordination or a verification work package) owes no implementation. The guard then needs no owned-file change, only
-  complete subtasks, so it moves through review and approval to `done` without a force; an absent or unreadable list is
-  not that declaration. The guard stays on every approving move, `approved → done` included (Operator ruling of 28 Dec
-  2026; open-kitty/spec-kitty#8630, which carries Core's evaluator, and #8538). The `software-dev` task prompts and the
-  work package template now say how to write it, and the review prompt asks the reviewer to confirm that it is true.
-  **What to do:** on a work package that owes no implementation, author `owned_files: []` with `execution_mode:
-  planning_artifact` and an empty `authoritative_surface`; Core refuses an empty list on a `code_change` one. This needs
-  a Core whose `implementation-ready` passes it (open-kitty/spec-kitty#8630). **Versions:** wording, no id changed;
-  `foundation` in the unreleased 5.1.1.
+  `service-v0.1.0-rc.13` and Open Packs `0.6.0` or earlier until a Core release accepts Charter
+  `0.2.0`. **Versions:** wording only in `foundation` (5.1.1); order only in `drupal` (3.2.1) and `spec-kitty-internal`
+  (7.1.0).
 - **The `work-package` lifecycle says that canceled work is not to be incorporated.** Its `canceled` state declares
   `incorporation: excluded` (Charter ADR-0099), so an executor reads it from the lifecycle and no longer goes by the
   state's name.
   **What to do:** compose `foundation` with a Charter that holds ADR-0099 (`v0.2.0` or later); an older one, up to
   `service-v0.1.0-rc.13`, refuses the key.
-  **Versions:** one key added to a state, no id changed, in the unreleased `foundation` 5.1.1.
-- **Profiles suggest techniques that a role can do without** (#406). Twelve requirements in seven profiles become
-  suggestions, each with the situation it is for: `test-scaffolding-as-design-smell` when a test needs heavy setup, for
-  example. The profile texts that gave them as orders now say when they are useful.
-  **What to do:** nothing, unless you selected `drill-down-documentation` or `reverse-speccing`. They stay in force, but
-  are no longer listed just because you work as `architect-alphonso` or `reviewer-renata-software`; consult them by id.
-  The profiles no longer report the twelve items as missing requirements. **Versions:** no id changed; the packs stay in
-  their unreleased versions.
-- **Profiles say when they need an item that they need only sometimes** (#406). 47 requirements of 20 agent profiles
-  read as if they always applied. They now carry a condition: dependency safety, for example, when changing a
-  dependency, a lockfile, or a registry or install-script setting. They stay requirements.
-  **What to do:** nothing; what is in force and what is listed stays the same. **Versions:** no id changed; the 13 packs
-  stay in their unreleased versions.
-- **`publication-authority` no longer treats design pages as wrong documentation** (#567). "Code is the source of truth"
-  now covers documentation of shipped behaviour only. A page about intended design, such as a decision record or a
-  target architecture, says that it is one, and keeps what is intended apart from what is built. What any page says is
-  built must still match the code, and a tutorial, how-to or reference page is never intended design.
-  **What to do:** nothing. **Versions:** wording, no id changed; `writing` in the unreleased 5.1.1.
-- **Conditions on relationships no longer start with "when"** (#406). Charter now shows a relationship's `when` to
-  readers, and a reader that adds its own "when" showed the word twice. 105 conditions in 17 packs lose the leading
-  "when" or "Use when". Their meaning is unchanged, and the authoring guide now says how to write one.
-  **What to do:** nothing. **Versions:** wording, no id changed: `event-driven` 4.3.1 and `pack-authoring` 1.7.1; the
-  other packs stay in their unreleased versions.
+  **Versions:** one key added to a state, no id changed, in `foundation` 5.1.1.
+- **`spec-kitty-internal` requires 2 items instead of 18, and offers the rest by activity** (#551). Taking the pack used
+  to put seven procedures, five skills, two toolguides, a glossary and a cloud directive in force, whether or not a
+  repository does that work. Only `NO_FULL_HEAVY_SUITES_IN_MISSION` and `SPEC_KITTY_DOCS_CONVENTIONS` stay required. Six
+  opt-in presets offer the others, with the six items they rely on: `spk-landing`, `spk-issues`, `spk-semi-auto`,
+  `spk-reporting`, `spk-test-quality` and `spk-upkeep`.
+  **What to do:** if your activation builds on this pack, select the items your repository needs before you register the
+  new version; every offered item except `pull-request-delivery` is already in 7.0.0. Otherwise those you did not select
+  stop being in force as soon as it is registered. The presets exist only from the new version on: applying one
+  afterwards adds its items and keeps your selections. **Versions:** presets added, no id removed or renamed, in
+  `spec-kitty-internal` 7.1.0.
 - **Landing a pull request no longer brings in the Mission close-out** (#406). The delivery rules that every pull
   request shares now have their own procedure in `spec-kitty-internal`, `pull-request-delivery`: the tree check, the
   base ref, the changelog and docs rules, the deferral bar, the pull request text, the flip to ready for review and
@@ -80,25 +89,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `semi-auto-delivery`, `cloud-session-dispatch`, or the skills `land-pr`, `semi-auto` or `mission-from-issue`, also
   select `pull-request-delivery`, or apply the preset for your activity again. If you had `mission-wrap-up-sequence` in
   force, the delivery rules are not in force until you do. **Versions:** one id added, none removed;
-  `spec-kitty-internal` in the unreleased 7.1.0.
+  `spec-kitty-internal` in 7.1.0.
+
+### 🔄 Changed
+
+- **The Charter pin and the daily release track read Charter's one-version tags.** From 0.2.0 on, Charter releases the
+  service, pack-doctor and the packs contract under one `v<version>` tag. The tooling only knew the separate
+  `service-v*` and `contract-packs-v*` tags, so it would have missed such a release. The older tags still work.
+  **What to do:** nothing; no pack changes.
+- **An empty `owned_files` declares that a work package owes no implementation.** `foundation`'s `implementation-ready`
+  guard and `work-package` lifecycle now say that a work package whose task authors `owned_files: []` (a decision, a
+  coordination or a verification work package) owes no implementation. The guard then needs no owned-file change, only
+  complete subtasks, so it moves through review and approval to `done` without a force; an absent or unreadable list is
+  not that declaration. The guard stays on every approving move, `approved → done` included. The `software-dev` task
+  prompts and the work package template now say how to write it, and the review prompt asks the reviewer to confirm that
+  it is true.
+  **What to do:** on a work package that owes no implementation, author `owned_files: []` with `execution_mode:
+  planning_artifact` and an empty `authoritative_surface`; Core refuses an empty list on a `code_change` one. This needs
+  a Core whose `implementation-ready` passes it (open-kitty/spec-kitty#8630). **Versions:** wording, no id changed;
+  `foundation` in 5.1.1.
+- **Profiles suggest techniques that a role can do without** (#406). Twelve requirements in seven profiles become
+  suggestions, each with the situation it is for: `test-scaffolding-as-design-smell` when a test needs heavy setup, for
+  example. The profile texts that gave them as orders now say when they are useful.
+  **What to do:** nothing, unless you selected `drill-down-documentation` or `reverse-speccing`. They stay in force, but
+  are no longer listed just because you work as `architect-alphonso` or `reviewer-renata-software`; consult them by id.
+  The profiles no longer report the twelve items as missing requirements. **Versions:** no id changed; the pack
+  versions are listed above.
+- **Profiles say when they need an item that they need only sometimes** (#406). 47 requirements of 20 agent profiles
+  read as if they always applied. They now carry a condition: dependency safety, for example, when changing a
+  dependency, a lockfile, or a registry or install-script setting. They stay requirements.
+  **What to do:** nothing; what is in force and what is listed stays the same. **Versions:** no id changed; the versions
+  of the 13 packs are listed above.
+- **`publication-authority` no longer treats design pages as wrong documentation** (#567). "Code is the source of truth"
+  now covers documentation of shipped behaviour only. A page about intended design, such as a decision record or a
+  target architecture, says that it is one, and keeps what is intended apart from what is built. What any page says is
+  built must still match the code, and a tutorial, how-to or reference page is never intended design.
+  **What to do:** nothing. **Versions:** wording, no id changed; `writing` in 5.1.1.
+- **Conditions on relationships no longer start with "when"** (#406). Charter now shows a relationship's `when` to
+  readers, and a reader that adds its own "when" showed the word twice. 105 conditions in 17 packs lose the leading
+  "when" or "Use when". Their meaning is unchanged, and the authoring guide now says how to write one.
+  **What to do:** nothing. **Versions:** wording, no id changed: `event-driven` 4.3.1 and `pack-authoring` 1.7.1; the
+  versions of the other packs are listed above.
 - **Java work no longer assumes Maven, and black-box testing no longer requires test-first** (#406). `java-jenny` runs
   the checks the repository's own build defines, with Maven or Gradle, ends with its full check, and skips a style or
   static-analysis step the build does not have. `java-conventions` names both build tools, and suggests
   `maven-review-checks` only for Maven repositories. DIRECTIVE_036 now suggests DIRECTIVE_030 and DIRECTIVE_034 instead
   of requiring them: its rules hold whenever the test is written.
   **What to do:** nothing. The two directives are no longer reported as unmet requirements of DIRECTIVE_036.
-  **Versions:** no id changed; `java` in the unreleased 3.2.1, `foundation` in the unreleased 5.1.1.
+  **Versions:** no id changed; `java` in 3.2.1, `foundation` in 5.1.1.
 - **`opposed-review` now says how to review a change, not only a research finding** (#562). Each claim the change makes
   is a finding, taken one at a time. The sources are its code, tests and runs, and the standard is the need it serves
   and what the repository promises. The recorded format is needed only in the `research-inquiry` Mission, which works as
   before.
-  **What to do:** nothing. **Versions:** wording, no id changed, `analysis-research` in the unreleased 5.1.1.
+  **What to do:** nothing. **Versions:** wording, no id changed, `analysis-research` in 5.1.1.
 - **Two needs from the first landing sessions are covered** (#556). `java-supply-chain` now says how to update Gradle's
   `verification-metadata.xml` safely: use the wrapper, write and build with an empty cache, and remove obsolete entries
   by hand. `delete-the-assertion-not-the-test` now also covers retiring a check or gate: confirm that nothing reads it,
   name what will no longer be detected, and leave a mandatory check to its owner.
-  **What to do:** nothing. **Versions:** guidance and one `suggests` edge added, no id changed, `java` in the unreleased
-  3.2.1, `foundation` in the unreleased 5.1.1.
+  **What to do:** nothing. **Versions:** guidance and one `suggests` edge added, no id changed, `java` in 
+  3.2.1, `foundation` in 5.1.1.
 - **Implementer profiles no longer require one way of working** (#406, first slice). `python-pedro`, `java-jenny`,
   `go-gwen`, `rust-ruben`, `frontend-freddy`, `node-norris` and `drupal-dries` now suggest `tdd-red-green-refactor`, and
   where they had them `acceptance-test-first` and `bdd-scenario-formulation`, each with the situation it suits.
@@ -111,16 +160,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   suggests it no longer brings it into an ordinary consultation. `tdd-red-green-refactor` and `acceptance-test-first`
   are then listed in the implement step, or at `depth=1`. **Versions:** edges and wording, no id changed, and nothing
   that conformed stops conforming, so patch versions: `drupal` 3.2.1, `go` and `rust` 2.2.2, `java`, `javascript` and
-  `python` 3.2.1, `foundation`, `testing` and `architecture` in the unreleased 5.1.1.
-- **`spec-kitty-internal` requires 2 items instead of 18, and offers the rest by activity** (#551). Taking the pack used
-  to put seven procedures, five skills, two toolguides, a glossary and a cloud directive in force, whether or not a
-  repository does that work. Only `NO_FULL_HEAVY_SUITES_IN_MISSION` and `SPEC_KITTY_DOCS_CONVENTIONS` stay required. Six
-  opt-in presets offer the others, with the five items they rely on: `spk-landing`, `spk-issues`, `spk-semi-auto`,
-  `spk-reporting`, `spk-test-quality` and `spk-upkeep`.
-  **What to do:** if your activation builds on this pack, select the items your repository needs before you register the new
-  version; every offered item is already in 7.0.0. Otherwise those you did not select stop being in force as soon as it is
-  registered. The presets exist only from the new version on: applying one afterwards adds its items and keeps your
-  selections. **Versions:** presets added, no id removed or renamed, in the unreleased `spec-kitty-internal` 7.1.0.
+  `python` 3.2.1, `foundation`, `testing` and `architecture` in 5.1.1.
 - **Orienting checks the state it reads.** `orient-on-entering-work` now has a contributor note each checkout's
   revision and whether it is behind its remote, assess the revision it means rather than whatever a working tree
   shows, establish where contradicting code came from before explaining it, and read instructions loaded earlier in a
@@ -144,7 +184,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their texts apply more widely. If you have them in force, every consultation now lists them, as #550 did for five
   others. The authoring guide explains what a `scope` edge does.
   **What to do:** nothing; deselect an item if you do not want it listed. **Versions:** nine `scope` edges removed, no
-  id changed, in the unreleased `foundation`, `writing` and `planning-analysis` 5.1.1.
+  id changed, in `foundation`, `writing` and `planning-analysis` 5.1.1.
 - **Testing guidance no longer reads as a call for more tests** (#406). `testing-principles` now asks for tests of edge
   cases, failure paths and boundary conditions whose failure would matter, not for coverage or test counts. Its general
   rules no longer name Python tools. The `python-pedro` and `node-norris` profiles no longer promise "comprehensive" or
@@ -155,7 +195,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   example.
   **What to do:** nothing; if you relied on 80%, state it in your own repository. **Versions:** wording, no id changed;
   three `suggests` edges added; `java`, `javascript` and `python` 3.2.1, `quality-assurance` 5.5.2, `foundation` and
-  `testing` in the unreleased 5.1.1.
+  `testing` in 5.1.1.
 - **General testing guidance and "Purpose Before Proxy" now show up in ordinary work** (#550). DIRECTIVE_056 applies to
   all engineering work, and DIRECTIVE_054 to automated tests at every level that use test doubles. `scope` edges
   nevertheless limited where Charter lists them: DIRECTIVE_056 to `research-inquiry`, and DIRECTIVE_054 with the tactics
@@ -165,7 +205,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tactics now state that they apply to source code and machine output, so a consultation that states another medium
   marks them inapplicable. **What to do:** nothing; state the medium of the work to see which items apply to it. A
   consultation may also report requirements of these items that your activation has not adopted.
-  **Versions:** no id changed, in the unreleased `foundation` and `analysis-research` 5.1.1.
+  **Versions:** no id changed, in `foundation` and `analysis-research` 5.1.1.
 
 ## [0.6.0] - 2026-12-28
 
