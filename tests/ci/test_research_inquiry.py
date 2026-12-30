@@ -30,7 +30,13 @@ def _load(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
-LANDING = {("accepted", "accepted-incorporated"), ("rejected", "rejected-incorporated")}
+LANDING = {("accepted", "consolidated"), ("rejected", "consolidated")}
+
+
+def _edges(lifecycle: dict) -> list[tuple[str, str, dict]]:
+    """Every (from, to, transition), with a list of source states expanded."""
+    return [(source, t["to"], t) for t in lifecycle["transitions"]
+            for source in (t["from"] if isinstance(t["from"], list) else [t["from"]])]
 
 
 class LifecycleTest(unittest.TestCase):
@@ -40,15 +46,15 @@ class LifecycleTest(unittest.TestCase):
     def test_states_and_terminal_outcomes(self) -> None:
         states = {s["id"]: s for s in self.lifecycle["states"]}
         self.assertEqual(list(states), ["proposed", "investigating", "challenged", "accepted", "rejected",
-                                        "accepted-incorporated", "rejected-incorporated"])
+                                        "consolidated"])
         self.assertEqual(self.lifecycle["initial"], "proposed")
         terminal = {k: s.get("outcome") for k, s in states.items() if s.get("terminal")}
-        self.assertEqual(terminal, {"accepted-incorporated": "complete", "rejected-incorporated": "complete-negative"})
+        self.assertEqual(terminal, {"consolidated": None})
 
     def test_edges_events_and_guards(self) -> None:
         edges = {
-            (t["from"], t["to"]): (t.get("event"), [(g["ref"], g.get("config")) for g in t.get("guard", [])])
-            for t in self.lifecycle["transitions"]
+            (source, target): (t.get("event"), [(g["ref"], g.get("config")) for g in t.get("guard", [])])
+            for source, target, t in _edges(self.lifecycle)
         }
         def opposed(verdict):
             return [("opposed-review-recorded", {"min_opposed": 1, "verdict": verdict})]
@@ -59,14 +65,14 @@ class LifecycleTest(unittest.TestCase):
             ("challenged", "investigating"): ("more_evidence", opposed("more-evidence")),
             ("challenged", "accepted"): ("sufficient", opposed("accept")),
             ("challenged", "rejected"): ("refuted", opposed("reject")),
-            ("accepted", "accepted-incorporated"): ("incorporate", []),
-            ("rejected", "rejected-incorporated"): ("incorporate", []),
+            ("accepted", "consolidated"): ("consolidate", []),
+            ("rejected", "consolidated"): ("consolidate", []),
         })
 
     def test_both_decisions_land_and_no_state_is_excluded(self) -> None:
         # A refuted line is a finding too: findings.md cites its evidence, so a rejected line's record must reach the
         # target as an accepted line's does (charter ADR-0096 land, ADR-0099 incorporation).
-        landing = {(t["from"], t["to"]) for t in self.lifecycle["transitions"]
+        landing = {(source, target) for source, target, t in _edges(self.lifecycle)
                    if {"executor_action": "land"} in t.get("on_transition", [])}
         self.assertEqual(landing, LANDING)
         self.assertEqual([s["id"] for s in self.lifecycle["states"] if "incorporation" in s], [])
@@ -77,7 +83,7 @@ class MissionTypeTest(unittest.TestCase):
         self.mission = _load(MISSION)
         self.steps = {s["id"]: s for s in self.mission["steps"]}
         lifecycle = _load(LIFECYCLE)
-        self.edges = {(t["from"], t["to"]) for t in lifecycle["transitions"]}
+        self.edges = {(source, target) for source, target, _ in _edges(lifecycle)}
         self.states = {s["id"] for s in lifecycle["states"]}
 
     def test_references_its_own_lifecycle(self) -> None:

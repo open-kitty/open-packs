@@ -19,14 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### ✨ Added
 
 - **A `research-inquiry` Mission says how its work is incorporated.** Its lifecycle declared no landing, so an executor
-  could not tell what to do with a decided line of inquiry. Now both decisions land: `accepted` leads to the new state
-  `accepted-incorporated` and `rejected` to `rejected-incorporated`, each by a transition with
-  `executor_action: land`. A refuted line is a finding too, and the published findings cite its evidence, so no state is
-  excluded from incorporation. `accepted` and `rejected` are no longer terminal; their outcomes, `complete` and
-  `complete-negative`, are on the new states.
-  **What to do:** if you read where a line ended, read the two new states. No Spec Kitty Core release runs this Mission
-  Type yet. **Versions:** two states and two transitions added, none removed or renamed, in `analysis-research` 5.2.0;
-  the other members of `general-purpose` move to 5.2.0 and `general-purpose` to 7.2.0 (lockstep).
+  could not tell what to do with a decided line of inquiry. Now both decisions land: `accepted` and `rejected`
+  lead to the new state `consolidated` by a transition with `executor_action: land`. A refuted line is a finding too, and
+  the published findings cite its evidence, so no state is excluded from incorporation. `accepted` and `rejected` are no
+  longer terminal, and their outcomes, `complete` and `complete-negative`, are gone.
+  **What to do:** if you read whether a line's finding held, read the decision (`accepted` or `rejected`) in its recorded
+  moves, not an outcome. No Spec Kitty Core release runs this Mission Type yet.
+  **Versions:** one state and one transition added, none removed or renamed, in `analysis-research` 5.2.0; the other
+  members of `general-purpose` move to 5.2.0 and `general-purpose` to 7.2.0 (lockstep).
 
 ## [0.7.0] - 2026-12-30
 
