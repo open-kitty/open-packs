@@ -28,6 +28,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **Versions:** one state and one transition added, none removed or renamed, in `analysis-research` 5.2.0; the other
   members of `general-purpose` move to 5.2.0 and `general-purpose` to 7.2.0 (lockstep).
 
+### 🔄 Changed
+
+- **The `software-dev` Mission Type says that its `analyze` step produces `analysis-report.md`.** The step's prompt has
+  always asked for that report, but the definition did not list it, so an executor could only require it by knowing the
+  step's name. The step now declares it as a blocking output, like the other steps' files. The planned change in Spec
+  Kitty Core that stops checking steps by name
+  ([spec-kitty#8712](https://github.com/open-kitty/spec-kitty/issues/8712)) relies on this declaration.
+  **What to do:** nothing if you follow the `analyze` prompt. Otherwise, record the report before you complete the
+  step.
+  **Versions:** one output id added in `foundation` 5.2.0; the other six member packs move with it, and
+  `general-purpose` is 7.2.0.
+
 ## [0.7.0] - 2026-12-30
 
 Open Packs 0.7.0 runs on Charter 0.2.0, and asks less of you by default. Profiles and packs used to require guidance
