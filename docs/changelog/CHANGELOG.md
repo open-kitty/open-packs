@@ -30,12 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
-- **The packs are pinned to charter release `v0.3.0`** (#253, opened by `charter-track.yml`).
-  `charter.lock.yaml` moves from `v0.2.0` to `v0.3.0`, its commit
-  `583749b19814ebc191022d6db233c2b73acb16a6`, the digests its service and pack-doctor `.sha256` assets state, and the packs contract release at that
-  commit with its archive's digest. Every pack manifest, digest and pack page is re-derived at the new pin; the
-  scheduled run proved the whole gate green on that tree.
-
+- **The Charter pin moves to `v0.3.0`** (commit `583749b1`), so CI now checks every pack with the 0.3.0 pack-doctor and
+  service. Every pack is accepted unchanged: Charter 0.3.0 changes no pack schema. The `charter-service` toolguide names
+  its new MCP endpoint, through which an AI agent can ask a running service for guidance.
+  **What to do:** nothing for your packs. If you run Charter with Spec Kitty Core, stay on Charter `0.2.x`: Core's client
+  refuses a `0.3` service, and these packs' schemas are the same on both. **Versions:** wording only in `foundation`
+  (unreleased 5.2.0).
 - **The `software-dev` Mission Type says that its `analyze` step produces `analysis-report.md`.** The step's prompt has
   always asked for that report, but the definition did not list it, so an executor could only require it by knowing the
   step's name. The step now declares it as a blocking output, like the other steps' files. The planned change in Spec

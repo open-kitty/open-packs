@@ -519,12 +519,12 @@ the service job both read it, so the schemas, the service and pack-doctor always
 Today it names a charter release:
 
 ```yaml
-commit: 7b5a61190d91872785d6abe4f37694ded3333675   # 40 lowercase hex characters; never a branch or a tag
-release_tag: v0.2.0   # the vX.Y.Z[-pre] release of `commit` (service-v… up to 0.1.0); empty for a main pin
-jar_sha256: 371730e456df5a7a147e773402a4407865c7955a47a25c996a13704fc64fb813   # the service jar's SHA-256; required with release_tag
-pack_doctor_sha256: bf72b83410c5117ecb03333d89604f9a4a334c44121791253c29a0941f940001   # the pack-doctor jar's SHA-256; required with release_tag
-contract_tag: v0.2.0   # the same vX.Y.Z[-pre] tag (contract-packs-v… up to 0.1.0); required with release_tag
-contract_sha256: fdf0768401c3aa562c776aee4652f1c173846cfabbf08364f90e5569776f4170   # its packs-contract.tar.gz's SHA-256
+commit: 583749b19814ebc191022d6db233c2b73acb16a6   # 40 lowercase hex characters; never a branch or a tag
+release_tag: v0.3.0   # the vX.Y.Z[-pre] release of `commit` (service-v… up to 0.1.0); empty for a main pin
+jar_sha256: 4fd95735371d989de3821a944c30409bed2dee4d9afd3c855130bf24df888483   # the service jar's SHA-256; required with release_tag
+pack_doctor_sha256: 544f033a50b643ac17f55a28d4f7948b85666fcc27798585e496f3b1300bd56d   # the pack-doctor jar's SHA-256; required with release_tag
+contract_tag: v0.3.0   # the same vX.Y.Z[-pre] tag (contract-packs-v… up to 0.1.0); required with release_tag
+contract_sha256: 5d195bb2dddc2c2b25384d6b5c3348785e4cd4465656689e59137037dfa3137c   # its packs-contract.tar.gz's SHA-256
 ```
 
 Every script fails closed on anything but a full commit. The pin names a charter release or pre-release
@@ -543,8 +543,9 @@ reviewer of the bump pull request, who confirms the digests against the release 
 commit, with the five release keys empty, only on demand: the job then builds the service and pack-doctor
 from `commit`, and fetches the contract from it by git.
 
-The pin is on charter release `v0.2.0`, the first release under one tag for the service, pack-doctor and the packs
-contract (charter ADR-0103). It lets a lifecycle state declare `incorporation: excluded` (charter #914, ADR-0099).
+The pin is on charter release `v0.3.0`, which serves guidance over MCP (charter ADR-0105) and changes no pack schema.
+Before, it was on `v0.2.0`, the first release under one tag for the service, pack-doctor and the packs
+contract (charter ADR-0103), which lets a lifecycle state declare `incorporation: excluded` (charter #914, ADR-0099).
 Earlier on 2026-12-29 it was on charter `main` `2bdd7a64`, on demand, until a release held that. Before, it was on charter
 release `service-v0.1.0-rc.13` (packs contract `contract-packs-v0.1.0-rc.8`), which carries the
 built-in review-independence guard (`builtin:review-independent`, charter #897; #531). Before that, it was on
@@ -646,7 +647,7 @@ create pull requests):
 - A jar that is not the file the pin names (another SHA-256) is an error, and nothing is derived or
   opened.
 - Each jar's build attestation is verified against the charter's release workflow and the tag, under the
-  charter's current release identity, `open-kitty/spec-kitty-charter` (the `v0.2.0` jars verify so):
+  charter's current release identity, `open-kitty/spec-kitty-charter` (the `v0.3.0` jars verify so):
 
   ```bash
   gh attestation verify <jar> --repo open-kitty/spec-kitty-charter \

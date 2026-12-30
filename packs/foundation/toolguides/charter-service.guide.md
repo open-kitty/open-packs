@@ -49,6 +49,10 @@ Establish which of three states you are in before you act:
 - Send it as `Authorization: Bearer <token>` on every request, including the API root. Keep it out of argv, logs,
   commits and reports.
 - Charter refuses any request from a browser with `403` (as of Charter rc.10). Call it from a shell, a script or a server.
+- From `0.3.0` on, a running service also answers AI agents over MCP, at `/mcp`: read-only, with the same bearer token.
+  Give an agent a token of its own with the scopes `activation:read` and `offering:read`.
+  [Connect an agent over MCP](https://open-kitty.github.io/spec-kitty-charter/guides/connect-an-agent-over-mcp/) covers the
+  setup and the four questions it can ask.
 - [Run the service, Start it and check it](https://open-kitty.github.io/spec-kitty-charter/guides/run-the-service/#start-it-and-check-it)
   covers the bind address, the port (random unless set), the API root and `GET /info`.
 - [Run the service in a container, Health check](https://open-kitty.github.io/spec-kitty-charter/guides/run-in-a-container/#health-check)
