@@ -39,6 +39,8 @@
 # Moved back to a release pin, charter `v0.2.0` (commit 7b5a6119, a descendant of 2bdd7a64), on the Operator's request,
 # 2026-12-29. It is the first release under one tag for every artefact (charter ADR-0103), and the first that holds
 # ADR-0099; its packs contract differs from the commit pin's in no schema.
+# Moved to charter `v0.3.0` (commit 583749b1), which serves guidance over MCP (charter ADR-0105), on the Operator's
+# request, 2026-12-30. Its packs contract differs from v0.2.0's in its changelog only.
 # The pin is consumed here by pack validation: the schema pass reads contracts/packs at `commit`, and the gate runs
 # the pinned charter's pack-doctor and charter service jars over every pack (built from `commit` on a main pin).
 #
