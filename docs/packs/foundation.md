@@ -23,7 +23,7 @@ editUrl: false
 - **Pack directory:** `packs/foundation`
 - **Label (`pack_level`, display only):** `built-in`
 - **Declared version:** `5.2.0`
-- **Content checksum (sha256):** `17c4946d4a1389dbbcc65424fc866680979c1435af9585cc1ad7ccde43a0bc2c`
+- **Content checksum (sha256):** `89351a2862766934ed4ab0fd42d2bcf7107463a315f5dc5c5d42c89d68e46159`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
