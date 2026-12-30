@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   without knowing that Wayfinder holds the ecosystem's intended architecture. The directive advises consulting it before
   a consequential architectural or cross-component decision, and says how to tell what is decided from what is proposed.
   It is advisory, does not concern routine work, and asks for no record or gate.
-  **What to do:** select it in your activation to have it listed in ordinary consultations; the pack does not require it.
+  **What to do:** select it in your activation to have every consultation list it; the pack does not require it.
   **Versions:** one directive added, no id changed, in `spec-kitty-internal` 7.2.0.
 - **A `research-inquiry` Mission says how its work is incorporated.** Its lifecycle declared no landing, so an executor
   could not tell what to do with a decided line of inquiry. Now both decisions land: `accepted` and `rejected`

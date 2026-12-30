@@ -7,7 +7,7 @@ intent: |
   This is advice. How to consult, how far and what to conclude remain the contributor's engineering judgement. It asks for no consultation record, gate or additional verification.
 enforcement: advisory
 scope: |
-  Applies to consequential decisions about the Open Kitty ecosystem: a transfer of responsibility between components, a change to a contract that another component relies on, or a choice that shapes how components work together. It does not apply to routine fixes or to ordinary implementation within a component.
+  Applies to consequential decisions about the Open Kitty ecosystem: a transfer of responsibility between components, a change to a contract that another component relies on, or a choice that shapes how components work together. Such a decision can arise while researching, planning, reviewing or changing code; a finding or a diff can commit to a direction as much as a design can. It does not apply to routine fixes or to ordinary implementation within a component.
 integrity_rules:
 - Before the decision, consult the current architectural direction in Wayfinder that is relevant to it. Its `docs/README.md` says where each kind of knowledge lives and how to read a page's standing.
 - Distinguish accepted decisions and the Architect's current direction from proposed designs, research findings and superseded or withdrawn records. Only the former establish intent; the others inform.

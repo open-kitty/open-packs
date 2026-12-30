@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 538d712b458001d16595dd4e7df69c54aaeced1b8cf6ec088e285a3df766d673
+manifest_hash: 261148014badf23ab2bc877b5ea342a148e5a002d895dc0640b738f571c3c327
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -264,7 +264,7 @@ constituents:
 - kind: directive
   id: ALIGN_WITH_WAYFINDER
   path: directives/align-with-wayfinder.directive.yaml
-  content_hash: f80ae0055e51971967154e748a9fa09ea6d186366620f5fac031077ca5fe39b3
+  content_hash: 654b368d82bea4c49b6e5e840f5e4066e5e74252d01995c797510e6a20b1e067
 - kind: directive
   id: CLOUD_SESSION_ORCHESTRATION
   path: directives/cloud-session-orchestration.directive.yaml
