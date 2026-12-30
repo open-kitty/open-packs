@@ -19,11 +19,12 @@ It builds on `foundation` and is a member of `general-purpose`. `planning-analys
   - `investigate` gathers the evidence.
   - `challenge-findings` (role `reviewer`) attacks each finding, and can send the Mission back to `investigate`.
   - `publish-findings` ends it.
-- **Lifecycle:** `research-inquiry`. A line of inquiry is `proposed`, then `investigating`, then `challenged`. It ends `accepted` (outcome `complete`) or `rejected` (outcome `complete-negative`), and may be sent back from `challenged` to `investigating`.
+- **Lifecycle:** `research-inquiry`. A line of inquiry is `proposed`, then `investigating`, then `challenged`. It is decided `accepted` or `rejected`, and may be sent back from `challenged` to `investigating`. Landing takes a decided line to `accepted-incorporated` (outcome `complete`) or `rejected-incorporated` (outcome `complete-negative`).
 - **Guards** (`guard/1`, asset-backed, python 3.11 or later, 30-second limit, no network):
   - `evidence-cited` guards `investigating` to `challenged`. The line's evidence note must hold a `source:` line. It checks that a citation is present, not that the evidence is adequate.
   - `opposed-review-recorded` guards every move out of `challenged`: to `accepted` (verdict `accept`), to `rejected` (verdict `reject`) and back to `investigating` (verdict `more-evidence`). At least `min_opposed` reviews with `stance: opposed`, that verdict and the SHA-256 of the line's current evidence note must be recorded, so a review of earlier evidence does not let revised evidence through. Opposed reviews of the current evidence that record conflicting verdicts block every move out of `challenged` until the conflict is resolved. This deliberately departs from the Crossroads specimen, which asks only that an opposed review be recorded: the verdict, the evidence hash, the guard on the move back to `investigating` and the block on conflicts were confirmed by the Operator.
-- **`rejected` covers three reasons:** the finding was refuted, it could not meet the evidential standard, or the line was out of scope. The record says which. The Operator's ruling fixed the five states. Separate terminal states for each reason would be expressible in Charter rc.10, and are left for the method's authors to decide.
+- **Both decisions land.** What a line contributes is its record: its inquiry file, evidence note and reviews. A refuted line is a finding too, and `findings.md` cites the record of every line, so `accepted` and `rejected` each have a transition with `executor_action: land`, and no state declares `incorporation: excluded`. The landing is a move of its own, after the findings are published: were it on the moves out of `challenged`, a line could not be decided without landing it. These transitions have no guard, so nothing checks that an evidence note is still the one that was reviewed when its line lands.
+- **`rejected` covers three reasons:** the finding was refuted, it could not meet the evidential standard, or the line was out of scope. The record says which. The Operator's ruling fixed the five states up to the decision. Separate terminal states for each reason would be expressible in Charter rc.10, and are left for the method's authors to decide.
 - **Method:**
   - procedures: `spike-timebox-policy` and `domain-aware-decision-interview`;
   - tactics: `analysis-extract-before-interpret` and `opposed-review`;
@@ -33,7 +34,7 @@ It builds on `foundation` and is a member of `general-purpose`. `planning-analys
 
 ## Status of research-inquiry
 
-**Authored and validated, not yet executed.** The pack passes Charter `service-v0.1.0-rc.10`'s pack-doctor, and the running service composes it and serves its definition. No Spec Kitty Core release runs it yet.
+**Authored and validated, not yet executed.** The pack passes Charter `service-v0.1.0-rc.10`'s pack-doctor, and the running service composes it and serves its definition. No Spec Kitty Core release runs it yet: Core refuses to create a Mission from a lifecycle whose states are not Core's own.
 
 - **The executor must supply the three `parameters` keys** named below. Without them, every guarded move answers "could not evaluate" and is blocked.
 - **It is opt-in.** `general-purpose`'s `default` preset does not activate it. Activate the mission type `research-inquiry` in a project's activation or preset to use it.
@@ -70,7 +71,6 @@ These parts of the research method have no field in the Charter contract. Each i
 - **Reviewer independence, and what an action is performed for** (#882).
 - **The undertaking's outcome, published or inconclusive, and its `step_reached`** (#883). Its work-unit completion clause is **approximated** by `publish-findings`' `completes_when` (every line `accepted` or `rejected`). Here `rejected` also covers a line that could not meet the evidential standard, wider than the specimen's "refuted or out of scope".
 - **Decomposition into one Work Package per line of inquiry** (#880).
-- **Transition actions:** none of them is in a released Charter.
 
 ## Adopt
 

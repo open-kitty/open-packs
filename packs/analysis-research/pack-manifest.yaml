@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: f8c3fcabeff6a44f2d52e0b3f9feadcec46fe10e1dfa62d2d9eb359e29be4761
+manifest_hash: d9dad3161cdf7067eb6dc84ea4b687bacabaaf6abad73dee11e4d6ac61ccc72d
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -56,11 +56,11 @@ constituents:
 - kind: lifecycle
   id: research-inquiry
   path: lifecycles/research-inquiry.lifecycle.yaml
-  content_hash: 7f0c9e66cae45862267feb3701a27b708ba9a07a751e04b8a76c88c212d27070
+  content_hash: 7a80578ee27724e97d03bd63bba96cb0383777412c3eee21e832c63f93c64e75
 - kind: mission_type
   id: research-inquiry
   path: missions/research-inquiry/research-inquiry.mission-type.yaml
-  content_hash: 4aee0b1049f3647e49028cd018060eb432dac7e6931d321d4e9a5f58328cc9e1
+  content_hash: b312eec7372cd3b5bc2a2683a247ffc3f96a8a2ad1f9da1afe04bcc2acff57eb
 - kind: procedure
   id: domain-aware-decision-interview
   path: procedures/domain-aware-decision-interview.procedure.yaml
