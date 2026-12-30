@@ -30,16 +30,20 @@ def _load(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
+LANDING = {("accepted", "accepted-incorporated"), ("rejected", "rejected-incorporated")}
+
+
 class LifecycleTest(unittest.TestCase):
     def setUp(self) -> None:
         self.lifecycle = _load(LIFECYCLE)
 
     def test_states_and_terminal_outcomes(self) -> None:
         states = {s["id"]: s for s in self.lifecycle["states"]}
-        self.assertEqual(list(states), ["proposed", "investigating", "challenged", "accepted", "rejected"])
+        self.assertEqual(list(states), ["proposed", "investigating", "challenged", "accepted", "rejected",
+                                        "accepted-incorporated", "rejected-incorporated"])
         self.assertEqual(self.lifecycle["initial"], "proposed")
         terminal = {k: s.get("outcome") for k, s in states.items() if s.get("terminal")}
-        self.assertEqual(terminal, {"accepted": "complete", "rejected": "complete-negative"})
+        self.assertEqual(terminal, {"accepted-incorporated": "complete", "rejected-incorporated": "complete-negative"})
 
     def test_edges_events_and_guards(self) -> None:
         edges = {
@@ -55,7 +59,17 @@ class LifecycleTest(unittest.TestCase):
             ("challenged", "investigating"): ("more_evidence", opposed("more-evidence")),
             ("challenged", "accepted"): ("sufficient", opposed("accept")),
             ("challenged", "rejected"): ("refuted", opposed("reject")),
+            ("accepted", "accepted-incorporated"): ("incorporate", []),
+            ("rejected", "rejected-incorporated"): ("incorporate", []),
         })
+
+    def test_both_decisions_land_and_no_state_is_excluded(self) -> None:
+        # A refuted line is a finding too: findings.md cites its evidence, so a rejected line's record must reach the
+        # target as an accepted line's does (charter ADR-0096 land, ADR-0099 incorporation).
+        landing = {(t["from"], t["to"]) for t in self.lifecycle["transitions"]
+                   if {"executor_action": "land"} in t.get("on_transition", [])}
+        self.assertEqual(landing, LANDING)
+        self.assertEqual([s["id"] for s in self.lifecycle["states"] if "incorporation" in s], [])
 
 
 class MissionTypeTest(unittest.TestCase):
@@ -87,8 +101,8 @@ class MissionTypeTest(unittest.TestCase):
                                    ("challenged", "rejected")],
             "publish-findings": [],
         })
-        # Every lifecycle edge is performed by exactly one step.
-        self.assertEqual(sorted(sum(moves.values(), [])), sorted(self.edges))
+        # Every lifecycle edge is performed by exactly one step, except the landings, which the executor performs.
+        self.assertEqual(sorted(sum(moves.values(), [])), sorted(self.edges - LANDING))
         completes = {k: s.get("completes_when", {}).get("work_packages_in") for k, s in self.steps.items()}
         self.assertEqual(completes, {
             "frame-question": None,

@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/analysis-research`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `5.1.1`
-- **Content checksum (sha256):** `190a3fa1388ad960d2762ae85a6b2a3ccf740c7c3590240549e5cecaff74ce75`
+- **Declared version:** `5.2.0`
+- **Content checksum (sha256):** `f71a0b763bf44f7e11877beb89591f6bf8c2f7b88a749669a3103a00ed40afa7`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -36,7 +36,7 @@ Research and analysis for any undertaking, whether a research inquiry, a policy 
 
 It builds on `foundation` and is a member of `general-purpose`. `planning-analysis` extends it for software work.
 
-**Depends on:** [`foundation`](foundation.md) `==5.1.1`
+**Depends on:** [`foundation`](foundation.md) `==5.2.0`
 
 ## Artifact inventory
 
