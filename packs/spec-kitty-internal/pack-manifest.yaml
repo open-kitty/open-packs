@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 5e2e18f989a526338e6d9c1540324dd68a8aee3d6671ec1ba8302213a30a3254
+manifest_hash: 538d712b458001d16595dd4e7df69c54aaeced1b8cf6ec088e285a3df766d673
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -261,6 +261,10 @@ constituents:
   id: validate-pr-body
   path: assets/validate-pr-body.py.asset.yaml
   content_hash: e315e88a1d0c0c20595d121160577c3ca0157096e8b8e2bc92272d8f9c76629c
+- kind: directive
+  id: ALIGN_WITH_WAYFINDER
+  path: directives/align-with-wayfinder.directive.yaml
+  content_hash: f80ae0055e51971967154e748a9fa09ea6d186366620f5fac031077ca5fe39b3
 - kind: directive
   id: CLOUD_SESSION_ORCHESTRATION
   path: directives/cloud-session-orchestration.directive.yaml

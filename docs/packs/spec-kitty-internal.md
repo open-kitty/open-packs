@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/spec-kitty-internal`
 - **Label (`pack_level`, display only):** `org`
-- **Declared version:** `7.1.0`
-- **Content checksum (sha256):** `7d9e245290b5befadbc3a8c313e35ba149cc3e50a8dfa322bf04cb1b4ba068ce`
+- **Declared version:** `7.2.0`
+- **Content checksum (sha256):** `ba90385f7ff04f4793c9f47c33338bad4e041fd698df33236773e1cea902818a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -41,7 +41,7 @@ consumer's project.
 
 | Kind | Count |
 | --- | --- |
-| `directives` | 6 |
+| `directives` | 7 |
 | `tactics` | 7 |
 | `styleguides` | 7 |
 | `toolguides` | 6 |
@@ -52,13 +52,14 @@ consumer's project.
 | `drg` | 1 |
 | `presets` | 7 |
 | `skills` | 10 |
-| **Total files** | **141** |
+| **Total files** | **142** |
 
 ### Full listing
 
 <details>
-<summary><code>directives</code> (6)</summary>
+<summary><code>directives</code> (7)</summary>
 
+- `align-with-wayfinder.directive.yaml`
 - `cloud-session-orchestration.directive.yaml`
 - `no-full-heavy-suites-in-mission.directive.yaml`
 - `operator-signal-contract.directive.yaml`
