@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d9dad3161cdf7067eb6dc84ea4b687bacabaaf6abad73dee11e4d6ac61ccc72d
+manifest_hash: 703624e354f30d6b26f0372e90fe5644597ed2b99cc4a186d1ebb1c5ba78895c
 constituents:
 - kind: agent_profile
   id: researcher-robbie
@@ -56,7 +56,7 @@ constituents:
 - kind: lifecycle
   id: research-inquiry
   path: lifecycles/research-inquiry.lifecycle.yaml
-  content_hash: 7a80578ee27724e97d03bd63bba96cb0383777412c3eee21e832c63f93c64e75
+  content_hash: 4f0af22c9df4d2d741ee2bbb8e07930688b95441d683faac2125359e2b074ddc
 - kind: mission_type
   id: research-inquiry
   path: missions/research-inquiry/research-inquiry.mission-type.yaml
