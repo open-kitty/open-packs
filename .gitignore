@@ -64,6 +64,7 @@ site/dist/
 .vibe/
 .pi/
 .letta/
+.devin/
 .github/copilot/
 .agents/skills/adversarial-squad/
 .agents/skills/spec-kitty-*/
@@ -145,3 +146,5 @@ site/dist/
 .kittify/.migration-backup/
 # Per-clone migration ledger (spec-kitty ledger.py: clone-local effects do not travel).
 .kittify/migrations/
+.kittify/logs/
+kitty-specs/*/.kittify/dossiers/
