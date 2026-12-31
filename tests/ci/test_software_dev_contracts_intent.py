@@ -5,6 +5,11 @@ names the location of an expected output artifact which is not blocking therefor
 universal requirement: software-dev's ``deliverables: contracts/`` did exactly that to ``evidence.contracts``, which the
 plan step produces only when the Mission defines interfaces. This guard holds the invariant for every mission type in
 every pack. Red-first: it fails on the software-dev definition before #521.
+
+One output is outside the invariant (open-packs #584). The documentation type's pages are not conditional: every
+documentation Mission writes them to the project's ``docs/``, which its conventions name. The output is not blocking
+because Spec Kitty reads a declared output in the Mission directory, where these pages are not written. A definition
+cannot yet say which root an output is read in (open-kitty/spec-kitty#8817); the entry goes when it can.
 """
 
 from __future__ import annotations
@@ -19,6 +24,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 MISSION_TYPES = sorted(ROOT.glob("packs/*/missions/*/*.mission-type.yaml"))
 _GLOB_CHARS = set("*?[")
+# (pack, mission type, artifact_key) of output written to the project, not to the Mission directory (#584).
+PROJECT_OUTPUT = {("writing", "documentation", "output.docs.generated")}
 
 
 def _directory(path: str) -> str:
@@ -79,6 +86,7 @@ class PathConventionsNameNoOptionalOutputTest(unittest.TestCase):
                         f"{pack}/{mission_type}: path convention {name}: {value} names the location of "
                         f"non-blocking output artifact {key}; Core would require it to exist at acceptance"
                         for name, value, key in contradictions(definition)
+                        if (pack, mission_type, key) not in PROJECT_OUTPUT
                     ],
                     [],
                 )

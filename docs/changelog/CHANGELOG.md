@@ -23,6 +23,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The site builds on `@open-kitty/doc-toolkit` 0.12.0 (was 0.10.0) with `@open-kitty/design` 0.2.0 (was 0.1.1). The packs
   are unchanged.
 
+### 🐛 Fixed
+
+- **A `documentation` Mission can complete `generate`** (#584). Since `0.4.0` the step declared its pages
+  (`docs/**/*.md`) as a blocking output. Spec Kitty reads a declared output in the Mission directory, while the step
+  writes the pages to the project's `docs/`, so `spec-kitty next` held at `generate` and `spec-kitty accept` refused.
+  The output is still declared, but no longer blocks; no other check replaces it. The other blocking outputs of the
+  type (`spec.md`, `gap-analysis.md`, `plan.md`, `audit-report.md`, `release.md`) are Mission-directory files and are
+  unchanged. Whether a declared output may name a root outside the Mission directory is a contract question, tracked in
+  open-kitty/spec-kitty#8817.
+  **What to do:** take this release to create `documentation` Missions that complete. A Mission created earlier keeps
+  the definition it recorded, so this release does not change it.
+  **Versions:** one `blocking` flag removed, no id changed: `writing` and the other six members 5.2.1, `general-purpose`
+  7.2.1 with exact pins.
+
 ## [0.8.0] - 2026-12-31
 
 Open Packs 0.8.0 aligns with Charter 0.3.0, the version that Spec Kitty Core 4.0.0rc10 needs. It also adds a directive

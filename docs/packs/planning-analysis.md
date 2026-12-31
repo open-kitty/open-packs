@@ -22,15 +22,15 @@ editUrl: false
 
 - **Pack directory:** `packs/planning-analysis`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `5.2.0`
-- **Content checksum (sha256):** `a44a9bbb64c1daea8bc08c81bea6839af635301d8f7adf1017fb16742a6c5abe`
+- **Declared version:** `5.2.1`
+- **Content checksum (sha256):** `4634074c560623fff0f424ea825458c89712228ed34d711d3a7d87138a23fdea`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 The software extension of `analysis-research`: planning, tracking, brownfield analysis and research inside a software project. It holds the planner, the retrospective facilitator, and the code specializations of the generic researcher and reviewer. It also holds situational assessment, legacy triage, issue triage, the planning styleguide and the `research` Mission Type.
 
-**Depends on:** [`architecture`](architecture.md) `==5.2.0`, [`foundation`](foundation.md) `==5.2.0`, [`analysis-research`](analysis-research.md) `==5.2.0`
+**Depends on:** [`architecture`](architecture.md) `==5.2.1`, [`foundation`](foundation.md) `==5.2.1`, [`analysis-research`](analysis-research.md) `==5.2.1`
 
 ## Artifact inventory
 
