@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-30'
+updated: '2026-12-31'
 kind: Changelog
 ---
 # Changelog
@@ -15,6 +15,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-31
+
+Open Packs 0.8.0 aligns with Charter 0.3.0, the version that Spec Kitty Core 4.0.0rc10 needs. It also adds a directive
+that points Spec Kitty contributors to Wayfinder, and two Mission Types now state what an executor had to guess: what
+`analyze` produces, and how a decided line of inquiry is incorporated.
+
+The packs are proven against Charter `v0.3.0` (commit `583749b19814`) through its schema pass, pack-doctor and the
+running service. No pack or artifact is removed or renamed.
+
+**Before you upgrade, check:**
+
+1. **Spec Kitty Core:** if you use Core with Charter, run Charter `v0.3.0` with Core `4.0.0rc10` or later. That Core reads
+   only `0.3.x` services and refuses a `0.2` one.
+2. **`research-inquiry`:** `accepted` and `rejected` are no longer terminal and no longer carry an outcome. If you read
+   those outcomes, read the decision instead.
+3. **`software-dev`:** the `analyze` step now declares `analysis-report.md` as a blocking output. Record the report before
+   you complete the step.
+4. **Versions and ranges:** `general-purpose` is 7.2.0. Its members (`foundation`, `writing`, `testing`, `refactoring`,
+   `architecture`, `analysis-research` and `planning-analysis`) are 5.2.0, and `spec-kitty-internal` is 7.2.0. Every
+   other pack is unchanged.
+
+Each item has its details and "What to do" below. The entries cover everything since `0.7.0`.
 
 ### ✨ Added
 
@@ -39,14 +62,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The Charter pin moves to `v0.3.0`** (commit `583749b1`), so CI now checks every pack with the 0.3.0 pack-doctor and
   service. Every pack is accepted unchanged: Charter 0.3.0 changes no pack schema. The `charter-service` toolguide names
   its new MCP endpoint, through which an AI agent can ask a running service for guidance.
-  **What to do:** nothing for your packs. If you run Charter with Spec Kitty Core, stay on Charter `0.2.x`: Core's client
-  refuses a `0.3` service, and these packs' schemas are the same on both. **Versions:** wording only in `foundation`
-  (unreleased 5.2.0).
+  **What to do:** nothing for your packs. If you run Charter with Spec Kitty Core, use Charter `v0.3.0` with Core
+  `4.0.0rc10` or later: that Core reads only `0.3.x` services. **Versions:** wording only in `foundation` (5.2.0).
 - **The `software-dev` Mission Type says that its `analyze` step produces `analysis-report.md`.** The step's prompt has
   always asked for that report, but the definition did not list it, so an executor could only require it by knowing the
-  step's name. The step now declares it as a blocking output, like the other steps' files. The planned change in Spec
-  Kitty Core that stops checking steps by name
-  ([spec-kitty#8712](https://github.com/open-kitty/spec-kitty/issues/8712)) relies on this declaration.
+  step's name. The step now declares it as a blocking output, like the other steps' files. Core `4.0.0rc10`
+  no longer checks this step by its name, so it relies on this declaration to require the report.
   **What to do:** nothing if you follow the `analyze` prompt. Otherwise, record the report before you complete the
   step.
   **Versions:** one output id added in `foundation` 5.2.0; the other six member packs move with it, and
