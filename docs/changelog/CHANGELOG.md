@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-31
+
+Open Packs 0.8.1 fixes the `documentation` Mission Type, whose `generate` step could not complete. The packs still
+align with Charter 0.3.0.
+
 ### 🔄 Changed
 
 - **The docs site is easier to read on a phone and with a keyboard.** A wide table now scrolls in its own region, which a
