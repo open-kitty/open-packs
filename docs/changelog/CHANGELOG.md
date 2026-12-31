@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The docs site is easier to read on a phone and with a keyboard.** A wide table now scrolls in its own region, which a
+  keyboard can focus and a screen reader announces; lines of prose are shorter; and the footer's links have headings.
+  The site builds on `@open-kitty/doc-toolkit` 0.12.0 (was 0.10.0) with `@open-kitty/design` 0.2.0 (was 0.1.1). The packs
+  are unchanged.
+
 ## [0.8.0] - 2026-12-31
 
 Open Packs 0.8.0 aligns with Charter 0.3.0, the version that Spec Kitty Core 4.0.0rc10 needs. It also adds a directive
