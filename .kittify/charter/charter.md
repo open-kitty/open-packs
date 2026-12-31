@@ -1,7 +1,9 @@
 # Project Charter — Spec Kitty Open Packs
 
-Curated companion to the authoritative `.kittify/charter/charter.yaml`. This file
-holds the rationale; the YAML is what the runtime reads.
+The rules of this repository and the reasons for them. `charter.yaml`, `activation.yaml`
+and `interview/` beside this file were inputs of Spec Kitty before 4.0. No tool reads
+them any more; they are kept as a record. What binds from the packs is the `open-packs`
+activation in the Charter service.
 
 ## What this repository is
 
@@ -23,7 +25,7 @@ Content ownership is in the packs repositories.
 **Pinned to a charter release.** This repository aligns to the charter, not to
 core: `charter.lock.yaml` pins a charter commit, and every pack validates against
 the schemas at that pin. The pin names a charter release or pre-release tag
-(`service-v*`) by default, and the charter's `main` HEAD only on demand (operator
+(`v*`) by default, and the charter's `main` HEAD only on demand (operator
 ruling, 2026-11-18). A core release is never a gate for pack work.
 
 ## Governing paradigm
@@ -32,7 +34,7 @@ ruling, 2026-11-18). A core release is never a gate for pack work.
 (including content once extracted from core) and published as opt-in packs and
 presets; the charter owns the logic that reads it, and core assembles it.
 
-## How we work (enforced policy — see `charter.yaml` for the catalog)
+## How we work (enforced policy)
 
 - **Docs are a first-class deliverable.** Follow Common Docs conventions
   (`DIRECTIVE_042`) and the generated-evidence / authored-explanation split
@@ -84,6 +86,5 @@ accept) is the blueprint for the docsite build. `software-dev`, `plan`, and
 
 ## Amending this charter
 
-Change via `/spec-kitty.charter` (edit `interview/answers.yaml`, regenerate) or
-by editing `charter.yaml`'s `governance`/`directives` sections directly, then
-commit explicitly.
+Edit this file in a pull request. The Operator approves changes to the activation in
+the Charter service.
