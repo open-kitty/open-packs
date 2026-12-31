@@ -22,6 +22,21 @@ On entering new work here, use this repository's foundation procedure
 [`orient-on-entering-work`](packs/foundation/procedures/orient-on-entering-work.procedure.yaml)
 in proportion to the risk of the work; it is available guidance, not a gate.
 
+## Guidance
+
+This file and [`.kittify/charter/charter.md`](./.kittify/charter/charter.md) come first. Where a Charter service is available, this repository's
+activation there is `open-packs`: ask for the step you are doing (for example `software-dev`,
+`implement`) and an agent profile that fits, then read the few items that bear on the task. Only an
+item in state `active` binds. Consulting Charter needs no Mission and no Op. Without a
+service, carry on with the repository's own rules.
+
+`spec-kitty` itself is not connected to Charter here, and since 4.0.0rc10 it ships no Mission Type. To run a Mission,
+first add one, as the [upgrade guide](https://open-kitty.github.io/spec-kitty/guides/how-to/installation/upgrade-to-4-0/) describes.
+
+Before a decision that reaches other repositories, such as a contract they consume, read the intended
+architecture in [open-kitty/wayfinder](https://github.com/open-kitty/wayfinder/blob/main/docs/README.md). Accepted ADRs there are
+ratified, drafts are candidates, and research is evidence.
+
 ## Asking for a decision
 
 When you put a decision to the Operator, frame it problem-first and in proportion to the decision, as the escalation step of the foundation tactic
@@ -29,4 +44,4 @@ When you put a decision to the Operator, frame it problem-first and in proportio
 
 ## Alignment
 
-This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core will align on the charter service later.
+This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core aligns through the charter service: since 4.0.0rc10 it reads Charter 0.3.x.
