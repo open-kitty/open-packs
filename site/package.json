@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "The spec-kitty-open-packs documentation site, built from ../docs with the published @open-kitty/doc-toolkit.",
+  "packageManager": "pnpm@11.22.0",
   "engines": {
     "node": ">=22.22.0"
   },

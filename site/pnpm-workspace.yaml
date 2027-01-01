@@ -1,0 +1,4 @@
+# pnpm settings for the docs site. pnpm runs no dependency install script unless
+# it is allowed here; sharp (Astro's image service) is the only one the site needs.
+allowBuilds:
+  sharp: true

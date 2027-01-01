@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hand-off instead of waiting for the merge. The `foundation` procedure `orient-on-entering-work` says that a
   checkout you make is yours to remove.
   **What to do:** nothing. To find what earlier sessions left, run `git worktree list` in each repository.
+- **The docs site installs with pnpm instead of npm.** npm copied 700 MB of libraries into every checkout that built
+  the site; pnpm links them from one store on the machine, so a second checkout costs almost nothing. The lockfile is
+  now `site/pnpm-lock.yaml` and the pnpm version is the `packageManager` field of `site/package.json`. The packs are
+  unchanged. **What to do:** to build the site, delete `site/node_modules`, then run `pnpm install --frozen-lockfile`
+  and `pnpm run build` in `site/`.
 
 ## [0.8.1] - 2026-12-31
 

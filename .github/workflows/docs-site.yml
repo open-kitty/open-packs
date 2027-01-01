@@ -14,7 +14,7 @@ name: Docs site
 #
 # PACKAGE AUTH:
 #   @open-kitty/doc-toolkit is a public package on GitHub Packages, but the npm registry there still
-#   needs a token to install from. `npm ci` authenticates with NODE_AUTH_TOKEN: the default
+#   needs a token to install from. `pnpm install` authenticates with NODE_AUTH_TOKEN: the default
 #   GITHUB_TOKEN with `packages: read` is enough. If that ever stops working, create a repo secret
 #   DOC_TOOLKIT_TOKEN (a PAT with read:packages) and change the NODE_AUTH_TOKEN line below to:
 #   ${{ secrets.DOC_TOOLKIT_TOKEN }}.
@@ -62,24 +62,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Set up pnpm
+        # The version is the `packageManager` field of site/package.json.
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          package_json_file: site/package.json
       - name: Set up Node 22 with the GitHub Packages registry
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@open-kitty'
-          cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
       - name: Install
-        # Exactly what site/package-lock.json records, so a build on main uses the
+        # Exactly what site/pnpm-lock.yaml records, so a build on main uses the
         # same dependencies as the pull request check did.
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Validate frontmatter and source links
         # dockitty-check-links over docs/ (the SOURCE tree) is the gating link
-        # check; see npm run validate in site/package.json.
-        run: npm run validate
+        # check; see the validate script in site/package.json.
+        run: pnpm run validate
       - name: Build
         # Most pages are drafts during the bootstrap, so drafts are published
         # (as noindex pages) rather than dropped.
@@ -87,13 +92,13 @@ jobs:
           DK_PUBLISH_DRAFTS: 'on'
           # Render Mermaid in the browser; the build needs no Chromium.
           DK_DIAGRAM_BUILD_RENDER: client
-        run: npm run build
+        run: pnpm run build
       - name: Check links in the built site (advisory)
         # Non-blocking: the dist-level checker reports pre-existing failures,
         # links from four pages to repository files that are not published pages.
         # TODO(follow-up): fix those links, then gate.
         continue-on-error: true
-        run: npm run check:built-links
+        run: pnpm run check:built-links
       - name: Upload the Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
