@@ -1,5 +1,5 @@
 <!-- spec-kitty:orientation -->
-**Spec Kitty v4.0.0rc10** - project: spec-kitty-open-packs (healthy)
+**Spec Kitty v4.0.0** - project: spec-kitty-open-packs (healthy)
 
 Two usage patterns:
 - **Full mission** (spec -> plan -> tasks -> implement -> review -> merge):
