@@ -39,15 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
-- **`software-dev` names the templates its task outputs start from.** The type ships `templates/tasks-template.md` and
-  `templates/task-prompt-template.md`, and its `tasks` and `tasks-packages` prompts tell the performer to follow them,
-  but no expected output named them through `template_path`; only `spec.md` and `plan.md` did. A consumer that reads
-  the definition as its only authority could not find them: Spec Kitty Core records, in a new Mission, only the files
-  the definition names, so the recorded copy held neither template. Now the `tasks` step names
-  `templates/tasks-template.md` for `tasks.md` and `templates/task-prompt-template.md` for `tasks/WP*.md`, and the
-  on-demand `tasks-packages` step names the latter for the files it writes. For a pattern that matches several files,
-  the template is the one each matching file starts from. `tasks-finalize` is unchanged: it generates and validates
-  those files and starts none from a template.
+- **`software-dev` names the templates its task outputs start from.** The `tasks` and `tasks-packages` prompts tell
+  the performer to follow `templates/tasks-template.md` and `templates/task-prompt-template.md`, but no expected output
+  named them, so a Mission's recorded definition held neither. Now `template_path` names the first for `tasks.md` and
+  the second for each `tasks/WP*.md` file, at both steps. The review note in `task-prompt-template.md` also loses its
+  square brackets, which made it look like a placeholder in a finished file.
   **What to do:** nothing. A Mission created from this release records both templates beside the definition
   (`mission-type/templates/`); a Mission created earlier keeps the definition it recorded. Spec Kitty Core 4.0.0 still
   copies only the `spec.md` and `plan.md` templates into a Mission.
