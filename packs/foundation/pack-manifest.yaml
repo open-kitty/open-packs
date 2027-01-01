@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: db6e63464cde917fb0c41fa18c1a9271adf9f13af9f16b59dda910a5718a1d3c
+manifest_hash: 1c56f45c99f24ddd296f9598244ca7da5c22fe00a1ad683b8624d76d426bb9c2
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -464,7 +464,7 @@ constituents:
 - kind: procedure
   id: orient-on-entering-work
   path: procedures/orient-on-entering-work.procedure.yaml
-  content_hash: 9f39a9f004a4945e17de318ca79f681b5390e5cac75fdf9a89e1076a541de672
+  content_hash: 086fa6e00afdf366d485b3533ca5b96055ff432aa0082156930f86c0a8219249
 - kind: procedure
   id: post-merge-arch-gate-adjudication
   path: procedures/post-merge-arch-gate-adjudication.procedure.yaml
@@ -724,7 +724,7 @@ constituents:
 - kind: tactic
   id: pr-agent-worktree-isolation
   path: tactics/pr-agent-worktree-isolation.tactic.yaml
-  content_hash: 4ab83c00f4a6c1f66f305be647887779da9813b7e36074068471431f8110c3ad
+  content_hash: 1675853050ce3d1ea764665d24c74854dc030eb6ced26f66c98d917272c42e32
 - kind: tactic
   id: review-intent-and-risk-first
   path: tactics/review-intent-and-risk-first.tactic.yaml
