@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 0149cc47d340161e2b6437b72196c4b857809aa384e58830c4bc496c29aa3235
+manifest_hash: 831918f2ef70bbb42e7acb8807ff2b329d3389b0dbe1328e7b4423508cbecc54
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -316,7 +316,7 @@ constituents:
 - kind: procedure
   id: landing-contributor-prs
   path: procedures/landing-contributor-prs.procedure.yaml
-  content_hash: c7fbf69b6a0312ba9ce8ee4b6bf845b355736da31666cca1bd24d26dc3ffaad8
+  content_hash: fef75caeb7baaa36d7e7a5dc53716d84c5d1effc90169194e086458d1219dc9a
 - kind: procedure
   id: memory-curation-and-escalation
   path: procedures/memory-curation-and-escalation.procedure.yaml
