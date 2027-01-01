@@ -22,8 +22,8 @@ editUrl: false
 
 - **Pack directory:** `packs/general-purpose`
 - **Label (`pack_level`, display only):** `built-in`
-- **Declared version:** `7.2.1`
-- **Content checksum (sha256):** `1f7aa0f5f303958d15002487a792d89767c7846590d0e42348069cc1c3fce0a8`
+- **Declared version:** `7.2.2`
+- **Content checksum (sha256):** `41d0bd1119c9ca8d74fd16a06dea5c4eab7895458aa1821b228837697281ee26`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -42,7 +42,7 @@ version: <the version it was written against>}`; a bare same-id preset is refuse
 
 It has no `parent_pack`. Its `pack_level` label is display text and decides nothing.
 
-**Depends on:** [`foundation`](foundation.md) `==5.2.1`, [`writing`](writing.md) `==5.2.1`, [`testing`](testing.md) `==5.2.1`, [`refactoring`](refactoring.md) `==5.2.1`, [`architecture`](architecture.md) `==5.2.1`, [`planning-analysis`](planning-analysis.md) `==5.2.1`, [`analysis-research`](analysis-research.md) `==5.2.1`
+**Depends on:** [`foundation`](foundation.md) `==5.2.2`, [`writing`](writing.md) `==5.2.2`, [`testing`](testing.md) `==5.2.2`, [`refactoring`](refactoring.md) `==5.2.2`, [`architecture`](architecture.md) `==5.2.2`, [`planning-analysis`](planning-analysis.md) `==5.2.2`, [`analysis-research`](analysis-research.md) `==5.2.2`
 
 ## Artifact inventory
 

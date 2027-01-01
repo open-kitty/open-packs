@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-31'
+updated: '2027-01-01'
 kind: Changelog
 ---
 # Changelog
@@ -36,6 +36,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now `site/pnpm-lock.yaml` and the pnpm version is the `packageManager` field of `site/package.json`. The packs are
   unchanged. **What to do:** to build the site, delete `site/node_modules`, then run `pnpm install --frozen-lockfile`
   and `pnpm run build` in `site/`.
+
+### 🐛 Fixed
+
+- **`software-dev` names the templates its task outputs start from.** The type ships `templates/tasks-template.md` and
+  `templates/task-prompt-template.md`, and its `tasks` and `tasks-packages` prompts tell the performer to follow them,
+  but no expected output named them through `template_path`; only `spec.md` and `plan.md` did. A consumer that reads
+  the definition as its only authority could not find them: Spec Kitty Core records, in a new Mission, only the files
+  the definition names, so the recorded copy held neither template. Now the `tasks` step names
+  `templates/tasks-template.md` for `tasks.md` and `templates/task-prompt-template.md` for `tasks/WP*.md`, and the
+  on-demand `tasks-packages` step names the latter for the files it writes. For a pattern that matches several files,
+  the template is the one each matching file starts from. `tasks-finalize` is unchanged: it generates and validates
+  those files and starts none from a template.
+  **What to do:** nothing. A Mission created from this release records both templates beside the definition
+  (`mission-type/templates/`); a Mission created earlier keeps the definition it recorded. Spec Kitty Core 4.0.0 still
+  copies only the `spec.md` and `plan.md` templates into a Mission.
+  **Versions:** three `template_path` keys added, no id changed: `foundation` and the other six members 5.2.2,
+  `general-purpose` 7.2.2 with exact pins.
 
 ## [0.8.1] - 2026-12-31
 
