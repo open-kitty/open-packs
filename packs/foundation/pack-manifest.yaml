@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1c56f45c99f24ddd296f9598244ca7da5c22fe00a1ad683b8624d76d426bb9c2
+manifest_hash: d14deb797bd196a0b3a0b71a9ce1f8134d95927ebcd96f8eeffb5607360ebc7d
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -332,7 +332,7 @@ constituents:
 - kind: mission_type
   id: software-dev
   path: missions/software-dev/software-dev.mission-type.yaml
-  content_hash: 18be5aa7d4f8995059e737ab34b9a09c9bbdd208efd4d9b66efa64515e1f7a7c
+  content_hash: 7653c590a4fb165b362f89a49e079484312cc47cc69ec22ba761feec48a918ea
 - kind: template
   id: software-dev/plan-template.md
   path: missions/software-dev/templates/plan-template.md

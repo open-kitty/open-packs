@@ -178,10 +178,12 @@ steps:
     artifact_class: output
     path_pattern: tasks.md
     blocking: true
+    template_path: templates/tasks-template.md
   - artifact_key: output.tasks.per_wp
     artifact_class: output
     path_pattern: tasks/WP*.md
     blocking: true
+    template_path: templates/task-prompt-template.md
   substeps:
   - id: bootstrap
     description: Load charter context for this action
@@ -459,6 +461,7 @@ on_demand_steps:
     artifact_class: output
     path_pattern: tasks/WP*.md
     blocking: true
+    template_path: templates/task-prompt-template.md
 - id: retrospect
   title: Retrospective
   description: Capture what helped, what did not and the governance gaps of a finished mission as a retrospective record.
