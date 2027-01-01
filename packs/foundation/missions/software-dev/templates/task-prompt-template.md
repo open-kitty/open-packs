@@ -53,7 +53,7 @@ If no profile override is set, use the profile the active preset activates for t
 
 ## Review Feedback
 
-*[If this WP was returned from review, the reviewer feedback reference appears in the status event log.]*
+*If this WP was returned from review, the reviewer feedback reference appears in the status event log.*
 
 ---
 
