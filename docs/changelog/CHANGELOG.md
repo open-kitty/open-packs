@@ -23,6 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with `@open-kitty/design` 0.3.0 (was 0.2.0). The packs are unchanged.
 - **The repository's own Spec Kitty files follow 4.0.0** (were 4.0.0rc9), and `AGENTS.md` says where an agent finds
   its guidance: the Charter activation `open-packs`, asked for the step at hand. The packs are unchanged.
+- **Guidance no longer leaves worktrees and clones behind.** Sessions that followed the packs made a checkout for
+  each review or landing and left it when they ended, which filled disks. Three items change. The `foundation` tactic
+  `pr-agent-worktree-isolation` asks for an isolation worktree only for an agent that checks out, rebases or edits a
+  PR branch or runs its code; an agent that only reads the diff needs none. It also says who removes a kept worktree,
+  and when. The `spec-kitty-internal` procedure `landing-contributor-prs` removes a pushed, clean landing worktree at
+  hand-off instead of waiting for the merge. The `foundation` procedure `orient-on-entering-work` says that a
+  checkout you make is yours to remove.
+  **What to do:** nothing. To find what earlier sessions left, run `git worktree list` in each repository.
 
 ## [0.8.1] - 2026-12-31
 

@@ -2,11 +2,13 @@ id: pr-agent-worktree-isolation
 schema_version: '1.0'
 name: PR Agent Worktree Isolation and No-Version Prescription
 purpose: |
-  Govern two complementary constraints on how agents interact with PR branches: (1) agents that review or rebase a PR must execute in an isolated worktree, not in an active mission checkout; (2) scope documents must not assign patch or version numbers, because version decisions belong to the product owner at release time. Together these prevent cross-contamination of mission state and preserve the product owner's authority over the release boundary.
+  Govern two complementary constraints on how agents interact with PR branches: (1) agents that check out, rebase or edit a PR branch, or run its code, must execute in an isolated worktree, not in an active mission checkout, and that worktree is removed when the work is taken over; (2) scope documents must not assign patch or version numbers, because version decisions belong to the product owner at release time. Together these prevent cross-contamination of mission state and preserve the product owner's authority over the release boundary.
 steps:
-- title: Isolate every PR-touching agent in a harness isolation worktree
+- title: Isolate every agent that checks out a PR in a harness isolation worktree
   description: |
-    Any agent that reviews or rebases a PR — including review agents, rebase helpers, and automated analysis passes — must be invoked with `isolation: "worktree"` (the `Agent(isolation: "worktree")` parameter in the agent harness), which gives it a harness isolation worktree. That is not a Spec Kitty lane worktree: never run `spec-kitty agent action implement` or a status write from it, and never read its status files as status (read status with `spec-kitty agent tasks status`). A non-isolated agent operating on a PR diff executes in the caller's active checkout; git stages the PR diff into that checkout and cross-contaminates the active mission's working tree.
+    Any agent that checks out, rebases or edits a PR branch, or runs its code — including rebase helpers and review agents that run the tests — must be invoked with `isolation: "worktree"` (the `Agent(isolation: "worktree")` parameter in the agent harness), which gives it a harness isolation worktree. That is not a Spec Kitty lane worktree: never run `spec-kitty agent action implement` or a status write from it, and never read its status files as status (read status with `spec-kitty agent tasks status`). A non-isolated agent operating on a PR diff executes in the caller's active checkout; git stages the PR diff into that checkout and cross-contaminates the active mission's working tree.
+    An agent that only reads needs no worktree, and should not be given one: it reads the change with `gh pr diff <number>`, `git diff <base>...<head>` or `git show <revision>:<path>`, none of which touches a checkout. Every worktree costs disk space and an installed environment of its own.
+    Remove the worktree when the work is taken over. The harness removes an isolation worktree in which nothing changed, and keeps one in which the agent changed anything. Whoever dispatched the agent removes a kept one once its commits are pushed or taken over: `git worktree remove <path>`, without `--force`, which refuses while uncommitted work is in it and keeps the branch. Do not leave it for a later session.
     Canonical failure class: a non-isolated review agent leaks a PR's changes into an unrelated mission's worktree. Typical instance: a PR under review leaks into another mission's respec because the review agent ran in the active mission checkout rather than a dedicated worktree.
   examples:
   - 'Correct: Agent(description=''Review PR <number>'', prompt=''...'', isolation=''worktree'')'
@@ -23,10 +25,12 @@ steps:
     The rule for compressing a mission's PR branch history before the PR is presented is governed exclusively by `clean-linear-commit-history.tactic`. When advising on history cleanup, refer to that tactic and follow its procedure. Never rewrite a branch after its PR has merged. Do not re-author the history compression steps or restate its failure modes here; a second authority for the same rule creates split-brain doctrine.
 failure_modes:
 - |
-  Running a review or rebase agent without `isolation: "worktree"` — the agent executes in the caller's active mission checkout, and git stages the PR diff into that working tree. Staged files from the PR then appear in the mission's next commit, silently contaminating unrelated work.
+  Running an agent that checks out or rebases a PR without `isolation: "worktree"` — the agent executes in the caller's active mission checkout, and git stages the PR diff into that working tree. Staged files from the PR then appear in the mission's next commit, silently contaminating unrelated work.
+- |
+  Leaving isolation worktrees behind — each one holds a full checkout and its environment, nobody else can tell whether it is still needed, and they pile up until a disk fills. Remove each one when its work is pushed or taken over.
 - |
   Assigning a version number in a spec or scope document — this pre-empts the product owner's release decision and couples planning artifacts to a release boundary outside their authority. Version numbers belong in release notes and changelogs, not in scope documents.
 - |
   Re-authoring history compression steps in this tactic — copying or paraphrasing `clean-linear-commit-history.tactic` content produces a second authority for the same rule. When the two diverge, agents face contradictory guidance. Always cross-reference the tactic; never restate its steps here.
 notes: |
-  The two rules share one tactic because they both constrain how agents behave around PR scope: worktree isolation prevents contamination of the active checkout; version restraint preserves the product owner's release authority. Neither rule has standalone value as a micro-tactic.
+  The two rules share one tactic because they both constrain how agents behave around PR scope: worktree isolation prevents contamination of the active checkout, and is removed once it has done so; version restraint preserves the product owner's release authority. Neither rule has standalone value as a micro-tactic.
