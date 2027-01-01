@@ -30,7 +30,7 @@ activation there is `open-packs`: ask for the step you are doing (for example `s
 item in state `active` binds. Consulting Charter needs no Mission and no Op. Without a
 service, carry on with the repository's own rules.
 
-`spec-kitty` itself is not connected to Charter here, and since 4.0.0rc10 it ships no Mission Type. To run a Mission,
+`spec-kitty` itself is not connected to Charter here, and since 4.0.0 it ships no Mission Type. To run a Mission,
 first add one, as the [upgrade guide](https://open-kitty.github.io/spec-kitty/guides/how-to/installation/upgrade-to-4-0/) describes.
 
 Before a decision that reaches other repositories, such as a contract they consume, read the intended
@@ -44,4 +44,4 @@ When you put a decision to the Operator, frame it problem-first and in proportio
 
 ## Alignment
 
-This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core aligns through the charter service: since 4.0.0rc10 it reads Charter 0.3.x.
+This repository aligns to the charter (spec-kitty-charter), not to spec-kitty core. Core compatibility is **not** this repository's concern: do not block, defer or reshape pack work because core cannot yet load or render it. Core aligns through the charter service: since 4.0.0 it reads Charter 0.3.x.
