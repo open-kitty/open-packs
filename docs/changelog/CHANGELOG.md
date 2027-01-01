@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The docs site has a wider reading column and larger prose.** Pages were narrow on a wide screen; the column is now
+  48rem wide (was 36rem) and prose is 18px (was 16px). The site builds on `@open-kitty/doc-toolkit` 0.12.1 (was 0.12.0)
+  with `@open-kitty/design` 0.3.0 (was 0.2.0). The packs are unchanged.
+- **The repository's own Spec Kitty files follow 4.0.0** (were 4.0.0rc9), and `AGENTS.md` says where an agent finds
+  its guidance: the Charter activation `open-packs`, asked for the step at hand. The packs are unchanged.
+
 ## [0.8.1] - 2026-12-31
 
 Open Packs 0.8.1 fixes the `documentation` Mission Type, whose `generate` step could not complete. The packs still
@@ -24,9 +32,9 @@ align with Charter 0.3.0.
 ### 🔄 Changed
 
 - **The docs site is easier to read on a phone and with a keyboard.** A wide table now scrolls in its own region, which a
-  keyboard can focus and a screen reader announces; prose is larger on a wide screen; and the footer's links have
-  headings. The site builds on `@open-kitty/doc-toolkit` 0.12.1 (was 0.10.0) with `@open-kitty/design` 0.3.0 (was
-  0.1.1). The packs are unchanged.
+  keyboard can focus and a screen reader announces; lines of prose are shorter; and the footer's links have headings.
+  The site builds on `@open-kitty/doc-toolkit` 0.12.0 (was 0.10.0) with `@open-kitty/design` 0.2.0 (was 0.1.1). The packs
+  are unchanged.
 
 ### 🐛 Fixed
 
