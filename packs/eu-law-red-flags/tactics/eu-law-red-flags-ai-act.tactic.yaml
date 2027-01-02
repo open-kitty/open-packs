@@ -1,0 +1,16 @@
+id: eu-law-red-flags-ai-act
+schema_version: '1.0'
+name: EU AI Act red-flag questions
+purpose: |
+  Notice an obvious mismatch with the EU AI Act in a spec or a plan. A few prompts, not a full check.
+steps:
+- title: Is there AI in the product?
+  description: Does the software itself use AI when people use it? AI that only helped to write the code does not count here. If not, stop here.
+- title: Do people know it is AI?
+  description: Flag a chatbot, voice assistant or similar that people talk to without being told it is AI, where that is not obvious. May touch Article 50(1).
+- title: Is generated content recognisable?
+  description: Flag generated or altered images, audio, video or text with nothing said about marking it, above all a realistic fake of a real person, place or event. May touch Article 50(2) and 50(4).
+- title: Does it help decide about people?
+  description: Flag AI that helps decide on jobs, education, credit, public benefits, or life and health insurance. May touch Article 6(2) and Annex III, whose duties apply from 2 December 2027.
+- title: Could the use itself be banned?
+  description: Flag AI that reads emotions at work or in education, scores people on their social behaviour, collects faces in bulk from the internet or CCTV, steers people in hidden or deceptive ways, or makes sexual images of real people without their consent. May touch Article 5.

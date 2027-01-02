@@ -1,0 +1,16 @@
+id: eu-law-red-flags-gdpr
+schema_version: '1.0'
+name: GDPR red-flag questions
+purpose: |
+  Notice an obvious mismatch with the GDPR in a spec or a plan. A few prompts, not a full check.
+steps:
+- title: Is there personal data?
+  description: Does the software handle information about people who can be identified, such as names, email addresses, locations or account ids? If not, stop here.
+- title: Is there a reason for each kind of data?
+  description: Flag personal data that the spec collects without saying what it is for, or that the stated purpose does not seem to need. May touch Articles 5(1)(b), 5(1)(c) and 6.
+- title: Does it ever go away?
+  description: Flag personal data that is kept forever, or with nothing said about how long. May touch Article 5(1)(e).
+- title: Can one person's data be deleted?
+  description: Flag a design where a person's data cannot be removed on request, for example an append-only log, a shared backup or a trained model. May touch Article 17.
+- title: Is any of it especially sensitive?
+  description: Flag data about health, religion, political opinions, ethnic origin, trade union membership, sex life or sexual orientation, and genetic data or biometrics that identify someone. May touch Article 9.
