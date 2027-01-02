@@ -1,0 +1,27 @@
+schema_version: '1.0'
+manifest_hash: f2b47b5e9146522a98df02e5c14bb986268c40fac761fc231e3a52650f448a64
+constituents:
+- kind: directive
+  id: EU_LAW_RED_FLAGS_001
+  path: directives/eu-law-red-flags-001.directive.yaml
+  content_hash: f02207aea31bc8b2230acadc22ba6d4520ce34c849686cdd0078a545fb9e4de7
+- kind: styleguide
+  id: eu-law-red-flags-note
+  path: styleguides/eu-law-red-flags-note.styleguide.yaml
+  content_hash: 1a3705c80d1ef6eb2b53f3b115ff097a466ff5d4386a99d6cd8bc7aaa2db5f24
+- kind: tactic
+  id: eu-law-red-flags-ai-act
+  path: tactics/eu-law-red-flags-ai-act.tactic.yaml
+  content_hash: c2bf704261c8b1ee253bda3adffbe80c41b574a5f8f525e7380ba5877ff06e21
+- kind: tactic
+  id: eu-law-red-flags-gdpr
+  path: tactics/eu-law-red-flags-gdpr.tactic.yaml
+  content_hash: 85b34fa06179b81b7ddacfd1ae80eaf78b1af2752bb223aebc463b39a3cb1562
+- kind: tactic
+  id: eu-law-red-flags-nis2
+  path: tactics/eu-law-red-flags-nis2.tactic.yaml
+  content_hash: a6d152c9f10b0222ad92f49aed372e6cef41d46f4d2c76c83f244972a7846fd5
+presets:
+- id: eu-law-red-flags
+  path: presets/eu-law-red-flags.yaml
+  content_hash: a5e95b857fd444bb16206eb859ab7e29a5224ae3b75d7c427298a65563061808

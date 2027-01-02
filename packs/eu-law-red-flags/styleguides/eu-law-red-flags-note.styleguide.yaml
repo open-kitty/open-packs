@@ -1,0 +1,28 @@
+id: eu-law-red-flags-note
+schema_version: '1.0'
+title: Red-flag note styleguide
+scope: docs
+principles:
+- name: One or two sentences
+  description: Say what stood out, which law it may touch, and that it is worth checking. Nothing more.
+- name: May, not must
+  description: Write "may touch" and "worth checking". A note is a prompt to look, not a finding.
+- name: No verdicts
+  description: Never write that something is compliant, lawful, illegal or cleared. Say so neither when a flag is raised nor when none is.
+- name: Plain words
+  description: Write for someone who has never read the law. Name the article so that it can be looked up, and do not explain it.
+patterns:
+- name: A flag
+  description: |
+    What stood out, the law it may touch, and that it is worth checking.
+  bad_example: |
+    "This violates Article 5(1)(e) GDPR. You must define a retention period to be compliant."
+  good_example: |
+    "Worth checking: the spec keeps customer email addresses with no end date. This may touch the GDPR (Article 5(1)(e))."
+- name: Nothing stood out
+  description: |
+    Say nothing, or say only that the questions were asked.
+  bad_example: |
+    "GDPR check passed."
+  good_example: |
+    "The red-flag questions were asked and nothing stood out. That does not mean there are no issues."

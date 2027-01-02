@@ -1,0 +1,11 @@
+schema_version: '1.0'
+id: eu-law-red-flags
+description: Turn on the red-flag questions for the GDPR, the EU AI Act and NIS2. Prompts only, not a compliance check.
+activated_directives:
+- id: EU_LAW_RED_FLAGS_001
+activated_tactics:
+- id: eu-law-red-flags-gdpr
+- id: eu-law-red-flags-ai-act
+- id: eu-law-red-flags-nis2
+activated_styleguides:
+- id: eu-law-red-flags-note

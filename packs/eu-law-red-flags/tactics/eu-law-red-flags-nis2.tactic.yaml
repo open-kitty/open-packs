@@ -1,0 +1,14 @@
+id: eu-law-red-flags-nis2
+schema_version: '1.0'
+name: NIS2 red-flag questions
+purpose: |
+  Notice an obvious mismatch with NIS2 in a spec or a plan. A few prompts, not a full check.
+steps:
+- title: Is it for a sector NIS2 names?
+  description: Will an organisation in a sector such as energy, transport, banking, health, water, digital infrastructure, public administration, food, chemicals or manufacturing run the software or depend on it? NIS2 mostly covers medium-sized and larger organisations, and some smaller ones. If not, stop here.
+- title: What happens in a security incident?
+  description: Flag a spec or a plan that does not say how an incident is noticed, who handles it and who is told. Early warnings can be due within 24 hours. May touch Articles 21(2)(b) and 23.
+- title: Can the service recover?
+  description: Flag a service people depend on with nothing said about backups or getting it running again. May touch Article 21(2)(c).
+- title: Who else does it rely on?
+  description: Flag an outside supplier or component the service cannot run without, when its security is not considered. May touch Article 21(2)(d).

@@ -1,0 +1,43 @@
+nodes:
+- id: EU_LAW_RED_FLAGS_001
+  kind: directives
+  title: Notice obvious EU law mismatches early
+  body_path: directives/eu-law-red-flags-001.directive.yaml
+- id: eu-law-red-flags-gdpr
+  kind: tactics
+  title: GDPR red-flag questions
+  body_path: tactics/eu-law-red-flags-gdpr.tactic.yaml
+- id: eu-law-red-flags-ai-act
+  kind: tactics
+  title: EU AI Act red-flag questions
+  body_path: tactics/eu-law-red-flags-ai-act.tactic.yaml
+- id: eu-law-red-flags-nis2
+  kind: tactics
+  title: NIS2 red-flag questions
+  body_path: tactics/eu-law-red-flags-nis2.tactic.yaml
+- id: eu-law-red-flags-note
+  kind: styleguides
+  title: Red-flag note styleguide
+  body_path: styleguides/eu-law-red-flags-note.styleguide.yaml
+edges:
+- source: foundation::action:software-dev/specify
+  target: directive:EU_LAW_RED_FLAGS_001
+  relation: scope
+- source: foundation::action:software-dev/plan
+  target: directive:EU_LAW_RED_FLAGS_001
+  relation: scope
+- source: directive:EU_LAW_RED_FLAGS_001
+  target: tactic:eu-law-red-flags-gdpr
+  relation: suggests
+  when: the software handles personal data
+- source: directive:EU_LAW_RED_FLAGS_001
+  target: tactic:eu-law-red-flags-ai-act
+  relation: suggests
+  when: the software itself uses AI
+- source: directive:EU_LAW_RED_FLAGS_001
+  target: tactic:eu-law-red-flags-nis2
+  relation: suggests
+  when: the software is for a sector NIS2 names
+- source: directive:EU_LAW_RED_FLAGS_001
+  target: styleguide:eu-law-red-flags-note
+  relation: requires

@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **New opt-in pack `eu-law-red-flags`** (#591). While you write a spec or a plan, it asks a few plain questions about
+  personal data, AI and security incidents, and notes what may be worth checking against the GDPR, the EU AI Act or
+  NIS2. It is a prompt, not a compliance tool: it blocks nothing, gives no verdict, and no flags does not mean no issues.
+  **What to do:** nothing. To use it, activate its `eu-law-red-flags` preset.
+
 ### 🔄 Changed
 
 - **The docs site has a wider reading column and larger prose.** Pages were narrow on a wide screen; the column is now

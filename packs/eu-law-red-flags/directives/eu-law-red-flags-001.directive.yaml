@@ -1,0 +1,12 @@
+id: EU_LAW_RED_FLAGS_001
+schema_version: '1.0'
+title: Notice obvious EU law mismatches early
+intent: |
+  While writing a spec or a plan, ask the red-flag questions for the GDPR, the EU AI Act and NIS2, and note anything that stands out. The aim is to notice an obvious mismatch while it is cheap to change, not to judge whether the project follows the law.
+enforcement: advisory
+scope: |
+  Applies to the specify and plan steps of software for people or organisations in the EU. Ask only the questions of a law whose opening question is answered yes. It does not plan governance, list legal duties or assess compliance.
+validation_criteria:
+- Each thing that stood out is in the spec or the plan as a short note, in the form the eu-law-red-flags-note styleguide gives.
+- No text says or implies that the project is compliant, lawful or cleared, also when nothing stood out.
+- A flag never stops the step; the person decides what to do with it.
